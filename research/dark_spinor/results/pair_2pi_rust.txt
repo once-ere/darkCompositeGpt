@@ -1,0 +1,2 @@
+DS-B21 reduced 2PI stationary gap and potential agree with HS: PASS
+x=0.005725711710; pair=0.033529445975; omega2pi=-0.000016391753

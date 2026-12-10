@@ -1,0 +1,7 @@
+[package]
+name = "pair-2pi"
+version = "0.1.0"
+edition = "2021"
+description = "Two-particle-irreducible stationary functional for a reduced pairing shell"
+
+[dependencies]
