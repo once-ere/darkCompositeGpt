@@ -1,0 +1,3 @@
+"DS-G31 both dark-photon Ward contractions cancel among exchange and contact graphs: PASS"
+"DS-G32 threshold polarization sum is 152; sigma v = (38 pi/9) alpha_d^2/m_Z^2: PASS"
+"DS-G33 spin-resolved polarization sums are S=0: 24, S=1: 0, S=2: 128: PASS"

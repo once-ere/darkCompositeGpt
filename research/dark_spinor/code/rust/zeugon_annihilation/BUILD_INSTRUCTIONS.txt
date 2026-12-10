@@ -1,0 +1,10 @@
+Threshold zeugon annihilation benchmark
+
+From the repository root:
+
+  cd research/dark_spinor/code/rust/zeugon_annihilation
+  cargo build --offline --locked --release
+  cargo run --offline --locked --release
+
+The package has no dependencies. Compare to the archived output at
+research/dark_spinor/results/zeugon_annihilation_rust.txt from the repository root.
