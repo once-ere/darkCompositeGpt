@@ -1,0 +1,10 @@
+Zeugon tree-level decay width
+
+From the repository root:
+
+  cd research/dark_spinor/code/rust/zeugon_decay_width
+  cargo build --offline --locked --release
+  cargo run --offline --locked --release
+
+This standalone package has no external dependencies. The archived run is
+research/dark_spinor/results/zeugon_decay_width_rust.txt from the repository root.
