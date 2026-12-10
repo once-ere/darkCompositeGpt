@@ -1,0 +1,7 @@
+[package]
+name = "pair-temporal"
+version = "0.1.0"
+edition = "2021"
+description = "Homogeneous low-frequency pairing response of the reduced BCS shell"
+
+[dependencies]
