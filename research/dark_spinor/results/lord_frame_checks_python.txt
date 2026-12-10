@@ -1,0 +1,4 @@
+L-D13 metric and inverse frame relations: PASS
+L-D14 printed row index leaves a nonzero residual; corrected row gives zero: PASS
+L-D15 corrected covariant derivative preserves the frame-to-coordinate projection: PASS
+L-D16 noncommuting frame and commuting coordinate derivatives: PASS
