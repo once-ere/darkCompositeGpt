@@ -11,6 +11,10 @@ CHECKOUT="$TEMP_ROOT/checkout"
 cleanup() { rm -rf "$TEMP_ROOT"; }
 trap cleanup EXIT
 
+if ! command -v git >/dev/null 2>&1; then
+  printf '%s\n' "Git is required. Install Git, then run this script again." >&2
+  exit 1
+fi
 if ! git -C "$PROJECT_ROOT" rev-parse --show-toplevel >/dev/null 2>&1; then
   printf '%s\n' "Cannot find the local Git repository at: $PROJECT_ROOT" >&2
   exit 1
@@ -43,7 +47,7 @@ while IFS= read -r -d '' file; do
   relative="${file#"$PROJECT_ROOT"/}"
   mkdir -p "$CHECKOUT/$(dirname "$relative")"
   cp -p "$file" "$CHECKOUT/$relative"
-done < <(find "$PROJECT_ROOT/research/dark_spinor" -type d \( -name target -o -name .git \) -prune -o -type f -print0)
+done < <(find "$PROJECT_ROOT/research/dark_spinor" -type d \( -name target -o -name .git \) -prune -o -type f \( -name '*.aux' -o -name '*.out' -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.log' \) -prune -o -type f -print0)
 
 for file in "NEW HARD RULES.md" "NEW HARD RULES.tex" "NEW HARD RULES.pdf" auto_push_every_60s.sh push_to_main.sh; do
   if [ -f "$PROJECT_ROOT/$file" ]; then

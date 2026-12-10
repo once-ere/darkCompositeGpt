@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{longtable}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlist{nosep,leftmargin=*}
+\title{How to Publish This Project to GitHub}
+\author{Project operation guide}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+
+This guide explains both shell scripts in plain language. Both send the dark-spinor project files to the \texttt{main} branch of \url{https://github.com/once-ere/darkCompositeGpt.git}. You do not need to create a branch, compare branches, or open a pull request.
+
+\section{The short version}
+
+Open Terminal and enter:
+\begin{verbatim}
+cd "/Users/nsh/Developer/github/darkCompositeGpt"
+./push_to_main.sh
+\end{verbatim}
+That publishes once. To keep checking for changes and publishing them automatically every minute, run:
+\begin{verbatim}
+cd "/Users/nsh/Developer/github/darkCompositeGpt"
+./auto_push_every_60s.sh
+\end{verbatim}
+The repeating script occupies that Terminal window while it runs. Press \textbf{Control-C} there to stop it. It publishes immediately when started, then waits 60 seconds between later checks.
+
+\section{Which script should I use?}
+\begin{longtable}{p{0.48\linewidth}p{0.43\linewidth}}
+\textbf{What you want} & \textbf{Run this}\\
+Publish the current project files once & \texttt{./push\_to\_main.sh}\\
+Keep publishing new changes every 60 seconds & \texttt{./auto\_push\_every\_60s.sh}\\
+\end{longtable}
+Use the one-time script for normal updates. Use the repeating script only while actively making changes and wanting them sent regularly.
+
+\section{What the one-time publisher does}
+The one-time publisher performs these steps:
+\begin{enumerate}
+\item Checks that Git is installed and this computer has a Git author name and email configured for the project.
+\item Downloads a temporary, clean copy of the latest \texttt{main} branch from the exact GitHub address above. This copy is in a temporary folder, so the script does not switch branches or rewrite files in your current Terminal folder.
+\item Copies the dark-spinor research folder, the project's \texttt{NEW HARD RULES} files, and the two publishing scripts into that clean copy.
+\item Leaves the destination's existing files, including its \texttt{LICENSE}, in place.
+\item Makes a Git commit in the temporary copy and sends that commit directly to GitHub's \texttt{main} branch.
+\item Prints the commit ID and a link to \texttt{main} when the upload succeeds.
+\end{enumerate}
+
+The script sends project deliverables. It does not send unrelated papers, notebooks, personal files, or unrelated removals visible in the local working folder. It omits macOS \texttt{.DS\_Store} files, Cargo's generated \texttt{target} build folders, and the unrelated copied ignore file at the top of \texttt{research/dark\_spinor}. It keeps the Rust crate's own \texttt{.gitignore}.
+
+The script makes no change to your current branch or Git remote setting. It does not force-push. If someone updates \texttt{main} while the upload is in progress, it fetches the new \texttt{main} and retries. If Git cannot combine the updates safely, it stops and reports that; your source files remain in the project folder, so you can run the script again after the conflict is addressed.
+
+\section{What to do after it finishes}
+Wait until Terminal prints a line like \texttt{Published commit 0a5613e to main} and then shows the GitHub link. Open the link, refresh the page, and check that the branch selector says \textbf{main}. Project files are under \texttt{research/dark\_spinor}; project rules are \texttt{NEW HARD RULES.md}, \texttt{NEW HARD RULES.tex}, and \texttt{NEW HARD RULES.pdf} at the top level.
+
+That is all that is needed for GitHub. The changes are already on \texttt{main}; there is no Compare button, pull request, merge, or extra approval step. If the script says the files already match \texttt{main}, there was nothing new to upload.
+
+If you have another, separate local clone of this destination repository and want those files in that clone, open Terminal in that separate clone and run \texttt{git pull origin main}. Do not run that command in the current project folder as currently configured: its existing \texttt{origin} points to a different repository. The publishing script avoids that mismatch by using the requested GitHub address explicitly.
+
+For future changes, edit files in this project folder and run \texttt{./push\_to\_main.sh} again. It reads current local files, including edits not committed in this folder, and makes a new commit on destination \texttt{main}.
+
+\section{What the 60-second script does}
+The top-level \texttt{auto\_push\_every\_60s.sh} is a small launcher. It starts the nested loop script at:
+\begin{quote}
+\path{research/dark_spinor/auto_push_every_60s.sh}
+\end{quote}
+That loop runs the one-time main publisher immediately, waits 60 seconds, then repeats. It publishes to \textbf{main}, not to \texttt{codex/dark-spinor-research}.
+
+Keep the Terminal window open while it runs. You will see either a successful publish or a message that there was nothing new. If a push fails because GitHub access is temporarily unavailable, it reports the failure and tries again after 60 seconds. Press \textbf{Control-C} once to stop the loop. Closing that Terminal window also stops it. It does not run in the background after you stop or close it.
+
+\section{GitHub sign-in and author name}
+GitHub requires write access to this repository. If Terminal asks you to sign in, complete sign-in using your usual GitHub credential helper or SSH/keychain setup. Never put a password or access token into either script.
+
+The current project already has a Git author name and email configured. If you use another checkout and the script reports they are missing, configure them in that checkout with:
+\begin{verbatim}
+git config user.name "Your Name"
+git config user.email "your-address@example.com"
+\end{verbatim}
+Use the name and email you want shown on commits. These identify the commit author; GitHub authentication separately determines whether the upload is allowed.
+
+\section{If something goes wrong}
+\begin{longtable}{p{0.34\linewidth}p{0.58\linewidth}}
+\textbf{Message or situation} & \textbf{Meaning and next step}\\
+Files already match \texttt{main} & Nothing was new, so no commit or upload was needed.\\
+Sign-in request or permission denied & Sign in with an account that can write to \texttt{once-ere/darkCompositeGpt}, then rerun.\\
+Missing \texttt{user.name} or \texttt{user.email} & Configure the two author settings above, then rerun.\\
+Connection or clone error & Check the network and GitHub access, then rerun.\\
+Main-branch conflict & Git could not safely combine a destination update. No force-push happened. Source files remain in the project folder; rerun after the destination conflict is resolved.\\
+Repeated script reports a failure & Stop with \textbf{Control-C}, read the one-time publisher's error, fix sign-in or access, and start it again.\\
+\end{longtable}
+
+\section{The old research branch}
+An earlier version of this work was also pushed to \texttt{codex/dark-spinor-research}. The current publishing scripts do not use that branch. The requested project files are on \texttt{main}; you can ignore the old branch and do not need GitHub's Compare/Pull Request screen.
+\end{document}
