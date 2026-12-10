@@ -4,10 +4,16 @@
 # Run once only with: ./push_to_main.sh --once
 set -euo pipefail
 
+# Resolve this before entering the loop. Using "$0" later can fail when the
+# script was started as `bash push_to_main.sh`, because $0 has no directory
+# component and the current directory is not normally searched through PATH.
+SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+
 case "${1:-}" in
   "")
+    printf '%s\n' "Starting recurring main-branch publishing now."
     while true; do
-      if "$0" --once; then
+      if "$SCRIPT_PATH" --once; then
         printf '%s\n' "Next main-branch publish in 60 seconds. Press Ctrl-C to stop."
       else
         printf '%s\n' "Publish failed; retrying in 60 seconds."
