@@ -12,8 +12,8 @@ resultDir = FileNameJoin[{root, "research", "dark_spinor", "results"}];
 If[!DirectoryQ[resultDir], CreateDirectory[resultDir, CreateIntermediateDirectories -> True]];
 
 check[id_String, condition_, description_String] :=
-  If[TrueQ[condition], Print[id, " ", description, ": PASS"],
-    Print[id, " ", description, ": FAIL"]; Abort[]];
+  If[TrueQ[condition], Print[id <> " " <> description <> ": PASS"],
+    Print[id <> " " <> description <> ": FAIL"]; Exit[1]];
 
 i2 = IdentityMatrix[2];
 z2 = ConstantArray[0, {2, 2}];
@@ -78,5 +78,39 @@ boost = DiagonalMatrix[{Exp[theta/2], Exp[-theta/2]}];
 spinorBoost = ArrayFlatten[{{boost, z2}, {z2, Inverse[boost]}}];
 check["L-D08", FullSimplify[Transpose[spinorBoost].cmat.spinorBoost == cmat],
   "Dirac pair bilinear is invariant under a z-boost in SL(2,C)"];
+
+(* Lord (4-15) uses gamma_ab=[gamma_a,gamma_b]/2. A full repeated-index
+   sum for antisymmetric a_abc includes both orders of its last two indices. *)
+comm[a_, b_] := a.b - b.a;
+upperBiv[c_, d_] := comm[gamma[[c]], gamma[[d]]]/2;
+lowerBiv[c_, d_] := comm[lowerGamma[[c]], lowerGamma[[d]]]/2;
+bivectorIdentity = Table[
+  comm[upperBiv[c, d], lowerGamma[[b]]] ==
+    2 (KroneckerDelta[d, b] gamma[[c]] - KroneckerDelta[c, b] gamma[[d]]),
+  {b, 4}, {c, 4}, {d, 4}];
+check["L-D10", And @@ Flatten[bivectorIdentity], "all Clifford bivector commutators"];
+
+(* Check every independent antisymmetric coefficient basis vector and its
+   raised-index and inverse-trace identities, with g=1 by linearity. *)
+splitIdentity[i_, j_] := Module[{aux, conn, extraction},
+  aux = Table[KroneckerDelta[c, i] KroneckerDelta[d, j] -
+    KroneckerDelta[c, j] KroneckerDelta[d, i], {c, 4}, {d, 4}];
+  conn = Total[Flatten[Table[aux[[c, d]] upperBiv[c, d]/2, {c, 4}, {d, 4}], 1]];
+  extraction = Table[-Tr[lowerBiv[c, d].conn]/4, {c, 4}, {d, 4}];
+  extraction == aux && And @@ Table[
+    -comm[conn, lowerGamma[[b]]] == 2 aux[[b]].gamma, {b, 4}]
+];
+pairs = Subsets[Range[4], {2}];
+check["L-D11", And @@ (splitIdentity @@@ pairs),
+  "ordered antisymmetric sum gives 2 g a and its inverse is the -1/(4 g) trace"];
+
+(* This witness preserves the Clifford relations: the derivative comes from
+   differentiating a local conjugation by a spatial spin rotation. *)
+rotationRate = upperBiv[2, 3]/2;
+rotatedDerivative = comm[rotationRate, lowerGamma[[2]]];
+rotatedCoefficient = Tr[rotatedDerivative.gamma[[3]]];
+check["L-D12", rotatedDerivative == lowerGamma[[3]] &&
+  rotatedCoefficient/4 == 1 && rotatedCoefficient/2 == 2,
+  "admissible local spin rotation distinguishes quarter trace from half trace"];
 
 Print["L-INFO Section 4 equation-by-equation status: only equations explicitly named in this report have program checks; all remaining equations 4-1 through 4-51 require the manual audit table in the Lord supplement and are not represented as fully computed."];

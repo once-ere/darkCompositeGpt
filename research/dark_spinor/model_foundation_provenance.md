@@ -1,7 +1,10 @@
 # Model foundation audit and build record
 
 <!-- CLAIMS: PV-001 -->
-**Prepared:** 10 December 2026. The six-page model foundation PDF has SHA-256 digest 118ef0ef45ba53966486482b396d253759b80c476f4473ed76dfcc3d3df40bdc.
+**Prepared:** 10 December 2026. The six-page model foundation PDF has this SHA-256 digest:
+```text
+118ef0ef45ba53966486482b396d253759b80c476f4473ed76dfcc3d3df40bdc
+```
 
 ## Inputs
 

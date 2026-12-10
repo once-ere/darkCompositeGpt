@@ -1,5 +1,8 @@
 id,status,claim_text,check_ids,evidence
-PV-001,assumed,**Prepared:** 10 December 2026. The six-page model foundation PDF has SHA-256 digest 118ef0ef45ba53966486482b396d253759b80c476f4473ed76dfcc3d3df40bdc.,,"Project context, method, review, or build record described in the block."
+PV-001,assumed,"**Prepared:** 10 December 2026. The six-page model foundation PDF has this SHA-256 digest:
+```text
+118ef0ef45ba53966486482b396d253759b80c476f4473ed76dfcc3d3df40bdc
+```",,"Project context, method, review, or build record described in the block."
 PV-002,assumed,"The audit reviewed the original research brief, the four-page project rules PDF, the M31 coordinate convention in Definition 7.1 of the supplied context, and the model foundation revision on GitHub main at b259cf1. The new computations use the compact adjoint model and the parity convention in which the dark Dirac field transforms by the time-like Dirac matrix under spatial inversion.",,"Project context, method, review, or build record described in the block."
 PV-003,computed,The adjoint generator sign now agrees with the covariant derivative in the main text. DS-G11 checks the sign of the commutator for every generator pair. DS-G07 checks the residual charges and broken vector mass matrix. The symbolic tree-level mass is distinguished from an evaluated physical mass.,DS-G07; DS-G11,"Retained program outputs in c11b6bc, 3646a3c, and 8e2fc55."
 PV-004,computed,"DS-G12 checks the neutral exchange matrix in the symmetric neutral two-particle subspace. The original diagonal singlet expectation value is still useful. The massive and massless exchange pieces act differently, so the expectation value alone gives no eigenchannel or bound-state solution.",DS-G12,"Retained program outputs in c11b6bc, 3646a3c, and 8e2fc55."
