@@ -1,0 +1,3 @@
+"DS-G42 adjoint potential Hessian: "{{0, 0, 0}, {0, 0, 0}, {0, 0, 2*lam*vd^2}}"; vector mass square: "{{gd^2*vd^2, 0, 0}, {0, gd^2*vd^2, 0}, {0, 0, 0}}
+"DS-G43 flavor phase rank 1; unbroken relative vector (1,-1)"
+"DS-G44 one linear phonon polarization rho="(Pi^2*temp^4)/(30*cs^3)"; p/rho="1/3
