@@ -1,0 +1,53 @@
+lord_equation,printed_page,topic,calculation_status,check_ids,check_commit,scope
+4-1,433,Dirac lift of a local unimodular two-spinor,computed,L-S01,4c020fe,Spin lift form and preserved Hermitian structure.
+4-2,433,Congruence action on Hermitian frame matrices,computed,L-S02,4c020fe,Hermitian congruence and preserved determinant.
+4-3,433,Two-by-two adjugate via the skew form,computed,L-S05,4c020fe,Ordinary adjugate construction used in the exact polynomial identity.
+4-4,433,Transformation of the adjugate block,computed,L-S02; L-S05,4c020fe,Adjugate transformation for determinant-one blocks.
+4-5,433,Clifford matrices formed from Weyl blocks,computed,L-S02; L-S05,4c020fe,Clifford square and similarity.
+4-6,433,Rules obeyed by directional derivations,NOT COMPUTED,,,Program verification pending.
+4-7,433,Frame commutator coefficients,computed,L-D16,879e382,Explicit nonholonomic frame witness.
+4-7a,434,Jacobi condition on the frame commutators,NOT COMPUTED,,,Program verification pending.
+4-8,434,Compatibility of the Lorentz lift with the chosen frame matrices,NOT COMPUTED,,,Program verification pending.
+4-9,434,Infinitesimal Lorentz generators,NOT COMPUTED,L-S03,4c020fe,Rank of six fixed-basis generators checked. Lord's entire local expression remains uncomputed.
+4-10,434,Lorentz Dirac block matrix,computed,L-S01,4c020fe,Block lift and determinant.
+4-11,434,Frame Bargmann–Wigner equation,NOT COMPUTED,,,Program verification pending.
+4-12,434,Combined field and derivative-frame transformation,NOT COMPUTED,,,Program verification pending.
+4-13,434,Spinor covariant derivative on each index,NOT COMPUTED,L-D07,4fa3c07,Rank-one derivative sign checked. General rank still uncomputed.
+4-14,434,Combined connection transformation,computed,L-D06; L-D07,4fa3c07,Printed inhomogeneous sign fails in a fixed derivative frame. Combined frame rotation remains separate.
+4-15,435,Bivector expansion of the spin connection,computed,L-D10; L-D11,4fa3c07,Full ordered sum and exact inverse trace on all bivector basis elements.
+4-16,435,Combined auxiliary coefficient transformation,NOT COMPUTED,L-D17,77737a8,Frame-fixed specialization checked. Printed missing third index observed on p. 435. Nonidentity Lorentz frame witness pending.
+4-17,435,Derivative of a covector,NOT COMPUTED,,,Program verification pending.
+4-18,435,Derivative of a vector,NOT COMPUTED,L-D15,879e382,Upper-index derivative enters compatible frame witness. Full equation audit pending.
+4-19,435,Clifford compatibility equation,computed,L-D10; L-D11; L-D12,4fa3c07,Projected compatibility in the chosen Clifford-vector subspace.
+4-20,435,Split expression for the frame connection,computed,L-D11; L-D12,4fa3c07,Both printed coefficients tested with independent local witnesses.
+4-21,435,Derivative trace in the transformed frame,NOT COMPUTED,L-D18,77737a8,Corrected frame-fixed trace checked. Nonidentity frame remains uncomputed.
+4-22,435,Clifford action with an explicit frame transformation,NOT COMPUTED,L-S02,4c020fe,Frame-fixed similarity checked. Combined transformation remains uncomputed.
+4-23,435,Tensor term and inhomogeneous derivative trace,NOT COMPUTED,L-D18,77737a8,Frame-fixed trace shift checked. Full nonidentity frame transformation remains uncomputed.
+4-24,435,Metric skew-symmetry of the frame connection,NOT COMPUTED,,,Program verification pending.
+4-25,435,Covariant volume form insertion and trace,computed,L-D19,77737a8,Insertion sign and trace identity checked. The final compatible zero follows by trace.
+4-26,436,Spin-two spinor equation,NOT COMPUTED,,,Program verification pending.
+4-27,436,Equivalent spin-two tensor divergence,NOT COMPUTED,,,Program verification pending.
+4-28,436,Cyclic tensor formulation for spin two,NOT COMPUTED,,,Program verification pending.
+4-29,436,Cyclic tensor formulation for spin one,NOT COMPUTED,,,Program verification pending.
+4-30,436,Local spin similarity and higher-rank field transformation,NOT COMPUTED,L-S02,4c020fe,Dirac gamma similarity checked. Higher-rank and chirality transformation audit pending.
+4-31,436,Frame-fixed spin connection transformation,computed,L-D06; L-D07,4fa3c07,Printed sign fails and the corrected connection cancels dS.
+4-32,436,Frame-fixed auxiliary coefficient shift,computed,L-D17; L-D18,77737a8,Frame-fixed shift and trace compensation on all bivector directions.
+4-33,436,Invertible reference vector array,computed,L-D13,879e382,Invertible reference array used in the explicit example.
+4-34,436,Inverse metric from the reference vectors,computed,L-D13,879e382,Reference-vector scalar products and inverse metric in the explicit example.
+4-35,436,Covector projection onto the reference basis,NOT COMPUTED,L-D15,879e382,Contravariant vector projection used in witness. Printed covector projection has no dedicated check.
+4-36,436,Frame metric recovered from the inverse metric,computed,L-D13,879e382,Metric identity in both frame witnesses.
+4-37,437,Compatibility of derivatives with the frame conversion array,computed,L-D14,879e382,Printed row gives a nonzero residual. Corrected row cancels it.
+4-38,437,Derivative of an upper component,computed,L-D15,879e382,Free index repaired and vector derivative checked.
+4-39,437,Commutator in the coordinate-candidate basis,computed,L-D16,879e382,Nonzero frame bracket and coordinate cancellation verified in two witnesses.
+4-40,437,Transformation of the reference vectors,NOT COMPUTED,,,Program verification pending.
+4-41,437,Integrability restriction on the transformation,NOT COMPUTED,,,Program verification pending.
+4-42,437,Affine connection transformation,NOT COMPUTED,,,Program verification pending.
+4-43,437,Symmetric connection and torsion split,NOT COMPUTED,,,Program verification pending.
+4-44,437,Torsion convention,NOT COMPUTED,,,Program verification pending.
+4-45,437,Commutator on covectors,NOT COMPUTED,,,Program verification pending.
+4-46,437,Curvature coefficient for the covector commutator,NOT COMPUTED,,,Program verification pending.
+4-47,437,Commutator on spinors,NOT COMPUTED,,,Program verification pending.
+4-48,437,Curvature in the spin representation,NOT COMPUTED,,,Program verification pending.
+4-49,438,Jacobi identity for covariant derivatives,NOT COMPUTED,,,Program verification pending.
+4-50,438,Differential Bianchi identity with torsion,NOT COMPUTED,,,Program verification pending.
+4-51,438,Algebraic Bianchi identity with torsion,NOT COMPUTED,,,Program verification pending.
