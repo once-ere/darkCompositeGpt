@@ -4,7 +4,7 @@
 **Conventions:** $c=\hbar=1$, metric $\eta=\operatorname{diag}(1,-1,-1,-1)$, M31 coordinates $x^\mu$.
 **Scope:** a new dark field only; no Standard Model matter, gauge charge, flavor, or color is assigned to it.
 
-## 1. M31 and the quantized dark spinor
+## M31 and the quantized dark spinor
 
 M31 is the four-real-dimensional vector space of Hermitian bi-quaternions
 $$
@@ -22,7 +22,7 @@ The action below contains gravity and dark gauge/self-interactions only. The abs
 
 The context's Lorentz-super-loop spinor charges have commuting coordinates. They are not $\hat{\Psi}_A$ and are not used to define its statistics or internal index. No identification between those objects is assumed.
 
-## 2. Gauge group, breaking, charges, and the zeugon
+## Gauge group, breaking, charges, and the zeugon
 
 Take the direct product
 $$
@@ -49,7 +49,7 @@ $$
 
 The determined extra compact factor is $\mathrm{UNK}=\{1\}$. If one assumes the conformal-sector reduction $\mathrm{SU}(2,2)\to\mathrm{SL}(2,\mathbb C)$, the residual organization is $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$. The reduction itself remains an assumption, not a result of the adjoint Higgs field.
 
-## 3. Pair operator and self-interactions
+## Pair operator and self-interactions
 
 Use the M31 Dirac matrices with $\eta=(+---)$ and $C=i\gamma^2\gamma^0$. Define
 $$
@@ -72,11 +72,11 @@ V(r)=-\frac43\alpha_d\frac{e^{-m_Zr}}{r}-\frac23\alpha_d\frac1r,
 $$
 `DS-G03` verifies the group factors. This is an attractive exchange kernel; it does not by itself prove a bound state or a condensate.
 
-## 4. Residual anomaly checks
+## Residual anomaly checks
 
 The chosen matter content is one vectorlike Dirac field in the real adjoint of $\mathrm{SU}(2)_d$. Use the index normalization $T_F=1/2$; the adjoint index is then $T_{\rm adj}=2$. so each left-handed adjoint Weyl contribution has Witten index $2T=4$, an even Witten-anomaly index. The Dirac pair gives even total index eight. The residual charges $(-1,0,+1)$ have vanishing linear and cubic sums; left- and right-handed components match and cancel in the chiral anomaly differences. `DS-G08` and `DS-G09` compute these checks. Anomaly consistency of the noncompact $\mathrm{SU}(2,2)$ gauge sector is **NOT COMPUTED**.
 
-## 5. Three mean-field descriptions of pairing
+## Three mean-field descriptions of pairing
 
 Assume a finite dark fermion-number density with a Fermi surface, a constant density of states $N_0$, and a symmetric energy shell $|\xi|<\omega_c$. These are assumptions for an illustrative weak-coupling BCS model; they are not cosmological inputs. For $G_{\rm eff}>0$, an auxiliary complex order parameter $\Delta\propto\langle\mathcal P_d\rangle$ yields the same reduced functional in the three approximations below.
 
@@ -111,7 +111,7 @@ $$
 $$
 For the explicitly dimensionless benchmark $N_0=1,\omega_c=1,G_{\rm eff}=0.5$, the Wolfram, Python, and Cargo implementations agree: $|\Delta|=0.275720564772$ and $\Omega(\Delta)-\Omega(0)=-0.037314720728$. The single-quasiparticle threshold is $|\Delta|$; in a fixed even-parity sector, breaking a pair costs $2|\Delta|=0.551441129544$. These are dimensionless illustrative values (`DS-B01`), not predictions for a particle mass, dark-matter abundance, or cosmological scale.
 
-## 6. Gravity, a static geometry, and FLRW bookkeeping
+## Gravity, a static geometry, and FLRW bookkeeping
 
 With tetrad $e_a{}^\mu$, torsion-free spin connection $\Omega_\mu=\frac18\omega_{\mu ab}[\gamma^a,\gamma^b]$, and adjoint generators $T_d^a$, define
 $$
@@ -138,7 +138,7 @@ $$
 $$
 These are conditional scalar-field bookkeeping equations (`A-FL1`, an explicit effective-action assumption; NOT COMPUTED in a separate program). A constant field at a stationary minimum has $w=p/\rho=-1$ if its vacuum energy is nonzero. The normalization of $V_{\rm eff}$, cosmological perturbations, reheating, and comparison with observations are **NOT COMPUTED**.
 
-## 7. Dark-matter and dark-energy assessment
+## Dark-matter and dark-energy assessment
 
 - **Zeugon:** its residual charge is conserved, and the lightest state with nonzero custodial charge could be stable. Its mass, annihilation rate, relic density, self-interaction limits, and perturbations are **NOT COMPUTED**; dark-matter viability is unresolved.
 - **Dark spinor quasiparticles:** the illustrative BCS gap is not a cosmological relic calculation. A stable abundance and structure-formation history are **NOT COMPUTED**.
@@ -149,30 +149,26 @@ These are conditional scalar-field bookkeeping equations (`A-FL1`, an explicit e
 
 The present work does not establish a viable dark-matter or dark-energy identification. The prompt's instruction to change the model if all candidates fail cannot yet be applied: failure has not been shown; the relevant relic and cosmological calculations remain uncomputed.
 
-## 8. Comparison with the seven supplied references
+## Comparison with the seven supplied references
 
-| Reference | What it studies | Relation to this model |
-|---|---|---|
-| Xue (2022), NPB 980, 115817, arXiv:2012.04648 | Sterile-neutrino chiral dynamics with axion/$\chi$ dark-matter candidates. | Composite-condensation background only; this model has no axion or SM neutrino. |
-| Barenboim & Quigg (2003), PRD 67, 073024, hep-ph/0301220 | The cited title is “Neutrino Observatories Can Characterize Cosmic Sources and Neutrino Properties,” not “Observational implications of neutrino condensation.” | The supplied description is mismatched to the cited paper; it is not evidence for the claimed neutrino-condensate construction. |
-| Antusch et al. (2003), NPB 658, 203, hep-ph/0211385 | Dynamical electroweak symmetry breaking by a neutrino condensate. | Four-fermion gap methods are relevant by analogy; field content and gauge interactions differ. |
-| Chakraborty, Jung & Okui (2022), PRD 105, 015024, arXiv:2108.04293 | Composite neutrinos and a QCD axion from chiral SU(6) dynamics. | Strong-dynamics comparator only; no SM connection is imported. |
-| Cox, Gherghetta & Nguyen (2022), PRD 105, 055011, arXiv:2107.14018 | A five-dimensional Peccei–Quinn model with sterile neutrinos and a high-quality axion. | No such PQ/axion sector is used here. |
-| Cox, Gherghetta & Paul (2023), JHEP 12, 180, arXiv:2310.08557 | Composite QCD axion and sterile neutrinos from SU(5) strong dynamics. | Unified-sector comparator only; not adopted. |
-| Kim (1985), PRD 31, 1733 | “A composite invisible axion.” The publisher's record/abstract was found, but no legally accessible full text was found for download. | Bibliographic comparison only; the supplied SUSY-preon PDF is not Kim's paper and its SUSY content is excluded. |
+- **Xue (2022), NPB 980, 115817, arXiv:2012.04648.** Studies sterile-neutrino chiral dynamics with axion/$\chi$ dark-matter candidates. It is composite-condensation background only; this model has no axion or Standard Model neutrino.
+- **Barenboim & Quigg (2003), PRD 67, 073024, hep-ph/0301220.** The cited title is “Neutrino Observatories Can Characterize Cosmic Sources and Neutrino Properties,” not “Observational implications of neutrino condensation.” The supplied description is mismatched to the cited paper; it is not evidence for the claimed neutrino-condensate construction.
+- **Antusch et al. (2003), NPB 658, 203, hep-ph/0211385.** Studies dynamical electroweak symmetry breaking by a neutrino condensate. Four-fermion gap methods are relevant by analogy; field content and gauge interactions differ.
+- **Chakraborty, Jung & Okui (2022), PRD 105, 015024, arXiv:2108.04293.** Studies composite neutrinos and a QCD axion from chiral SU(6) dynamics. It is a strong-dynamics comparator only; no Standard Model connection is imported.
+- **Cox, Gherghetta & Nguyen (2022), PRD 105, 055011, arXiv:2107.14018.** Studies a five-dimensional Peccei–Quinn model with sterile neutrinos and a high-quality axion. No such PQ/axion sector is used here.
+- **Cox, Gherghetta & Paul (2023), JHEP 12, 180, arXiv:2310.08557.** Studies a composite QCD axion and sterile neutrinos from SU(5) strong dynamics. It is a unified-sector comparator only; it is not adopted.
+- **Kim (1985), PRD 31, 1733.** “A composite invisible axion.” The publisher's record/abstract was found, but no legally accessible full text was found for download. This is bibliographic comparison only; the supplied SUSY-preon PDF is not Kim's paper and its SUSY content is excluded.
 
 The project explicitly contains no axion field, Peccei–Quinn symmetry, or axion interpretation. The exact supplied Kim PDF was not downloaded because no public full copy was found; no access controls were bypassed.
 
-## 9. Claims ledger
+## Claims ledger
 
-| Claim | Status | Evidence |
-|---|---|---|
-| Adjoint group algebra, singlet factors, residual mass matrix/charges, and anomaly sums | computed | `DS-G01`–`DS-G09` |
-| Selected action has no SM field or portal vertex | computed | `DS-G10` inventories the chosen action; absence is by construction |
-| Dimensionless weak-coupling benchmark and first thresholds | computed | `DS-B01` in Wolfram, Python, Cargo |
-| Lord sign/trace errata and corrected covariance | computed | `L-D01`–`L-D09`; `L-F01`/`L-F02` record the as-printed failures |
-| M31 interval and representation conventions | cited | project context, Definition 7.1 |
-| Finite-density BCS shell, mean-field truncations, torsion-free choice, and canonical composite scalar action | assumed | stated at first use in Secs. 5–6 |
+- **Computed —** adjoint group algebra, singlet factors, residual mass matrix/charges, and anomaly sums (`DS-G01`–`DS-G09`).
+- **Computed —** selected action has no Standard Model field or portal vertex (`DS-G10` inventories the chosen action; absence is by construction).
+- **Computed —** dimensionless weak-coupling benchmark and first thresholds (`DS-B01` in Wolfram, Python, and Cargo).
+- **Computed —** Lord sign/trace errata and corrected covariance (`L-D01`–`L-D09`; `L-F01`/`L-F02` record the as-printed failures).
+- **Cited —** M31 interval and representation conventions (project context, Definition 7.1).
+- **Assumed —** finite-density BCS shell, mean-field truncations, torsion-free choice, and canonical composite scalar action (stated at first use in Sections 5–6).
 
 ## References
 
