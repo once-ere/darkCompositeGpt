@@ -87,9 +87,9 @@ sigmaP = px sigma[[2]] + py sigma[[3]] + pz sigma[[4]];
 uPlus = Join[IdentityMatrix[2], sigmaP/energyPlusMass];
 uMinus = Join[IdentityMatrix[2], -sigmaP/energyPlusMass];
 spinAmplitude = Simplify[Transpose[uPlus].cDirac.uMinus];
-assertCheck[spinAmplitude == 2 epsSpin.sigmaP/energyPlusMass &&
-   Transpose[spinAmplitude] == spinAmplitude &&
-   (spinAmplitude /. {px -> 0, py -> 0, pz -> 0}) == zeroBlock, "DS-G13",
+assertCheck[Simplify[spinAmplitude - 2 (epsSpin.sigmaP)/energyPlusMass] === zeroBlock &&
+   Simplify[Transpose[spinAmplitude] - spinAmplitude] === zeroBlock &&
+   (spinAmplitude /. {px -> 0, py -> 0, pz -> 0}) === zeroBlock, "DS-G13",
    "positive-energy C channel has a symmetric spin matrix linear in relative momentum"];
 
 (* The residual generator has the adjoint charges -1,0,+1.  The Higgs
