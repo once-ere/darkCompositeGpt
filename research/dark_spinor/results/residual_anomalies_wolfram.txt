@@ -1,0 +1,3 @@
+"DS-G45 adjoint Dynkin index "2"; cubic tensor all zero; doubled index "4
+"DS-G46 left-Weyl charges "{-1, 0, 1, 1, 0, -1}"; linear "0"; cubic "0
+"DS-G46 degree-six index coefficient "0
