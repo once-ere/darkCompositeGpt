@@ -18,7 +18,7 @@ from pathlib import Path
 
 
 ALLOWED_STATUSES = {"computed", "cited", "assumed"}
-CHECK_ID = re.compile(r"\b(?:DS-G\d{2}|DS-B\d{2}|L-D\d{2}|L-F\d{2})\b")
+CHECK_ID = re.compile(r"\b(?:DS-[BGF]\d{2}[a-z]?|L-[DFS]\d{2})\b")
 ANNOTATION = re.compile(r"^<!--\s*CLAIMS:\s*([A-Z0-9,; -]+)\s*-->\s*\n(.*)$", re.S)
 
 
