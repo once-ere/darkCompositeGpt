@@ -55,3 +55,28 @@ check["L-D47", zero[Table[
   2 signMetric[[e]] auxP[b,e]+traceP[b,e]-
     factor[b,e] (2 signMetric[[e]] aux[b,e]+trace0[b,e]),{b,4},{e,4}]],
   "combined frame and spin transformation cancels the two connection shifts"];
+
+(* Check the six normalized generators in the moving Weyl frame. *)
+sigma=Table[local[[a,1;;2,3;;4]],{a,4}];
+bar=Table[local[[a,3;;4,1;;2]],{a,4}];
+generator[a_,b_] := comm[local[[a]],local[[b]]]/4;
+check["L-D50",zero[Table[
+  generator[a,b][[1;;2,1;;2]]-(sigma[[a]].bar[[b]]-sigma[[b]].bar[[a]])/4,
+  {a,4},{b,4}]] && zero[Table[
+  comm[generator[a,b],lower[[c]]]-
+  (KroneckerDelta[b,c] local[[a]]-KroneckerDelta[a,c] local[[b]]),
+  {a,4},{b,4},{c,4}]], "local Weyl generators have the Clifford normalization of (4-9)"];
+
+(* Use a symmetric nonzero point jet satisfying a massive bare BW equation
+   before the transformation, then evaluate it after the transformation. *)
+m=2;
+p0=DiagonalMatrix[{1,2,-2,-1}];
+p1=-m g[[2]].p0;
+vpoint=(l.p0.Transpose[l])/.x->0;
+dpoint=(-D[l.(p0+x p1).Transpose[l],x])/.x->0;
+gpoint=localNew[[2]]/.x->0;
+apoint=rate/.x->0;
+check["L-D51",zero[p0-Transpose[p0]] && zero[p1-Transpose[p1]] &&
+  zero[g[[2]].p1-m p0] && !zero[gpoint.dpoint-m vpoint] &&
+  zero[gpoint.der[vpoint,dpoint,apoint]-m vpoint],
+  "corrected derivative preserves a rank-two BW equation with nonzero mass"];

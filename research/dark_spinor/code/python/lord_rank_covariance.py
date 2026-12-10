@@ -88,6 +88,39 @@ def main():
             )
     print("L-D47 combined frame and spin transformation cancels the two connection shifts: PASS")
 
+    # Eq. (4-9) is the upper Weyl block of the infinitesimal spin lift.
+    for a in range(4):
+        for b in range(a + 1, 4):
+            gen = scale(0.25, comm(gamma[a], gamma[b]))
+            upper = [row[:2] for row in gen[:2]]
+            sigma_a = [row[2:] for row in gamma[a][:2]]
+            sigma_b = [row[2:] for row in gamma[b][:2]]
+            bar_a = [row[:2] for row in gamma[a][2:]]
+            bar_b = [row[:2] for row in gamma[b][2:]]
+            assert upper == scale(0.25, sub(matmul(sigma_a, bar_b), matmul(sigma_b, bar_a)))
+            assert trace(upper) == 0
+            for k in range(4):
+                expected = sub(scale(k == b, gamma[a]), scale(k == a, gamma[b]))
+                assert comm(gen, lower[k]) == expected
+    print("L-D50 local Weyl generators have the Clifford normalization of (4-9): PASS")
+
+    # Take a symmetric rank-two test field at a point satisfying the original
+    # massive bare equation. The only derivative direction is coordinate x.
+    mass = 2
+    bw_value = [[(1, 2, -2, -1)[i] if i == j else 0 for j in range(4)] for i in range(4)]
+    bw_slope = scale(-mass, matmul(gamma[1], bw_value))
+    assert bw_value == transpose(bw_value) and bw_slope == transpose(bw_slope)
+    assert matmul(gamma[1], bw_slope) == scale(mass, bw_value)
+    vp = sandwich(lift, bw_value, transpose(lift))
+    dvp = scale(direction_sign, add(sandwich(lift, bw_slope, transpose(lift)),
+          add(sandwich(d_lift, bw_value, transpose(lift)),
+              sandwich(lift, bw_value, transpose(d_lift)))))
+    gp = scale(direction_sign, sandwich(lift, gamma[1], lift_inv))
+    assert matmul(gp, dvp) != scale(mass, vp)
+    assert matmul(gp, rank_two_covariant_derivative(vp, dvp, local_spin_rate)) == scale(mass, vp)
+    print("L-D51 corrected derivative preserves a rank-two BW equation with nonzero mass: PASS")
+
+
 
 
 if __name__ == "__main__":
