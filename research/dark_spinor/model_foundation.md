@@ -1,9 +1,9 @@
 # Dark-spinor model: definitions, checks, and limits
 
 <!-- CLAIMS: MF-001 -->
-**Status:** internally checked effective-field-theory construction; not a complete quantum-gravity or cosmological model.  
-**Conventions:** $c=\hbar=1$, metric $\eta=\operatorname{diag}(1,-1,-1,-1)$, M31 coordinates $x^\mu$.  
-**Scope:** a new dark field only; no Standard Model matter, gauge charge, flavor, or color is assigned to it.
+**Status:** research draft. The compact gauge algebra, free two-particle projection, and reduced BCS example have separate checks. The microscopic condensate, full gauge breaking, and cosmological viability remain open.
+**Conventions:** $c=\hbar=1$, $\eta=\operatorname{diag}(1,-1,-1,-1)$, and M31 coordinates $x^\mu$.
+**Scope:** the matter sector introduces only the new dark field and its dark interactions.
 
 ## M31 and the quantized dark spinor
 
@@ -15,16 +15,18 @@ $$
 with interval $x^2=(x^0)^2-\sum_{j=1}^3(x^j)^2$. Equivalently, $x^\mu$ labels the Hermitian matrix $X=x^\mu\sigma_\mu$. This is the project convention; it does not identify any loop coordinate with a quantum field.
 
 <!-- CLAIMS: MF-003 -->
-Define $\hat{\Psi}_A(x)$ to be a new, four-component Dirac operator field, where $A=1,2,3$ is an adjoint index of a new compact group $\mathrm{SU}(2)_d$. The spinor components are complex Grassmann operators and obey the equal-time canonical anticommutation relations
+Assume a four-component Dirac operator field $\hat{\Psi}_A(x)$, where $A=1,2,3$ labels the adjoint of $\mathrm{SU}(2)_d$. Its quantum components are operator-valued distributions. The corresponding path-integral variables are complex Grassmann variables. In the flat-space canonical formulation, impose the equal-time anticommutators
 $$
 \{\hat\Psi_{A\alpha}(t,\mathbf x),\hat\Psi^\dagger_{B\beta}(t,\mathbf y)\}
 =\delta_{AB}\delta_{\alpha\beta}\delta^3(\mathbf x-\mathbf y),\qquad
 \{\hat\Psi,\hat\Psi\}=\{\hat\Psi^\dagger,\hat\Psi^\dagger\}=0.
 $$
-The action below contains gravity and dark gauge/self-interactions only. The absence of SM fields and portal vertices is a construction choice checked by `DS-G10` in the Python and Cargo programs; it is not a theorem forbidding different EFTs.
+
+<!-- CLAIMS: MF-027 -->
+The field and vertex inventory includes gravity, dark gauge interactions, and dark self-interactions by construction. Check DS-G10 inspects the declared inventory.
 
 <!-- CLAIMS: MF-004 -->
-The context's Lorentz-super-loop spinor charges have commuting coordinates. They are not $\hat{\Psi}_A$ and are not used to define its statistics or internal index. No identification between those objects is assumed.
+The supplied M31 context (Section 6, “Status of the physical reading,” lines 723–725) gives the Lorentz super-loop spinor charges commuting coordinates. This model introduces $\hat{\Psi}_A$ independently of the loop coordinates.
 
 ## Gauge group, breaking, charges, and the zeugon
 
@@ -51,20 +53,28 @@ $$
 \mathcal Z_\mu\mapsto e^{i\theta}\mathcal Z_\mu,
 \qquad m_Z=g_dv_d.
 $$
-`DS-G07` checks the mass matrix and charge assignments. The unbroken $\mathrm U(1)_{\rm custodial}$ conserves the zeugon's charge: $\mathcal Z^\dagger\mathcal Z$ is neutral and $\mathcal Z\mathcal Z$ has charge $+2$. It protects a quantum number, not the vector mass; a mass term for a charged vector and its conjugate is allowed. A lightest charged particle would be stable if no lighter state can carry its charge, but that spectrum condition is **NOT COMPUTED**.
+`DS-G07` checks the mass matrix and charge assignments. The generators are $(T_d^a)_{bc}=-i\epsilon_{abc}$, so $-i A_\mu^a T_d^a$ acts as $A_\mu\times$ and $[T_d^a,T_d^b]=i\epsilon_{abc}T_d^c$ (DS-G11). The unbroken $\mathrm U(1)_{\rm custodial}$ conserves the zeugon's charge: $\mathcal Z^\dagger\mathcal Z$ is neutral and $\mathcal Z\mathcal Z$ has charge $+2$. It protects a quantum number, not the vector mass; a mass term for a charged vector and its conjugate is allowed. A lightest charged particle would be stable if no lighter state can carry its charge, but that spectrum condition is **NOT COMPUTED**.
 
 <!-- CLAIMS: MF-007 -->
-The determined extra compact factor is $\mathrm{UNK}=\{1\}$. If one assumes the conformal-sector reduction $\mathrm{SU}(2,2)\to\mathrm{SL}(2,\mathbb C)$, the residual organization is $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$. The reduction itself remains an assumption, not a result of the adjoint Higgs field.
+The compact ansatz uses $\mathrm{UNK}=\{1\}$. If the conformal factor reduces as $\mathrm{SU}(2,2)\to\mathrm{SL}(2,\mathbb C)$, the proposed residual organization is $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$. A dynamical mechanism for this reduction is **NOT COMPUTED**.
 
 ## Pair operator and self-interactions
 
 <!-- CLAIMS: MF-008 -->
-Use the M31 Dirac matrices with $\eta=(+---)$ and $C=i\gamma^2\gamma^0$. Define
+Use Dirac matrices with signature $(+---)$ and $C=i\gamma^2\gamma^0$. Define the pair operator and the fermion scalar density by
 $$
-\mathcal P_d=\frac12\delta_{AB}\hat\Psi_A^T C\hat\Psi_B,
-\qquad S_d=\bar{\hat\Psi}_A\hat\Psi_A.
+\mathcal P_d=\frac12\delta_{AB}\hat\Psi_A^T C\hat\Psi_B,\qquad
+S_d=\bar{\hat\Psi}_A\hat\Psi_A .
 $$
-Because $C^T=-C$, the combined spinor/internal matrix $C\otimes\delta_{AB}$ is antisymmetric, so the Grassmann pair is not identically zero (`DS-G05`). Under proper Lorentz transformations it is a scalar; under parity it is odd (`L-D03`, `L-D04`). It is an $\mathrm{SU}(2)_d$ singlet and neutral under the residual custodial $\mathrm U(1)$ (`DS-G04`). It has spin $S=0$, negative intrinsic parity, and dark global fermion number two. It is therefore a composite pseudoscalar channel, not an axion by definition.
+The combined matrix $C\otimes\delta_{AB}$ is antisymmetric (DS-G05), allowing a nonzero Grassmann pair. The internal contraction is an $\mathrm{SU}(2)_d$ singlet (DS-G04). The operator is parity odd for $\Psi(t,\mathbf x)\mapsto\gamma^0\Psi(t,-\mathbf x)$ (DS-G06 and L-D04). Each of the two fields carries unit dark fermion number by definition.
+
+<!-- CLAIMS: MF-028 -->
+For two free positive-energy particles of equal mass $m_d>0$ in the center-of-mass frame, set $E=\sqrt{m_d^2+\lvert\mathbf p\rvert^2}$ and $\epsilon=i\sigma^2$, with $\sigma^j$ the Pauli matrices. In the Dirac basis take positive-energy spinors with upper components $\chi_1,\chi_2$ and lower components $\pm(\boldsymbol\sigma\cdot\mathbf p)\chi_{1,2}/(E+m_d)$, suppressing the common normalization. Then
+$$
+u(\mathbf p,\chi_1)^T C\,u(-\mathbf p,\chi_2)
+=\frac{2}{E+m_d}\chi_1^T\epsilon(\boldsymbol\sigma\cdot\mathbf p)\chi_2 .
+$$
+The matrices $\epsilon\sigma^j$ are symmetric and the contraction vanishes at $\mathbf p=0$ (DS-G13 in Python and Wolfram). The symmetric spin indices form a triplet. The contraction with $\mathbf p$ selects total $J=0$ with orbital $L=1$ and constituent spin $S=1$, called the $^{3}P_{0}$ channel. The requested constituent $S=0$ pseudoscalar condensate is **NOT COMPUTED**.
 
 <!-- CLAIMS: MF-009 -->
 Choose the effective interaction density
@@ -75,22 +85,24 @@ $$
 In four dimensions $[\Psi]=3/2$,  $[G_4]=-2$,  $[G_6]=0$, and $[\Lambda]=1$. A positive $G_4$ is attractive in the Hamiltonian channel $H_{\rm pair}=-G_4\mathcal P_d^\dagger\mathcal P_d$. In a mean-field reduction the six-fermion term shifts the effective four-fermion coefficient by a contribution proportional to $G_6\langle S_d\rangle/\Lambda^5$; its attractive or repulsive sign depends on the chosen condensate. No nonperturbative vacuum bound state or vacuum gap is computed.
 
 <!-- CLAIMS: MF-010 -->
-For two adjoints in the normalized singlet, $\langle T_1^aT_2^a\rangle=-2/3$ for each generator. In the static, leading one-vector-exchange approximation this gives
+For two adjoints in the normalized singlet $|s\rangle=\sum_{a=1}^3|aa\rangle/\sqrt3$, the exchange group factor is $\langle s|T_1^aT_2^a|s\rangle=-2/3$ for each $a$ (DS-G03). With the static leading one-vector kernel as input, its diagonal matrix element is
 $$
-V(r)=-\frac43\alpha_d\frac{e^{-m_Zr}}{r}-\frac23\alpha_d\frac1r,
+\langle s|V(r)|s\rangle=-\frac43\alpha_d\frac{e^{-m_Zr}}{r}-\frac23\alpha_d\frac1r,
 \qquad \alpha_d=\frac{g_d^2}{4\pi}.
 $$
-`DS-G03` verifies the group factors. This is an attractive exchange kernel; it does not by itself prove a bound state or a condensate.
+
+<!-- CLAIMS: MF-029 -->
+In the normalized symmetric neutral basis $|P\rangle=(|11\rangle+|22\rangle)/\sqrt2$ and $|N\rangle=|33\rangle$, the unbroken generator product is diagonal with entries $(-1,0)$. The sum of the two broken generator products has zero diagonal and both off-diagonal entries $-\sqrt2$ (DS-G12). The exchange mixes the singlet with an orthogonal neutral state when the massive and massless terms have unequal radial weights. Bound states and zeugon-mediated condensation are **NOT COMPUTED**.
 
 ## Residual anomaly checks
 
 <!-- CLAIMS: MF-011 -->
 The chosen matter content is one vectorlike Dirac field in the real adjoint of $\mathrm{SU}(2)_d$. Use the index normalization $T_F=1/2$; the adjoint index is then $T_{\rm adj}=2$, so each left-handed adjoint Weyl contribution has Witten index $2T=4$, an even Witten-anomaly index. The Dirac pair gives even total index eight. The residual charges $(-1,0,+1)$ have vanishing linear and cubic sums; left- and right-handed components match and cancel in the chiral anomaly differences. `DS-G08` and `DS-G09` compute these checks. Anomaly consistency of the noncompact $\mathrm{SU}(2,2)$ gauge sector is **NOT COMPUTED**.
 
-## Three mean-field descriptions of pairing
+## Reduced pairing benchmark and outstanding methods
 
 <!-- CLAIMS: MF-012 -->
-Assume a finite dark fermion-number density with a Fermi surface, a constant density of states $N_0$, and a symmetric energy shell $|\xi|<\omega_c$. These are assumptions for an illustrative weak-coupling BCS model; they are not cosmological inputs. For $G_{\rm eff}>0$, an auxiliary complex order parameter $\Delta\propto\langle\mathcal P_d\rangle$ yields the same reduced functional in the three approximations below.
+For the BCS illustration, assume a Fermi surface, constant density of states $N_0$, energy shell $|\xi|<\omega_c$ around the Fermi energy, and constant projected gap $\Delta$ with attractive strength $G_{\rm eff}>0$. The matching of the pseudoscalar operator or the zeugon exchange to these parameters is **NOT COMPUTED**.
 
 ### Hubbard–Stratonovich
 
@@ -106,15 +118,15 @@ The identity introduces an auxiliary composite field; it does not add a fundamen
 ### Cornwall–Jackiw–Tomboulis
 
 <!-- CLAIMS: MF-014 -->
-The CJT method makes the full Nambu–Gor'kov propagator a variational variable in a two-particle-irreducible effective action. In a fermionic ladder truncation whose anomalous self-energy is momentum-independent, stationarity gives the same reduced gap equation as the HS saddle. That equality is a shared truncation result, not an independent confirmation. The full momentum-dependent CJT functional and its exact spectrum are **NOT COMPUTED**.
+The CJT method varies the full fermion propagator in a two-particle-irreducible effective action (Cornwall, Jackiw and Tomboulis, 1974, pp. 2428–2430). An explicit CJT functional and stationary point for the dark interaction are **NOT COMPUTED**.
 
 ### Kohn–Sham superconducting-density ansatz
 
 <!-- CLAIMS: MF-015 -->
-The Kohn–Sham description uses the normal density and anomalous pair density as its basic densities. Here the effective pairing potential is chosen so its stationary equation reproduces the same reduced BCS functional. This is a Kohn–Sham-like mean-field ansatz, not an exact density-functional theorem for the dark theory.
+Superconducting density functional theory uses the normal density and a pair density (Oliveira, Gross and Kohn, 1988, pp. 2430–2431). An explicit dark-sector Kohn–Sham pairing functional and self-consistent solution are **NOT COMPUTED**.
 
 <!-- CLAIMS: MF-016 -->
-The common zero-temperature potential difference is
+For the assumed constant-gap shell, the zero-temperature potential difference is
 $$
 \Omega(\Delta)-\Omega(0)=\frac{|\Delta|^2}{G_{\rm eff}}
 -2N_0\int_0^{\omega_c}\!d\xi\,[\sqrt{\xi^2+|\Delta|^2}-\xi].
@@ -125,7 +137,7 @@ $$
 \qquad |\Delta|=\frac{\omega_c}{\sinh[1/(N_0G_{\rm eff})]},
 \qquad E_\xi=\sqrt{\xi^2+|\Delta|^2}.
 $$
-For the explicitly dimensionless benchmark $N_0=1,\omega_c=1,G_{\rm eff}=0.5$, the Wolfram, Python, and Cargo implementations agree: $|\Delta|=0.275720564772$ and $\Omega(\Delta)-\Omega(0)=-0.037314720728$. The single-quasiparticle threshold is $|\Delta|$; in a fixed even-parity sector, breaking a pair costs $2|\Delta|=0.551441129544$. These are dimensionless illustrative values (`DS-B01`), not predictions for a particle mass, dark-matter abundance, or cosmological scale.
+For the explicitly dimensionless benchmark $N_0=1,\omega_c=1,G_{\rm eff}=0.5$, the Wolfram, Python, and Cargo implementations agree: $|\Delta|=0.275720564772$ and $\Omega(\Delta)-\Omega(0)=-0.037314720728$. Within this dispersion, the single-quasiparticle threshold is $|\Delta|$; in a fixed even-parity sector, breaking a pair costs $2|\Delta|=0.551441129544$. The collective spectrum and the exact first excited state are **NOT COMPUTED**. These are dimensionless illustrative values (`DS-B01`), not predictions for a particle mass, dark-matter abundance, or cosmological scale.
 
 ## Gravity, a static geometry, and FLRW bookkeeping
 
@@ -161,7 +173,7 @@ These are conditional scalar-field bookkeeping equations (`A-FL1`, an explicit e
 ## Dark-matter and dark-energy assessment
 
 <!-- CLAIMS: MF-021 -->
-- **Zeugon:** its residual charge is conserved, and the lightest state with nonzero custodial charge could be stable. Its mass, annihilation rate, relic density, self-interaction limits, and perturbations are **NOT COMPUTED**; dark-matter viability is unresolved.
+- **Zeugon:** its residual charge is conserved, and the lightest state with nonzero custodial charge could be stable. The symbolic tree-level mass is given above (DS-G07). Its numerical mass, radiative shifts, annihilation rate, relic density, self-interaction limits, and perturbations are **NOT COMPUTED**; dark-matter viability is unresolved.
 - **Dark spinor quasiparticles:** the illustrative BCS gap is not a cosmological relic calculation. A stable abundance and structure-formation history are **NOT COMPUTED**.
 - **Composite phase mode:** exact global dark fermion number would yield a Goldstone mode after pairing. Its masslessness and couplings make a cold-dark-matter identification unsupported; its abundance and dark-radiation contribution are **NOT COMPUTED**.
 - **Amplitude mode:** the radial excitation of $|\Delta|$ is a possible massive composite scalar. Its mass and lifetime are **NOT COMPUTED**.
@@ -188,12 +200,11 @@ The project explicitly contains no axion field, Peccei–Quinn symmetry, or axio
 ## Claims ledger
 
 <!-- CLAIMS: MF-025 -->
-- **Computed —** adjoint group algebra, singlet factors, residual mass matrix/charges, and anomaly sums (`DS-G01`–`DS-G09`).
-- **Computed —** selected action has no Standard Model field or portal vertex (`DS-G10` inventories the chosen action; absence is by construction).
-- **Computed —** dimensionless weak-coupling benchmark and first thresholds (`DS-B01` in Wolfram, Python, and Cargo).
-- **Computed —** Lord sign/trace errata and corrected covariance (`L-D01`–`L-D09`; `L-F01`/`L-F02` record the as-printed failures).
-- **Cited —** M31 interval and representation conventions (project context, Definition 7.1).
-- **Assumed —** finite-density BCS shell, mean-field truncations, torsion-free choice, and canonical composite scalar action (stated at first use in Sections 5–6).
+- **Computed.** The compact gauge checks cover group algebra, the projected singlet factors, charges, the mass matrix, and anomaly sums.
+- **Computed.** The free two-particle projection and neutral exchange matrix have separate checks in their derivations.
+- **Computed.** One reduced weak-coupling shell benchmark and its quasiparticle thresholds.
+- **Cited.** M31 interval and representation conventions (project context, Definition 7.1).
+- **Assumed.** The finite-density BCS shell, torsion-free geometry, and canonical composite scalar action.
 
 ## References
 
