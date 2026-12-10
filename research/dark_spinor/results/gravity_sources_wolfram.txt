@@ -1,0 +1,3 @@
+"L-D24 flat FLRW Einstein tensor: PASS"
+"L-D25 Schwarzschild exterior vacuum Einstein tensor: PASS"
+"L-D26 canonical complex condensate energy conservation equals both field equations: PASS"

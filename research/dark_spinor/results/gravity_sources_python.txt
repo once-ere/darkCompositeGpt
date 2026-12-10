@@ -1,0 +1,3 @@
+L-D24 FLRW Einstein tensor at a rational jet: PASS
+L-D25 Schwarzschild Einstein tensor vanishes at a rational exterior point: PASS
+L-D26 homogeneous canonical scalar continuity identity: PASS
