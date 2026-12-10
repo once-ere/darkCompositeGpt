@@ -17,7 +17,7 @@ The document defines a proposed dark field and records the calculations already 
 The content follows the user's project brief and the repository's hard rules. The M31 coordinate and representation conventions are taken from the supplied project context. The Lord sign and trace corrections refer to the checked Section 4 audit of E. A. Lord, “General relativity from gauge invariance,” *Proceedings of the Cambridge Philosophical Society* **69**, 423–442 (1971), DOI `10.1017/S0305004100046862`.
 
 <!-- CLAIMS: PV-005 -->
-The algebraic and benchmark statements cite the Python model-check source, the Rust `dark_spinor_checks` Cargo package, and the Wolfram model-check source. Their retained outputs are the Python, Rust, and Wolfram model-check result files. The Lord audit output is also retained. The calculations were not rerun during this layout-only revision; the listed source and result artifacts provide their provenance.
+The algebraic and benchmark statements cite the Python model-check source, the Rust dark-spinor Cargo package, and the Wolfram model-check source. Their retained outputs are the Python, Rust, and Wolfram model-check result files. The Lord audit output is also retained. The calculations were not rerun during this layout-only revision; the listed source and result artifacts provide their provenance.
 
 ## What was corrected
 
