@@ -1,0 +1,10 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"The project Lorentz lift is in lord_spin_group.md. The kinetic obstruction for the two off-diagonal Lorentz representations is checked by DS-G17 and DS-G18 at 8c04ffc. The projection here follows the classical account of MacDowell and Mansouri and the Cartan treatment by Wise. [MacDowell and Mansouri, 1977](https://doi.org/10.1103/PhysRevLett.38.739), [Wise, sections 5.2–5.3](https://arxiv.org/pdf/gr-qc/0611154v2).",DS-G17; DS-G18,"Residual kinetic analysis at 8c04ffc; Cartan brackets, torsion and action checks at 912e477."
+C-002,computed,"DS-G19, DS-G20 and DS-G21 are archived at 912e477. Both implementations calculate the Clifford brackets for both signs, the rank of the vacuum torsion equation, and the action contraction in a diagonal sectional-curvature family. Python uses exact rationals and Wolfram keeps six independent sectional curvatures.",DS-G19; DS-G20; DS-G21,"Residual kinetic analysis at 8c04ffc; Cartan brackets, torsion and action checks at 912e477."
+C-003,assumed,Run from the repository root. The saved results begin with lord_cartan_branch in research/dark_spinor/results.,,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,"~~~sh
+python3 -B research/dark_spinor/code/python/lord_cartan_branch.py
+gtimeout -k 5 55 /Applications/Wolfram.app/Contents/MacOS/WolframKernel \
+  -noprompt -run \
+  ""Get[\""$PWD/research/dark_spinor/code/wolfram/lord_cartan_branch.wl\""];Exit[]""
+~~~",,"Assumptions, definitions, or procedure stated in this block."
