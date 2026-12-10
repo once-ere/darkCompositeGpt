@@ -1,0 +1,9 @@
+From the repository root:
+
+  cd research/dark_spinor/code/rust/zeugon_matching
+  cargo build --locked --release
+  cargo run --locked --release
+
+This Rust 2021 example uses the standard library. The angular projection
+and fixed-shell BCS trial values use closed expressions. The result file is
+research/dark_spinor/results/zeugon_matching_rust.txt.
