@@ -1,0 +1,10 @@
+From the repository root:
+
+  cd research/dark_spinor/code/rust/noncompact_gauge
+  cargo build --locked --offline
+  cargo run --locked --offline
+
+The Rust 2021 binary uses exact Gaussian integers in the two-dimensional
+active block of the four-dimensional fundamental representation. It uses
+the standard library only. The retained run is
+research/dark_spinor/results/noncompact_gauge_rust.txt.
