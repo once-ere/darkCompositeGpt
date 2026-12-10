@@ -29,7 +29,9 @@ Any decomposition into Lord's auxiliary field still requires its explicit $\gamm
 Every Rust calculation must be a valid Cargo package with its own \texttt{Cargo.toml}, standard \texttt{src/main.rs} or \texttt{src/bin/} layout, explicit \texttt{cargo build} and \texttt{cargo run} instructions, and retained run output. Standalone Rust source alone is insufficient.
 
 \section{Publishing requirement supplied by the owner}
-Publish directly to \texttt{main} at \url{https://github.com/once-ere/darkCompositeGpt.git}. Do not use another branch, compare page, or pull request unless the owner changes this instruction. \texttt{push\_to\_main.sh} must publish immediately and repeat every 60 seconds by default; \texttt{--once} means one publish. \texttt{auto\_push\_every\_60s.sh} is a launcher for the same loop. Keep unrelated local files and deletions out, preserve existing destination content, and do not force-push.
+Publish directly to \texttt{main} at the \href{https://github.com/once-ere/darkCompositeGpt.git}{requested GitHub repository}. Do not use another branch, compare page, or pull request unless the owner changes this instruction.
+
+The top-level \path{push_to_main.sh} must publish immediately and repeat every 60 seconds by default; \texttt{--once} means one publish. The \path{auto_push_every_60s.sh} script is a launcher for the same loop. Keep unrelated local files and deletions out, preserve existing destination content, and do not force-push.
 
 \section{Source and verification}
 The Lord corrections were derived from the stated spinor and derivative conventions and checked by the Wolfram program \texttt{lord\_audit.wl}; output records \texttt{L-D01} through \texttt{L-D09} and as-printed failures \texttt{L-F01} and \texttt{L-F02}. The Cargo package at \texttt{research/dark\_spinor/code/rust/dark\_spinor\_checks} was built and run through Cargo, with output retained. The main publishing script completed successfully and destination refs were checked with \texttt{git ls-remote}; the latest verified destination head at the time of this record was \texttt{831d9fe}.
