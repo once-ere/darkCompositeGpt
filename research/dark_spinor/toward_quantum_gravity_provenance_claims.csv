@@ -1,0 +1,36 @@
+id,status,claim_text,check_ids,evidence
+C-001,cited,"This first assembled manuscript uses the author and affiliation placeholder specified in the supplied brief. The author confirmed inclusion of the 1984 paper “Identities satisfied by the generators of the Dirac algebra” for bibliography credit. The Clifford algebra identities used in the text are derived in the manuscript. [Nash, 1984](https://doi.org/10.1063/1.526141).",,"User-author credit decision and cited research records, as applicable."
+C-002,cited,"The compact-model foundation is at 9d61bac, the Lord supplement and its equation ledger are at 21d7a2c, and the revised master notation is at cf7edb1. The worked M31 examples are at adbaf2b and the fixed-number illustration at 49bc1ac. The Cartan construction is at 194a7c8, the neutral particle–antiparticle test at 7d19f21, and the static vacuum bounds at 6e673da.",,"User-author credit decision and cited research records, as applicable."
+C-003,cited,"The static separable bilocal pairing calculation is at 99b79bd. The phase-gradient note and retarded-kernel note are at 976de67 and f8d5100. The tested rotating scalar model is at 6a20a6e. The manuscript draws its displayed figures from the corresponding computed figure data. Renormalized stress matching, a microscopic paired spectrum and observational viability remain open.",,"User-author credit decision and cited research records, as applicable."
+C-004,assumed,"The draft uses APS PRD REVTeX 4.2. The claim ledger checks both embedded Markdown environments, the body and appendices, by extracting them into a single audit input. The LaTeX formatting treats the abstract, figure captions and references as front and back matter. The Markdown edition displays citation hyperlinks in place of the TeX citation tokens.",,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"~~~sh
+(
+set -e
+cd research/dark_spinor
+artifact_dir=$(mktemp -d)
+python3 -B - ""$artifact_dir"" <<'PYTHON'
+from pathlib import Path
+import re
+import sys
+tex = Path(""toward_quantum_gravity.tex"").read_text()
+mark = ""markdown""
+start = chr(92) + ""begin{"" + mark + ""}""
+stop = chr(92) + ""end{"" + mark + ""}""
+bodies = re.findall(re.escape(start) + r""\n(.*?)\n"" + re.escape(stop), tex, re.S)
+assert len(bodies) == 2
+out = Path(sys.argv[1]) / ""claims-input.tex""
+out.write_text(start + ""\n"" + ""\n\n"".join(bodies) + ""\n"" + stop + ""\n"")
+PYTHON
+python3 -B code/python/claims_gate.py --tex ""$artifact_dir/claims-input.tex"" \
+  --ledger toward_quantum_gravity_claims.csv
+for pass_number in 1 2 3; do
+  gtimeout -k 5 45 pdflatex -interaction=nonstopmode -halt-on-error -shell-escape \
+    -output-directory=""$artifact_dir"" toward_quantum_gravity.tex
+done
+printf '%s\n' ""$artifact_dir/toward_quantum_gravity.pdf""
+)
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-006,assumed,The reviewed manuscript PDF's SHA-256 is recorded below.,,Digest computed from the manuscript PDF by hashlib.sha256.
+C-007,assumed,"~~~text
+92769a9a73d2cb2cb09786e66712fe304a4cc2ecb6103860b3cbbf1ab6e68b14
+~~~",,Digest computed from the manuscript PDF by hashlib.sha256.

@@ -1,0 +1,219 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathrsfs,graphicx,hyperref}
+\usepackage[texMathDollars,citations]{markdown}
+\hypersetup{hidelinks}
+\graphicspath{{research/dark_spinor/figures/}{figures/}}
+\begin{document}
+\title{Toward Quantum Gravity}
+\author{Patrick Lee Nash, Ph.D.}
+\affiliation{PROJECT QuantumGravity}
+\date{Research draft, 10 December 2026}
+\begin{abstract}
+We study a compact adjoint dark Dirac field coupled to a constrained Lorentz gravity sector on M31. The compact symmetry breaking gives a charged massive vector and an unbroken Abelian charge. The local parity-odd pair of two identical positive-energy fermions has constituent spin one. An opposite-intrinsic-parity two-field candidate instead admits a spin-zero channel in a prescribed pairing shell. We compare Hubbard--Stratonovich, separable two-particle-irreducible, and Kohn--Sham constructions for that shell and distinguish their common static saddle from the assumptions of a microscopic theory. We derive the Lorentz spin connection in the M31 conventions and trace the sign and normalization of the sourced curvature equations. A conditional rotating scalar branch behaves as matter at low pressure and decelerates the background on its own. Full noncompact dynamics and a microscopic cosmological source remain open.
+\end{abstract}
+\maketitle
+\tableofcontents
+\begin{markdown}
+# Introduction
+
+<!-- CLAIMS: PRD-001 -->
+The dark spinor is a four-component fermion proposed to interact through gravity and a new internal gauge group. This article asks whether an interaction carried by a massive gauge vector can bind two such fermions in a spin-zero pseudoscalar channel, and whether the same theory can supply a Lorentz connection for gravity. A pseudoscalar is invariant under proper rotations and changes sign under spatial inversion. Constituent spin zero means the two spin generators sum to zero on the pair state. Total angular momentum zero also allows a nonzero constituent spin combined with orbital angular momentum, so the two conditions must be checked separately (DS-G13, DS-G14).
+
+<!-- CLAIMS: PRD-002 -->
+We work with $c=\hbar=1$, where $c$ is the speed of light and $\hbar$ the reduced Planck constant, and metric signature $(+---)$. The compact dark group, Lorentz spin action, and projected pairing calculations below have executable checks. The full noncompact dynamics, a microscopic condensate and an observationally viable dark sector remain **NOT COMPUTED**.
+
+# M31, the loop, and the dark Dirac field
+
+<!-- CLAIMS: PRD-003 -->
+M31 is the four-real-dimensional space of Hermitian two-by-two matrices $X=x^0I_2+\sum_{j=1}^3 x^j\sigma_j$, with $I_2$ the identity, $x^\mu$ real, and $\sigma_j$ the Pauli matrices. In quaternion notation this is $\mathbf x=x^0\mathbf e_0+i x^j\mathbf e_j$, with $\mathbf e_0\mapsto I_2$, $\mathbf e_j\mapsto-i\sigma_j$ and $i^2=-1$. Since $(x^j\sigma_j)^2=(\sum_j(x^j)^2)I_2$, $\det X=(x^0)^2-\sum_j(x^j)^2$. For a determinant-one complex matrix $s_{\rm W}$ the action $X\mapsto s_{\rm W}Xs_{\rm W}^\dagger$ preserves this determinant. The dagger denotes conjugate transpose. The six independent infinitesimal actions obtained from $\sigma_j/2$ and $-i\sigma_j/2$ span the Lorentz algebra. The kernel consists of $\pm I_2$ because a matrix fixing all Hermitian matrices must be unitary by testing $X=I_2$, then commute with all Pauli matrices. This is the spin double cover (L-S02, L-S03, L-S06).
+
+<!-- CLAIMS: PRD-004 -->
+A loop has an identity and unique left and right division. The sixteen signed octonion units form a finite example. Their squares are $-\mathbf e_0$ for imaginary units, and multiplication of distinct imaginary units follows the cyclic triples $(123),(145),(246),(347),(176),(257),(365)$ with the reverse order negative. Thus $(\mathbf e_1\mathbf e_2)\mathbf e_4=\mathbf e_7$ while $\mathbf e_1(\mathbf e_2\mathbf e_4)=-\mathbf e_7$. The Moufang identity $(zx)(yz)=(z(xy))z$ illustrates what reassociation remains possible. It was checked on the unit triples, and changing signs preserves the identity. Passing to norm-one real octonions gives a smooth example with a quaternion $\mathrm{SU}(2)$ subgroup. The norm-one complex octonions contain the unit bi-quaternion group $\mathrm{SL}(2,\mathbb C)$. For instance the algebraic norm of $(5\mathbf e_0+3i\mathbf e_4)/4$ is one (DS-G22).
+
+<!-- CLAIMS: PRD-005 -->
+A super-loop uses an automorphism of the loop to make a complement to the Lie subgroup transform as spin one-half. For the complex example the quaternion parts $a,b$ of $a+b\mathbf e_4$ transform by $a\mapsto gag^{-1}$ and $b\mapsto bg^{-1}$ under a unit bi-quaternion $g$. If $B$ is the two-by-two matrix of $b$, put $\epsilon=i\sigma_2$ and $Z(B)=\epsilon^{-1}B^{\mathsf T}$, where $\mathsf T$ denotes transpose. The determinant-one identity $s_{\rm W}^{\mathsf T}\epsilon s_{\rm W}=\epsilon$ gives $Z(Bs_{\rm W}^{-1})=s_{\rm W}Z(B)$. This makes the norm-one complex loop a Lorentz super-loop. At its identity the four directions $\mathbf e_{4+j}$ and four directions $i\mathbf e_{4+j}$ for $j=0,1,2,3$ give eight real spinor-charge directions. For example $\mathbf e_4$ gives $-\epsilon$, and $\mathbf e_6$ gives $I_2$. The lift of a full spatial rotation sends all eight to their negatives. The coordinates are commuting, while the dark field below is independently quantized (L-S09, DS-G22, DS-G23).
+
+<!-- CLAIMS: PRD-006 -->
+Use $\gamma(X)=\left(\begin{smallmatrix}0&X\\\operatorname{adj} X&0\end{smallmatrix}\right)$, where the adjugate is the transposed cofactor matrix. Its square is $(\det X)I_4$. Applying the square formula to a sum and subtracting the two individual squares gives $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$, with $\{A,B\}=AB+BA$ and $\eta=\operatorname{diag}(1,-1,-1,-1)$. The product adjugate identity verifies covariance under $S_{\rm D}=\operatorname{diag}(s_{\rm W},(s_{\rm W}^\dagger)^{-1})$. The supplied M31 ordering uses the block exchange $\mathsf P_{\rm W}=\gamma^0$ to give $S_{\rm M31}=\mathsf P_{\rm W}S_{\rm D}\mathsf P_{\rm W}$. In that order $s_{\rm W}=\operatorname{diag}(2,1/2)$ gives $(1,0,1,0)^{\mathsf T}\mapsto(1/2,0,2,0)^{\mathsf T}$. The first column is an unnormalized rest spinor with $\gamma^0$ eigenvalue one (L-S01, L-S02, L-S05, L-S08, DS-G23). [@nash]
+
+<!-- CLAIMS: PRD-007 -->
+As an internal doublet example, attach the rest spinor to the first component of a two-component index. The rotation $\epsilon$ sends that component to minus the second component. An isovector instead has three components $X_j$, represented by $\sum_j X_j\sigma_j$ with compact transformations by conjugation. For the same rotation $\epsilon\sigma_3\epsilon^\dagger=-\sigma_3$. The contextual isodoublet of Dirac spinors has two Dirac columns and uses the first action. Its contextual spin-zero isovector matrix is $\operatorname{diag}(-\epsilon,-\epsilon)\otimes(\epsilon\sigma_1)$, where $\otimes$ denotes the tensor product. Two Grassmann variables $\theta_1,\theta_2$ in the first two Dirac components of one internal slot give the pair $-2\theta_1\theta_2$. The product with $\epsilon$ replacing $\epsilon\sigma_1$ is symmetric and gives zero by anticommutation (DS-G23, DS-G24).
+
+<!-- CLAIMS: PRD-008 -->
+For a many-body illustration distinct from the loop coordinates, put one spin-up and one spin-down fermion into each occupied orbital. Only empty and doubly occupied orbitals enter this model, and pair creation operators on different orbitals commute. The equal-weight superposition of all choices of $N_{\rm pair}$ occupied orbitals from $M_{\rm orb}$ has diagonal pair density $N_{\rm pair}/M_{\rm orb}$ and off-diagonal pair density $N_{\rm pair}(M_{\rm orb}-N_{\rm pair})/[M_{\rm orb}(M_{\rm orb}-1)]$ by counting occupied and empty positions. Its uniform eigenvalue is $N_{\rm pair}(M_{\rm orb}-N_{\rm pair}+1)/M_{\rm orb}$. The eigenvalue grows in proportion to the orbital count at fixed nontrivial filling, giving a number-conserving example of pair condensation. For four orbitals and two pairs, an assumed uniform pair-transfer coefficient $-g_p/4$ gives a ground energy $-3g_p/2$ and a first excitation at $-g_p/2$ in this fully paired space, where $g_p>0$ is an energy. This calculation leaves the contextual identification with dark matter and the superfluid stiffness open (DS-B24, DS-B25). [@yang]
+
+<!-- CLAIMS: PRD-009 -->
+The proposed quantum field $\hat\Psi_{d,A}$ is a four-component Dirac operator with compact adjoint label $A=1,2,3$. At equal time take $\{\hat\Psi_{d,A\alpha}(t,\mathbf x),\hat\Psi^\dagger_{d,B\beta}(t,\mathbf y)\}=\delta_{AB}\delta_{\alpha\beta}\delta^3(\mathbf x-\mathbf y)$ and like-field anticommutators zero. Greek spin labels $\alpha,\beta$ in this formula range from one to four. The symbols $\delta$ denote the Kronecker and Dirac deltas respectively. A path-integral representation uses Grassmann fields whose components anticommute.
+
+# Gauge structure and the zeugon
+
+<!-- CLAIMS: PRD-010 -->
+Consider $\mathrm{SU}(2)_d\times\mathrm{SU}(2,2)$. The first factor is compact and acts on the adjoint index while the second acts on the spin representation. In the compact factor choose generators $(T_d^a)_{bc}=-i\epsilon_{abc}$, with $\epsilon_{123}=1$ the antisymmetric symbol. A real adjoint scalar $\varphi^a$ has potential $\lambda_\varphi(\varphi^a\varphi^a-v_d^2)^2/4$ for $\lambda_\varphi,v_d>0$. At $\varphi^a=v_d\delta^{a3}$ the term $|D_\mu\varphi|^2/2$ gives squared vector masses $g_d^2v_d^2(1,1,0)$, since the cross product with the third direction kills its parallel component. Here $g_d$ is the compact gauge coupling and $D_\mu\varphi$ its covariant derivative. The massive charged vector is $\mathcal Z_\mu=(A_\mu^1-iA_\mu^2)/\sqrt2$, with mass $m_Z=g_d v_d$ and unit charge under the remnant $\mathrm U(1)_{\rm custodial}$. The massless internal vector is $A_\mu^3$. The symmetry protects the charge and permits a quadratic mass term $m_Z^2\mathcal Z_\mu^\dagger\mathcal Z^\mu$. With vectorlike adjoint matter the left and right contributions cancel in the chiral anomaly sums, and the $\mathrm{SU}(2)$ global anomaly index is even (DS-G07, DS-G08, DS-G09, DS-G11).
+
+<!-- CLAIMS: PRD-011 -->
+For the noncompact factor let $J=\left(\begin{smallmatrix}0&I_2\\I_2&0\end{smallmatrix}\right)$ be its Hermitian form, and let $Q=\operatorname{diag}(I_2,-I_2)$ and $W=\operatorname{diag}(\epsilon,0_2)$ with $0_2$ the two-by-two zero matrix. The simultaneous stabilizer of $Q$ under similarity and $W$ under congruence is the Dirac image of $\mathrm{SL}(2,\mathbb C)$. Preserving $Q$ forces block diagonal form, preserving $J$ fixes the second block to $(s_{\rm W}^\dagger)^{-1}$, and preserving $W$ requires $\det s_{\rm W}=1$. A conventional invariant Yang–Mills kinetic form of positive sign on the full noncompact algebra is excluded by a nonzero real adjoint eigenvalue. Its eigenvector would have zero squared norm by infinitesimal invariance. This obstruction motivates the constrained gravitational branch below. A microscopic potential that dynamically selects this vacuum is **NOT COMPUTED** (L-S04, L-S07, DS-G15, DS-G16, DS-G18).
+
+# Pair parity and vacuum exchange
+
+<!-- CLAIMS: PRD-012 -->
+Define $C_{\rm D}=i\gamma^2\gamma^0$, $\gamma^5=i\gamma^0\gamma^1\gamma^2\gamma^3$, and the local pair $\mathcal P_d=\Psi_{d,A}^{\mathsf T}C_{\rm D}\Psi_{d,A}/2$ with sum on $A$. It is internally neutral and carries dark fermion number two. In the Dirac energy basis a positive-energy spinor has lower block $(\boldsymbol\sigma\cdot\mathbf p)\chi/(E+m_d)$ for upper block $\chi$ and $E=\sqrt{m_d^2+|\mathbf p|^2}$. Combining two opposite momenta gives $\chi_1^{\mathsf T}\epsilon(\boldsymbol\sigma\cdot\mathbf p)\chi_2$ times $2/(E+m_d)$ up to spinor normalization. The matrices $\epsilon\sigma_j$ are symmetric, so this parity-odd channel is constituent spin one and orbital angular momentum one, coupled to total zero. A candidate spin-zero parity-odd channel uses two equal-mass fields of opposite intrinsic parity. Its contraction $\mathcal P_{\rm mix}=\Psi_{d,+,A}^{\mathsf T}C_{\rm D}\gamma^5\Psi_{d,-,A}$ gives a spin tensor proportional to the antisymmetric $\epsilon$ at rest. The relative intrinsic parity supplies the odd sign for orbital angular momentum zero (DS-G04, DS-G06, DS-G13, DS-G14).
+
+<!-- CLAIMS: PRD-013 -->
+The neutral one-field operator $\bar\Psi_{d,A}i\gamma^5\Psi_{d,A}$ also gives a spin-zero tensor at the particle–antiparticle threshold. For rest spin labels $\xi,\zeta$ use Weyl columns $u=(\xi,\xi)^{\mathsf T}/\sqrt2$ and $v=(\epsilon\zeta^*,-\epsilon\zeta^*)^{\mathsf T}/\sqrt2$. Then $\bar v i\gamma^5u=i\xi^{\mathsf T}\epsilon\zeta$. Its dark fermion number vanishes. With one fermion-number chemical potential $\mu_d$ in a free zero-temperature gas, particle and antiparticle Fermi surfaces require respectively $\mu_d>m_d$ and $-\mu_d>m_d$, which cannot both hold. This branch therefore does not supply the two populated surfaces assumed in the Cooper calculation (DS-G25, DS-G26).
+
+<!-- CLAIMS: PRD-014 -->
+A phenomenological dark potential can include $m_dS_d-G_4\mathcal P^\dagger\mathcal P-G_6\{S_d,\mathcal P^\dagger\mathcal P\}/(2\Lambda_{\rm UV}^5)$, where $S_d=\bar\Psi_{d,A}\Psi_{d,A}$, $\mathcal P$ is the chosen pair, $G_4$ has inverse-mass-squared units, $G_6$ is dimensionless, and $\Lambda_{\rm UV}$ is an ultraviolet scale. The minus sign for $G_4>0$ gives attraction in the Hamiltonian. Replacing $S_d$ by its expectation shifts the four-fermion coefficient by $G_6\langle S_d\rangle/\Lambda_{\rm UV}^5$. The signs and magnitudes of these effective coefficients from microscopic dynamics remain **NOT COMPUTED**.
+
+<!-- CLAIMS: PRD-015 -->
+Write $\alpha_d=g_d^2/(4\pi)$, $r$ for separation, and $\mu=m_d/2$ for reduced mass. The neutral basis $\lvert P\rangle=(\lvert11\rangle+\lvert22\rangle)/\sqrt2$, $\lvert N\rangle=\lvert33\rangle$ yields a massive off-diagonal term $-\sqrt2\alpha_de^{-m_Zr}/r$, and a Coulomb diagonal term $-\alpha_d/r$ in $\lvert P\rangle$. The attractive massive-only eigenpotential has magnitude $\sqrt2\alpha_de^{-m_Zr}/r$. A reduced radial wavefunction $u(r)$ with $u(0)=0$ obeys $|u(r)|^2\le r\int|u'|^2dr$, so the negative potential energy cannot overcome the derivative kinetic term if $2\sqrt2\mu\alpha_d/m_Z<1$. At $\alpha_d=0.1$ and $m_d=5m_Z$ this bound is $1/\sqrt2$. With the Coulomb term restored, a trial in $\lvert P\rangle$ with $u(r)\propto r^{\ell+1}e^{-br}$ has energy $b^2/(2\mu)-\alpha_db/(\ell+1)$ for orbital angular momentum $\ell$ and $b>0$. Its minimum is negative, giving binding in the full static model and upper energy bounds $-m_Z/80$ for the S wave and $-m_Z/320$ for the P wave at the benchmark. The massive exchange alone lacks a vacuum bound state there (DS-G12, DS-B26, DS-B27). [@bargmann]
+
+# Three descriptions of a projected Cooper shell
+
+<!-- CLAIMS: PRD-016 -->
+A Cooper pair is a correlation of fermions near a Fermi surface. Our reduced model assumes a common Fermi momentum $k_F$ for the two opposite-parity species, a paired-branch density of states $N_0=m_d k_F/(2\pi^2)$, and a shell $|\xi|<\omega_c$ in energy $\xi$ relative to the Fermi surface. In the internal singlet the massive exchange expectation has group factor $-4/3$. The Fourier transform of the Yukawa radial factor is $4\pi/(|\mathbf q|^2+m_Z^2)$. Averaging with $|\mathbf q|^2=2k_F^2(1-\cos\vartheta)$ on the Fermi sphere gives the positive attraction $G_s=4\pi\alpha_d\log(1+4k_F^2/m_Z^2)/(3k_F^2)$, where $\vartheta$ is scattering angle. This projected shell assumes the interaction can be represented by a constant in the paired branch (DS-B04, DS-B05).
+
+<!-- CLAIMS: PRD-017 -->
+The Hubbard–Stratonovich method introduces an auxiliary complex pairing field $\Delta_{\rm pair}$ by completing a Gaussian square. For uniform amplitude $d=|\Delta_{\rm pair}|$, frequency integration of the quasiparticle determinant yields
+$$
+\Omega(d)-\Omega(0)=d^2/G_s-2N_0\int_0^{\omega_c}\!\big(\sqrt{\xi^2+d^2}-\xi\big)d\xi.
+$$
+At nonzero stationary $d$, direct differentiation gives $1=(N_0G_s)\operatorname{arsinh}(\omega_c/d)$. The quasiparticle, a particle–hole excitation of the paired state, has energy $\sqrt{\xi^2+d^2}$. At $k_F=m_Z$, $m_d=5m_Z$, $\alpha_d=0.1$, and $\omega_c=0.02m_Z$ the minimum has $d/\omega_c=0.005725711710$. In the even fermion-parity sector the homogeneous two-quasiparticle continuum starts at $2d$ (DS-B04, DS-B05, DS-B11).
+
+<!-- CLAIMS: PRD-018 -->
+The Cornwall–Jackiw–Tomboulis construction varies a two-point propagator. On this shell denote it by $G(\nu,\xi)$ with Euclidean frequency $\nu$ and free inverse $G_0^{-1}=i\nu I_2-\xi\tau_3^{\rm N}$, where $\tau_j^{\rm N}$ are Pauli matrices acting on a particle and its paired hole. Set $\int_\star=N_0\int_{-\omega_c}^{\omega_c}d\xi\int d\nu/(2\pi)$, $\operatorname{Tr}=\int_\star\operatorname{tr}$, and $\mathcal F_+=\int_\star G_{12},\mathcal F_-=\int_\star G_{21}$. The retained interaction is $-G_s\mathcal F_+\mathcal F_-$. The functional is
+$$
+\begin{aligned}
+\mathcal V[G]={}&-\operatorname{Tr}\log(-G^{-1})+\operatorname{Tr}\log(-G_0^{-1})\\
+&-\operatorname{Tr}[(G_0^{-1}-G^{-1})G]-G_s\mathcal F_+\mathcal F_- .
+\end{aligned}
+$$
+Independent matrix variations give $G^{-1}=G_0^{-1}-\Sigma$ with $\Sigma_{12}=-G_s\mathcal F_+$ and $\Sigma_{21}=-G_s\mathcal F_-$. For real $\mathcal F_\pm=\mathcal F$ the inverse has off-diagonal gap $d=G_s\mathcal F$. Its inverse propagator yields the anomalous entry $d/(\nu^2+\xi^2+d^2)$. Integrating it gives $\mathcal F=N_0d\operatorname{arsinh}(\omega_c/d)$, the same stationary equation (DS-B20, DS-B21). [@cjt]
+
+<!-- CLAIMS: PRD-019 -->
+A Kohn–Sham ansatz replaces the interacting system by an auxiliary quadratic system that reproduces selected densities. Write $x=d/\omega_c$, $\lambda=N_0G_s$, and $f=\mathcal F/(N_0\omega_c)=x\operatorname{arsinh}(1/x)$. The reduced interacting density functional has term $-\lambda f^2$, and its chosen quadratic reference uses source $\omega_c\lambda f$. This gives $x=\lambda f$. Evaluating the three descriptions on the common stationary shell gives the same static energy. Away from stationarity the Hubbard–Stratonovich value minus the bilocal value on the prescribed gapped propagator is $(x-\lambda f)^2/\lambda$ in units $N_0\omega_c^2$. The gauge-microscopic propagator and an independently derived Kohn–Sham functional remain **NOT COMPUTED** (DS-B06, DS-B07, DS-B21). [@ogk]
+
+<!-- CLAIMS: PRD-020 -->
+For the projected response expand the pair field into real amplitude $\delta_R$ and phase $\theta$, so $\Delta_{\rm pair}\simeq(d+\delta_R)e^{i\theta}$. Put $s=\omega_c/\sqrt{\omega_c^2+d^2}$ and $v_F=k_F/m_d$. The small frequency quadratic coefficients for amplitude and imaginary fluctuation $d\theta$ are $N_0s^3/(6d^2)$ and $N_0s/(2d^2)$. The respective gradient coefficients are $N_0v_F^2(5s^3/3-s^5)/(12d^2)$ and $N_0v_F^2(s-s^3/3)/(4d^2)$ in the shared-cutoff linearized shell. The amplitude has homogeneous curvature $2N_0s$ and the phase has zero homogeneous curvature. Their derivative terms are the corresponding reduced kinetic coefficients. The phase speed is $v_F\sqrt{(1-s^2/3)/2}$, or $0.115471000189$ at the massive-only benchmark. The full real-frequency amplitude inverse response for $0<u=\omega_{\rm ret}/(2d)<1$ is proportional to $\sqrt{1-u^2}\arctan(su/\sqrt{1-u^2})/u$ and stays positive, so the small-frequency expansion does not imply an isolated pole below $2d$. With equal populations in both spin states of both adjoints, the normal Abelian response has screening scale $m_D^2=16\alpha_dm_d k_F/\pi$. At transfer $Q_{\rm tr}=2k_Ft$ the static denominator is $Q_{\rm tr}^2+m_D^2L(t)$, where $L(t)=1/2+(1-t^2)\log[(1+t)/(1-t)]/(4t)$ for $0<t<1$. Its angular average gives the charge-zero diagonal attraction $a=8\pi\alpha_d\int_0^1t\,dt/[4k_F^2 t^2+m_D^2L(t)]$. The off-diagonal attraction is $b=\sqrt2\pi\alpha_d\log(1+4k_F^2/m_Z^2)/k_F^2$. Using $(a+\sqrt{a^2+4b^2})/2$ in the same shell equation gives $d/\omega_c=0.0244858244$ with the previous mass, coupling and shell-width inputs. Independent real-time Kohn–Sham dynamics and paired-state screening feedback remain **NOT COMPUTED** (DS-B08, DS-B09, DS-B10, DS-B11, DS-B12, DS-B15, DS-B16, DS-B18, DS-B19).
+
+# Lorentz connection, curvature, and gravity
+
+<!-- CLAIMS: PRD-021 -->
+A tetrad $e_a{}^\mu$ relates local frame matrices to spacetime matrices by $\gamma^\mu=e_a{}^\mu\gamma^a$. A spin connection is a matrix in the covariant derivative that compensates position-dependent spin-basis changes. Lord uses $D_a=d_a-\mathcal A_a^{\rm L}$ for frame derivative $d_a$. Requiring $D'_a(S\psi)=S D_a\psi$ with active spin matrix $S$ fixes $\mathcal A'_a=S\mathcal A_a S^{-1}+(d_aS)S^{-1}$ by the product rule. The inverse-spin derivative printed with the opposite sign leaves $2(d_aS)\psi$. For the ordered sum $\mathcal A_a^{\rm L}=(q_{\rm L}/2)a_{abc}\gamma^{bc}$ with $\gamma^{bc}=[\gamma^b,\gamma^c]/2$, the commutator with $\gamma_b$ gives the frame coefficient $2q_{\rm L}a_{ab}{}^e$. The spin curvature has coefficient $1/4$ under a full ordered bivector contraction. The commutator of a bivector with a gamma matrix produces two Kronecker terms, and contracting those with the antisymmetric curvature gives the factor four. These frame and curvature factors fix the convention for the gravitational comparison (L-D06, L-D07, L-D11, L-D31). [@lord]
+
+<!-- CLAIMS: PRD-022 -->
+The project derivative in the torsion-free case is $\mathscr D_\mu=\partial_\mu+\Omega_\mu-i g_d A_\mu^a T_d^a$. With a common spin basis, $\Omega_\mu=-\mathcal A_\mu^{\rm L}$. Across the two Weyl orders insert the constant block exchange on each side. The two local transformation laws compensate independently because spin and compact gauge transformations act on distinct indices. Let $F^d_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu-i g_d[A_\mu,A_\nu]$ with $A_\mu=A_\mu^a T_d^a$. For project upper-vector curvature $[\nabla_\mu,\nabla_\nu]v^\rho=R^\rho{}_{\sigma\mu\nu}v^\sigma$, the square obeys
+$$
+(\gamma^\mu\mathscr D_\mu)^2=\Box_{\mathscr D}-R_{\rm sc}/4
+-i g_d\gamma^{\mu\nu}F^d_{\mu\nu}/2 .
+$$
+Here $\Box_{\mathscr D}=g^{\mu\nu}(\mathscr D_\mu\mathscr D_\nu-\Gamma^\lambda{}_{\mu\nu}\mathscr D_\lambda)$ is the bundle Laplacian with metric $g$, affine connection $\Gamma$, and scalar curvature $R_{\rm sc}$. The symmetric gamma product supplies the Laplacian. In the antisymmetric product the four-gamma contraction vanishes by the first Bianchi identity, the two-gamma contraction vanishes by Ricci symmetry, and the scalar contraction gives $-R_{\rm sc}/4$ (L-S08, L-D22, L-D23).
+
+<!-- CLAIMS: PRD-023 -->
+In Lord’s sourced construction let $j_{\mu\nu}$ be a symmetric source and $j=g^{\mu\nu}j_{\mu\nu}$. The rescaled curvature is $B=2\mathcal R^{\rm L}/q_{\rm L}=A+q_{\rm L}K(g,j)$, where $A$ has zero Ricci trace and $K_{\mu\nu\rho\sigma}=g_{\mu\rho}j_{\nu\sigma}-g_{\nu\rho}j_{\mu\sigma}+g_{\nu\sigma}j_{\mu\rho}-g_{\mu\sigma}j_{\nu\rho}$. The final metric label repairs (5-21). The Lord Ricci contraction $\mathcal R^{\rm L}_{\rho\mu\nu\sigma}g^{\rho\sigma}$ gives $-q_{\rm L}^2(j_{\mu\nu}+g_{\mu\nu}j/2)$, whereas the project contraction has the opposite sign by antisymmetry in the final two slots. The project Einstein tensor $G_{\mu\nu}$ therefore equals $q_{\rm L}^2(j_{\mu\nu}-g_{\mu\nu}j)$ within the ansatz. Matching this to $8\pi G_NT_{\mu\nu}$ gives $j_{\mu\nu}=(8\pi G_N/q_{\rm L}^2)(T_{\mu\nu}-g_{\mu\nu}T/3)$, where $G_N$ is Newton’s constant and $T=g^{\mu\nu}T_{\mu\nu}$ is the trace of the selected stress tensor. The Bianchi identity requires $\nabla^\mu(j_{\mu\nu}-g_{\mu\nu}j)=0$. Removing its Ricci traces gives the Weyl tensor, the trace-free part of curvature (L-D52, L-D53, L-D55, L-D56).
+
+<!-- CLAIMS: PRD-024 -->
+The constrained Cartan branch combines a Lorentz connection $\omega^{ab}$ and an invertible coframe $e^a$ in one connection. A four-vector combination of the two extra gauge blocks has generators $P_\kappa^a$ with bracket $[P_\kappa^a,P_\kappa^b]=-\kappa[\gamma^a,\gamma^b]/4$ for $\kappa=\pm1$. The Lorentz projection of the curvature is $R^{ab}-\kappa e^a\wedge e^b/\ell_{\rm C}^2$, with Cartan length $\ell_{\rm C}$. Squaring this two-form under $\epsilon_{abcd}$ gives an Euler term, the Einstein term from the cross product, and a volume term. The cross product uses $\epsilon_{abcd}e^a\wedge e^b\wedge R^{cd}=2R_{\rm sc}\mathrm{vol}_e$. Normalizing the scalar-curvature term to $-1/(16\pi G_N)$ gives the project Einstein equation $G_{\mu\nu}-\Lambda_{\rm cos}g_{\mu\nu}=8\pi G_NT_{\mu\nu}$ with $\Lambda_{\rm cos}=-3\kappa/\ell_{\rm C}^2$. The connection variation has full-rank zero-torsion constraints when the matter source has zero spin current. This construction assumes the constraint and does not determine $\ell_{\rm C}$ (DS-G19, DS-G20, DS-G21). [@mm; @wise]
+
+<!-- CLAIMS: PRD-025 -->
+For a dark spinor use $\mathcal L_\Psi=(i/2)\bar\Psi\gamma^\mu\overleftrightarrow{\mathscr D}_\mu\Psi-V_{ds}$ with the arrow subtracting the adjoint derivative from the forward derivative. The inverse metric variation gives $T^{(\Psi)}_{\mu\nu}=i[\bar\Psi\gamma_\mu\overleftrightarrow{\mathscr D}_\nu\Psi+\bar\Psi\gamma_\nu\overleftrightarrow{\mathscr D}_\mu\Psi]/4-g_{\mu\nu}\mathcal L_\Psi$. The connection variation cancels in the symmetric tetrad variation because it contracts a fully antisymmetric three-gamma product with the derivative of a symmetric metric perturbation. A separate canonical complex scalar $\Delta_{\rm can}$ would give $T^{(\Delta)}_{\mu\nu}=\partial_\mu\Delta_{\rm can}^*\partial_\nu\Delta_{\rm can}+\partial_\nu\Delta_{\rm can}^*\partial_\mu\Delta_{\rm can}-g_{\mu\nu}\mathcal L_\Delta$, where $\mathcal L_\Delta=g^{\mu\nu}\partial_\mu\Delta_{\rm can}^*\partial_\nu\Delta_{\rm can}-U$. A matching that avoids counting both sources for the same degrees of freedom and a renormalized dark quantum stress are **NOT COMPUTED** (L-D27, L-D28).
+
+<!-- CLAIMS: PRD-026 -->
+In flat Friedmann–Lemaître–Robertson–Walker geometry, write $a_{\rm FLRW}(t)$ for scale factor and $H=\dot a_{\rm FLRW}/a_{\rm FLRW}$. From coframe $(dt,a_{\rm FLRW}dx^j)$ the three spin-connection contributions each give one half of $H$ in the time part of the Dirac operator. In zero internal background the result is $\gamma^0(\partial_t+3H/2)+a_{\rm FLRW}^{-1}\gamma^j\partial_j$. The Friedmann equations without an explicit cosmological term are $3H^2=8\pi G_N\rho_{\rm cos}$ and $2\dot H+3H^2=-8\pi G_Np_{\rm cos}$ for total density and pressure. In exterior Schwarzschild geometry set $f_{\rm Schw}=1-2G_NM/r$ for central mass $M$. The coframe $(\sqrt f\,dt,dr/\sqrt f,r\,d\vartheta,r\sin\vartheta\,d\phi)$ gives the spin correction $\sqrt f(1/r+f'/(4f))\gamma^1+\cot\vartheta\,\gamma^2/(2r)$ with $f=f_{\rm Schw}$. The metric is vacuum outside the source and supplies a static test background (L-D20, L-D21, L-D24, L-D25).
+
+# Dark matter and dark energy
+
+<!-- CLAIMS: PRD-027 -->
+A lightest charged zeugon could be stable by the surviving internal charge. A relic abundance would also depend on pair annihilation, dark-radiation cooling, and expansion. The gapped fermions and paired branch likewise require a formation history. In a canonical rotating-field test write $\Delta_{\rm can}=R_{\rm can}e^{i\theta}$ with potential $m_{\rm can}^2 R_{\rm can}^2+\lambda_{\rm can}R_{\rm can}^4$ and positive coefficients. The phase charge is conserved, and neglecting radial time derivatives in the adiabatic circular-orbit approximation gives $\dot\theta^2=m_{\rm can}^2+2\lambda_{\rm can}R_{\rm can}^2$. Substituting into the homogeneous source yields $\rho_{\rm cos}=2m_{\rm can}^2R_{\rm can}^2+3\lambda_{\rm can}R_{\rm can}^4$ and $p_{\rm cos}=\lambda_{\rm can}R_{\rm can}^4$. At low density it is matter-like. With this component as the sole source and no explicit cosmological term, $\rho_{\rm cos}+3p_{\rm cos}>0$ gives deceleration. A constant offset in $U$ could supply negative pressure, but its value and the Cartan scale have no microscopic prediction here. An observed relic density, dark-energy density, and viable perturbation history are **NOT COMPUTED** (DS-G07, DS-B22, DS-B23).
+
+# Comparison and outlook
+
+<!-- CLAIMS: PRD-028 -->
+The background works by Xue and by Antusch and collaborators illustrate setting a gap equation and distinguishing collective fields. Barenboim and Quigg study neutrino observatories and do not supply the proposed condensation calculation. Chakraborty, Jung, and Okui and the two Cox collaboration papers compare confining, holographic, or unified dynamics with fermion composites. Kim’s publicly accessible abstract supplies only the confining-interaction motivation. The separately supplied preon paper by Babu and collaborators is a distinct comparison. The dark calculations introduce no particles or symmetry-breaking mechanism from any of these models. [@xue; @bq; @antusch; @cjo; @cgn; @cgp; @kim; @babu]
+
+<!-- CLAIMS: PRD-029 -->
+The computed results identify a constrained Lorentz gravity branch, show why the one-field charged pseudoscalar has the wrong constituent spin, and construct a controlled static paired saddle within a specified two-field shell. The unresolved theoretical work is the stable microscopic gauge dynamics, a field-theoretic source and self-consistent condensed response, and a prediction of cosmological populations. A lower-energy trial in the static Coulomb model and a restricted Cooper saddle address different physical limits. These checks leave full dark-matter and dark-energy identification open (DS-G13, DS-G14, DS-G19, DS-B21, DS-B26, DS-B27).
+\end{markdown}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{pair_retarded_kernel.pdf}
+  \caption{Homogeneous reduced-shell response at the massive-exchange benchmark. The continuum begins at twice the gap. The plotted range below it contains no isolated amplitude pole.}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{pair_phase_speed.pdf}
+  \caption{Phase speed of the projected shell versus gap to cutoff ratio for fixed shell prescription.}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{rotating_fluid_eos.pdf}
+  \caption{Equation of state and adiabatic sound-speed derivative on the assumed rotating canonical branch.}
+\end{figure}
+
+\section*{Supplemental Material}
+See Supplemental Material at [URL will be inserted by publisher] for the gauge and pairing checks, the Lord gravity derivation, and the worked M31 examples.
+\section*{Data Availability}
+The source calculations, figure data, and code supporting this work are available in the \href{https://github.com/once-ere/darkCompositeGpt/tree/main}{darkCompositeGpt repository}.
+\appendix
+\begin{markdown}
+# Definitions
+
+<!-- CLAIMS: PRD-030 -->
+**Dark spinor.** A quantized Dirac fermion that transforms under gravity and a new internal gauge group. A **Dirac spinor** has four components, comprising two inequivalent two-component Weyl representations. **Chirality** labels the two eigenspaces of $\gamma^5$. In this convention the eigenvalues $-1,+1$ define left and right. **Helicity** is spin projected onto the direction of momentum. For a massive spinor chirality and helicity are distinct.
+
+<!-- CLAIMS: PRD-031 -->
+**M31.** The real vector space of Hermitian bi-quaternions with one time and three spatial directions. A **Moufang loop** has identity and unique division and satisfies the restricted reassociation identity given in the text. A **super-loop** here is a smooth Moufang loop with a subgroup acting by automorphisms as spin one-half on complementary tangent directions. The **Lorentz super-loop** uses the Lorentz spin group for that subgroup. A **spinor charge** is a classical tangent direction in this complement. It is a representation label, with the step to a quantum field supplied by a separate postulate.
+
+<!-- CLAIMS: PRD-032 -->
+**Gauge group.** A group of allowed local field transformations. A **compact group** is compact as a manifold. For example, the group of two-by-two unitary matrices of determinant one is compact. A **gauge-covariant derivative** combines an ordinary derivative with a **connection** whose transformation cancels derivatives of the local gauge transformation. A **Clifford algebra** is generated by elements with an anticommutator fixed by a metric. A **change of representation** conjugates their matrices by an invertible matrix. A **tetrad** or **vierbein** relates four orthonormal frame axes to coordinate axes. A **spin connection** transports spinors between local frames. **Torsion** measures the nonsymmetric part of an affine connection with the sign fixed by the derivative-slot order. A **graviton** is the spin-two excitation obtained when the gravitational field is linearized and quantized. Its quantization is outside the present calculation.
+
+<!-- CLAIMS: PRD-033 -->
+**Spontaneous symmetry breaking.** An invariant potential has a vacuum with stabilizer smaller than its full symmetry. A **Goldstone mode** is the low-energy direction that changes a symmetry-breaking order parameter along a continuous global symmetry. In a **Higgs mechanism**, gauge degrees of freedom and the scalar phase reorganize so that some gauge vectors acquire a mass. **Custodial symmetry** here means the surviving conserved internal charge of the massive vector. The **zeugon** is that massive spin-one dark vector. **Isodoublet** denotes a two-component compact representation. **Isovector** and **isospin triplet** denote the three-component adjoint representation. They refer to the contextual or dark compact groups as specified, with no Standard Model charge assigned.
+
+<!-- CLAIMS: PRD-034 -->
+**Fermi–Dirac condensation.** There is no ordinary occupation of one one-fermion state by a macroscopic number of identical fermions. Here the phrase refers to condensation of composite pairs of fermions, for example through attraction in a degenerate Fermi gas. A **Cooper pair** is a correlation near the Fermi surface in that setting. A **condensate** has macroscopic occupation in a pair orbital, detected here by an extensive eigenvalue of the pair density matrix. A **superfluid** supports coherent flow with nonzero phase stiffness. A **spin-zero pair** is annihilated by total constituent spin. A **singlet** is invariant under the group named in context, such as the spin or internal group. A **composite pseudoscalar** is a bound or correlated many-particle channel with spin zero and odd parity.
+
+<!-- CLAIMS: PRD-035 -->
+**Order parameter.** A quantity measuring the state’s organization, such as a complex pair expectation. An **amplitude mode** changes its magnitude and a **phase mode** changes its argument. A **gap** is a specified excitation threshold or energy difference. A **quasiparticle** is an excitation of the interacting state described by an effective particle or hole amplitude. A **mean field** replaces a fluctuating operator by a representative expectation. An **effective potential** is the uniform part of a reduced action as a function of the retained fields or expectation values.
+
+<!-- CLAIMS: PRD-036 -->
+**Hubbard–Stratonovich method.** A Gaussian integral rewrites a pair interaction using an auxiliary field. **Cornwall–Jackiw–Tomboulis method.** A two-particle-irreducible functional is stationary with respect to the full two-point function. Two-particle irreducibility means an interaction diagram stays connected when any two internal propagator lines are cut. **Kohn–Sham method.** An auxiliary quadratic problem is selected to reproduce chosen densities. The paired version includes an anomalous density encoding a pair expectation.
+
+<!-- CLAIMS: PRD-037 -->
+**Dark matter.** The gravitating component inferred from excess attraction and structure, modeled at large scales by a nearly pressureless source. **Dark energy.** The component or effective gravitational term responsible for late-time accelerated expansion. An **equation of state** relates pressure and energy density. **Vacuum energy** is the constant stress of a Lorentz-invariant vacuum with $p=-\rho$. A **cosmological constant** is the corresponding constant term in the metric equation, with sign convention specified in the text. **FLRW** denotes the Friedmann–Lemaître–Robertson–Walker geometry of homogeneous, isotropic spatial slices.
+
+# Symbols
+
+<!-- CLAIMS: PRD-038 -->
+**Geometry and spin.** $c,\hbar$ are the speed of light and reduced Planck constant. $x^\mu$ is a spacetime coordinate, $\eta$ the Minkowski metric, $g_{\mu\nu}$ the spacetime metric, $I_2,I_4$ identity matrices, $\sigma_j$ Pauli matrices and $\epsilon=i\sigma_2$ the spin-pairing matrix. Lowercase Latin labels are frame or compact indices as stated. Greek labels are spacetime indices except the pair of spin labels identified at the canonical anticommutator. $\mathbf e_j$ are quaternion or octonion units. $s_{\rm W},S_{\rm D},S_{\rm M31},\mathsf P_{\rm W}$ are the two-spinor lift argument, the Dirac lift, its M31 version, and the block exchange. $\gamma^\mu,\gamma^{ab},\gamma^5,C_{\rm D}$ are Clifford vectors, bivectors, chirality, and charge conjugation. Daggers, stars, and superscript $\mathsf T$ denote conjugate transpose, complex conjugation, and transpose.
+
+<!-- CLAIMS: PRD-039 -->
+**Fields and groups.** $\Psi_{d,A}$ is the dark Dirac field and its hat denotes the operator. $m_d$ is its mass. $A_\mu^a,T_d^a,F_{\mu\nu}^d,g_d,\alpha_d$ are compact connection components, generators, curvature, coupling, and $g_d^2/(4\pi)$. $\varphi^a,v_d,\lambda_\varphi$ are the adjoint scalar, vacuum radius, and its quartic coefficient. $\mathcal Z_\mu,m_Z$ denote the zeugon and its mass. $Q,W,J$ are the grading, skew tensor, and Hermitian form selecting the Lorentz stabilizer. $\mathcal P_d,\mathcal P_{\rm mix},S_d,G_4,G_6,\Lambda_{\rm UV}$ denote the single- and mixed-field pair operators, scalar fermion density, contact couplings, and cutoff.
+
+<!-- CLAIMS: PRD-040 -->
+**Shell and pairing.** $\mu$ is the two-body reduced mass when used in a radial Hamiltonian and $\mu_d$ is a fermion-number chemical potential. $k_F,v_F,\xi,\omega_c,N_0,G_s,\lambda$ are Fermi momentum and speed, shell energy, cutoff, paired-branch density of states, projected attraction, and the dimensionless coupling $N_0G_s$. $\Delta_{\rm pair},d,\Omega$ are the pair field, positive gap, and grand potential. $\nu,\omega_{\rm ret},\tau_j^{\rm N}$ are Euclidean frequency, response frequency, and Nambu Pauli matrices. $x,f,\mathcal F_\pm$ are the normalized gap, normalized anomalous expectation, and the two integrated anomalous propagator entries. $M_{\rm orb},N_{\rm pair},g_p$ are orbital count, pair count, and assumed pair-transfer energy in the finite example.
+
+<!-- CLAIMS: PRD-041 -->
+**Curvature and sources.** $e_a{}^\mu,e^a,\Omega_\mu,\mathcal A^{\rm L}_\mu,\Gamma^\lambda{}_{\mu\nu}$ are inverse tetrad, coframe, project and Lord spin connections, and affine connection. $q_{\rm L},a_{abc}$ are Lord’s coupling and auxiliary coefficients. $\mathscr D_\mu,\Box_{\mathscr D},R_{\rm sc},G_N,G_{\mu\nu},T_{\mu\nu}$ are the dark derivative, bundle Laplacian, Ricci scalar, Newton’s constant, Einstein tensor, and stress. $j_{\mu\nu},j,K$ are Lord’s symmetric source, trace, and its four-slot product with the metric. $P_\kappa^a,\ell_{\rm C},\Lambda_{\rm cos}$ are Cartan generators, Cartan length, and the cosmological constant. $a_{\rm FLRW},H,f_{\rm Schw},\rho_{\rm cos},p_{\rm cos}$ are scale factor, expansion rate, Schwarzschild function, density, and pressure. $\Delta_{\rm can},R_{\rm can},\theta,m_{\rm can},\lambda_{\rm can}$ are the assumed canonical pair field, amplitude, phase, mass, and quartic.
+\end{markdown}
+\begin{thebibliography}{99}
+\bibitem{lord} E. A. Lord, General relativity from gauge invariance, Proc. Camb. Philos. Soc. \textbf{69}, 423 (1971), \href{https://doi.org/10.1017/S0305004100046862}{doi:10.1017/S0305004100046862}.
+\bibitem{nash} P. L. Nash, Identities satisfied by the generators of the Dirac algebra, J. Math. Phys. \textbf{25}, 204 (1984), \href{https://doi.org/10.1063/1.526141}{doi:10.1063/1.526141}.
+\bibitem{cjt} J. M. Cornwall, R. Jackiw, and E. Tomboulis, Effective action for composite operators, Phys. Rev. D \textbf{10}, 2428 (1974).
+\bibitem{ogk} L. N. Oliveira, E. K. U. Gross, and W. Kohn, Density-functional theory for superconductors, Phys. Rev. Lett. \textbf{60}, 2430 (1988).
+\bibitem{yang} C. N. Yang, Concept of off-diagonal long-range order and the quantum phases of liquid He and of superconductors, Rev. Mod. Phys. \textbf{34}, 694 (1962).
+\bibitem{mm} S. W. MacDowell and F. Mansouri, Unified geometric theory of gravity and supergravity, Phys. Rev. Lett. \textbf{38}, 739 (1977).
+\bibitem{wise} D. K. Wise, MacDowell--Mansouri gravity and Cartan geometry, Class. Quantum Grav. \textbf{27}, 155010 (2010).
+\bibitem{bargmann} V. Bargmann, On the number of bound states in a central field of force, Proc. Natl. Acad. Sci. U.S.A. \textbf{38}, 961 (1952).
+\bibitem{xue} S.-S. Xue, Nucl. Phys. B \textbf{980}, 115817 (2022).
+\bibitem{bq} G. Barenboim and C. Quigg, Phys. Rev. D \textbf{67}, 073024 (2003).
+\bibitem{antusch} S. Antusch, J. Kersten, M. Lindner, and M. Ratz, Nucl. Phys. B \textbf{658}, 203 (2003).
+\bibitem{cjo} S. Chakraborty, T. H. Jung, and T. Okui, Phys. Rev. D \textbf{105}, 015024 (2022).
+\bibitem{cgn} P. Cox, T. Gherghetta, and M. D. Nguyen, Phys. Rev. D \textbf{105}, 055011 (2022).
+\bibitem{cgp} P. Cox, T. Gherghetta, and A. Paul, J. High Energy Phys. \textbf{12}, 180 (2023).
+\bibitem{kim} J. E. Kim, Composite invisible axion, Phys. Rev. D \textbf{31}, 1733 (1985).
+\bibitem{babu} K. S. Babu, K. Choi, J. C. Pati, and X. Zhang, Phys. Lett. B \textbf{333}, 364 (1994).
+\end{thebibliography}
+\end{document}
