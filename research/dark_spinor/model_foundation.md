@@ -139,7 +139,7 @@ $$
 \qquad |\Delta|=\frac{\omega_c}{\sinh[1/(N_0G_{\rm eff})]},
 \qquad E_\xi=\sqrt{\xi^2+|\Delta|^2}.
 $$
-For the explicitly dimensionless benchmark $N_0=1,\omega_c=1,G_{\rm eff}=0.5$, the Wolfram, Python, and Cargo implementations agree: $|\Delta|=0.275720564772$ and $\Omega(\Delta)-\Omega(0)=-0.037314720728$. Within this dispersion, the single-quasiparticle threshold is $|\Delta|$; in a fixed even-parity sector, breaking a pair costs $2|\Delta|=0.551441129544$. The collective spectrum and the exact first excited state are **NOT COMPUTED**. These are dimensionless illustrative values (`DS-B01`), not predictions for a particle mass, dark-matter abundance, or cosmological scale.
+For the explicitly dimensionless benchmark $N_0=1,\omega_c=1,G_{\rm eff}=0.5$, the Wolfram, Python, and Cargo implementations agree: $|\Delta|=0.275720564772$ and $\Omega(\Delta)-\Omega(0)=-0.037314720728$. Within this dispersion, the single-quasiparticle threshold is $|\Delta|$; in a sector of even fermion parity, the two-quasiparticle threshold is $2|\Delta|=0.551441129544$. The collective spectrum and the exact first excited state are **NOT COMPUTED**. These are dimensionless illustrative values (`DS-B01`), not predictions for a particle mass, dark-matter abundance, or cosmological scale.
 
 ## Gravity, a static geometry, and FLRW bookkeeping
 
@@ -177,7 +177,7 @@ These are conditional scalar-field bookkeeping equations (`A-FL1`, an explicit e
 <!-- CLAIMS: MF-021 -->
 - **Zeugon:** its residual charge is conserved, and the lightest state with nonzero custodial charge could be stable. The symbolic tree-level mass is given above (DS-G07). Its numerical mass, radiative shifts, annihilation rate, relic density, self-interaction limits, and perturbations are **NOT COMPUTED**; dark-matter viability is unresolved.
 - **Dark spinor quasiparticles:** the illustrative BCS gap is not a cosmological relic calculation. A stable abundance and structure-formation history are **NOT COMPUTED**.
-- **Composite phase mode:** exact global dark fermion number would yield a Goldstone mode after pairing. Its masslessness and couplings make a cold-dark-matter identification unsupported; its abundance and dark-radiation contribution are **NOT COMPUTED**.
+- **Composite phase mode:** the phase of the pair field is a candidate collective degree of freedom. Its dispersion, couplings, abundance, and contribution to dark radiation are **NOT COMPUTED**.
 - **Amplitude mode:** the radial excitation of $|\Delta|$ is a possible massive composite scalar. Its mass and lifetime are **NOT COMPUTED**.
 - **Dark energy:** a nearly constant $V_{\rm eff}$ could act as vacuum energy in the scalar equations above, but no scale or observational fit is calculated. Viability is **NOT COMPUTED**.
 - **Massless $A^3_\mu$:** this is a residual dark gauge field; its relic population is **NOT COMPUTED** and no dark-matter role is claimed.
@@ -194,10 +194,10 @@ The present work does not establish a viable dark-matter or dark-energy identifi
 - **Chakraborty, Jung & Okui (2022), PRD 105, 015024, arXiv:2108.04293.** Studies composite neutrinos and a QCD axion from chiral SU(6) dynamics. It is a strong-dynamics comparator only; no Standard Model connection is imported.
 - **Cox, Gherghetta & Nguyen (2022), PRD 105, 055011, arXiv:2107.14018.** Studies a five-dimensional Peccei–Quinn model with sterile neutrinos and a high-quality axion. No such PQ/axion sector is used here.
 - **Cox, Gherghetta & Paul (2023), JHEP 12, 180, arXiv:2310.08557.** Studies a composite QCD axion and sterile neutrinos from SU(5) strong dynamics. It is a unified-sector comparator only; it is not adopted.
-- **Kim (1985), PRD 31, 1733.** “A composite invisible axion.” The publisher's record/abstract was found, but no legally accessible full text was found for download. This is bibliographic comparison only; the supplied SUSY-preon PDF is not Kim's paper and its SUSY content is excluded.
+- **Kim (1985), PRD 31, 1733.** “A composite invisible axion.” This entry is a bibliographic citation.
 
 <!-- CLAIMS: MF-024 -->
-The project explicitly contains no axion field, Peccei–Quinn symmetry, or axion interpretation. The exact supplied Kim PDF was not downloaded because no public full copy was found; no access controls were bypassed.
+The project explicitly contains no axion field, Peccei–Quinn symmetry, or axion interpretation.
 
 ## Claims ledger
 
@@ -220,4 +220,4 @@ The project explicitly contains no axion field, Peccei–Quinn symmetry, or axio
 7. S. Chakraborty, T. H. Jung, and T. Okui, “Composite neutrinos and the QCD axion: Baryogenesis, dark matter, small Dirac neutrino masses, and vanishing neutron electric dipole moment,” *Phys. Rev. D* **105**, 015024 (2022), arXiv:2108.04293.  
 8. P. Cox, T. Gherghetta, and M. D. Nguyen, “Light sterile neutrinos and a high-quality axion from a five-dimensional Peccei–Quinn symmetry,” *Phys. Rev. D* **105**, 055011 (2022), arXiv:2107.14018.  
 9. P. Cox, T. Gherghetta, and A. Paul, “A common origin for the QCD axion and sterile neutrinos from $\mathrm{SU}(5)$ strong dynamics,” *JHEP* **12**, 180 (2023), arXiv:2310.08557.  
-10. J. E. Kim, “A composite invisible axion,” *Phys. Rev. D* **31**, 1733–1735 (1985), DOI: 10.1103/PhysRevD.31.1733. Its full text was not available in an open repository during this work; the citation is bibliographic only.
+10. J. E. Kim, “A composite invisible axion,” *Phys. Rev. D* **31**, 1733–1735 (1985), DOI: 10.1103/PhysRevD.31.1733.

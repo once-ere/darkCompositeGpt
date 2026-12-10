@@ -12,68 +12,60 @@
 \begin{document}
 \maketitle
 \begin{markdown}
-# Model-foundation document: provenance and build record
+# Model foundation audit and build record
 
 <!-- CLAIMS: PV-001 -->
-**Prepared:** 10 December 2026. **Artifact:** *Dark-Spinor Model: Definitions, Checks, and Limits*, six-page PDF, SHA-256 `c5fa493f72005c01c0d10bf5b801b9d80898c0adc848fe7b0e43e8c295a260ee`.
+**Prepared:** 10 December 2026. The six-page model foundation PDF has SHA-256 digest 118ef0ef45ba53966486482b396d253759b80c476f4473ed76dfcc3d3df40bdc.
 
-## Purpose and boundary
+## Inputs
 
 <!-- CLAIMS: PV-002 -->
-This record documents the source material, computed checks, stated assumptions, editorial corrections, and build steps for the model-foundation document. It does not claim a complete quantum-gravity model, a cosmological solution, an independently reviewed manuscript, or a viable dark-matter or dark-energy prediction.
+The audit reviewed the original research brief, the four-page project rules PDF, the M31 coordinate convention in Definition 7.1 of the supplied context, and the model foundation revision on GitHub main at b259cf1. The new computations use the compact adjoint model and the parity convention in which the dark Dirac field transforms by the time-like Dirac matrix under spatial inversion.
+
+## Verified changes
 
 <!-- CLAIMS: PV-003 -->
-The document defines a proposed dark field and records the calculations already represented by check IDs `DS-G01`–`DS-G10`, `DS-B01`, and `L-D01`–`L-D09`. The full noncompact gauge sector, interacting spinor stress tensor, squared Dirac operator, bound-state spectrum, relic abundance, and observational cosmology remain uncomputed.
-
-## Inputs and provenance
+The adjoint generator sign now agrees with the covariant derivative in the main text. DS-G11 checks the sign of the commutator for every generator pair. DS-G07 checks the residual charges and broken vector mass matrix. The symbolic tree-level mass is distinguished from an evaluated physical mass.
 
 <!-- CLAIMS: PV-004 -->
-The content follows the user's project brief and the repository's hard rules. The M31 coordinate and representation conventions are taken from the supplied project context. The Lord sign and trace corrections refer to the checked Section 4 audit of E. A. Lord, “General relativity from gauge invariance,” *Proceedings of the Cambridge Philosophical Society* **69**, 423–442 (1971), DOI `10.1017/S0305004100046862`.
+DS-G12 checks the neutral exchange matrix in the symmetric neutral two-particle subspace. The original diagonal singlet expectation value is still useful. The massive and massless exchange pieces act differently, so the expectation value alone gives no eigenchannel or bound-state solution.
 
 <!-- CLAIMS: PV-005 -->
-The algebraic and benchmark statements cite the Python model-check source, the Rust dark-spinor Cargo package, and the Wolfram model-check source. Their retained outputs are the Python, Rust, and Wolfram model-check result files. The Lord audit output is also retained. The calculations were not rerun during this layout-only revision; the listed source and result artifacts provide their provenance.
-
-## What was corrected
+DS-G13 checks the free positive-energy reduction of the pseudoscalar pair operator. The two-component spin matrix is symmetric and linear in relative momentum. Its zero at zero momentum was checked independently in Python and Wolfram Language. The result selects a spin triplet with orbital angular momentum one and total angular momentum zero for this projection. The original identification with a constituent spin singlet was removed.
 
 <!-- CLAIMS: PV-006 -->
-The prior PDF had two three-column Markdown tables whose text ran beyond the right page edge. They were replaced by wrapped reference and claim lists. Manual numerals were removed from subsection headings because LaTeX already numbers headings, which had produced duplicate forms such as “1.1 1. M31.” The anomaly paragraph's sentence break after the adjoint index was corrected to a comma. These edits improve readability and do not change a model equation or numerical result.
+DS-B01 agrees across all three implementations for the dimensionless constant-gap example. The revision records only the shared numbers from this one illustrative functional. Matching a microscopic zeugon kernel to the shell and solving the Cornwall–Jackiw–Tomboulis and Kohn–Sham equations remain open.
+
+## Reproducing the checks
 
 <!-- CLAIMS: PV-007 -->
-The revised source retains an explicit claims ledger. A CSV ledger now records each of the 26 non-heading content blocks and its status (`computed`, `cited`, or `assumed`). Hidden `CLAIMS` annotations connect source blocks to those rows. `code/python/claims_gate.py` checks that every non-heading block has a ledger row, that each row reproduces its annotated source block, that statuses are allowed, and that check IDs cited in a block appear in its ledger entry.
+Run these from the repository root. The Python source and output are tracked on main at c11b6bc. The Rust Cargo package and output are at 3646a3c. The Wolfram source and output are at 8e2fc55. The Rust program uses the standard library and a Cargo manifest, with separate build and run instructions in the package.
 
 <!-- CLAIMS: PV-008 -->
-The gate is a traceability check, not a proof of physics or a semantic reviewer: it cannot discover a claim that an author failed to identify or classify. No separate reviewer performed the required independent audit. The PDF therefore makes no independent-audit claim.
-
-## Build and inspection record
+```sh
+cd research/dark_spinor
+python3 code/python/model_checks.py
+cd code/rust/dark_spinor_checks
+cargo build --locked --release
+cargo run --locked --release
+```
 
 <!-- CLAIMS: PV-009 -->
-From the `research/dark_spinor` folder, the gate was run before each LaTeX pass:
+From the repository root, use the installed Wolfram kernel with this command. The saved Wolfram run includes the full output from the model checks.
 
 <!-- CLAIMS: PV-010 -->
-```text
-python3 code/python/claims_gate.py \
-  --tex model_foundation.tex \
-  --ledger claims_ledger.csv
+```sh
+cd research/dark_spinor/code/wolfram
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt \
+  -run "Get[\"$PWD/model_checks.wl\"];Exit[]"
 ```
+
+## Build and independent review
 
 <!-- CLAIMS: PV-011 -->
-It reported `CLAIMS GATE PASS: 26 Markdown claim blocks; 26 ledger entries.` The document was compiled twice with:
+The document and CSV were reviewed independently together. The second review confirmed the constituent-spin correction, the exchange matrix scope, the separate status of the three pairing methods, and the distinction between symbolic and numerical mass. The document was then edited to clarify fermion parity, mark phase-mode couplings uncomputed, and limit the Kim entry to its bibliography.
 
 <!-- CLAIMS: PV-012 -->
-```text
-pdflatex -interaction=nonstopmode -halt-on-error -shell-escape \
-  model_foundation.tex
-```
-
-<!-- CLAIMS: PV-013 -->
-The resulting PDF has six US-letter pages and is 339,435 bytes. All six pages were rendered at 110 dpi and inspected. The reference and claim lists remain within the page width; no content is clipped. The HTML claim annotations do not appear in extracted PDF text. TeX reports one 0.69-point overfull line in the Xue bibliography entry; visual inspection shows no clipped characters. The PDF SHA-256 is recorded above.
-
-## Interpretation limits
-
-<!-- CLAIMS: PV-014 -->
-The `computed` label means the corresponding check ID exists in the listed program outputs; it does not mean every statement in the document has been independently rederived. The weak-coupling gap benchmark is dimensionless and illustrative. Assumed finite-density, mean-field, torsion-free, and canonical-composite-scalar choices are not observational inputs or derived properties of the full theory. Candidate stability and cosmological viability remain unresolved.
-
-<!-- CLAIMS: PV-015 -->
-The comparison section is bibliographic. The supplied PDF named *An Automatic Invisible Axion In The SUSY Preon Model* is not Kim's 1985 paper. No open full text of Kim's article was available in the project work, and the document does not claim it was downloaded.
+The claims gate passed for all 29 annotated blocks before each LaTeX pass. This verifies source and ledger correspondence at block level. It does not decide whether every assertion in a block has enough evidence. The final six-page PDF was rendered and checked visually. The residual noncompact gauge dynamics, vacuum binding, and cosmological predictions remain unresolved.
 \end{markdown}
 \end{document}
