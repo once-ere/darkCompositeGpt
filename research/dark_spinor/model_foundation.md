@@ -109,11 +109,11 @@ Stationarity and the quasiparticle dispersion are
 \qquad |\Delta|=\frac{\omega_c}{\sinh[1/(N_0G_{\rm eff})]},
 \qquad E_\xi=\sqrt{\xi^2+|\Delta|^2}.
 \]
-For the explicitly dimensionless benchmark $N_0=1,\omega_c=1,G_{\rm eff}=0.5$, the Wolfram, Python, and Cargo implementations agree: $|\Delta|=0.275720564772\$, $Omega(\Delta)-\Omega(0)=-0.037314720728\$. The single-quasiparticle threshold is $|\Delta|$; in a fixed even-parity sector, breaking a pair costs $2|\Delta|=0.551441129544\$. These are dimensionless illustrative values (`DS-B01`), not predictions for a particle mass, dark-matter abundance, or cosmological scale.
+For the explicitly dimensionless benchmark $N_0=1,\omega_c=1,G_{\rm eff}=0.5$, the Wolfram, Python, and Cargo implementations agree: $|\Delta|=0.275720564772$ and $\Omega(\Delta)-\Omega(0)=-0.037314720728$. The single-quasiparticle threshold is $|\Delta|$; in a fixed even-parity sector, breaking a pair costs $2|\Delta|=0.551441129544$. These are dimensionless illustrative values (`DS-B01`), not predictions for a particle mass, dark-matter abundance, or cosmological scale.
 
 ## 6. Gravity, a static geometry, and FLRW bookkeeping
 
-With tetrad $e_a{}^\mu$, torsion-free spin connection $\Omega_\mu=\frac18\omega_{\mu ab}[\gamma^a,\gamma^b]$, and adjoint generators (T_d^a), define
+With tetrad $e_a{}^\mu$, torsion-free spin connection $\Omega_\mu=\frac18\omega_{\mu ab}[\gamma^a,\gamma^b]$, and adjoint generators $T_d^a$, define
 \[
 \mathscr D_\mu=\partial_\mu+\Omega_\mu-i g_d A_\mu^aT_d^a,
 \qquad
@@ -125,7 +125,7 @@ The formal field equation is
 \[
 i\gamma^\mu\mathscr D_\mu\Psi_A-\frac{\partial V_{ds}}{\partial\bar\Psi_A}=0,
 \]
-where the derivative is understood in the Grassmann variational sense. The Hilbert stress tensor is defined by $T_{\mu\nu}=2(-g)^{-1/2}\delta S_m/\delta g^{\mu\nu}$ for the stated signature/action convention; the full interacting spinor stress tensor and its Einstein-equation source have not been evaluated. The identity $\slashed{\mathscr D}^{,2}$ including curvature and dark-field strengths is **NOT COMPUTED** in this package.
+where the derivative is understood in the Grassmann variational sense. The Hilbert stress tensor is defined by $T_{\mu\nu}=2(-g)^{-1/2}\delta S_m/\delta g^{\mu\nu}$ for the stated signature/action convention; the full interacting spinor stress tensor and its Einstein-equation source have not been evaluated. The identity $\slashed{\mathscr D}^{\,2}$ including curvature and dark-field strengths is **NOT COMPUTED** in this package.
 
 As a static background example, take the exterior Schwarzschild geometry $ds^2=f(r)dt^2-f(r)^{-1}dr^2-r^2d\Omega_2^2$, with $f(r)=1-2GM/r$ and with a diagonal orthonormal tetrad. Substitution into $i\gamma^\mu\mathscr D_\mu\Psi_A-\partial V_{ds}/\partial\bar\Psi_A=0$ defines the dark-spinor equation on this background. No mode spectrum or bound levels are computed.
 
@@ -153,7 +153,7 @@ The present work does not establish a viable dark-matter or dark-energy identifi
 
 | Reference | What it studies | Relation to this model |
 |---|---|---|
-| Xue (2022), NPB 980, 115817, arXiv:2012.04648 | Sterile-neutrino chiral dynamics with axion/\$\chi\$ dark-matter candidates. | Composite-condensation background only; this model has no axion or SM neutrino. |
+| Xue (2022), NPB 980, 115817, arXiv:2012.04648 | Sterile-neutrino chiral dynamics with axion/$\chi$ dark-matter candidates. | Composite-condensation background only; this model has no axion or SM neutrino. |
 | Barenboim & Quigg (2003), PRD 67, 073024, hep-ph/0301220 | The cited title is “Neutrino Observatories Can Characterize Cosmic Sources and Neutrino Properties,” not “Observational implications of neutrino condensation.” | The supplied description is mismatched to the cited paper; it is not evidence for the claimed neutrino-condensate construction. |
 | Antusch et al. (2003), NPB 658, 203, hep-ph/0211385 | Dynamical electroweak symmetry breaking by a neutrino condensate. | Four-fermion gap methods are relevant by analogy; field content and gauge interactions differ. |
 | Chakraborty, Jung & Okui (2022), PRD 105, 015024, arXiv:2108.04293 | Composite neutrinos and a QCD axion from chiral SU(6) dynamics. | Strong-dynamics comparator only; no SM connection is imported. |
@@ -179,10 +179,10 @@ The project explicitly contains no axion field, Peccei–Quinn symmetry, or axio
 1. E. A. Lord, “General relativity from gauge invariance,” *Proc. Camb. Philos. Soc.* **69**, 423–442 (1971), DOI: 10.1017/S0305004100046862.  
 2. J. M. Cornwall, R. Jackiw, and E. Tomboulis, “Effective action for composite operators,” *Phys. Rev. D* **10**, 2428–2445 (1974), DOI: 10.1103/PhysRevD.10.2428.  
 3. L. N. Oliveira, E. K. U. Gross, and W. Kohn, “Density-functional theory for superconductors,” *Phys. Rev. Lett.* **60**, 2430–2433 (1988), DOI: 10.1103/PhysRevLett.60.2430.  
-4. S.-S. Xue, “Spontaneous Peccei–Quinn symmetry breaking renders sterile neutrino, axion and \$\chi\$ boson to be candidates for dark matter particles,” *Nucl. Phys. B* **980**, 115817 (2022), arXiv:2012.04648.  
+4. S.-S. Xue, “Spontaneous Peccei–Quinn symmetry breaking renders sterile neutrino, axion and $\chi$ boson to be candidates for dark matter particles,” *Nucl. Phys. B* **980**, 115817 (2022), arXiv:2012.04648.  
 5. G. Barenboim and C. Quigg, “Neutrino observatories can characterize cosmic sources and neutrino properties,” *Phys. Rev. D* **67**, 073024 (2003), hep-ph/0301220.  
 6. S. Antusch, J. Kersten, M. Lindner, and M. Ratz, “Dynamical electroweak symmetry breaking by a neutrino condensate,” *Nucl. Phys. B* **658**, 203–216 (2003), hep-ph/0211385.  
 7. S. Chakraborty, T. H. Jung, and T. Okui, “Composite neutrinos and the QCD axion: Baryogenesis, dark matter, small Dirac neutrino masses, and vanishing neutron electric dipole moment,” *Phys. Rev. D* **105**, 015024 (2022), arXiv:2108.04293.  
 8. P. Cox, T. Gherghetta, and M. D. Nguyen, “Light sterile neutrinos and a high-quality axion from a five-dimensional Peccei–Quinn symmetry,” *Phys. Rev. D* **105**, 055011 (2022), arXiv:2107.14018.  
-9. P. Cox, T. Gherghetta, and A. Paul, “A common origin for the QCD axion and sterile neutrinos from \$\mathrm{SU}(5)\$ strong dynamics,” *JHEP* **12**, 180 (2023), arXiv:2310.08557.  
+9. P. Cox, T. Gherghetta, and A. Paul, “A common origin for the QCD axion and sterile neutrinos from $\mathrm{SU}(5)$ strong dynamics,” *JHEP* **12**, 180 (2023), arXiv:2310.08557.  
 10. J. E. Kim, “A composite invisible axion,” *Phys. Rev. D* **31**, 1733–1735 (1985), DOI: 10.1103/PhysRevD.31.1733. Its full text was not available in an open repository during this work; the citation is bibliographic only.
