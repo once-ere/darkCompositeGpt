@@ -1,0 +1,5 @@
+L-D06 printed sign leaves a nonzero 2 dS residual: PASS
+L-D07 corrected sign gives a zero covariance residual: PASS
+L-D10 all Clifford bivector commutators: PASS
+L-D11 ordered sum gives 2 g a and the inverse trace gives -1/(4 g): PASS
+L-D12 local spin rotation distinguishes quarter trace from half trace: PASS
