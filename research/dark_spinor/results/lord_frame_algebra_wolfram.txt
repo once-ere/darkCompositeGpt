@@ -1,0 +1,2 @@
+"L-D39 frame derivations preserve the order in matrix Leibniz and kill constants: PASS"
+"L-D40 derivative and product terms cancel in frame Jacobi (4-7a): PASS"
