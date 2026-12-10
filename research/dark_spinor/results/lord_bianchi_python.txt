@@ -1,0 +1,2 @@
+L-D35 operator Jacobi cyclic sum gives zero; tensor Bianchi has the printed sign: PASS
+L-D36 algebraic Bianchi has the opposite overall sign to (4-51): PASS
