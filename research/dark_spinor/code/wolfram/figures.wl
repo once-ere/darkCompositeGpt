@@ -1,52 +1,34 @@
-(* Reproducible dimensionless BCS figures for the selected illustrative
-   finite-density model. No physical parameters or cosmological fit are used.
-   Run with the Wolfram application/kernel or WolframScript application. *)
+(* Sample the two dimensionless DS-B01 curves using only the Wolfram kernel.
+   The wrapper supplies a staging directory for CSV output. *)
+out = Environment["DARK_SPINOR_FIGURE_DIR"];
+If[!StringQ[out] || !DirectoryQ[out], Print["Missing figure output directory."]; Exit[1]];
 
-ClearAll[root, outDir, lambda, gapRatio, delta, n0, cutoff, coupling,
-  integral, omegaDiff, gapPlot, omegaPlot];
-root = ExpandFileName[FileNameJoin[{DirectoryName[$InputFileName], "../../../../"}]];
-outDir = FileNameJoin[{root, "research", "dark_spinor", "figures"}];
-If[!DirectoryQ[outDir], CreateDirectory[outDir, CreateIntermediateDirectories -> True]];
+lambdaValues = Range[10, 200]/200;
+gapRatio[lambda_] := Csch[1/lambda];
+gapRows = N[({#, gapRatio[#]} & /@ lambdaValues), 16];
 
-(* In weak-coupling BCS mean field, lambda=N(0)G and
-   Delta/omega_c=1/Sinh[1/lambda]. Both axes are dimensionless. *)
-gapRatio[lambda_?NumericQ] := 1/Sinh[1/lambda];
-gapPlot = Plot[gapRatio[lambda], {lambda, 0.05, 1.0},
-  Frame -> True,
-  FrameLabel -> {Style["lambda = N(0) G (dimensionless)", 13],
-    Style["Delta / omega_c", 13]},
-  PlotLabel -> Style["Weak-coupling BCS gap (illustrative)", 14],
-  PlotStyle -> Directive[RGBColor[0.12, 0.34, 0.62], AbsoluteThickness[2.4]],
-  FrameStyle -> Directive[Black, 12],
-  GridLines -> Automatic,
-  PlotRange -> All,
-  ImageSize -> 520
+(* x=|Delta|/omega_c, lambda=N(0)G. Analytic integral from zero to one
+   of Sqrt[t^2+x^2]-t. The zero-gap point is handled by its limit. *)
+lambda0 = 1/2;
+integral[0] = 0;
+integral[x_] := (Sqrt[1 + x^2] - 1 + x^2 ArcSinh[1/x])/2;
+potential[x_] := x^2/lambda0 - 2 integral[x];
+minimum = gapRatio[lambda0];
+potentialRows = N[({#, potential[#]} & /@ SortBy[Append[Range[0, 160]/200, minimum], N]), 16];
+benchmarkRows = N[{{lambda0, minimum, potential[minimum]}}, 16];
+
+(* Serialize ordinary decimal CSV directly. Export can initialize format
+   services on this installation even for a plain table. *)
+numberText[x_] := StringReplace[ToString[N[x, MachinePrecision], InputForm], "*^" -> "e"];
+writeCSV[name_, header_, rows_] := Module[{dest, stream},
+  dest = FileNameJoin[{out, name}];
+  stream = OpenWrite[dest];
+  If[stream === $Failed, Print["Cannot write " <> name]; Exit[1]];
+  WriteString[stream, StringRiffle[header, ","], "\n"];
+  Scan[(WriteString[stream, StringRiffle[numberText /@ #, ","], "\n"] &), rows];
+  Close[stream];
+  Print["Sampled " <> ToString[Length[rows]] <> " rows: " <> name];
 ];
-
-(* Dimensionless potential difference for N(0)=1, omega_c=1, G=0.5.
-   The closed integral is written analytically to avoid a numerical ODE. *)
-n0 = 1.; cutoff = 1.; coupling = 0.5;
-integral[delta_?NumericQ] := If[delta == 0, 0,
-  1/2 (cutoff Sqrt[cutoff^2 + delta^2] - cutoff^2 +
-    delta^2 Log[(cutoff + Sqrt[cutoff^2 + delta^2])/delta])
-];
-omegaDiff[delta_?NumericQ] := delta^2/coupling - 2 n0 integral[delta];
-omegaPlot = Plot[omegaDiff[delta], {delta, 0, 0.8},
-  Frame -> True,
-  FrameLabel -> {Style["Delta / omega_c", 13],
-    Style["[Omega(Delta)-Omega(0)] / [N(0) omega_c^2]", 13]},
-  PlotLabel -> Style["BCS mean-field potential, N(0)G=0.5 (illustrative)", 14],
-  PlotStyle -> Directive[RGBColor[0.72, 0.25, 0.18], AbsoluteThickness[2.4]],
-  FrameStyle -> Directive[Black, 12],
-  GridLines -> Automatic,
-  PlotRange -> All,
-  ImageSize -> 520
-];
-
-Export[FileNameJoin[{outDir, "bcs_gap_curve.pdf"}], gapPlot];
-Export[FileNameJoin[{outDir, "bcs_gap_curve.png"}], gapPlot, ImageResolution -> 180];
-Export[FileNameJoin[{outDir, "bcs_potential.pdf"}], omegaPlot];
-Export[FileNameJoin[{outDir, "bcs_potential.png"}], omegaPlot, ImageResolution -> 180];
-Print["DS-F01 exported bcs_gap_curve.pdf/.png from Delta/omega_c=1/Sinh[1/lambda]."];
-Print["DS-F02 exported bcs_potential.pdf/.png for N(0)=1, omega_c=1, G=0.5."];
-Print["NOTICE: both plots are dimensionless illustrations; no cosmological or particle-physics prediction is fitted."];
+writeCSV["bcs_gap_curve.csv", {"lambda", "gap_ratio"}, gapRows];
+writeCSV["bcs_potential.csv", {"gap_ratio", "omega_ratio"}, potentialRows];
+writeCSV["bcs_benchmark_point.csv", {"lambda", "gap_ratio", "omega_ratio"}, benchmarkRows];

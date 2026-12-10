@@ -1,0 +1,22 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+ width=11cm,height=7cm,
+ title={Illustrative BCS grand potential at $\lambda=0.5$},
+ xlabel={Gap $|\Delta|/\omega_c$ (dimensionless)},
+ ylabel={$[\Omega(\Delta)-\Omega(0)]/(N_0\omega_c^2)$},
+ xmin=0,xmax=.83,ymin=-.08,ymax=.47,
+ xtick={0,.2,.4,.6,.8},ytick={-.05,0,.15,.3,.45},
+ grid=major,grid style={black!15},
+ legend pos=north west,legend cell align=left]
+\addplot[black,thick] table[col sep=comma,x=gap_ratio,y=omega_ratio]{bcs_potential.csv};
+\addlegendentry{Constant-gap shell}
+\addplot[black,densely dashed,thin,forget plot] coordinates {(0,0) (.83,0)};
+\addplot[black,only marks,mark=*] table[col sep=comma,x=gap_ratio,y=omega_ratio]{bcs_benchmark_point.csv};
+\addlegendentry{Stationary paired solution}
+\end{axis}
+\end{tikzpicture}
+\end{document}
