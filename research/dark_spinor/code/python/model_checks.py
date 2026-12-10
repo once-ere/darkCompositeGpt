@@ -152,6 +152,25 @@ def check_constituent_spin():
         assert any(v for row in coefficient for v in row)
         assert matmul(transpose(lower), matmul(c_dirac, lower)) == [[0, 0], [0, 0]]
 
+    # The alternative C gamma5 pair has an antisymmetric Pauli spin
+    # matrix and survives at rest. For the sample momenta p=axis, with
+    # the denominator E+m scaled out of p, the spin matrix is -2 epsilon.
+    # The actual coefficient is -(1+|p|^2/(E+m)^2) times epsilon.
+    gamma5 = [[0, 0, 1, 0], [0, 0, 0, 1],
+              [1, 0, 0, 0], [0, 1, 0, 0]]
+    g0 = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, -1, 0], [0, 0, 0, -1]]
+    singlet = matmul(c_dirac, gamma5)
+    assert matmul(transpose(g0), matmul(singlet, g0)) == singlet
+    assert matmul(transpose(upper), matmul(singlet, upper)) == [[-v for v in row] for row in epsilon]
+    # Relative intrinsic parity -1 flips the parity of the mixed-flavor
+    # pair, while the same-species channel remains even in this convention.
+    minus_g0 = [[-v for v in row] for row in g0]
+    assert matmul(transpose(g0), matmul(singlet, minus_g0)) == [[-v for v in row] for row in singlet]
+    for sigma in pauli:
+        up = upper[:2] + list(sigma)
+        down = upper[:2] + [[-v for v in row] for row in sigma]
+        amplitude = matmul(transpose(up), matmul(singlet, down))
+        assert amplitude == [[-2*v for v in row] for row in epsilon]
 
 def check_pair_matrix():
     # Context M31 chiral-basis C_LL = diag(E_LL,-E_LL), E=[[0,1],[-1,0]].
@@ -298,6 +317,7 @@ def main():
     print("DS-G11 Hermitian commutators have the sign required by D=partial-i g A T: PASS")
     print("DS-G12 neutral exchange has distinct Coulomb and massive-vector matrices: PASS")
     print("DS-G13 positive-energy C channel has a symmetric spin matrix linear in relative momentum: PASS")
+    print("DS-G14 C gamma5 has a spin-singlet projection and is odd for opposite intrinsic parities: PASS")
     print("DS-G08 adjoint cubic trace anomaly: PASS; 2T(adj)=",
           witten_per_weyl, "(even); Dirac Witten count=", dirac_count)
     print("DS-G09 vectorlike residual U(1) cubic/gravitational anomaly sums: PASS")

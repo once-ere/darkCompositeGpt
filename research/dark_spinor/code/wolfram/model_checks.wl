@@ -92,6 +92,19 @@ assertCheck[Simplify[spinAmplitude - 2 (epsSpin.sigmaP)/energyPlusMass] === zero
    (spinAmplitude /. {px -> 0, py -> 0, pz -> 0}) === zeroBlock, "DS-G13",
    "positive-energy C channel has a symmetric spin matrix linear in relative momentum"];
 
+(* Alternate two-flavor projection. Opposite intrinsic parities multiply
+   the usual C gamma5 parity law by -1. The momentum coefficient only
+   depends on |p|^2 and is present at zero relative momentum. *)
+diracGamma5 = ArrayFlatten[{{zeroBlock, IdentityMatrix[2]}, {IdentityMatrix[2], zeroBlock}}];
+diracGamma0 = DiagonalMatrix[{1, 1, -1, -1}];
+singletMatrix = cDirac.diracGamma5;
+singletAmplitude = Simplify[Transpose[uPlus].singletMatrix.uMinus];
+expectedSinglet = -(1 + (px^2 + py^2 + pz^2)/energyPlusMass^2) epsSpin;
+assertCheck[Simplify[singletAmplitude - expectedSinglet] === zeroBlock &&
+   Transpose[diracGamma0].singletMatrix.diracGamma0 == singletMatrix &&
+   Transpose[diracGamma0].singletMatrix.(-diracGamma0) == -singletMatrix,
+   "DS-G14", "C gamma5 projects to an S wave spin singlet, odd for opposite intrinsic parities"];
+
 (* The residual generator has the adjoint charges -1,0,+1.  The Higgs
    kinetic term with <phi^a>=v delta^{a3} gives masses (g v,g v,0). *)
 charges = Sort[FullSimplify[Eigenvalues[tGen[3]]]];

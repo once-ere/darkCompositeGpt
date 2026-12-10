@@ -8,6 +8,7 @@ DS-G07 residual charges (-1,0,+1), |Z|^2 invariant, Z^2 charged: PASS
 DS-G11 Hermitian commutators have the sign required by D=partial-i g A T: PASS
 DS-G12 neutral exchange has distinct Coulomb and massive-vector matrices: PASS
 DS-G13 positive-energy C channel has a symmetric spin matrix linear in relative momentum: PASS
+DS-G14 C gamma5 has a spin-singlet projection and is odd for opposite intrinsic parities: PASS
 DS-G08 adjoint cubic trace anomaly: PASS; 2T(adj)= 4 (even); Dirac Witten count= 8
 DS-G09 vectorlike residual U(1) cubic/gravitational anomaly sums: PASS
 DS-G10 selected model inventory has no SM matter or portal vertex: PASS

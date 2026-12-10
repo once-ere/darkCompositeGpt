@@ -7,6 +7,7 @@
 "DS-G05 C_LL tensor delta_AB is antisymmetric: PASS"
 "DS-G06 C_LL pair is parity odd in the fixed M31 convention: PASS"
 "DS-G13 positive-energy C channel has a symmetric spin matrix linear in relative momentum: PASS"
+"DS-G14 C gamma5 projects to an S wave spin singlet, odd for opposite intrinsic parities: PASS"
 "DS-G07a residual U(1)_custodial charges are (-1,0,+1): PASS"
 "DS-G07b adjoint-Higgs gauge-boson mass matrix has one zero eigenvalue: PASS"
 "DS-G07c residual U(1) permits Z-dagger Z and forbids Z Z: PASS"
