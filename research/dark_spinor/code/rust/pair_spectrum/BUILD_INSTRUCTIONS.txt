@@ -1,0 +1,10 @@
+From the repository root:
+
+  cd research/dark_spinor/code/rust/pair_spectrum
+  cargo build --locked --offline
+  cargo run --locked --offline
+
+The Rust 2021 calculation uses the standard library only. It compares the
+closed expression with quadrature over a compact interval and checks the
+subthreshold signs and threshold limits. The retained output is
+research/dark_spinor/results/pair_spectrum_rust.txt.
