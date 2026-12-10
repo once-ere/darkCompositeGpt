@@ -46,7 +46,7 @@ fn main() {
     }
     assert!(jacobi_ok);
 
-    // T^a=-iK^a; Tr(T^a T^b)=-Tr(K^aK^b)=2 delta_ab.
+    // T^a=iK^a makes -i A^a T^a = A cross, and [T^a,T^b]=i eps_abc T^c.
     let mut traces_ok = true;
     for a in 0..3 {
         for b in 0..3 {
@@ -54,6 +54,11 @@ fn main() {
             for i in 0..3 {
                 for j in 0..3 {
                     trace_kk += k[a][i][j] * k[b][j][i];
+                    let commutator: i32 = (0..3)
+                        .map(|m| k[a][i][m] * k[b][m][j] - k[b][i][m] * k[a][m][j])
+                        .sum();
+                    let expected: i32 = (0..3).map(|c| eps(a, b, c) * k[c][i][j]).sum();
+                    assert_eq!(commutator, expected);
                 }
             }
             traces_ok &= -trace_kk == if a == b { 2 } else { 0 };
@@ -74,6 +79,28 @@ fn main() {
     assert_eq!(pair_numerators, [-2, -2, -2]);
     let broken_pair_numerator = pair_numerators[0] + pair_numerators[1];
     assert_eq!(broken_pair_numerator, -4);
+
+    // Apply T_1^a T_2^a to two neutral states represented by their diagonal
+    // Cartesian coefficients. Each product of two factors of i gives -1.
+    let plane = [1, 1, 0];
+    let axis = [0, 0, 1];
+    let exchange = |state: [i32; 3], generators: &[usize]| {
+        let mut out = [[0; 3]; 3];
+        for i in 0..3 {
+            for j in 0..3 {
+                for &a in generators {
+                    for m in 0..3 {
+                        out[i][j] -= k[a][i][m] * k[a][j][m] * state[m];
+                    }
+                }
+            }
+        }
+        out
+    };
+    assert_eq!(exchange(plane, &[2]), [[-1, 0, 0], [0, -1, 0], [0, 0, 0]]);
+    assert_eq!(exchange(axis, &[2]), [[0; 3]; 3]);
+    assert_eq!(exchange(plane, &[0, 1]), [[0, 0, 0], [0, 0, 0], [0, 0, -2]]);
+    assert_eq!(exchange(axis, &[0, 1]), [[-1, 0, 0], [0, -1, 0], [0, 0, 0]]);
 
     // Each real adjoint generator is antisymmetric and therefore annihilates
     // the invariant delta_AB. Sample finite rotations check the exponentiated action.
@@ -123,6 +150,14 @@ fn main() {
         }
     }
     assert_eq!(mass_matrix, [[1, 0, 0], [0, 1, 0], [0, 0, 0]]);
+    // The real and imaginary parts of the row (1,-i,0) are a convenient
+    // integer representation. Verify the row is a +1 eigenvector of i K^3.
+    let (re, im) = ([1, 0, 0], [0, -1, 0]);
+    for j in 0..3 {
+        let rotated_re: i32 = (0..3).map(|i| -im[i] * k[2][i][j]).sum();
+        let rotated_im: i32 = (0..3).map(|i| re[i] * k[2][i][j]).sum();
+        assert_eq!((rotated_re, rotated_im), (re[j], im[j]));
+    }
     let z_charge = 1_i32;
     let zbar_charge = -1_i32;
     assert_eq!(z_charge + zbar_charge, 0);
@@ -192,6 +227,8 @@ fn main() {
     println!("DS-G04 adjoint generators and sample rotations preserve delta_AB: PASS");
     println!("DS-G05 C_LL tensor product delta_AB is antisymmetric: PASS");
     println!("DS-G07 adjoint-Higgs mass matrix diag(1,1,0); Z-dagger Z neutral, Z Z charged: PASS");
+    println!("DS-G11 Hermitian commutators have the sign required by D=partial-i g A T: PASS");
+    println!("DS-G12 neutral exchange has distinct Coulomb and massive-vector matrices: PASS");
     println!("DS-G08 anomaly parity: 2T(adj)={witten_index_per_weyl} (even), Dirac count={dirac_witten_count} (even)");
     println!("DS-G09 vectorlike residual U(1) cubic/gravitational anomaly sums: PASS");
     println!("DS-G10 selected model inventory has no SM matter or portal vertex: PASS");
