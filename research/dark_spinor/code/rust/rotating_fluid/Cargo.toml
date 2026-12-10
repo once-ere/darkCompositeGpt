@@ -1,0 +1,7 @@
+[package]
+name = "rotating-fluid"
+version = "0.1.0"
+edition = "2021"
+description = "Conditional canonical dark condensate equation of state"
+
+[dependencies]
