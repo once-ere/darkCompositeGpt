@@ -125,6 +125,8 @@ The CJT method varies the full fermion propagator in a two-particle-irreducible 
 <!-- CLAIMS: MF-015 -->
 Superconducting density functional theory uses the normal density and a pair density (Oliveira, Gross and Kohn, 1988, pp. 2430–2431). An explicit dark-sector Kohn–Sham pairing functional and self-consistent solution are **NOT COMPUTED**.
 
+### Constant-gap BCS illustration
+
 <!-- CLAIMS: MF-016 -->
 For the assumed constant-gap shell, the zero-temperature potential difference is
 $$
