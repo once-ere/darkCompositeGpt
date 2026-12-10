@@ -1,51 +1,48 @@
-# Provenance: Lord Section 4 erratum
+# Provenance of Lord’s corrected conventions
 
-## Output and purpose
+<!-- CLAIMS: C-001 -->
+The source is E. A. Lord, “General relativity from gauge invariance,” *Proceedings of the Cambridge Philosophical Society* 69, 423–442 (1971), DOI 10.1017/S0305004100046862. The audit transcribed the relevant formulas from printed pp. 433–439. Source and project normalization are identified separately because the coefficient comparisons depend on the summation convention.
 
-This record documents how `lord_section4_erratum.md`, `.tex`, and `.pdf` were prepared. The erratum isolates two formulas that fail under the conventions explicitly used by the project and records their tested corrections. It does not certify the rest of Lord's Section 4.
+<!-- CLAIMS: C-010 -->
+~~~text
+SHA-256 of the supplied Lord scan
+c928b11e5721bb37093f9b19b19e8e9d4a743fcd3f8f4779e804845fcaff2275
+~~~
 
-## Inputs
+<!-- CLAIMS: C-002 -->
+For $4\times4$ Dirac matrices $\gamma^a$ use signature $(+---)$ and the ordered bivector contraction with $\gamma^{ab}=[\gamma^a,\gamma^b]/2$. Here $a,b$ run from 0 through 3. L-D01 and L-D02 check the Clifford and trace normalization in Wolfram. The audit source is retained as lord_audit.wl. Python and Wolfram results for the frame-fixed covariance and bivector checks L-D06, L-D07, L-D10, L-D11 and L-D12 are retained in 4fa3c07. L-S01 in 4c020fe checks the Dirac lift of the determinant-one two-spinor action.
 
-1. User's project brief at `/Users/nsh/.codex/attachments/03227b6c-5e2a-4aab-9d98-32c370033100/Pasted text.txt`.
-2. `/Users/nsh/Developer/github/darkCompositeGpt/context_M31.md`, especially M31 Definition 7.1 and the Clifford/field conventions.
-3. `/Users/nsh/Developer/github/darkCompositeGpt/General relativity from gauge invariance.pdf`, E. A. Lord (1971). Its SHA-256 was computed as `c928b11e5721bb37093f9b19b19e8e9d4a743fcd3f8f4779e804845fcaff2275`, matching the value supplied in the brief. Printed pages 433–438 were rendered; pages 434–437 were reread for the cited equations.
-4. `NEW HARD RULES.md` and `NEW HARD RULES.tex`; the project instructions were appended with the corrected conventions and the new Cargo requirement. Existing user edits were preserved.
+<!-- CLAIMS: C-003 -->
+L-D14 and L-D15 in 879e382 are two varying-frame checks of the free labels in (4-37) and (4-38). L-D17, L-D18 and L-D19 in 77737a8 check the frame-fixed auxiliary shift and the derivative trace and lower-volume-slot signs. The auxiliary test uses the full ordered contraction and a nonzero local spin rate.
 
-The other failed project directories were not accessed.
+<!-- CLAIMS: C-009 -->
+The auxiliary calculation is in a fixed derivative frame. The full transformation with a nonidentity Lorentz rotation and all derivative slots changed is **NOT COMPUTED**.
 
-## Program and checks
+<!-- CLAIMS: C-004 -->
+L-D29 and L-D30 in 7b446f1 verify the affine torsion and covector conventions. L-D31 and L-D32 in a449673 test the spin curvature in a metric-compatible torsionful connection and reproduce the factor of two from using a half on the full ordered sum. L-D35 and L-D36 in b77e59b test the operator Jacobi and the torsionful differential and algebraic Bianchi identities. The algebraic witness has nonzero cyclic curvature, so the overall sign can be checked.
 
-Source: `research/dark_spinor/code/wolfram/lord_audit.wl`  
-Application executable: `/Applications/Wolfram.app/Contents/MacOS/WolframKernel`  
-Output: `research/dark_spinor/results/lord_audit_wolfram.txt`
+<!-- CLAIMS: C-005 -->
+L-D33 and L-D34 in 4254118 keep Lord’s profile fixed in the expansion $h=I+q b$, where $h$ is the frame, $q$ is Lord’s coupling and $b$ is the fixed profile. From the inverse frame $e=h^{-1}$ the metric is $g=e\eta e^{\mathsf T}$ with $\eta=\operatorname{diag}(1,-1,-1,-1)$. These tests compare direct differentiation with the half factors printed at (5-4) and (5-5), and check the mixed connection (5-7). The resulting corrections concern the weak-coupling path and do not derive the sourced field equations.
 
-Command used:
+<!-- CLAIMS: C-006 -->
+Use these commands from the repository root on the project Mac. Every program is local and each Wolfram call is bounded independently.
 
-```text
-/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -run 'Get["/Users/nsh/Developer/github/darkCompositeGpt/research/dark_spinor/code/wolfram/lord_audit.wl"]; Exit[]'
-```
+<!-- CLAIMS: C-007 -->
+~~~sh
+(
+set -e
+for name in lord_audit lord_frame_checks lord_auxiliary_checks \
+  lord_affine_checks lord_spin_curvature lord_bianchi lord_weak_coupling; do
+  python3 -B "research/dark_spinor/code/python/$name.py"
+done
+cd research/dark_spinor/code/wolfram
+for name in lord_audit lord_frame_checks lord_auxiliary_checks \
+  lord_affine_checks lord_spin_curvature lord_bianchi lord_weak_coupling; do
+  gtimeout -k 5 70 /Applications/Wolfram.app/Contents/MacOS/WolframKernel \
+    -noprompt -run "Get[\"$PWD/$name.wl\"];Exit[]"
+done
+)
+~~~
 
-`L-D01`–`L-D04` check the exact four-component Clifford algebra, trace, charge-conjugation antisymmetry, and parity transformation. `L-D05` uses the exact witness (q=3) to show that Lord's printed one-half trace gives 6 where the coefficient is 3. `L-D09` reconstructs all four vector coefficients using the one-quarter trace projector. `L-D06` checks the nonzero residual left by the printed connection transformation; `L-D07` checks covariance with the corrected transformation. `L-D08` checks the charge-conjugation bilinear under the selected z-boost representation. `L-F01` and `L-F02` are report labels for formulas that fail as printed; the Wolfram program exits successfully because these failures are the findings being recorded, not failed software execution.
-
-The raw output was read after execution. No ODE solver was required. No new numerical claim was produced outside the installed Wolfram application. The separate Rust algebra/BCS calculation was converted to a Cargo package, then built and run with `cargo run --release --manifest-path research/dark_spinor/code/rust/dark_spinor_checks/Cargo.toml`; its output is retained in `results/model_checks_rust.txt`.
-
-## Derivation
-
-For (D_a=d_a-Gamma_a), (psi'=Spsi), covariance (D'_apsi'=S D_apsi) fixes (Gamma'_a=SGamma_aS^{-1}+(d_aS)S^{-1}). The printed (+S(d_aS^{-1})) is its negative derivative contribution because (S(d_aS^{-1})=-(d_aS)S^{-1}); substitution leaves (2(d_aS)psi).
-
-From (d_agamma_b-[Gamma_a,gamma_b]-C_{ba}{}^egamma_e=0), multiply by (gamma^f), take the four-component trace, and use (operatorname{tr}(gamma_egamma^f)=4delta_e{}^f). The resulting coefficient is the one-quarter trace in the erratum. The reduction of the commutator part using Lord's auxiliary tensor was not implemented or claimed.
-
-## Document and instruction edits
-
-- The erratum has matching Markdown and LaTeX sources and a compiled PDF.
-- A claims ledger is included in the erratum itself. Every listed status is `computed`, `cited`, or `assumed`.
-- `NEW HARD RULES.md` and `.tex` now preserve the corrected Lord conventions and require a line-by-line status table before claiming the full Section 4 audit is complete.
-- The same instruction update requires each Rust calculation to be a Cargo package with `Cargo.toml`, `src/main.rs` or `src/bin/`, Cargo build/run instructions, and retained output.
-
-## Build and visual review
-
-The Markdown/LaTeX pair was authored directly so the displayed conventions and equations could be checked. PDFs were compiled with `pdflatex` using halt-on-error. The output pages were rendered to PNG and inspected for clipping, table overflow, unreadable symbols, or missing pages.
-
-## Limits and status
-
-The complete check of Lord equations (4-1)–(4-51), a complete Section 5 check, the reduction of the commutator term in corrected Eq. (C4.20), and an independent external audit remain not computed. This provenance and erratum do not imply otherwise. The configured `origin` URL does not match the project repository; publication is directed to the URL explicitly supplied by the user. This report omits its own commit hash to avoid self-referential provenance; the containing commit can be identified from the Git path history.
+<!-- CLAIMS: C-008 -->
+The consolidated erratum records the checked normalization and sign decisions for later task instructions. An exact witness in a special frame applies within the scope stated for that witness. It does not certify every line of Section 4 or Section 5.

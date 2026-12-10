@@ -1,160 +1,114 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,mathrsfs,xurl}
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage[hidelinks]{hyperref}
-\setlength{\parskip}{0.55em}
-\setlength{\parindent}{0pt}
-\sloppy
-\title{Erratum and Corrected Conventions for Lord's Section 4}
-\author{darkCompositeGpt research record}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathrsfs}
+\newcommand{\slashed}[1]{\not\!#1}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage[pipeTables,texMathDollars]{markdown}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{Corrected conventions for Lord’s Sections 4 and 5}
+\author{Project research record}
 \date{10 December 2026}
 \begin{document}
 \maketitle
+\begin{markdown}
+# Corrected conventions for Lord’s Sections 4 and 5
 
-\section{Scope and conventions}
+## Scope and notation
 
-The source is E. A. Lord, ``General relativity from gauge invariance,'' \emph{Proceedings of the Cambridge Philosophical Society} \textbf{69}, 423--442 (1971), Section 4, printed pages 433--438. The supplied PDF's SHA-256 was checked against the value in the project brief: \url{c928b11e5721bb37093f9b19b19e8e9d4a743fcd3f8f4779e804845fcaff2275}. The equations discussed below were read from the supplied scan; the relevant pages are 434--437.
+<!-- CLAIMS: C-001 -->
+This record gives the checks completed for E. A. Lord, *General relativity from gauge invariance*, Proc. Camb. Philos. Soc. 69, 423–442 (1971), printed pp. 433–439. A correction below is tied to the stated convention and named program check. A full Section 4 audit and the remaining nonlinear Section 5 derivation are **NOT COMPUTED**.
 
-This audit uses the active spinor convention shown in Lord's Eq. (4-30),
-\[
- \psi'=S\psi,\qquad S(x)\in\mathrm{SL}(2,\mathbb C),
-\]
-and Lord's generalized derivative from Eq. (4-13),
-\[
- D_a\psi=d_a\psi-\Gamma_a\psi.
-\]
-For the Dirac trace, the project uses four-component matrices satisfying
-\(\{\gamma^a,\gamma^b\}=2\eta^{ab}\mathbf 1_4\), with
-\(\eta=\operatorname{diag}(1,-1,-1,-1)\). Thus
-\(\operatorname{tr}(\gamma^a\gamma_b)=4\delta^a{}_b\). Checks \texttt{L-D01} and \texttt{L-D02} verify these identities using exact Wolfram Language matrices.
+<!-- CLAIMS: C-002 -->
+Use $c=\hbar=1$. Latin frame labels $a,b,c,d,e,f$ and Greek coordinate labels $\mu,\nu,\rho,\sigma,\alpha,\beta,\lambda$ run from 0 through 3. Repeated labels are summed over the full range. Use $\eta=\operatorname{diag}(1,-1,-1,-1)$ and Dirac matrices $\gamma^a$ satisfying $\{\gamma^a,\gamma^b\}=2\eta^{ab}\mathbf 1_4$. Define $\gamma^{ab}=[\gamma^a,\gamma^b]/2$ with $[X,Y]=XY-YX$. Indices on the frame matrices are moved with $\eta$. The ordinary matrix trace is $\operatorname{tr}(\gamma_b\gamma^e)=4\delta_b{}^e$ (L-D01, L-D02, L-D10).
 
-The checks are limited to the claims explicitly listed in this report. Section 4 was visually read, but this report does \textbf{not} claim that all equations (4-1)--(4-51) have passed an independent program check.
+## Local transformation, Eqs. (4-14), (4-30) and (4-31)
 
-\section{Finding A: sign error in Eqs. (4-14) and (4-31)}
+<!-- CLAIMS: C-003 -->
+Use $D_a\psi=d_a\psi-\mathcal A_a\psi$, where $\psi$ is a Dirac spinor, $d_a$ a frame derivative, and $\mathcal A_a$ Lord’s spin connection. Write $s\in\mathrm{SL}(2,\mathbb C)$ for the two-component spin transformation and $S=\operatorname{diag}(s,(s^\dagger)^{-1})$ for its Dirac lift in the chiral basis. For the active law $\psi'=S\psi$ at fixed derivative frame, the product rule gives (L-D06, L-D07, L-S01)
+$$
+\mathcal A'_a=S\mathcal A_a S^{-1}+K_a,\qquad
+K_a=(d_aS)S^{-1}=-S(d_aS^{-1}).
+$$
+The $+S(d_aS^{-1})$ printed for the connection leaves $2(d_aS)\psi$. The displayed corrected law makes $D'_a\psi'=SD_a\psi$ in the checked frame-fixed case (L-D06, L-D07).
 
-Lord defines \(D_a=d_a-\Gamma_a\) in Eq. (4-13), while Eqs. (4-14) and (4-31) print the connection law
-\[
- \Gamma'_a=S\Gamma_aS^{-1}+S(d_aS^{-1}).
- \tag{L4.14/31 as printed}
-\]
-Applying this printed rule to \(\psi'=S\psi\) gives
-\begin{align}
- D'_a\psi'
- &=d_a(S\psi)-\big(S\Gamma_aS^{-1}+S(d_aS^{-1})\big)S\psi\\
- &=S D_a\psi+2(d_aS)\psi,
-\end{align}
-because \(S(d_aS^{-1})S=-(d_aS)\). The last term is generally nonzero. Exact Wolfram check \texttt{L-D06} exhibits this residual for a nonconstant \(S(x)\); check \texttt{L-D07} verifies that the corrected law removes it.
+## Auxiliary and Clifford coefficients, Eqs. (4-15)–(4-25) and (4-32)
 
-For the active convention above, the covariant law is
-\[
- \boxed{\Gamma'_a=S\Gamma_aS^{-1}+(d_aS)S^{-1}
-      =S\Gamma_aS^{-1}-S(d_aS^{-1}).}
- \tag{C4.14/31}
-\]
-Substitution now gives \(D'_a\psi'=S D_a\psi\). This is the sign that must be used if the project's spinor transforms as in Lord's Eq. (4-30) and its derivative is kept in the form of Eq. (4-13). Do not combine Lord's printed sign with those two conventions.
+<!-- CLAIMS: C-004 -->
+Use $q$ for Lord’s coupling $g$ and $a_{abc}=-a_{acb}$ for his auxiliary coefficient. Equation (4-15) uses $\mathcal A_a=(q/2)a_{abc}\gamma^{bc}$ in the full ordered convention. For $q\ne0$, the reconstruction and the frame coefficient obtained from $d_a\gamma_b-[\mathcal A_a,\gamma_b]=C_{ba}{}^e\gamma_e$ are (L-D10, L-D11, L-D12)
+$$
+a_{abc}=-\frac{\operatorname{tr}(\gamma_{bc}\mathcal A_a)}{4q},
+\qquad
+C_{ba}{}^e=2q a_{ab}{}^e+\tfrac14\operatorname{tr}[(d_a\gamma_b)\gamma^e],
+\qquad a_{ab}{}^e=a_{abd}\eta^{de}.
+$$
+Thus (4-20) needs the full-sum factor $2q$ on the auxiliary term and one quarter on the ordinary trace. The same $2q$ applies for constant gamma matrices in (5-2) (L-D11, L-D12, L-D34).
 
-\section{Finding B: trace coefficient in Eq. (4-20)}
+<!-- CLAIMS: C-005 -->
+The frame-fixed (4-32) is $a'_{abc}=a_{abc}-\operatorname{tr}(\gamma'_{bc}K_a)/(4q)$, with $\gamma'_b=S\gamma_b S^{-1}$. The derivative trace in (4-21) and (4-23) shifts by $+\tfrac12\operatorname{tr}(K_a\gamma'_b{}^e)$ where $\gamma'_b{}^e=[\gamma'_b,\gamma'{}^e]/2$. This cancels the shift of $2q a'_{ab}{}^e$. (L-D17, L-D18).
 
-Lord's Eq. (4-20) contains a term printed as
-\[
- \frac12\operatorname{tr}\!\left[(d_a\gamma_b)\gamma^e\right].
- \tag{L4.20 as printed}
-\]
-With four-component Dirac matrices, this coefficient is twice the coefficient that extracts a Clifford-vector component. For the exact witness \(d_a\gamma_b=q\gamma^0\), \(q=3\), the printed factor returns \(6\), while the coefficient required by \(\operatorname{tr}(\gamma^0\gamma_0)=4\) is \(3\). Wolfram checks \texttt{L-D02} and \texttt{L-D05} record the normalization and the witness.
+<!-- CLAIMS: C-012 -->
+Equation (4-16) also leaves one auxiliary index unpaired in the printed homogeneous term.
 
-The unambiguous formula obtained directly from Lord's compatibility condition (4-19),
-\[
- d_a\gamma_b-[\Gamma_a,\gamma_b]-C_{ba}{}^e\gamma_e=0,
-\]
-is
-\[
- \boxed{C_{ba}{}^e=\frac14\operatorname{tr}\!\left[
-  \big(d_a\gamma_b-[\Gamma_a,\gamma_b]\big)\gamma^e\right].}
- \tag{C4.20}
-\]
-This follows by multiplying the compatibility condition by \(\gamma^e\), taking the trace, and using \(\operatorname{tr}(\gamma_f\gamma^e)=4\delta_f{}^e\). The full trace formula, rather than a memorized split into a term proportional to Lord's auxiliary field plus a derivative trace, is the safe correction. The reduction of the commutator term to Lord's printed \(g a_{ab}{}^e\) term must be re-derived after the normalization of \(\gamma^{bc}\) in Eq. (4-15) is fixed explicitly. That reduction is \textbf{NOT COMPUTED} in this audit.
+<!-- CLAIMS: C-013 -->
+The auxiliary calculation here holds the derivative frame fixed. The full combined Lorentz frame change is **NOT COMPUTED**.
 
-\section{Corrected connection used for the dark spinor}
+<!-- CLAIMS: C-006 -->
+For the volume components $\epsilon_{abcd}$ normalized by $\epsilon_{0123}=1$, define $B_a{}^f=C_{ae}{}^f$ for a fixed derivative slot $e$. Each lower slot in $D_e\epsilon_{abcd}$ subtracts its connection term. The four insertions sum to $-\operatorname{tr}(B)\epsilon_{abcd}$. For a metric-compatible $B$, this trace is zero. The minus sign is needed in the intermediate line of (4-25) (L-D19).
 
-The spinor representation of Lord's local \(\mathrm{SL}(2,\mathbb C)\) is the local Lorentz spin representation. It is not the new internal dark gauge group. To avoid the sign conflict, this project writes the Lorentz connection as \(\Omega_\mu=-\Gamma_\mu\) and uses a plus-sign derivative:
-\[
- \nabla_\mu\Psi=(\partial_\mu+\Omega_\mu)\Psi,
- \qquad
- \Omega'_{\mu}=S\Omega_\mu S^{-1}-(\partial_\mu S)S^{-1}.
-\]
-For the independent internal group \(\mathrm{SU}(2)_d\), with Hermitian generators \(T_d^a\), gauge field \(A_\mu^a\), and coupling \(g_d\), define
-\[
- \mathscr D_\mu\Psi=
- \left(\partial_\mu+\Omega_\mu-i g_d A_\mu^aT_d^a\right)\Psi.
-\]
-If \(\Psi'=S U\Psi\), where \(U(x)\in\mathrm{SU}(2)_d\) acts in the adjoint and commutes with the Lorentz action, then covariance requires
-\[
- \Omega'_{\mu}=S\Omega_\mu S^{-1}-(\partial_\mu S)S^{-1},
- \qquad
- A'_{\mu}=U A_\mu U^{-1}-\frac{i}{g_d}(\partial_\mu U)U^{-1}.
-\]
-The Lorentz and internal connections have different indices and different roles. In particular, Lord's \(a_{abc}\) and coupling \(g\) must never be reused as the dark gauge field \(A_\mu^a\) or dark coupling \(g_d\).
+## Reference frame corrections, Eqs. (4-37) and (4-38)
 
-\section{Symbol dictionary for this erratum}
-\begin{tabularx}{\textwidth}{@{}lXl@{}}
-\toprule
-Symbol & Meaning here & Lord/context location \\
-\midrule
-\(x,x^\mu\) & Point and coordinates on M31, represented by a Hermitian bi-quaternion; \(\eta=(+---)\). & M31 context, Def. 7.1 \\
-\(S(x)\) & Local \(2\times2\), determinant-one spin transformation. & Lord (4-1), (4-30) \\
-\(\psi,\Psi_A\) & Spinor; \(\Psi_A\) is the new quantized dark field, with adjoint index \(A=1,2,3\). & Lord (4-13), project definition \\
-\(d_a\) & Lord's directional derivative; it becomes a frame derivative only after integrability conditions. & Lord (4-6), (4-7), (4-39) \\
-\(\Gamma_a\) & Lord-sign spinor connection in \(D_a=d_a-\Gamma_a\). & Lord (4-13) \\
-\(\Omega_\mu\) & Project spin connection in \(\nabla_\mu=\partial_\mu+\Omega_\mu\); identify \(\Omega=-\Gamma\) when comparing conventions. & Project convention \\
-\(C_{ba}{}^e\) & Connection on local vector/frame indices, chosen so gamma matrices are covariantly constant. & Lord (4-17)--(4-20) \\
-\(a_{abc},g\) & Lord auxiliary field and coupling; neither is a dark Yang--Mills field/coupling. & Lord (4-15) \\
-\(A_\mu^a,g_d\) & New internal \(\mathrm{SU}(2)_d\) gauge field and coupling. & Dark-spinor model \\
-\(\gamma^a,C\) & Four-component Dirac matrices and \(C=i\gamma^2\gamma^0\). & M31/project convention; \texttt{L-D01}--\texttt{L-D04} \\
-\bottomrule
-\end{tabularx}
+<!-- CLAIMS: C-007 -->
+Let $h_a{}^\rho$ convert to an upper coordinate component, $v^\rho=h_b{}^\rho v^b$, and let $e_\rho{}^a$ be the inverse. Let $\Gamma^\rho{}_{\mu a}$ be the affine connection with upper output $\rho$, field slot $\mu$ and derivative slot $a$. The frame-compatibility equation differentiates $h_b{}^\rho$, and the upper-vector law has the free index $\rho$ on both sides (L-D14, L-D15).
+$$
+\begin{aligned}
+0&=d_a h_b{}^\rho-C_{ba}{}^c h_c{}^\rho+\Gamma^\rho{}_{\mu a}h_b{}^\mu,\\
+D_a v^\rho &= d_a v^\rho+\Gamma^\rho{}_{\mu a}v^\mu.
+\end{aligned}
+$$
+The printed derivative in (4-37) uses $h_a{}^\rho$. The printed left side of (4-38) instead uses $v^\mu$ (L-D14, L-D15).
 
-The M31 context defines spacetime points, not a dark matter species. Its Lorentz-super-loop ``spinor charges'' have commuting coordinates; they are not the anticommuting operator field \(\hat\Psi_A\). No identification between them is assumed.
+## Spin curvature and cyclic curvature, Eqs. (4-47), (4-48), and (4-51)
 
-\section{Permanent task-instruction correction}
-Add these rules to the project instructions:
-\begin{enumerate}
-\item State the representation and derivative conventions before checking a gauge-connection formula. With \(\psi'=S\psi\) and \(D=d-\Gamma\), use \(\Gamma'=S\Gamma S^{-1}+(dS)S^{-1}\). Lord's printed Eqs. (4-14)/(4-31) fail this covariance check under those conventions.
-\item For a four-component Dirac trace use \(\operatorname{tr}(\gamma^a\gamma_b)=4\delta^a{}_b\). Derive the connection from Eq. (4-19) using Eq. (C4.20). Re-derive any simplified auxiliary-field term using the explicit normalization of \(\gamma^{ab}\); do not copy Eq. (4-20) without checking it.
-\item Keep a line-by-line status table for Lord (4-1)--(4-51). A visual read is not a program check. Mark only derived and coded equations checked; state all other entries as not computed.
-\item Every new Rust calculation is a standalone Cargo package with a valid \texttt{Cargo.toml}, a standard \texttt{src/main.rs} or \texttt{src/bin/} layout, explicit \texttt{cargo build} and \texttt{cargo run} instructions, and retained run output. Execute it through Cargo.
-\end{enumerate}
+<!-- CLAIMS: C-008 -->
+In coordinates write $\Gamma^\rho{}_{\mu\nu}$ for the affine connection with field slot $\mu$ and derivative slot $\nu$. Lord’s torsion is $T_{\mu\nu}{}^\sigma=\Gamma^\sigma{}_{\mu\nu}-\Gamma^\sigma{}_{\nu\mu}$. In this section the brackets alternate the two tensorial second derivatives. For a spinor, $D_\mu D_\nu\psi=(\partial_\mu-\mathcal A_\mu)(D_\nu\psi)-\Gamma^\sigma{}_{\nu\mu}D_\sigma\psi$. For a covector also differentiate the original lower slot with the usual minus connection. Define $R_{\mu\nu\rho}{}^\sigma$ as the curvature acting on the covector slot in $[D_\mu,D_\nu]v_\rho=R_{\mu\nu\rho}{}^\sigma v_\sigma+T_{\mu\nu}{}^\sigma D_\sigma v_\rho$. The coordinate spin curvature is $\mathcal F_{\mu\nu}=\partial_\nu\mathcal A_\mu-\partial_\mu\mathcal A_\nu+[\mathcal A_\mu,\mathcal A_\nu]$. Use $R_{\mu\nu\alpha\beta}=g_{\beta\sigma}R_{\mu\nu\alpha}{}^\sigma$ for the covariant metric $g$, and use curved Clifford matrices formed by $\gamma^\mu=h_a{}^\mu\gamma^a$. In a Clifford-compatible bivector connection the spinor equations become (L-D29, L-D30, L-D31, L-D32)
+$$
+\mathcal F_{\mu\nu}=\tfrac14 R_{\mu\nu\alpha\beta}\gamma^{\alpha\beta},\qquad
+[D_\mu,D_\nu]\psi=\mathcal F_{\mu\nu}\psi+T_{\mu\nu}{}^\sigma D_\sigma\psi .
+$$
+For the full sum the printed one half doubles the spin curvature. A sum over only $\alpha<\beta$ uses one half (L-D31).
 
-\section{Claims ledger}
-\begin{tabularx}{\textwidth}{@{}lXlX@{}}
-\toprule
-ID & Claim & Status & Evidence \\
-\midrule
-L-C01 & Lord defines the generalized derivative with a minus connection term. & cited & Lord (1971), Eq. (4-13), p. 434 \\
-L-C02 & Under \(\psi'=S\psi\), the printed law leaves \(2(d_aS)\psi\). & computed & \texttt{L-D06} \\
-L-C03 & The corrected connection law makes \(D_a\psi\) covariant. & computed & \texttt{L-D07} \\
-L-C04 & The four-component trace is \(4\delta^a{}_b\), and one-quarter extracts a vector coefficient. & computed & \texttt{L-D02}, \texttt{L-D09} \\
-L-C05 & Lord's printed one-half trace returns twice the coefficient for \(q=3\). & computed & \texttt{L-D05} \\
-L-C06 & The general connection coefficient follows by tracing Eq. (4-19) and dividing by four. & computed & \texttt{L-D02}, \texttt{L-D09}; Sec. 3 \\
-L-A01 & The project identifies \(\Omega_\mu=-\Gamma_\mu\) when changing derivative convention. & assumed & Convention stated in Sec. 4 \\
-L-A02 & The dark internal connection commutes with the Lorentz action. & assumed & Model definition in Sec. 4 \\
-L-C07 & The chosen charge-conjugation matrix is antisymmetric and the pair is parity odd. & computed & \texttt{L-D03}, \texttt{L-D04} \\
-L-C08 & The pair is invariant under the tested z-boost representation. & computed & \texttt{L-D08} \\
-\bottomrule
-\end{tabularx}
+<!-- CLAIMS: C-009 -->
+With $\sum_{\rm cyc}$ summing the three cyclic permutations of $(\lambda,\mu,\nu)$, the differential identity (4-50) has the printed sign. The algebraic identity (4-51) needs the opposite overall sign on its right side (L-D35, L-D36).
+$$
+\begin{aligned}
+\sum_{\rm cyc}D_\lambda R_{\mu\nu\rho}{}^\sigma
+&=-\sum_{\rm cyc}T_{\lambda\mu}{}^\alpha R_{\nu\alpha\rho}{}^\sigma,\\
+\sum_{\rm cyc}R_{\lambda\mu\nu}{}^\sigma
+&=\sum_{\rm cyc}\left(D_\lambda T_{\mu\nu}{}^\sigma
+ +T_{\lambda\mu}{}^\alpha T_{\nu\alpha}{}^\sigma\right).
+\end{aligned}
+$$
 
-\section{Verification record and remaining work}
+## Weak-coupling path, Eqs. (5-3) to (5-7)
 
-The exact Wolfram source is \texttt{code/wolfram/lord\_audit.wl}. It was executed with \texttt{/Applications/Wolfram.app/Contents/MacOS/WolframKernel}; the result is \texttt{results/lord\_audit\_wolfram.txt}. \texttt{L-D01}--\texttt{L-D09} pass their stated checks. \texttt{L-F01} and \texttt{L-F02} are intentionally reported as failures of Lord's printed formulas; the corrected forms are tested by \texttt{L-D05} and \texttt{L-D07}, respectively.
+<!-- CLAIMS: C-010 -->
+Keep $b_a{}^\rho$ fixed in $h_a{}^\rho=\delta_a{}^\rho+q b_a{}^\rho$. This profile uses a different symbol from $a_{abc}$. Use the special frame with constant $\gamma^a$ and set $d_a=h_a{}^\mu\partial_\mu$. Writing $g=e\eta e^{\mathsf T}$ and $P_{\rho\sigma}=e_\rho{}^a b_a{}^\lambda g_{\lambda\sigma}$, the precise variations and mixed connection are (L-D33, L-D34)
+$$
+\begin{aligned}
+\delta h_a{}^\rho&=\delta q\,b_a{}^\rho,\qquad
+\delta g_{\rho\sigma}=-\delta q\,(P_{\rho\sigma}+P_{\sigma\rho}),\\
+h_b{}^\sigma\Gamma^\rho{}_{\sigma\mu}
+&=q\left(2e_\mu{}^a a_{ab}{}^c h_c{}^\rho-\partial_\mu b_b{}^\rho\right).
+\end{aligned}
+$$
+The halves printed for frame and metric variation in (5-4) and (5-5) do not follow from the fixed profile in (5-3). If $g_{\rho\sigma}=\eta_{\rho\sigma}+q A_{\rho\sigma}$ as in (5-6), then $A_{\rho\sigma}$ tends to $-(P_{\rho\sigma}+P_{\sigma\rho})$ evaluated at $q=0$. The mixed formula corrects the factors in (5-7). These changes apply to the stipulated weak-coupling path before field equations are imposed (L-D33, L-D34).
 
-An equation-by-equation derivation and independent program check of every other equation in Lord Section 4, a full audit of Section 5, and the reduction of the commutator term in Eq. (C4.20) to Lord's auxiliary-field notation remain \textbf{NOT COMPUTED}. Do not cite this erratum as evidence that those tasks are complete.
+## Wording for the project instructions
 
-\section*{References}
-{\small
-\begin{enumerate}\setlength{\itemsep}{0pt}
-\item E. A. Lord, ``General relativity from gauge invariance,'' \emph{Proc. Cambridge Philos. Soc.} \textbf{69}, 423--442 (1971), Eqs. (4-13)--(4-20), (4-30)--(4-31), pp. 434--436. DOI: \href{https://doi.org/10.1017/S0305004100046862}{10.1017/S0305004100046862}.
-\item M31 conventions, Definition 7.1 and four-component fields.
-\end{enumerate}}
+<!-- CLAIMS: C-011 -->
+Require a stated active spin representation, derivative sign, trace and bivector normalization, and full or restricted summation before using Lord’s formulas. Use the frame-fixed gauge law, auxiliary split, frame index corrections, spin curvature and cyclic identities, and weak-coupling variations written above. Preserve the distinction between $q$, the Lorentz-sector auxiliary coupling, and $g_d$, the internal dark-gauge coupling. Keep formula-level checks and checked specializations visible. An unchecked generalization remains **NOT COMPUTED**.
+\end{markdown}
 \end{document}
