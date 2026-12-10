@@ -1,0 +1,13 @@
+DS-G01 SU(2)_d adjoint Jacobi identity: PASS (all indices)
+DS-G02 Tr(T^a T^b)=2 delta_ab and C2(adj)=2: PASS
+DS-G03 pair-singlet exchange factors: -0.666666666667, -0.666666666667, -0.666666666667 ; broken-vector sum = -1.333333333333
+DS-G04 adjoint generators and sample rotations preserve delta_AB: PASS
+DS-G05 C_LL tensor product delta_AB is antisymmetric: PASS
+DS-G06 C_LL pair is parity odd in the fixed M31 convention: PASS
+DS-G07 residual charges (-1,0,+1), |Z|^2 invariant, Z^2 charged: PASS
+DS-G08 adjoint cubic trace anomaly: PASS; 2T(adj)= 4 (even); Dirac Witten count= 8
+DS-G09 vectorlike residual U(1) cubic/gravitational anomaly sums: PASS
+DS-G10 selected model inventory has no SM matter or portal vertex: PASS
+DS-B01 illustrative BCS benchmark: Delta= 0.275720564772 ; residual= -2.220e-16 ; Omega(Delta)-Omega(0)= -0.037314720728
+DS-B01 first quasiparticle threshold= 0.275720564772 ; first even-parity two-quasiparticle threshold= 0.551441129544
+NOTICE: DS-B01 inputs are illustrative and dimensionless, not data or a prediction.
