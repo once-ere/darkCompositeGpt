@@ -17,9 +17,9 @@
 # Dark-spinor model: definitions, checks, and limits
 
 <!-- CLAIMS: MF-001 -->
-**Status:** research draft. The compact gauge algebra, free two-particle projection, and reduced BCS example have separate checks. The microscopic condensate, full gauge breaking, and cosmological viability remain open.
+**Status:** research draft. The compact gauge algebra, free pair projection, restricted pairing response, and torsion-free geometric examples have separate checks. The microscopic condensate, full gauge breaking, and cosmological viability remain open.
 **Conventions:** $c=\hbar=1$, $\eta=\operatorname{diag}(1,-1,-1,-1)$, and M31 coordinates $x^\mu$.
-**Scope:** the matter sector introduces only the new dark field and its dark interactions.
+**Scope:** the matter models add a dark sector. The geometric examples use torsion-free gravity.
 
 ## M31 and the quantized dark spinor
 
@@ -47,11 +47,7 @@ The supplied M31 context (Section 6, “Status of the physical reading,” lines
 ## Gauge group, breaking, charges, and the zeugon
 
 <!-- CLAIMS: MF-005 -->
-Take the direct product
-$$
-\mathcal G=\mathrm{SU}(2)_d\times\mathrm{SU}(2,2;\mathbb C).
-$$
-Here $\mathrm{SU}(2)_d$ is compact. $\mathrm{SU}(2,2;\mathbb C)$ is the supplied twistor/conformal group; this model uses its local $\mathrm{SL}(2,\mathbb C)$ Lorentz spin subgroup for the gravitational connection. A dynamical, positive-energy gauge theory of the full noncompact $\mathrm{SU}(2,2)$ factor and an order parameter that reduces it to $\mathrm{SL}(2,\mathbb C)$ are **NOT COMPUTED**. Thus the direct-product group is a proposed kinematic organization, not a completed gauge-theory construction.
+Take $\mathcal G=\mathrm{SU}(2)_d\times\mathrm{SU}(2,2)$ as the kinematic candidate. The compact factor $\mathrm{SU}(2)_d$ acts internally. The noncompact factor preserves a Hermitian form of signature $(2,2)$ on four complex components. A constant positive-definite invariant Yang–Mills kinetic form for the full noncompact factor is impossible. In particular, a nonzero adjoint eigenvector $V$ with $[X,V]=2V$ gives $4B(V,V)=0$ by invariance of a putative bilinear form $B$. The ordinary fundamental trace form exhibits both kinetic signs (DS-G15, DS-G16).
 
 <!-- CLAIMS: MF-006 -->
 Introduce a real adjoint scalar $\varphi^a$ with
@@ -72,7 +68,13 @@ $$
 `DS-G07` checks the mass matrix and charge assignments. The generators are $(T_d^a)_{bc}=-i\epsilon_{abc}$, so $-i A_\mu^a T_d^a$ acts as $A_\mu\times$ and $[T_d^a,T_d^b]=i\epsilon_{abc}T_d^c$ (DS-G11). The unbroken $\mathrm U(1)_{\rm custodial}$ conserves the zeugon's charge: $\mathcal Z^\dagger\mathcal Z$ is neutral and $\mathcal Z\mathcal Z$ has charge $+2$. It protects a quantum number, not the vector mass; a mass term for a charged vector and its conjugate is allowed. A lightest charged particle would be stable if no lighter state can carry its charge, but that spectrum condition is **NOT COMPUTED**.
 
 <!-- CLAIMS: MF-007 -->
-The compact ansatz uses $\mathrm{UNK}=\{1\}$. If the conformal factor reduces as $\mathrm{SU}(2,2)\to\mathrm{SL}(2,\mathbb C)$, the proposed residual organization is $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$. A dynamical mechanism for this reduction is **NOT COMPUTED**.
+The compact ansatz uses $\mathrm{UNK}=\{1\}$. For the noncompact part use the Hermitian form $J=\left(\begin{smallmatrix}0&I_2\\ I_2&0\end{smallmatrix}\right)$, the grading matrix $Q=\operatorname{diag}(I_2,-I_2)$, and the antisymmetric array $W=\operatorname{diag}(i\sigma_2,0_2)$ with the second block zero. Let $Q$ transform by similarity and $W$ by congruence. Their common stabilizer inside $\mathrm{SU}(2,2)$ is $\operatorname{diag}(s,(s^\dagger)^{-1})$, with $s\in\mathrm{SL}(2,\mathbb C)$ and $\sigma_2$ the second Pauli matrix. This gives the kinematic residual group $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$ (L-S01, L-S04, L-S07).
+
+<!-- CLAIMS: MF-031 -->
+A positive-energy dynamical completion for the noncompact connections, a potential selecting the indicated stabilizer, and the full anomaly calculation are **NOT COMPUTED**.
+
+<!-- CLAIMS: MF-036 -->
+The residual Lorentz representation on the extra gauge directions has two real four-vector copies. Any nonzero conventional Yang–Mills internal form on those copies is indefinite. A constrained Cartan construction uses one combination as a coframe and obtains the torsion-free Einstein action with a cosmological term by a Lorentz projection. This is a classical conditional construction. An action selecting its constraint dynamically and determining its scale is **NOT COMPUTED** (DS-G17, DS-G18, DS-G19, DS-G20, DS-G21).
 
 ## Pair operator and self-interactions
 
@@ -92,6 +94,9 @@ u(\mathbf p,\chi_1)^T C\,u(-\mathbf p,\chi_2)
 $$
 The matrices $\epsilon\sigma^j$ are symmetric and the contraction vanishes at $\mathbf p=0$ (DS-G13 in Python and Wolfram). The symmetric spin indices form a triplet. The contraction with $\mathbf p$ selects total $J=0$ with orbital $L=1$ and constituent spin $S=1$, called the $^{3}P_{0}$ channel. The requested constituent $S=0$ pseudoscalar condensate is **NOT COMPUTED**.
 
+<!-- CLAIMS: MF-030 -->
+An opposite-intrinsic-parity, equal-mass, two-adjoint candidate uses $\mathcal P_{\rm mix}=\delta_{AB}\Psi_{+,A}^T C\gamma^5\Psi_{-,B}$ for fields $\Psi_{+,A}$ and $\Psi_{-,A}$ with $\gamma^5=i\gamma^0\gamma^1\gamma^2\gamma^3$. At the rest-pair projection the Pauli spin structure is antisymmetric and $S=0$ with $L=0$. The opposite intrinsic parities give an odd total parity. This is a distinct field-content choice from the one-species proposal (DS-G14).
+
 <!-- CLAIMS: MF-009 -->
 Choose the effective interaction density
 $$
@@ -108,7 +113,10 @@ $$
 $$
 
 <!-- CLAIMS: MF-029 -->
-In the normalized symmetric neutral basis $|P\rangle=(|11\rangle+|22\rangle)/\sqrt2$ and $|N\rangle=|33\rangle$, the unbroken generator product is diagonal with entries $(-1,0)$. The sum of the two broken generator products has zero diagonal and both off-diagonal entries $-\sqrt2$ (DS-G12). The exchange mixes the singlet with an orthogonal neutral state when the massive and massless terms have unequal radial weights. Bound states and zeugon-mediated condensation are **NOT COMPUTED**.
+In the normalized symmetric neutral basis $|P\rangle=(|11\rangle+|22\rangle)/\sqrt2$ and $|N\rangle=|33\rangle$, the unbroken generator product is diagonal with entries $(-1,0)$. The sum of the two broken generator products has zero diagonal and both off-diagonal entries $-\sqrt2$ (DS-G12). The exchange mixes the singlet with an orthogonal neutral state when the massive and massless terms have unequal radial weights. The same channels are used below to assess a conditional finite-density shell.
+
+<!-- CLAIMS: MF-037 -->
+The neutral one-field particle–antiparticle operator $\bar\Psi_A i\gamma^5\Psi_A$ has a nonzero spin-singlet threshold amplitude and carries zero dark fermion number. Under a single conserved-number chemical potential the free zero-temperature reference gas never has simultaneous particle and antiparticle Fermi surfaces. This result distinguishes the neutral pseudoscalar channel from the opposite-parity Cooper-pair candidate with dark fermion number $+2$. Vacuum bound-state and condensate dynamics remain **NOT COMPUTED** for the one-field neutral channel (DS-G25, DS-G26).
 
 ## Residual anomaly checks
 
@@ -118,7 +126,10 @@ The chosen matter content is one vectorlike Dirac field in the real adjoint of $
 ## Reduced pairing benchmark and outstanding methods
 
 <!-- CLAIMS: MF-012 -->
-For the BCS illustration, assume a Fermi surface, constant density of states $N_0$, energy shell $|\xi|<\omega_c$ around the Fermi energy, and constant projected gap $\Delta$ with attractive strength $G_{\rm eff}>0$. The matching of the pseudoscalar operator or the zeugon exchange to these parameters is **NOT COMPUTED**.
+For the dimensionless BCS example, assume a Fermi surface, constant density of states $N_0$, energy shell $|\xi|<\omega_c$ around the Fermi energy, and constant projected gap $\Delta$ with free input strength $G_{\rm eff}>0$. For the separate opposite-parity benchmark in a chosen compact singlet, the Fermi-sphere average of massive zeugon exchange gives $G_s=4\pi\alpha_d\log(1+4k_F^2/m_Z^2)/(3k_F^2)$, with Fermi momentum $k_F$ and $\alpha_d=g_d^2/(4\pi)$. The shell density of states there is $N_0=m_dk_F/(2\pi^2)$ for the selected paired branch. The matched massive-exchange shell gives $|\Delta|/\omega_c=0.005725711710$ at $\alpha_d=0.1$, $k_F=m_Z$, $m_d=5m_Z$, and $\omega_c=0.02m_Z$ (DS-B04, DS-B05).
+
+<!-- CLAIMS: MF-033 -->
+In the normal-state screening example take both adjoint flavors with equal Fermi momentum in all their spin-degenerate components. The Abelian long-wavelength scale is $m_D^2=16\alpha_d m_d k_F/\pi$, since four components have unit charge magnitude. The finite-momentum static response inserted in the largest charge-zero eigenchannel gives $|\Delta|/\omega_c=0.0244858244$ at the same example $\alpha_d,k_F,m_d,\omega_c$. This benchmark fixes screening using the normal-state populations (DS-B13, DS-B15, DS-B16).
 
 ### Hubbard–Stratonovich
 
@@ -129,17 +140,20 @@ e^{i\int G_{\rm eff}\mathcal P_d^\dagger\mathcal P_d}
 \propto\int\mathcal D\Delta\,
 e^{i\int[-|\Delta|^2/G_{\rm eff}+\Delta^*\mathcal P_d+\mathcal P_d^\dagger\Delta]}.
 $$
-The identity introduces an auxiliary composite field; it does not add a fundamental elementary scalar to the microscopic field list.
+The identity introduces an auxiliary composite field. For the opposite-parity benchmark the same Gaussian decoupling uses $\mathcal P_{\rm mix}$ in place of $\mathcal P_d$.
 
 ### Cornwall–Jackiw–Tomboulis
 
 <!-- CLAIMS: MF-014 -->
-The CJT method varies the full fermion propagator in a two-particle-irreducible effective action (Cornwall, Jackiw and Tomboulis, 1974, pp. 2428–2430). An explicit CJT functional and stationary point for the dark interaction are **NOT COMPUTED**.
+The Cornwall–Jackiw–Tomboulis method varies the full fermion propagator in a two-particle-irreducible effective action (Cornwall, Jackiw and Tomboulis, 1974, pp. 2428–2430). A reduced Legendre calculation keeps one spatially constant equal-time pair expectation. For the positive source magnitude $x=|J|/\omega_c>0$, let $f=x\,\operatorname{arsinh}(1/x)$ be the aligned normalized anomalous density, and $\lambda=N_0G_s$ the matched coupling. The source and pair-expectation potentials coincide at $x=\lambda f$ (DS-B06, DS-B07). A separate bilocal 2PI variation of the propagator within the prescribed shell yields this same gap equation and stationary energy for a separable anomalous interaction (DS-B20, DS-B21).
 
 ### Kohn–Sham superconducting-density ansatz
 
 <!-- CLAIMS: MF-015 -->
-Superconducting density functional theory uses the normal density and a pair density (Oliveira, Gross and Kohn, 1988, pp. 2430–2431). An explicit dark-sector Kohn–Sham pairing functional and self-consistent solution are **NOT COMPUTED**.
+Superconducting density functional theory uses the normal density and a pair density (Oliveira, Gross and Kohn, 1988, pp. 2430–2431). Within the same reduced shell choose the anomalous functional $-\lambda f^2$. The quadratic Kohn–Sham-like reference uses the pairing source $J_{\rm KS}=\omega_c\lambda f$, so it returns the same stationary condition using this prescribed functional (DS-B06).
+
+<!-- CLAIMS: MF-032 -->
+A gauge-microscopic Cornwall–Jackiw–Tomboulis functional and an independent microscopic anomalous density functional for the dark interaction are **NOT COMPUTED**. The conditional static equivalence uses a common prescribed shell and interaction.
 
 ### Constant-gap BCS illustration
 
@@ -166,37 +180,51 @@ $$
 \qquad
 \mathcal L_\Psi=\sqrt{-g}\,[i\bar\Psi_A\gamma^\mu\mathscr D_\mu\Psi_A-V_{ds}].
 $$
-For a local spin transformation $\Psi'=S\Psi$, covariance requires $\Omega'_{\mu}=S\Omega_\mu S^{-1}-(\partial_\mu S)S^{-1}$; this sign follows the Lord convention correction in checks `L-D06`–`L-D07`. The internal $\mathrm{SU}(2)_d$ connection is independent of the Lorentz connection. A torsion-free choice is made; torsion-induced four-fermion terms and a gravity-driven pairing channel are **NOT COMPUTED**.
+For a local spin transformation $\Psi'=S\Psi$, covariance requires $\Omega'_{\mu}=S\Omega_\mu S^{-1}-(\partial_\mu S)S^{-1}$; this sign follows the Lord convention correction in checks `L-D06`–`L-D07`. The internal $\mathrm{SU}(2)_d$ connection acts on a separate index. The classical gravity calculations assume the Lorentz connection and this compact gauge connection in the dark matter derivative. A common spin basis is understood in comparing conventions, with the constant Weyl block exchange when translating Lord’s original order to M31 (L-S08). A torsion-free choice is made; torsion-induced four-fermion terms and a gravity-driven pairing channel are **NOT COMPUTED**.
 
 <!-- CLAIMS: MF-018 -->
-The formal field equation is
+The formal field equation is $i\gamma^\mu\mathscr D_\mu\Psi_A-\partial V_{ds}/\partial\bar\Psi_A=0$ with a Grassmann derivative. In the torsion-free curvature convention $[\nabla_\mu,\nabla_\nu]v^\rho=R^\rho{}_{\sigma\mu\nu}v^\sigma$, use $R=g^{\sigma\nu}R^\rho{}_{\sigma\rho\nu}$ for the Ricci scalar. For the dark connection matrix $A_\mu=A_\mu^a T_d^a$, write $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu-i g_d[A_\mu,A_\nu]$. The checked square is
 $$
-i\gamma^\mu\mathscr D_\mu\Psi_A-\frac{\partial V_{ds}}{\partial\bar\Psi_A}=0,
+(\gamma^\mu\mathscr D_\mu)^2=g^{\mu\nu}
+ (\mathscr D_\mu\mathscr D_\nu-\Gamma^\rho{}_{\mu\nu}\mathscr D_\rho)
+ -\frac{R}{4}-\frac{i g_d}{2}\gamma^{\mu\nu}F_{\mu\nu},
+\qquad
+\gamma^{\mu\nu}=\tfrac12[\gamma^\mu,\gamma^\nu].
 $$
-where the derivative is understood in the Grassmann variational sense. The Hilbert stress tensor is defined by $T_{\mu\nu}=2(-g)^{-1/2}\delta S_m/\delta g^{\mu\nu}$ for the stated signature/action convention; the full interacting spinor stress tensor and its Einstein-equation source have not been evaluated. The identity $\slashed{\mathscr D}^{\,2}$ including curvature and dark-field strengths is **NOT COMPUTED** in this package.
+Here $\Gamma^\rho{}_{\mu\nu}$ is the torsion-free coordinate connection (L-D22, L-D23). The classical Hilbert source uses $T_{\mu\nu}=2(-g)^{-1/2}\delta S_m/\delta g^{\mu\nu}$, where $S_m$ is the matter action. A symmetric metric variation cancels the explicit variation of the spin connection in the Hermitian kinetic action (L-D27).
 
 <!-- CLAIMS: MF-019 -->
-As a static background example, take the exterior Schwarzschild geometry $ds^2=f(r)dt^2-f(r)^{-1}dr^2-r^2d\Omega_2^2$, with $f(r)=1-2GM/r$ and with a diagonal orthonormal tetrad. Substitution into $i\gamma^\mu\mathscr D_\mu\Psi_A-\partial V_{ds}/\partial\bar\Psi_A=0$ defines the dark-spinor equation on this background. No mode spectrum or bound levels are computed.
+As a static exterior use Schwarzschild with $f(r)=1-2G_NM/r$, $r>2G_NM$, polar angle $\theta$ and azimuth $\phi$. Here $G_N$ is Newton’s constant and $M$ is the central mass. With zero background dark gauge field and diagonal orthonormal tetrad, the checked operator is
+$$
+\gamma^\mu\mathscr D_\mu=f^{-1/2}\gamma^0\partial_t
++\sqrt f\,\gamma^1(\partial_r+1/r+f'/(4f))
++r^{-1}\gamma^2(\partial_\theta+\cot\theta/2)
++(r\sin\theta)^{-1}\gamma^3\partial_\phi.
+$$
+The exterior Einstein tensor is zero in this background (L-D21, L-D25).
 
 <!-- CLAIMS: MF-020 -->
-For a homogeneous composite field with the assumed canonical action $\mathcal L_\Delta=\sqrt{-g}(|\partial\Delta|^2-V_{\rm eff})$ in spatially flat FLRW, $ds^2=dt^2-a(t)^2d\mathbf x^2$,
+For a homogeneous complex field with the assumed canonical action $\mathcal L_\Delta=\sqrt{-g}(|\partial\Delta|^2-V_{\rm eff})$ in spatially flat FLRW, use $ds^2=dt^2-a(t)^2d\mathbf x^2$, $H=\dot a/a$, and Newton’s constant $G_N$. In this geometry the zero-dark-gauge-background spinor operator is $\gamma^0(\partial_t+3H/2)+a^{-1}\gamma^j\partial_j$ (L-D20). The canonical scalar and metric give
 $$
-\ddot\Delta+3H\dot\Delta+\frac{\partial V_{\rm eff}}{\partial\Delta^*}=0,
-\qquad \rho_\Delta=|\dot\Delta|^2+V_{\rm eff},
-\qquad p_\Delta=|\dot\Delta|^2-V_{\rm eff},
-\qquad H^2=\frac{8\pi G_N}{3}(\rho_\Delta+\rho_{\rm other}).
+\ddot\Delta+3H\dot\Delta+\frac{\partial V_{\rm eff}}{\partial\Delta^*}=0,\qquad
+\rho_\Delta=|\dot\Delta|^2+V_{\rm eff},\qquad
+p_\Delta=|\dot\Delta|^2-V_{\rm eff},\qquad
+3H^2=8\pi G_N(\rho_\Delta+\rho_{\rm other}).
 $$
-These are conditional scalar-field bookkeeping equations (`A-FL1`, an explicit effective-action assumption; NOT COMPUTED in a separate program). A constant field at a stationary minimum has $w=p/\rho=-1$ if its vacuum energy is nonzero. The normalization of $V_{\rm eff}$, cosmological perturbations, reheating, and comparison with observations are **NOT COMPUTED**.
+The density $\rho_{\rm other}$ denotes any other source included in the assumed background. The classical homogeneous conservation equation follows from the scalar equation (L-D24, L-D26, L-D28). The potential normalization and a matched quantum cosmological source are **NOT COMPUTED**.
+
+<!-- CLAIMS: MF-038 -->
+An independent comparison of Lord’s Sections 4 and 5 uses the covector curvature convention in his paper. In the torsion-free geometric comparison Lord’s Ricci swaps the last two curvature slots relative to the project Ricci, giving the opposite sign. The corrected source insertion restores the free index and the algebraic curvature symmetries. The Lorentz-group dictionary and the corrected gravitational equations are collected in the supplement, with each numbered equation's checked scope in its section ledger (L-S08, L-D52, L-D53, L-D56, L-D58, L-D59).
 
 ## Dark-matter and dark-energy assessment
 
 <!-- CLAIMS: MF-021 -->
-- **Zeugon:** its residual charge is conserved, and the lightest state with nonzero custodial charge could be stable. The symbolic tree-level mass is given above (DS-G07). Its numerical mass, radiative shifts, annihilation rate, relic density, self-interaction limits, and perturbations are **NOT COMPUTED**; dark-matter viability is unresolved.
-- **Dark spinor quasiparticles:** the illustrative BCS gap is not a cosmological relic calculation. A stable abundance and structure-formation history are **NOT COMPUTED**.
-- **Composite phase mode:** the phase of the pair field is a candidate collective degree of freedom. Its dispersion, couplings, abundance, and contribution to dark radiation are **NOT COMPUTED**.
-- **Amplitude mode:** the radial excitation of $|\Delta|$ is a possible massive composite scalar. Its mass and lifetime are **NOT COMPUTED**.
-- **Dark energy:** a nearly constant $V_{\rm eff}$ could act as vacuum energy in the scalar equations above, but no scale or observational fit is calculated. Viability is **NOT COMPUTED**.
-- **Massless $A^3_\mu$:** this is a residual dark gauge field; its relic population is **NOT COMPUTED** and no dark-matter role is claimed.
+- **Zeugon:** the tree-level mass and residual charge are computed (DS-G07). Stability requires the absence of lighter states with compatible charge and interactions. The complete spectrum, annihilation rate, relic density, and structure constraints are **NOT COMPUTED**.
+- **Dark spinor quasiparticles:** the dimensionless shell example and the separate matched mixed-species shell each give a gap under their respective assumptions. A stable cosmological abundance and perturbation history are **NOT COMPUTED**.
+- **Pair phase:** the spatially linearized, symmetric shell gives a long-wavelength phase speed $c_\theta=v_F\sqrt{(1-s^2/3)/2}$ with $s=\omega_c/\sqrt{\omega_c^2+|\Delta|^2}$ and nonrelativistic Fermi speed $v_F$. The massive-exchange-only mixed-species benchmark with $v_F=0.2$ gives $c_\theta=0.115471000189$. Its cosmological abundance and coupling to other modes are **NOT COMPUTED** (DS-B19).
+- **Pair amplitude:** the massive-exchange-only mixed-species shell response has a two-quasiparticle edge at $2|\Delta|$ and has no isolated amplitude pole below that edge in this shell (DS-B11, DS-B12).
+- **Dark energy:** a constant canonical potential energy has $p=-\rho$ in the stated scalar model (L-D26, L-D28). Its physical normalization and cosmological viability are **NOT COMPUTED**.
+- **Massless $A^3_\mu$:** the static normal-state charge susceptibility defines a screening scale for assumed equal populations (DS-B15). Relic dark radiation and cosmological perturbations are **NOT COMPUTED**.
 
 <!-- CLAIMS: MF-022 -->
 The present work does not establish a viable dark-matter or dark-energy identification. The prompt's instruction to change the model if all candidates fail cannot yet be applied: failure has not been shown; the relevant relic and cosmological calculations remain uncomputed.
@@ -210,7 +238,7 @@ The present work does not establish a viable dark-matter or dark-energy identifi
 - **Chakraborty, Jung & Okui (2022), PRD 105, 015024, arXiv:2108.04293.** Studies composite neutrinos and a QCD axion from chiral SU(6) dynamics. It is a strong-dynamics comparator only; no Standard Model connection is imported.
 - **Cox, Gherghetta & Nguyen (2022), PRD 105, 055011, arXiv:2107.14018.** Studies a five-dimensional Peccei–Quinn model with sterile neutrinos and a high-quality axion. No such PQ/axion sector is used here.
 - **Cox, Gherghetta & Paul (2023), JHEP 12, 180, arXiv:2310.08557.** Studies a composite QCD axion and sterile neutrinos from SU(5) strong dynamics. It is a unified-sector comparator only; it is not adopted.
-- **Kim (1985), PRD 31, 1733.** “A composite invisible axion.” This entry is a bibliographic citation.
+- **Kim (1985), PRD 31, 1733.** “Composite invisible axion.” The publisher’s abstract was checked. Its full text was unavailable for the comparison.
 
 <!-- CLAIMS: MF-024 -->
 The project explicitly contains no axion field, Peccei–Quinn symmetry, or axion interpretation.
@@ -236,6 +264,7 @@ The project explicitly contains no axion field, Peccei–Quinn symmetry, or axio
 7. S. Chakraborty, T. H. Jung, and T. Okui, “Composite neutrinos and the QCD axion: Baryogenesis, dark matter, small Dirac neutrino masses, and vanishing neutron electric dipole moment,” *Phys. Rev. D* **105**, 015024 (2022), arXiv:2108.04293.  
 8. P. Cox, T. Gherghetta, and M. D. Nguyen, “Light sterile neutrinos and a high-quality axion from a five-dimensional Peccei–Quinn symmetry,” *Phys. Rev. D* **105**, 055011 (2022), arXiv:2107.14018.  
 9. P. Cox, T. Gherghetta, and A. Paul, “A common origin for the QCD axion and sterile neutrinos from $\mathrm{SU}(5)$ strong dynamics,” *JHEP* **12**, 180 (2023), arXiv:2310.08557.  
-10. J. E. Kim, “A composite invisible axion,” *Phys. Rev. D* **31**, 1733–1735 (1985), DOI: 10.1103/PhysRevD.31.1733.
+10. J. E. Kim, “Composite invisible axion,” *Phys. Rev. D* **31**, 1733–1735 (1985), DOI: 10.1103/PhysRevD.31.1733.
+
 \end{markdown}
 \end{document}
