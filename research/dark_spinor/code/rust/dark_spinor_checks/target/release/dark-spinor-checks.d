@@ -1,1 +1,0 @@
-/Users/nsh/Developer/github/darkCompositeGpt/research/dark_spinor/code/rust/dark_spinor_checks/target/release/dark-spinor-checks: /Users/nsh/Developer/github/darkCompositeGpt/research/dark_spinor/code/rust/dark_spinor_checks/src/main.rs

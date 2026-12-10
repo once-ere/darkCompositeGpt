@@ -27,13 +27,23 @@ git clone --quiet --branch main --single-branch "$REMOTE_URL" "$CHECKOUT"
 git -C "$CHECKOUT" config user.name "$GIT_NAME"
 git -C "$CHECKOUT" config user.email "$GIT_EMAIL"
 
-# Copy only the dark-spinor research package. Ignore OS metadata and the local
-# nested .gitignore, which is not part of this deliverable.
+# Remove any Cargo build cache from an earlier publish. Cargo can recreate it,
+# and committed build output is machine-specific rather than source.
+if [ -d "$CHECKOUT/research/dark_spinor" ]; then
+  find "$CHECKOUT/research/dark_spinor" -type d -name target -prune -exec rm -rf {} +
+fi
+
+# Copy only the dark-spinor research package. Ignore OS metadata and the
+# unrelated project-wide ignore-file copy at the package root. Keep the Cargo
+# package's own .gitignore so future builds stay out of version control.
 while IFS= read -r -d '' file; do
+  if [ "$file" = "$PROJECT_ROOT/research/dark_spinor/.gitignore" ] || [ "$(basename "$file")" = ".DS_Store" ]; then
+    continue
+  fi
   relative="${file#"$PROJECT_ROOT"/}"
   mkdir -p "$CHECKOUT/$(dirname "$relative")"
   cp -p "$file" "$CHECKOUT/$relative"
-done < <(find "$PROJECT_ROOT/research/dark_spinor" -type f ! -name .DS_Store ! -name .gitignore -print0)
+done < <(find "$PROJECT_ROOT/research/dark_spinor" -type d \( -name target -o -name .git \) -prune -o -type f -print0)
 
 for file in "NEW HARD RULES.md" "NEW HARD RULES.tex" "NEW HARD RULES.pdf" auto_push_every_60s.sh push_to_main.sh; do
   if [ -f "$PROJECT_ROOT/$file" ]; then
