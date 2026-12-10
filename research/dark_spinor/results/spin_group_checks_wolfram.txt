@@ -1,0 +1,4 @@
+"L-S01 Dirac lift preserves off-diagonal Hermitian form and gives determinant ratio: PASS"
+"L-S02 Dirac conjugation agrees with Hermitian-vector action and preserves interval: PASS"
+"L-S03 three boost and three rotation variations span a six-dimensional image: PASS"
+"L-S04 grading and skew-form joint stabilizer imposes Dirac SL(2,C) blocks: PASS"
