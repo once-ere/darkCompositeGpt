@@ -1,0 +1,1 @@
+python3 research/dark_spinor/code/python/claims_gate.py --tex research/dark_spinor/model_foundation.tex --ledger research/dark_spinor/claims_ledger.csv
