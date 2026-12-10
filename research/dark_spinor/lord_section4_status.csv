@@ -16,14 +16,14 @@ lord_equation,printed_page,topic,calculation_status,check_ids,check_commit,scope
 4-14,434,Combined connection transformation,computed,L-D06; L-D07,4fa3c07,Printed inhomogeneous sign fails in a fixed derivative frame. Combined frame rotation remains separate.
 4-15,435,Bivector expansion of the spin connection,computed,L-D10; L-D11,4fa3c07,Full ordered sum and exact inverse trace on all bivector basis elements.
 4-16,435,Combined auxiliary coefficient transformation,NOT COMPUTED,L-D17,77737a8,Frame-fixed specialization checked. Printed missing third index observed on p. 435. Nonidentity Lorentz frame witness pending.
-4-17,435,Derivative of a covector,NOT COMPUTED,,,Program verification pending.
-4-18,435,Derivative of a vector,NOT COMPUTED,L-D15,879e382,Upper-index derivative enters compatible frame witness. Full equation audit pending.
+4-17,435,Derivative of a covector,computed,L-D41,13ec884,Covector derivative subtracts the field slot connection.
+4-18,435,Derivative of a vector,computed,L-D41,13ec884,"Vector derivative adds the field slot connection, verified by contraction."
 4-19,435,Clifford compatibility equation,computed,L-D10; L-D11; L-D12,4fa3c07,Projected compatibility in the chosen Clifford-vector subspace.
 4-20,435,Split expression for the frame connection,computed,L-D11; L-D12,4fa3c07,Both printed coefficients tested with independent local witnesses.
 4-21,435,Derivative trace in the transformed frame,NOT COMPUTED,L-D18,77737a8,Corrected frame-fixed trace checked. Nonidentity frame remains uncomputed.
 4-22,435,Clifford action with an explicit frame transformation,NOT COMPUTED,L-S02,4c020fe,Frame-fixed similarity checked. Combined transformation remains uncomputed.
 4-23,435,Tensor term and inhomogeneous derivative trace,NOT COMPUTED,L-D18,77737a8,Frame-fixed trace shift checked. Full nonidentity frame transformation remains uncomputed.
-4-24,435,Metric skew-symmetry of the frame connection,NOT COMPUTED,,,Program verification pending.
+4-24,435,Metric skew-symmetry of the frame connection,computed,L-D42,13ec884,Metric skew-symmetry follows from the anticommutator. Stronger ordered-product identity in prose fails.
 4-25,435,Covariant volume form insertion and trace,computed,L-D19,77737a8,Insertion sign and trace identity checked. The final compatible zero follows by trace.
 4-26,436,Spin-two spinor equation,NOT COMPUTED,,,Program verification pending.
 4-27,436,Equivalent spin-two tensor divergence,NOT COMPUTED,,,Program verification pending.
@@ -34,7 +34,7 @@ lord_equation,printed_page,topic,calculation_status,check_ids,check_commit,scope
 4-32,436,Frame-fixed auxiliary coefficient shift,computed,L-D17; L-D18,77737a8,Frame-fixed shift and trace compensation on all bivector directions.
 4-33,436,Invertible reference vector array,computed,L-D13,879e382,Invertible reference array used in the explicit example.
 4-34,436,Inverse metric from the reference vectors,computed,L-D13,879e382,Reference-vector scalar products and inverse metric in the explicit example.
-4-35,436,Covector projection onto the reference basis,NOT COMPUTED,L-D15,879e382,Contravariant vector projection used in witness. Printed covector projection has no dedicated check.
+4-35,436,Covector projection onto the reference basis,computed,L-D43,13ec884,Covector projection and scalar pairing in nondiagonal reference arrays.
 4-36,436,Frame metric recovered from the inverse metric,computed,L-D13,879e382,Metric identity in both frame witnesses.
 4-37,437,Compatibility of derivatives with the frame conversion array,computed,L-D14,879e382,Printed row gives a nonzero residual. Corrected row cancels it.
 4-38,437,Derivative of an upper component,computed,L-D15,879e382,Free index repaired and vector derivative checked.
