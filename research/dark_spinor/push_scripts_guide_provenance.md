@@ -19,15 +19,15 @@ Before the main-branch publish, the destination's `main` was at `09da366` and co
 
 ## Script behavior recorded
 
-`push_to_main.sh` reads the source files from this working folder, clones the specified destination's latest `main` into a temporary directory, overlays the dark-spinor package and rules, commits the resulting scoped change in that clone, and pushes its commit to `refs/heads/main`. It does not use the source checkout's configured `origin`, change its current branch, or force-push. It skips macOS `.DS_Store`, Cargo `target` directories, and the unrelated copied ignore file at the top of `research/dark_spinor`, while retaining the Cargo package's own `.gitignore`. It retries after fetching a concurrent main update and stops if it cannot rebase cleanly.
+`push_to_main.sh` reads the source files from this working folder, clones the specified destination's latest `main` into a temporary directory, overlays the dark-spinor package and rules, commits the resulting scoped change in that clone, and pushes its commit to `refs/heads/main`. By default it repeats this cycle immediately and every 60 seconds until stopped with Control-C; `--once` runs a single cycle. It does not use the source checkout's configured `origin`, change its current branch, or force-push. It skips macOS `.DS_Store`, Cargo `target` directories, generated LaTeX temporary files, and the unrelated copied ignore file at the top of `research/dark_spinor`, while retaining the Cargo package's own `.gitignore`. It retries after fetching a concurrent main update and stops if it cannot rebase cleanly.
 
-The root `auto_push_every_60s.sh` launches the nested loop script. That loop invokes the one-time publisher immediately, waits 60 seconds, and repeats until the user presses Control-C or closes the Terminal window. Both scripts now target `main`; the old research branch is historical only.
+The root `auto_push_every_60s.sh` and nested `research/dark_spinor/auto_push_every_60s.sh` are compatibility launchers for the same main publisher. Both target `main`; the old research branch is historical only.
 
 ## Document preparation and checking
 
 The Markdown and TeX files were authored as matching versions of the same instructions. The guide distinguishes the one-time and repeating scripts, gives exact Terminal commands, describes the output expected after success, explains what to inspect on GitHub, clarifies why a pull request is unnecessary after a direct main push, and gives recovery steps. The TeX source is compiled locally to PDF. The final PDF is rendered and visually inspected for missing text, clipping, and legibility.
 
-The one-time publisher completed successfully twice during this task: first to create the main-branch package, then to remove generated Cargo build output and publish the corrected helper. The repeating loop itself is intentionally not left running. The updated loop's behavior is described from source inspection; it is not represented as an observed long-running session.
+The one-time mode completed successfully in multiple publishes during this task: first to create the main-branch package, then to remove generated Cargo build output, and later to publish the guide. The repeating loop is intentionally not left running. The new default-loop behavior is described from source inspection; it is not represented as an observed long-running session.
 
 ## Limits and audit status
 

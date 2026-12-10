@@ -25,13 +25,13 @@ Every Rust calculation must be a valid Cargo package with its own `Cargo.toml`, 
 
 ### Publishing requirement supplied by the owner
 
-Publish directly to `main` at `https://github.com/once-ere/darkCompositeGpt.git`. Do not use another branch, compare page, or pull request unless the owner changes this instruction. Use `push_to_main.sh` for one-time publishing and `auto_push_every_60s.sh` for recurring publishing. Keep unrelated local files and deletions out, preserve existing destination content, and do not force-push.
+Publish directly to `main` at `https://github.com/once-ere/darkCompositeGpt.git`. Do not use another branch, compare page, or pull request unless the owner changes this instruction. `push_to_main.sh` must publish immediately and repeat every 60 seconds by default; `--once` means one publish. `auto_push_every_60s.sh` is a launcher for the same loop. Keep unrelated local files and deletions out, preserve existing destination content, and do not force-push.
 
 ## Source and verification
 
 The Lord corrections were derived from the stated spinor and derivative conventions and checked by the Wolfram program `lord_audit.wl`; the output records `L-D01` through `L-D09` and the as-printed failures `L-F01` and `L-F02`. The Cargo package at `research/dark_spinor/code/rust/dark_spinor_checks` was built and run through Cargo, with output retained. The main publishing script was run successfully and the destination refs were checked with `git ls-remote`; the latest verified destination head at the time of this record was `831d9fe`.
 
-The hard-rules TeX was rebuilt into a four-page PDF. The output was rendered and visually inspected. No new physics claim is introduced by this instruction update. This record does not claim an independent reviewer; one was not available during authoring.
+The hard-rules TeX was rebuilt into a four-page PDF. The output was rendered and visually inspected. The publishing scripts were adjusted to make the main publisher repeat by default and provide an explicit `--once` option. No new physics claim is introduced by this instruction update. This record does not claim an independent reviewer; one was not available during authoring.
 
 ## Limits
 

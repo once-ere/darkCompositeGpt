@@ -167,7 +167,7 @@ H1. Every Rust calculation must be delivered as a Cargo-compatible package with 
 
 J1. Publish project work directly to `main` at `https://github.com/once-ere/darkCompositeGpt.git`. Do not create or target another branch, and do not require a compare page or pull request, unless the owner explicitly changes this instruction.
 
-J2. Use the project's `push_to_main.sh` publisher, which copies the dark-spinor deliverables into a fresh checkout of the destination's latest `main` and pushes without force. The recurring `auto_push_every_60s.sh` publisher must use the same `main` destination.
+J2. The project's `push_to_main.sh` must publish to `main` immediately and repeat every 60 seconds by default; `--once` requests one publish. The `auto_push_every_60s.sh` launcher must call the same main publisher. Both use the exact destination URL in J1 and push without force.
 
 J3. Keep unrelated local files and deletions out of the publish. Preserve existing destination files. If a safe direct push cannot be completed, report the concrete failure and continue unaffected work.
 
