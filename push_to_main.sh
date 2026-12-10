@@ -1,7 +1,32 @@
 #!/bin/bash
 # Publish this project's dark-spinor work to once-ere/darkCompositeGpt main.
-# Run from the repository root: ./push_to_main.sh
+# By default, publish immediately and repeat every 60 seconds; stop with Ctrl-C.
+# Run once only with: ./push_to_main.sh --once
 set -euo pipefail
+
+case "${1:-}" in
+  "")
+    while true; do
+      if "$0" --once; then
+        printf '%s\n' "Next main-branch publish in 60 seconds. Press Ctrl-C to stop."
+      else
+        printf '%s\n' "Publish failed; retrying in 60 seconds."
+      fi
+      sleep 60
+    done
+    ;;
+  --once)
+    shift
+    if [ "$#" -ne 0 ]; then
+      printf '%s\n' "Usage: ./push_to_main.sh [--once]" >&2
+      exit 2
+    fi
+    ;;
+  *)
+    printf '%s\n' "Usage: ./push_to_main.sh [--once]" >&2
+    exit 2
+    ;;
+esac
 
 PROJECT_ROOT="$(cd "$(dirname "$0")" && pwd)"
 REMOTE_URL="https://github.com/once-ere/darkCompositeGpt.git"

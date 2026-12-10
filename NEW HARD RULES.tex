@@ -27,10 +27,11 @@
 
 \section*{A. Where and with what you work}
 \addcontentsline{toc}{section}{A. Where and with what you work}
-A1. Working directory. Your working directory for this project is "/Users/nsh/Developer/github/darkCompositeGpt".
-You must 'cd "/Users/nsh/Developer/github/darkCompositeGpt"'.
+A1. Working directory. Your working directory for this project is \path{/Users/nsh/Developer/github/darkCompositeGpt}.
+You must run \texttt{cd} in \path{/Users/nsh/Developer/github/darkCompositeGpt}.
 
-A2. Repository. The repository for this project is "https://github.com/once-ere/darkCompositeGpt.git". Push immediately to the repo as soon as any object is updated or completed.
+A2. Repository. The repository for this project is \href{https://github.com/once-ere/darkCompositeGpt.git}{darkCompositeGpt on GitHub}.\par
+Push immediately to the repo as soon as any object is updated or completed.
 
 A3. This computer. You must use this computer for all Wolfram app calculations, Rust calculations and Python calculations, and you have full permissions to use this computer for all calculations.
 
@@ -117,6 +118,14 @@ G3. Keep a line-by-line status table for Lord Eqs. (4-1)--(4-51). A visual read 
 \section*{H. Rust calculation packages}
 \addcontentsline{toc}{section}{H. Rust calculation packages}
 H1. Every Rust calculation must be delivered as a Cargo-compatible package with its own valid \texttt{Cargo.toml} and standard \texttt{src/main.rs} or \texttt{src/bin/} layout. Include explicit \texttt{cargo build} and \texttt{cargo run} instructions and execute the calculation through Cargo. Retain its run output. Do not deliver a standalone \texttt{.rs} calculation as the only buildable form.
+
+\section*{J. Publishing this project}
+\addcontentsline{toc}{section}{J. Publishing this project}
+J1. Publish project work directly to \texttt{main} at \url{https://github.com/once-ere/darkCompositeGpt.git}. Do not create or target another branch, and do not require a compare page or pull request, unless the owner explicitly changes this instruction.
+
+J2. Use the project's \texttt{push\_to\_main.sh} publisher, which copies the dark-spinor deliverables into a fresh checkout of the destination's latest \texttt{main} and pushes without force. The recurring \texttt{auto\_push\_every\_60s.sh} publisher must use the same \texttt{main} destination.
+
+J3. Keep unrelated local files and deletions out of the publish. Preserve existing destination files. If a safe direct push cannot be completed, report the concrete failure and continue unaffected work.
 
 \textbf{END OF HARD RULES}
 

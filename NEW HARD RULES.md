@@ -163,4 +163,12 @@ G3. Keep a line-by-line status table for Lord Eqs. (4-1)–(4-51). A visual read
 
 H1. Every Rust calculation must be delivered as a Cargo-compatible package with its own valid `Cargo.toml` and standard `src/main.rs` or `src/bin/` layout. Include explicit `cargo build` and `cargo run` instructions and execute the calculation through Cargo. Retain its run output. Do not deliver a standalone `.rs` calculation as the only buildable form.
 
+## J. Publishing this project
+
+J1. Publish project work directly to `main` at `https://github.com/once-ere/darkCompositeGpt.git`. Do not create or target another branch, and do not require a compare page or pull request, unless the owner explicitly changes this instruction.
+
+J2. Use the project's `push_to_main.sh` publisher, which copies the dark-spinor deliverables into a fresh checkout of the destination's latest `main` and pushes without force. The recurring `auto_push_every_60s.sh` publisher must use the same `main` destination.
+
+J3. Keep unrelated local files and deletions out of the publish. Preserve existing destination files. If a safe direct push cannot be completed, report the concrete failure and continue unaffected work.
+
 # END OF HARD RULES
