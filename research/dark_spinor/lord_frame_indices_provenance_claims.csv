@@ -1,0 +1,12 @@
+id,status,claim_text,check_ids,evidence
+C-001,cited,"The source was the locally supplied scan of E. A. Lord, *General relativity from gauge invariance*, Proc. Camb. Philos. Soc. 69, 423–442 (1971), DOI 10.1017/S0305004100046862. The printed reference-frame definitions were read on p. 436 and the two suspect index strings, compatible derivative, and transformed bracket were examined on p. 437.",,"Source scan, Lord (1971), printed pp. 436–437."
+C-002,computed,The two independent implementations and their saved output are on main at 879e382. L-D13 checks the inverse metric relations in the chosen frame. L-D14 checks the change to the differentiated frame row in Eq. (4-37). L-D15 checks the free output index of Eq. (4-38) through a projected vector. L-D16 checks a nonzero original frame commutator and its cancellation in the coordinate basis. Wolfram uses an exponential frame factor and Python uses a linear factor evaluated at a rational point.,L-D13; L-D14; L-D15; L-D16,"Exact Lord frame-check outputs in Python and Wolfram at 879e382, with derivation in the document."
+C-003,assumed,Run the following from the repository root on the project Mac.,,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,"```sh
+python3 -B research/dark_spinor/code/python/lord_frame_checks.py
+cd research/dark_spinor/code/wolfram
+gtimeout -k 5 60 \
+  /Applications/Wolfram.app/Contents/MacOS/WolframKernel \
+  -noprompt -run ""Get[\""$PWD/lord_frame_checks.wl\""];Exit[]""
+```",,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"The scans establish the printed index strings. The derivation establishes the free-index repair, and the two programs test it in explicit frames. The programs do not establish the curvature equations or the nonlinear gravitational dynamics.",,Review scope of this record. Source and the two frame witnesses are enumerated above.
