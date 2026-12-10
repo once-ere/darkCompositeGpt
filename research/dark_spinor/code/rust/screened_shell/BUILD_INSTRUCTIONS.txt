@@ -1,0 +1,10 @@
+From the repository root:
+
+  cd research/dark_spinor/code/rust/screened_shell
+  cargo build --locked --offline
+  cargo run --locked --offline
+
+The Rust 2021 binary uses the standard library only. It computes a static
+two-channel interaction for a prescribed screening mass, then applies a
+one-eigenchannel shell gap formula. The run is retained in
+research/dark_spinor/results/screened_shell_rust.txt.
