@@ -1,0 +1,4 @@
+DS-B17 spatial expansion of the two diagonal Nambu responses: PASS
+DS-B18 scaled radial and phase spatial gradient coefficients: PASS
+DS-B19 projected phase speed and weak-shell ratio: PASS
+Scaled radial=0.055555555444; phase=0.166666666599; c_phase=0.115471000189

@@ -1,0 +1,7 @@
+[package]
+name = "pair-spatial"
+version = "0.1.0"
+edition = "2021"
+description = "Spatial derivative coefficients in the projected dark pairing shell"
+
+[dependencies]
