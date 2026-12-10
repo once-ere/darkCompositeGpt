@@ -1,0 +1,3 @@
+"L-D17 correct -1/(4g) inverse trace and -4 ratio for the printed local shift: PASS"
+"L-D18 derivative trace shift cancels the auxiliary shift for every bivector direction: PASS"
+"L-D19 volume insertion equals trace; covariant derivative has a minus sign: PASS"
