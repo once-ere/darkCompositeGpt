@@ -1,0 +1,25 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\providecommand{\rotatingdata}{research/dark_spinor/figures/rotating_fluid_eos.csv}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+ width=11cm,height=6.4cm,xmode=log,xmin=1e-4,xmax=1e3,
+ ymin=0,ymax=0.36,ytick={0,0.1,0.2,0.3},
+ title={Adiabatic rotating scalar with a repulsive quartic potential},
+ xlabel={Interaction ratio $y=\lambda_{\rm can} R^2/m^2$},
+ ylabel={Dimensionless fluid coefficients},
+ grid=major,grid style={black!15},
+ legend pos=north west,legend cell align=left]
+\addplot[very thick,blue!65!black,no marks] table[
+ col sep=comma,x=quartic_ratio,y=w] {\rotatingdata};
+\addlegendentry{$w=p/\rho$}
+\addplot[thick,red!65!black,dashed,no marks] table[
+ col sep=comma,x=quartic_ratio,y=sound_speed_squared] {\rotatingdata};
+\addlegendentry{$c_s^2=dp/d\rho$}
+\addplot[black!55,densely dotted] coordinates {(0.0001,0.333333333333) (1000,0.333333333333)};
+\addlegendentry{$1/3$ limit}
+\end{axis}
+\end{tikzpicture}
+\end{document}
