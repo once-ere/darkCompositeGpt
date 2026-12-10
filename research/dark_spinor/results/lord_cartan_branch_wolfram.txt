@@ -1,0 +1,3 @@
+"DS-G19 both Cartan subalgebras close with the predicted tetrad bracket inside SU(2,2): PASS"
+"DS-G20 projected curvature variation imposes zero torsion for an invertible coframe: PASS"
+"DS-G21 curvature-square action gives the project Einstein term and a normalized cosmological term: PASS"
