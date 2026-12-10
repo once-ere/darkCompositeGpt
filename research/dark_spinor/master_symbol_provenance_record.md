@@ -20,7 +20,7 @@ Model and exchange sources are listed below. In these files several uses of $m$,
 <!-- CLAIMS: C-006 -->
 Pairing and fluid sources are listed below. Their files establish which trace and density-of-states conventions entered the example calculations and where the canonical scalar has an assumed normalization. The comparison `background_reference_comparison.md` retains names from the reviewed literature as source-specific names. Infrastructure documents and handoffs do not introduce model symbols.
 
-<!-- CLAIMS: C-008 -->
+<!-- CLAIMS: C-007 -->
 ~~~text
 Geometry
 lord_spin_group.md  lord_bivector_normalization.md
@@ -40,5 +40,8 @@ dark_pair_real_frequency.md  dark_pair_spatial_action.md
 dark_pair_2pi_shell.md  dark_rotating_fluid.md
 ~~~
 
-<!-- CLAIMS: C-007 -->
+<!-- CLAIMS: C-008 -->
+The later audit added lord_m31_weyl_dictionary.md at d82774d, lord_mass_and_vacuum.md at 3ab01b3, and the full lord_gauge_theory_supplement.md at 21d7a2c. The source-current notation comes from lord_section5_source_erratum.md at 72d63f7. The added gauge and pairing sources are residual_lorentz_kinetic.md at 50c986b, constrained_cartan_gravity.md at 194a7c8, and finite_pair_condensate.md at 49bc1ac. These are inputs for new manuscript symbols and do not change the checked local notation in those calculations.
+
+<!-- CLAIMS: C-009 -->
 The rule demanding a master record is C6 in the supplied NEW HARD RULES.pdf. The matching rule applies to new writing. The manuscript’s final symbol appendix and a complete migration of all draft source aliases still require verification at manuscript assembly.
