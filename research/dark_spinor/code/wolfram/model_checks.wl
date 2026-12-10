@@ -9,11 +9,15 @@ ClearAll[eps, kGen, tGen, assertCheck];
 eps[a_Integer, b_Integer, c_Integer] := If[Length[DeleteDuplicates[{a, b, c}]] < 3,
    0, Signature[{a, b, c}]];
 kGen[a_Integer] := Table[-eps[a, b, c], {b, 1, 3}, {c, 1, 3}];
-tGen[a_Integer] := -I kGen[a];
+tGen[a_Integer] := I kGen[a];
 assertCheck[condition_, id_String, description_String] := If[TrueQ[condition],
-   Print[id, " ", description, ": PASS"],
-   Print[id, " ", description, ": FAIL"]; Abort[]];
+   Print[id <> " " <> description <> ": PASS"],
+   Print[id <> " " <> description <> ": FAIL"]; Exit[1]];
 
+commutators = Table[tGen[a].tGen[b] - tGen[b].tGen[a] ==
+   I Sum[eps[a, b, c] tGen[c], {c, 1, 3}], {a, 1, 3}, {b, 1, 3}];
+assertCheck[And @@ Flatten[commutators], "DS-G11",
+   "Hermitian commutators have the sign required by D=partial-i g A T"];
 (* Verify the Jacobi identity over the full SU(2) index set. *)
 jacobi = And @@ Flatten[Table[
    Sum[eps[a, b, e] eps[e, c, d] + eps[b, c, e] eps[e, a, d] +
@@ -21,7 +25,7 @@ jacobi = And @@ Flatten[Table[
    {a, 1, 3}, {b, 1, 3}, {c, 1, 3}, {d, 1, 3}]];
 assertCheck[jacobi, "DS-G01", "SU(2)_d adjoint Jacobi identity (all indices)"];
 
-(* The Hermitian generators T^a=-iK^a obey Tr(T^a T^b)=2 delta_ab. *)
+(* The Hermitian generators T^a=iK^a obey Tr(T^a T^b)=2 delta_ab. *)
 traceChecks = Flatten[Table[Tr[tGen[a].tGen[b]] == 2 KroneckerDelta[a, b],
    {a, 1, 3}, {b, 1, 3}]];
 casimir = Total[Table[tGen[a].tGen[a], {a, 1, 3}]] == 2 IdentityMatrix[3];
@@ -36,6 +40,15 @@ pairExpectation[a_Integer] := FullSimplify[
 pairValues = Table[pairExpectation[a], {a, 1, 3}];
 assertCheck[pairValues === ConstantArray[-2/3, 3], "DS-G03",
    "adjoint singlet pair factors: each -2/3; broken-vector sum -4/3"];
+
+(* The unnormalized plane and axis states have zero total residual charge. *)
+plane = Flatten[DiagonalMatrix[{1, 1, 0}]];
+axis = Flatten[DiagonalMatrix[{0, 0, 1}]];
+coulomb = KroneckerProduct[tGen[3], tGen[3]];
+broken = Total[Table[KroneckerProduct[tGen[a], tGen[a]], {a, 1, 2}]];
+assertCheck[coulomb.plane == -plane && coulomb.axis == ConstantArray[0, 9] &&
+   broken.plane == -2 axis && broken.axis == -plane, "DS-G12",
+   "neutral exchange has distinct Coulomb and massive-vector matrices"];
 
 (* Adjoint generators are antisymmetric and annihilate delta_AB; sample exact
    finite rotations check the exponentiated action. *)
@@ -65,10 +78,25 @@ gamma[3] = ArrayFlatten[{{ConstantArray[0, {2, 2}], sigma[[4]]},
 assertCheck[Transpose[gamma[0]].cLL.gamma[0] == -cLL, "DS-G06",
    "C_LL pair is parity odd in the fixed M31 convention"];
 
+(* Positive-energy projection in the Dirac basis. The same normalization
+   of u(p) and u(-p) is omitted on both sides of this identity. *)
+epsSpin = I sigma[[3]];
+zeroBlock = ConstantArray[0, {2, 2}];
+cDirac = ArrayFlatten[{{zeroBlock, -epsSpin}, {-epsSpin, zeroBlock}}];
+sigmaP = px sigma[[2]] + py sigma[[3]] + pz sigma[[4]];
+uPlus = Join[IdentityMatrix[2], sigmaP/energyPlusMass];
+uMinus = Join[IdentityMatrix[2], -sigmaP/energyPlusMass];
+spinAmplitude = Simplify[Transpose[uPlus].cDirac.uMinus];
+assertCheck[spinAmplitude == 2 epsSpin.sigmaP/energyPlusMass &&
+   Transpose[spinAmplitude] == spinAmplitude &&
+   (spinAmplitude /. {px -> 0, py -> 0, pz -> 0}) == zeroBlock, "DS-G13",
+   "positive-energy C channel has a symmetric spin matrix linear in relative momentum"];
+
 (* The residual generator has the adjoint charges -1,0,+1.  The Higgs
    kinetic term with <phi^a>=v delta^{a3} gives masses (g v,g v,0). *)
 charges = Sort[FullSimplify[Eigenvalues[tGen[3]]]];
-assertCheck[charges === {-1, 0, 1}, "DS-G07a",
+assertCheck[charges === {-1, 0, 1} && {1, -I, 0}.tGen[3] == {1, -I, 0},
+   "DS-G07a",
    "residual U(1)_custodial charges are (-1,0,+1)"];
 higgsVev = {0, 0, 1};
 shiftedVev = Table[Sum[kGen[a][[i, j]] higgsVev[[j]], {j, 1, 3}],
