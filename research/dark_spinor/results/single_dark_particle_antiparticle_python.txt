@@ -1,0 +1,2 @@
+DS-G25 one-field particle–antiparticle pseudoscalar creates a neutral rest-frame spin singlet: PASS
+DS-G26 a single charge chemical potential cannot populate both zero-temperature Fermi seas: PASS
