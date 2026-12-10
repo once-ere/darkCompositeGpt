@@ -34,3 +34,24 @@ check["L-D45",zero[der[vp,dvp,cp]-want] &&
 gamma5=I g[[1]].g[[2]].g[[3]].g[[4]];
 check["L-D46",zero[l.gamma5.li-gamma5],
   "rank-two spin similarity preserves chirality"];
+
+(* The derivative frame is also rotated, with d'_1=-d_1 in zero-based
+   labels. Recover auxiliaries and compare the trace at each bivector. *)
+signMetric={1,-1,-1,-1};
+lower=Table[signMetric[[b]] local[[b]],{b,4}];
+lowerP=Table[signMetric[[b]] localNew[[b]],{b,4}];
+biv[c_,a_,b_] := comm[c[[a]],c[[b]]]/2;
+rate=-D[l,x].li;
+factor[b_,e_] := -fl[[b]] fl[[e]];
+aux[b_,e_] := -Tr[biv[lower,b,e].connection]/4;
+auxP[b_,e_] := -Tr[biv[lowerP,b,e].cp]/4;
+trace0[b_,e_] := Tr[D[lower[[b]],x].local[[e]]]/4;
+traceP[b_,e_] := -Tr[D[lowerP[[b]],x].localNew[[e]]]/4;
+check["L-D47", zero[Table[
+  auxP[b,e]-factor[b,e] aux[b,e]+Tr[biv[lowerP,b,e].rate]/4,
+  {b,4},{e,4}]] && zero[Table[
+  traceP[b,e]-factor[b,e] trace0[b,e]-Tr[rate.comm[lowerP[[b]],localNew[[e]]]]/4,
+  {b,4},{e,4}]] && zero[Table[
+  2 signMetric[[e]] auxP[b,e]+traceP[b,e]-
+    factor[b,e] (2 signMetric[[e]] aux[b,e]+trace0[b,e]),{b,4},{e,4}]],
+  "combined frame and spin transformation cancels the two connection shifts"];

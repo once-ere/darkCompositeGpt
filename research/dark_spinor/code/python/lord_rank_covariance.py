@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rank-two operator covariance with a local spin lift and a constant frame rotation."""
-from lord_audit import add, blocks, comm, matmul, scale, sub
+from lord_audit import add, blocks, comm, matmul, scale, sub, trace
 from lord_spin_curvature import gamma_matrices
 from model_checks import transpose
 
@@ -57,6 +57,37 @@ def main():
     assert comm(lift, gamma5) == [[0] * 4 for _ in range(4)]
     assert comm(d_lift, gamma5) == [[0] * 4 for _ in range(4)]
     print("L-D46 rank-two spin similarity preserves chirality: PASS")
+
+    # Nonidentity frame and local spin change, along the rotated spatial direction.
+    eta = (1, -1, -1, -1)
+    lower = [scale(factor, g) for factor, g in zip(eta, gamma)]
+    primed_lower = [
+        scale(sign, sandwich(lift, g, lift_inv)) for sign, g in zip(frame_signs, lower)
+    ]
+    primed_upper = [scale(factor, g) for factor, g in zip(eta, primed_lower)]
+    local_spin_rate = scale(direction_sign, spin_rate)
+    for b in range(4):
+        d_original = comm(n, lower[b])
+        d_primed = scale(direction_sign * frame_signs[b], sandwich(lift, d_original, lift_inv))
+        d_primed = add(d_primed, comm(local_spin_rate, primed_lower[b]))
+        for e in range(4):
+            factor = direction_sign * frame_signs[b] * frame_signs[e]
+            biv = scale(0.5, comm(lower[b], lower[e]))
+            biv_new = scale(0.5, comm(primed_lower[b], primed_lower[e]))
+            aux = -trace(matmul(biv, connection)) / 4
+            aux_new = -trace(matmul(biv_new, rot_connection)) / 4
+            assert aux_new == factor * aux - trace(matmul(biv_new, local_spin_rate)) / 4
+            original_trace = trace(matmul(d_original, gamma[e])) / 4
+            new_trace = trace(matmul(d_primed, primed_upper[e])) / 4
+            mixed_bivector = scale(0.5, comm(primed_lower[b], primed_upper[e]))
+            assert new_trace == factor * original_trace + trace(
+                matmul(local_spin_rate, mixed_bivector)
+            ) / 2
+            assert 2 * eta[e] * aux_new + new_trace == factor * (
+                2 * eta[e] * aux + original_trace
+            )
+    print("L-D47 combined frame and spin transformation cancels the two connection shifts: PASS")
+
 
 
 if __name__ == "__main__":

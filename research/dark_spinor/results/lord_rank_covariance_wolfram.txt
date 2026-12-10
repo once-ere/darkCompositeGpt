@@ -1,3 +1,4 @@
 "L-D44 local Clifford basis and fixed Lorentz rotation satisfy (4-8) and (4-22): PASS"
 "L-D45 local rank-two derivative needs both connection insertions and the frame sign: PASS"
 "L-D46 rank-two spin similarity preserves chirality: PASS"
+"L-D47 combined frame and spin transformation cancels the two connection shifts: PASS"
