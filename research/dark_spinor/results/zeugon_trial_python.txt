@@ -1,0 +1,2 @@
+DS-B02 l=0 sufficient threshold=1; scaled trial energy=-1/10: PASS
+DS-B03 l=1 sufficient threshold=128/27; scaled trial energy=-63/128: PASS

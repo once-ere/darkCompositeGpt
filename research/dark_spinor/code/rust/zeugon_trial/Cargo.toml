@@ -1,0 +1,7 @@
+[package]
+name = "zeugon-trial"
+version = "0.1.0"
+edition = "2021"
+description = "Analytic trial energies for the static zeugon exchange kernel"
+
+[dependencies]

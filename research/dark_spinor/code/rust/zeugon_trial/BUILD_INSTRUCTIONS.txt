@@ -1,0 +1,10 @@
+From the repository root:
+
+  cd research/dark_spinor/code/rust/zeugon_trial
+  cargo build --locked --release
+  cargo run --locked --release
+
+This Rust 2021 binary uses only the standard library. The programs compare
+dimensionless variational trial energies for a static attractive Yukawa
+potential and do not integrate a differential equation. The retained Rust
+output is research/dark_spinor/results/zeugon_trial_rust.txt.
