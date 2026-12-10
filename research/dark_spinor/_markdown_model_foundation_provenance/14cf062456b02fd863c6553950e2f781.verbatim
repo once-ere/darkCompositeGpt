@@ -1,3 +1,0 @@
-python3 code/python/claims_gate.py \
-  --tex model_foundation.tex \
-  --ledger claims_ledger.csv

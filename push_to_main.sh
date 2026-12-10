@@ -13,12 +13,15 @@ case "${1:-}" in
   "")
     printf '%s\n' "Starting recurring main-branch publishing now."
     while true; do
-      if "$SCRIPT_PATH" --once; then
-        printf '%s\n' "Next main-branch publish in 60 seconds. Press Ctrl-C to stop."
-      else
-        printf '%s\n' "Publish failed; retrying in 60 seconds."
+      cycle_started=$SECONDS
+      if ! /bin/bash "$SCRIPT_PATH" --once; then
+        printf '%s\n' "Publish failed. The loop will retry."
       fi
-      sleep 60
+      remaining=$((60 - (SECONDS - cycle_started)))
+      if [ "$remaining" -gt 0 ]; then
+        printf 'Next publish in %s seconds. Press Ctrl-C to stop.\n' "$remaining"
+        sleep "$remaining"
+      fi
     done
     ;;
   --once)
@@ -34,7 +37,7 @@ case "${1:-}" in
     ;;
 esac
 
-PROJECT_ROOT="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_ROOT="$(dirname "$SCRIPT_PATH")"
 REMOTE_URL="https://github.com/once-ere/darkCompositeGpt.git"
 TEMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/darkCompositeGpt-main.XXXXXX")"
 CHECKOUT="$TEMP_ROOT/checkout"
@@ -62,23 +65,32 @@ git clone --quiet --branch main --single-branch "$REMOTE_URL" "$CHECKOUT"
 git -C "$CHECKOUT" config user.name "$GIT_NAME"
 git -C "$CHECKOUT" config user.email "$GIT_EMAIL"
 
-# Remove any Cargo build cache from an earlier publish. Cargo can recreate it,
-# and committed build output is machine-specific rather than source.
-if [ -d "$CHECKOUT/research/dark_spinor" ]; then
-  find "$CHECKOUT/research/dark_spinor" -type d -name target -prune -exec rm -rf {} +
+# The same cache rules cover the source and destination. Match the generated
+# LaTeX Markdown directories and bridge files as well as ordinary build output.
+generated_dirs=( -name target -o -name '_markdown_*' -o -name __pycache__ )
+generated_files=( -name '*.aux' -o -name '*.out' -o -name '*.fls' -o -name '*.fdb_latexmk'
+  -o -name '*.log' -o -name '*.luabridge.lua' -o -name '*.markdown.in' -o -name '.DS_Store' )
+package_path=research/dark_spinor
+if [ -d "$CHECKOUT/$package_path" ]; then
+  find "$CHECKOUT/$package_path" \( -type d \( "${generated_dirs[@]}" \) -o -type f \( "${generated_files[@]}" \) \) \
+    -prune -exec rm -rf {} +
 fi
 
 # Copy only the dark-spinor research package. Ignore OS metadata and the
 # unrelated project-wide ignore-file copy at the package root. Keep the Cargo
 # package's own .gitignore so future builds stay out of version control.
+# Save the file list before copying so that a find error can fail the cycle.
+find "$PROJECT_ROOT/$package_path" \
+  \( -type d \( -name .git -o "${generated_dirs[@]}" \) -o -type f \( "${generated_files[@]}" \) \) \
+  -prune -o -type f -print0 > "$TEMP_ROOT/files"
 while IFS= read -r -d '' file; do
-  if [ "$file" = "$PROJECT_ROOT/research/dark_spinor/.gitignore" ] || [ "$(basename "$file")" = ".DS_Store" ]; then
+  if [ "$file" = "$PROJECT_ROOT/$package_path/.gitignore" ]; then
     continue
   fi
   relative="${file#"$PROJECT_ROOT"/}"
   mkdir -p "$CHECKOUT/$(dirname "$relative")"
   cp -p "$file" "$CHECKOUT/$relative"
-done < <(find "$PROJECT_ROOT/research/dark_spinor" -type d \( -name target -o -name .git \) -prune -o -type f \( -name '*.aux' -o -name '*.out' -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.log' \) -prune -o -type f -print0)
+done < "$TEMP_ROOT/files"
 
 for file in "NEW HARD RULES.md" "NEW HARD RULES.tex" "NEW HARD RULES.pdf" auto_push_every_60s.sh push_to_main.sh; do
   if [ -f "$PROJECT_ROOT/$file" ]; then

@@ -1,1 +1,0 @@
-pdflatex -interaction=nonstopmode -halt-on-error -shell-escape -output-directory=research/dark_spinor research/dark_spinor/model_foundation.tex
