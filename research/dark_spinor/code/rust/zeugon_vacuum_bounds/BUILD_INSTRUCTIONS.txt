@@ -1,0 +1,14 @@
+Zeugon vacuum bounds
+
+This standalone Cargo package verifies the numerical benchmark of the
+static two-body vacuum inequalities. It has no external dependencies.
+
+From the repository root, run:
+
+  cd research/dark_spinor/code/rust/zeugon_vacuum_bounds
+  cargo build --offline --locked --release
+  cargo run --offline --locked --release
+
+Compare the two reported benchmark lines with the archived output at
+research/dark_spinor/results/zeugon_vacuum_bounds_rust.txt (relative
+to the repository root). No ODE is solved by this calculation.
