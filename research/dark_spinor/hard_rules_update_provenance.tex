@@ -31,12 +31,12 @@ Every Rust calculation must be a valid Cargo package with its own \texttt{Cargo.
 \section{Publishing requirement supplied by the owner}
 Publish directly to \texttt{main} at the \href{https://github.com/once-ere/darkCompositeGpt.git}{requested GitHub repository}. Do not use another branch, compare page, or pull request unless the owner changes this instruction.
 
-The top-level \path{push_to_main.sh} must publish immediately and repeat every 60 seconds by default; \texttt{--once} means one publish. The \path{auto_push_every_60s.sh} script is a launcher for the same loop. Keep unrelated local files and deletions out, preserve existing destination content, and do not force-push.
+The top-level \path{push_to_main.sh} must publish immediately and repeat every 60 seconds by default; \texttt{-}\texttt{-once} means one publish. The \path{auto_push_every_60s.sh} script is a launcher for the same loop. Keep unrelated local files and deletions out, preserve existing destination content, and do not force-push.
 
 \section{Source and verification}
 The Lord corrections were derived from the stated spinor and derivative conventions and checked by the Wolfram program \texttt{lord\_audit.wl}; output records \texttt{L-D01} through \texttt{L-D09} and as-printed failures \texttt{L-F01} and \texttt{L-F02}. The Cargo package at \texttt{research/dark\_spinor/code/rust/dark\_spinor\_checks} was built and run through Cargo, with output retained. The main publishing script completed successfully and destination refs were checked with \texttt{git ls-remote}; the latest verified destination head at the time of this record was \texttt{831d9fe}.
 
-The hard-rules TeX was rebuilt into a four-page PDF. The output was rendered and visually inspected. The publishing scripts were adjusted to make the main publisher repeat by default and provide an explicit \texttt{--once} option. No new physics claim is introduced by this instruction update. An independent reviewer was not available; no independent-review claim is made.
+The hard-rules TeX was rebuilt into a four-page PDF. The output was rendered and visually inspected. The publishing scripts were adjusted to make the main publisher repeat by default and provide an explicit \texttt{-}\texttt{-once} option. No new physics claim is introduced by this instruction update. An independent reviewer was not available; no independent-review claim is made.
 
 \section{Limits}
 Only the equations explicitly identified above are corrections supported by the present audit. This update does not imply that all of Lord's Section 4, Section 5, or the proposed quantum-gravity model has been completed.

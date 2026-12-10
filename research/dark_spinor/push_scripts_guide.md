@@ -51,7 +51,7 @@ The script sends the project deliverables. It does not send unrelated papers, no
 
 The script makes no change to your current branch or Git remote setting. It does not force-push. If someone updates `main` while the upload is in progress, it fetches the new `main` and retries. If Git cannot combine the two updates safely, it stops and reports that; your source files remain in the project folder, so you can run the script again after the conflict is addressed.
 
-## What to do after the one-time script finishes
+## What to do after the first publish succeeds
 
 Wait until Terminal prints a line like `Published commit 0a5613e to main` and then shows the GitHub link. Open that link, refresh the page, and check that the branch selector says **main**. The project files are under `research/dark_spinor`; the project rules are named `NEW HARD RULES.md`, `NEW HARD RULES.tex`, and `NEW HARD RULES.pdf` at the top level.
 

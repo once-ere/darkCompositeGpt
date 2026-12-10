@@ -38,13 +38,13 @@ The repeating script occupies that Terminal window while it runs. Press \textbf{
 \begin{longtable}{p{0.48\linewidth}p{0.43\linewidth}}
 \textbf{What you want} & \textbf{Run this}\\
 Publish now and keep publishing every 60 seconds & \texttt{./push\_to\_main.sh}\\
-Publish the current files once & \texttt{./push\_to\_main.sh --once}\\
+Publish the current files once & \texttt{./push\_to\_main.sh }\texttt{-}\texttt{-once}\\
 Start the same loop by its descriptive name & \texttt{./auto\_push\_every\_60s.sh}\\
 \end{longtable}
-Use \texttt{--once} for a single upload. Run without an option when you want automatic publishing to continue until you stop it.
+Use \texttt{-}\texttt{-once} for a single upload. Run without an option when you want automatic publishing to continue until you stop it.
 
 \section{What the one-time publisher does}
-By default, the publisher repeats these steps until you press \textbf{Control-C}. With \texttt{--once}, it performs the cycle a single time and exits:
+By default, the publisher repeats these steps until you press \textbf{Control-C}. With \texttt{-}\texttt{-once}, it performs the cycle a single time and exits:
 \begin{enumerate}
 \item Checks that Git is installed and this computer has a Git author name and email configured for the project.
 \item Downloads a temporary, clean copy of the latest \texttt{main} branch from the exact GitHub address above. This copy is in a temporary folder, so the script does not switch branches or rewrite files in your current Terminal folder.
@@ -58,14 +58,14 @@ The script sends project deliverables. It does not send unrelated papers, notebo
 
 The script makes no change to your current branch or Git remote setting. It does not force-push. If someone updates \texttt{main} while the upload is in progress, it fetches the new \texttt{main} and retries. If Git cannot combine the updates safely, it stops and reports that; your source files remain in the project folder, so you can run the script again after the conflict is addressed.
 
-\section{What to do after it finishes}
+\section{What to do after the first publish succeeds}
 Wait until Terminal prints a line like \texttt{Published commit 0a5613e to main} and then shows the GitHub link. Open the link, refresh the page, and check that the branch selector says \textbf{main}. Project files are under \texttt{research/dark\_spinor}; project rules are \texttt{NEW HARD RULES.md}, \texttt{NEW HARD RULES.tex}, and \texttt{NEW HARD RULES.pdf} at the top level.
 
 That is all that is needed for GitHub. The changes are already on \texttt{main}; there is no Compare button, pull request, merge, or extra approval step. If the script says the files already match \texttt{main}, there was nothing new to upload. If you started repeating mode, press \textbf{Control-C} after seeing the success line when you wanted only one upload; otherwise leave it running for future changes.
 
 If you have another, separate local clone of this destination repository and want those files in that clone, open Terminal in that separate clone and run \texttt{git pull origin main}. Do not run that command in the current project folder as currently configured: its existing \texttt{origin} points to a different repository. The publishing script avoids that mismatch by using the requested GitHub address explicitly.
 
-For future changes, edit files in this project folder. If the repeating script is running, it will pick them up on its next cycle. Otherwise run \texttt{./push\_to\_main.sh --once} for one upload, or start the repeating loop again. The publisher reads current local files, including edits not committed in this folder, and makes a new commit on destination \texttt{main}.
+For future changes, edit files in this project folder. If the repeating script is running, it will pick them up on its next cycle. Otherwise run \texttt{./push\_to\_main.sh }\texttt{-}\texttt{-once} for one upload, or start the repeating loop again. The publisher reads current local files, including edits not committed in this folder, and makes a new commit on destination \texttt{main}.
 
 \section{What the 60-second script does}
 The top-level \texttt{auto\_push\_every\_60s.sh} is a compatibility launcher for \texttt{push\_to\_main.sh}; both names start the same loop. The publisher runs immediately, waits 60 seconds, then repeats. It publishes to \textbf{main}. The nested launcher is at:
@@ -74,7 +74,7 @@ The top-level \texttt{auto\_push\_every\_60s.sh} is a compatibility launcher for
 \end{quote}
 It forwards the command to the top-level publisher.
 
-Keep the Terminal window open while it runs. You will see either a successful publish or a message that there was nothing new. If a push fails because GitHub access is temporarily unavailable, it reports the failure and tries again after 60 seconds. Press \textbf{Control-C} once to stop the loop. Closing that Terminal window also stops it. It does not run in the background after you stop or close it. Add \texttt{--once} to request one cycle through either launcher.
+Keep the Terminal window open while it runs. You will see either a successful publish or a message that there was nothing new. If a push fails because GitHub access is temporarily unavailable, it reports the failure and tries again after 60 seconds. Press \textbf{Control-C} once to stop the loop. Closing that Terminal window also stops it. It does not run in the background after you stop or close it. Add \texttt{-}\texttt{-once} to request one cycle through either launcher.
 
 \section{GitHub sign-in and author name}
 GitHub requires write access to this repository. If Terminal asks you to sign in, complete sign-in using your usual GitHub credential helper or SSH/keychain setup. Never put a password or access token into either script.
