@@ -1,0 +1,3 @@
+DS-B15 normal-state charge susceptibility and screening scale: PASS
+DS-B16 momentum-dependent static angular match and projected gap: PASS
+mD/mZ=1.595769121606; a=0.326387004012; a_contact=0.296634112442; G+=0.896633989399; gap/wc=0.024485824425

@@ -1,0 +1,7 @@
+[package]
+name = "rpa-shell"
+version = "0.1.0"
+edition = "2021"
+description = "Normal-state static Abelian screening and projected dark pairing shell"
+
+[dependencies]
