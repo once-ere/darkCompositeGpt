@@ -39,11 +39,11 @@ lord_equation,printed_page,topic,calculation_status,check_ids,check_commit,scope
 4-37,437,Compatibility of derivatives with the frame conversion array,computed,L-D14,879e382,Printed row gives a nonzero residual. Corrected row cancels it.
 4-38,437,Derivative of an upper component,computed,L-D15,879e382,Free index repaired and vector derivative checked.
 4-39,437,Commutator in the coordinate-candidate basis,computed,L-D16,879e382,Nonzero frame bracket and coordinate cancellation verified in two witnesses.
-4-40,437,Transformation of the reference vectors,NOT COMPUTED,,,Program verification pending.
-4-41,437,Integrability restriction on the transformation,NOT COMPUTED,,,Program verification pending.
-4-42,437,Affine connection transformation,NOT COMPUTED,,,Program verification pending.
+4-40,437,Transformation of the reference vectors,computed,L-D37,efb92fc,Unimodular reference transformation tested on a noncoordinate frame.
+4-41,437,Integrability restriction on the transformation,computed,L-D37,efb92fc,Curl criterion tested with both nonzero and zero curl on a noncoordinate frame.
+4-42,437,Affine connection transformation,computed,L-D38,efb92fc,Nonlinear coordinate shear tests both terms of the affine law.
 4-43,437,Symmetric connection and torsion split,computed,L-D29,7b446f1,"Metric-compatible symmetric part with lowered torsion, two independent witnesses."
-4-44,437,Torsion convention,computed,L-D29,7b446f1,Antisymmetric affine part and torsion sign. Coordinate tensoriality remains pending.
+4-44,437,Torsion convention,computed,L-D29; L-D38,7b446f1; efb92fc,"Antisymmetric affine part, torsion sign, and coordinate tensoriality."
 4-45,437,Commutator on covectors,computed,L-D30,7b446f1,Covector Hessian commutator checked with nonzero curvature and torsion.
 4-46,437,Curvature coefficient for the covector commutator,computed,L-D30,7b446f1,Affine curvature expression checked in a commuting coordinate basis.
 4-47,437,Commutator on spinors,computed,L-D31; L-D32,a449673,Rank-one spinor commutator with torsion and corrected quarter coefficient for an ordered sum.
