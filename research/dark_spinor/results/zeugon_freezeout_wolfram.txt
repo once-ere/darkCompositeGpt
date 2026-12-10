@@ -1,0 +1,5 @@
+"DS-G34 total number collision term: "-1/2*(n^2*sig) + (neq^2*sig)/2
+"DS-G35 inverse-yield increment: "lambda/xf
+"DS-G36 m_Z/TeV="8.85634241804502374585471205784206451475`15." Y_infinity="4.938034850035108128443398`14.*^-14
+"DS-G36 Gamma_eq/H="35.25198543129445318947174386398756153122`15.
+"DS-G37 Delta_N_eff="(11*22^(1/3)*xiLate^4)/7" at xi_late=1/2: "0.2752002914036540922082361718064672175`15.
