@@ -1,0 +1,2 @@
+L-D20 FLRW exact point: 3 H gamma^0/2: PASS
+L-D21 exterior Schwarzschild exact point: radial and polar spin terms: PASS
