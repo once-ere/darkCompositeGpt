@@ -1,0 +1,24 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+ width=11cm,height=7cm,
+ title={Massive zeugon exchange: variational trial energies},
+ xlabel={Dimensionless strength $\kappa=\sqrt2\,\alpha_d\mu/m_Z$},
+ ylabel={Scaled energy $8\mu E_{\mathrm{trial}}/m_Z^2$},
+ xmin=0,xmax=6,ymin=-5.5,ymax=10.5,
+ xtick={0,1,2,3,4,5,6},ytick={-5,0,5,10},
+ grid=major,grid style={black!15},
+ legend pos=north east,legend cell align=left]
+\addplot[black,thick,domain=0:6,samples=2] {1-x};
+\addlegendentry{$\ell=0$, fixed width $t=1$}
+\addplot[black,thick,dashed,domain=0:6,samples=2] {9-243*x/128};
+\addlegendentry{$\ell=1$, fixed width $t=3$}
+\addplot[black!60,densely dotted,legend image post style={black!60}] coordinates {(0,0) (6,0)};
+\addlegendentry{Free threshold}
+\addplot[black,only marks,mark=*,forget plot] coordinates {(1,0) (4.740740740741,0)};
+\end{axis}
+\end{tikzpicture}
+\end{document}
