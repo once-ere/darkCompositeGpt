@@ -4,9 +4,9 @@ lord_equation,printed_page,topic,calculation_status,check_ids,check_commit,scope
 4-3,433,Two-by-two adjugate via the skew form,computed,L-S05,4c020fe,Ordinary adjugate construction used in the exact polynomial identity.
 4-4,433,Transformation of the adjugate block,computed,L-S02; L-S05,4c020fe,Adjugate transformation for determinant-one blocks.
 4-5,433,Clifford matrices formed from Weyl blocks,computed,L-S02; L-S05,4c020fe,Clifford square and similarity.
-4-6,433,Rules obeyed by directional derivations,NOT COMPUTED,,,Program verification pending.
+4-6,433,Rules obeyed by directional derivations,computed,L-D39,639bbe5,Entrywise product rule and differentiation of constants in two noncommuting matrix witnesses.
 4-7,433,Frame commutator coefficients,computed,L-D16,879e382,Explicit nonholonomic frame witness.
-4-7a,434,Jacobi condition on the frame commutators,NOT COMPUTED,,,Program verification pending.
+4-7a,434,Jacobi condition on the frame commutators,computed,L-D40,639bbe5,Nonzero derivative and quadratic terms cancel in the cyclic Jacobi condition.
 4-8,434,Compatibility of the Lorentz lift with the chosen frame matrices,NOT COMPUTED,,,Program verification pending.
 4-9,434,Infinitesimal Lorentz generators,NOT COMPUTED,L-S03,4c020fe,Rank of six fixed-basis generators checked. Lord's entire local expression remains uncomputed.
 4-10,434,Lorentz Dirac block matrix,computed,L-S01,4c020fe,Block lift and determinant.
