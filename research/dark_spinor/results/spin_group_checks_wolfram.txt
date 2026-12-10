@@ -2,3 +2,6 @@
 "L-S02 Dirac conjugation agrees with Hermitian-vector action and preserves interval: PASS"
 "L-S03 three boost and three rotation variations span a six-dimensional image: PASS"
 "L-S04 grading and skew-form joint stabilizer imposes Dirac SL(2,C) blocks: PASS"
+"L-S05 two-by-two adjugate reverses products and gives the Clifford square: PASS"
+"L-S06 Pauli commutant consists only of scalar matrices: PASS"
+"L-S07 both Weyl skew forms scale by the determinant of their block: PASS"

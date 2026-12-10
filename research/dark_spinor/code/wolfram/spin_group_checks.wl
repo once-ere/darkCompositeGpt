@@ -60,3 +60,26 @@ check["L-S04", same[unrestricted.grading - grading.unrestricted,
    same[ConjugateTranspose[grading].hermitianForm + hermitianForm.grading, zero4] &&
    Tr[grading] == 0,
    "grading and skew-form joint stabilizer imposes Dirac SL(2,C) blocks"];
+
+(* The Clifford embedding follows from the adjugate identity for every
+   2x2 matrix. This polynomial check also covers points outside the chart
+   used for the direct conjugation check above. *)
+adjugate2[m_] := minusEpsTranspose[m];
+check["L-S05", same[adjugate2[y], adjugate2[matAdj].adjugate2[x].adjugate2[matA]] &&
+   same[gammaBlocks[x, adjugate2[x]].gammaBlocks[x, adjugate2[x]],
+     Det[x] IdentityMatrix[4]],
+   "two-by-two adjugate reverses products and gives the Clifford square"];
+
+(* A matrix commuting with all Pauli matrices is scalar: the coefficients
+   of its two off-diagonals and its diagonal difference have full rank 3. *)
+probe = {{u, v}, {w, 0}};
+kernelMap = Flatten[(probe.# - #.probe) & /@ pauli];
+kernelJac = Table[Coefficient[value, parameter], {value, kernelMap}, {parameter, {u,v,w}}];
+check["L-S06", MatrixRank[kernelJac] == 3,
+   "Pauli commutant consists only of scalar matrices"];
+
+(* The Weyl skew form is preserved by determinant-one matrices. The
+   adjoint-inverse block then preserves the same form on its Weyl space. *)
+check["L-S07", same[Transpose[matA].eps2.matA, Det[matA] eps2] &&
+   same[Transpose[matB].eps2.matB, Det[matB] eps2],
+   "both Weyl skew forms scale by the determinant of their block"];
