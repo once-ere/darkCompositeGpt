@@ -1,0 +1,2 @@
+DS-G27 full local compensator transformation leaves only the expected Lorentz connection law: PASS
+DS-G28 Lorentz projection removes the tetrad generator from the spin derivative and preserves covariance: PASS
