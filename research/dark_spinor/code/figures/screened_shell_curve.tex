@@ -1,0 +1,29 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\providecommand{\screeneddata}{research/dark_spinor/figures/screened_shell_curve.csv}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+ group style={group size=2 by 1,horizontal sep=1.4cm},
+ width=7.2cm,height=5.2cm,
+ xmode=log,log basis x=2,xmin=0.125,xmax=2,
+ xtick={0.125,0.25,0.5,1,2},
+ xticklabels={0.125,0.25,0.5,1,2},
+ xlabel={Screening mass $m_s/m_Z$},
+ grid=major,grid style={black!15},
+ extra x ticks={0.5},extra x tick labels={},
+ extra x tick style={grid=major,grid style={black!55,densely dashed}},
+]
+\nextgroupplot[title={Largest-channel gap},ylabel={$d_+/\omega_c$},ymin=0,ymax=0.31,ytick={0,0.1,0.2,0.3}]
+\addplot[very thick,blue!65!black,no marks] table[
+ col sep=comma,x=screening_over_mZ,y=gap_over_wc] {\screeneddata};
+\addplot[only marks,mark=*,blue!65!black] coordinates {(0.5,0.093340887044)};
+\nextgroupplot[title={Charged-pair weight},ylabel={$|v_P|^2$},ymin=0.5,ymax=1]
+\addplot[very thick,red!65!black,no marks] table[
+ col sep=comma,x=screening_over_mZ,y=charged_weight] {\screeneddata};
+\addplot[only marks,mark=*,red!65!black] coordinates {(0.5,0.764201166993)};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
