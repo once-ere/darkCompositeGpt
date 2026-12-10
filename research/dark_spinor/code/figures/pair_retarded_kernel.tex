@@ -1,0 +1,25 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\providecommand{\pairkerneldata}{research/dark_spinor/figures/pair_retarded_kernel.csv}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+ group style={group size=2 by 1,horizontal sep=1.45cm},
+ width=7.2cm,height=5.2cm,xmin=0,xmax=1,
+ xtick={0,0.25,0.5,0.75,1},
+ xlabel={Frequency $\Omega/(2d)$},
+ grid=major,grid style={black!15},
+ extra x ticks={1},extra x tick labels={},
+ extra x tick style={grid=major,grid style={black!65,densely dashed}},
+]
+\nextgroupplot[title={Radial kernel},ylabel={$K_R/N_0$},ymin=0,ymax=2.1,ytick={0,0.5,1,1.5,2}]
+\addplot[very thick,blue!65!black,no marks] table[
+ col sep=comma,x=omega_over_2gap,y=radial_over_N0] {\pairkerneldata};
+\nextgroupplot[title={Phase kernel},ylabel={$K_I/N_0$},ymin=-46,ymax=1,ytick={-40,-30,-20,-10,0}]
+\addplot[very thick,red!65!black,no marks] table[
+ col sep=comma,x=omega_over_2gap,y=phase_over_N0] {\pairkerneldata};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
