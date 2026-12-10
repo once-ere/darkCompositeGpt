@@ -1,0 +1,13 @@
+One-channel zeugon Boltzmann integration
+
+Run these commands in Terminal from the darkCompositeGpt repository root.
+
+cargo fetch --locked --manifest-path research/dark_spinor/code/rust/zeugon_boltzmann/Cargo.toml
+cargo build --offline --locked --release --manifest-path research/dark_spinor/code/rust/zeugon_boltzmann/Cargo.toml
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/zeugon_boltzmann/Cargo.toml
+
+The fetch command downloads the specified Rust SolveIt solver revision.
+It requires access to that GitHub repository. The next two commands
+compile and run with Cargo's cached copy. The source prints the mass
+for the unenhanced reaction and checks stability under altered
+integration endpoints and tolerances.
