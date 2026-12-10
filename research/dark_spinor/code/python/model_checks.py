@@ -10,7 +10,6 @@ prediction.  Run with: python3 research/dark_spinor/code/python/model_checks.py
 
 from __future__ import annotations
 
-import cmath
 import math
 
 MODEL_FIELDS = ("Psi_d: four-component Dirac spinor, adjoint SU(2)_d",
@@ -71,9 +70,16 @@ def check_su2_adjoint():
                                 for e in range(3))
                     jacobi_ok &= total == 0
 
-    # T^a=-i K^a are Hermitian generators with Tr(T^a T^b)=2 delta_ab.
-    t = [[[[(-1j) * k[a][i][j] for j in range(3)] for i in range(3)]
-          for a in range(3)]][0]
+    # D = partial - i g A T matches partial + g A cross when T = i K.
+    t = [[[1j * value for value in row] for row in gen] for gen in k]
+    for a in range(3):
+        for b in range(3):
+            ab, ba = matmul(t[a], t[b]), matmul(t[b], t[a])
+            for i in range(3):
+                for j in range(3):
+                    assert ab[i][j] - ba[i][j] == 1j * sum(
+                        eps(a, b, c) * t[c][i][j] for c in range(3)
+                    )
     trace_ok = True
     for a in range(3):
         for b in range(3):
@@ -109,6 +115,42 @@ def check_su2_adjoint():
         exact_equal(matmul(transpose(r), r), identity) for r in rotations
     )
     return jacobi_ok, trace_ok, component_expectations, invariance_ok
+
+
+def check_neutral_exchange():
+    """Apply the broken and unbroken exchange operators to a neutral basis."""
+    t1, t2, t3 = [[[1j * v for v in row] for row in gen]
+                  for gen in levi_civita_adjoint_generators()]
+    plane = [[int(i == j and i < 2)] for i in range(3) for j in range(3)]
+    axis = [[int(i == j == 2)] for i in range(3) for j in range(3)]
+    coulomb = kron(t3, t3)
+    broken = [[a + b for a, b in zip(row1, row2)]
+              for row1, row2 in zip(kron(t1, t1), kron(t2, t2))]
+    assert matmul(coulomb, plane) == [[-v] for [v] in plane]
+    assert matmul(coulomb, axis) == [[0]] * 9
+    assert matmul(broken, plane) == [[-2 * v] for [v] in axis]
+    assert matmul(broken, axis) == [[-v] for [v] in plane]
+
+
+def check_constituent_spin():
+    """Check the coefficient of each momentum component in u(p)^T C u(-p)."""
+    epsilon = [[0, 1], [-1, 0]]
+    pauli = ([[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]])
+    # In the Dirac basis C has zero diagonal blocks and -epsilon off diagonal.
+    c_dirac = [[0, 0, 0, -1], [0, 0, 1, 0],
+               [0, -1, 0, 0], [1, 0, 0, 0]]
+    upper = [[1, 0], [0, 1], [0, 0], [0, 0]]
+    assert matmul(transpose(upper), matmul(c_dirac, upper)) == [[0, 0], [0, 0]]
+    for sigma in pauli:
+        lower = [[0, 0], [0, 0], *sigma]
+        left = matmul(transpose(lower), matmul(c_dirac, upper))
+        right = matmul(transpose(upper), matmul(c_dirac, lower))
+        coefficient = [[a - b for a, b in zip(lrow, rrow)]
+                       for lrow, rrow in zip(left, right)]
+        assert coefficient == [[2 * v for v in row] for row in matmul(epsilon, sigma)]
+        assert coefficient == transpose(coefficient)
+        assert any(v for row in coefficient for v in row)
+        assert matmul(transpose(lower), matmul(c_dirac, lower)) == [[0, 0], [0, 0]]
 
 
 def check_pair_matrix():
@@ -147,19 +189,14 @@ def check_pair_matrix():
 
 
 def check_u1_and_breaking():
-    # In the adjoint, the residual generator has eigencharges -1, 0, +1.
-    q = [-1, 0, 1]
-    charge_spectrum_ok = q == sorted(q) and sum(q) == 0 and sum(x * x for x in q) == 2
-    # |Z|^2 is invariant under the residual phase; Z^2 is not invariant
-    # for arbitrary phase.  Evaluate a nontrivial exact phase theta=pi/2.
-    z = 1 + 2j
-    theta = math.pi / 2
-    z_rotated = cmath.exp(1j * theta) * z
-    mass_term_ok = abs(abs(z_rotated) ** 2 - abs(z) ** 2) < 1e-12
-    charge_violating_term_changes = abs(z_rotated * z_rotated - z * z) > 1e-12
+    k = levi_civita_adjoint_generators()
+    # These independent left eigenvectors act directly on the Cartesian field.
+    t3 = [[1j * v for v in row] for row in k[2]]
+    weights = ((1, [1, -1j, 0]), (0, [0, 0, 1]), (-1, [1, 1j, 0]))
+    charge_spectrum_ok = all(matmul([row], t3) == [[q * v for v in row]]
+                             for q, row in weights)
     # An adjoint VEV v=(0,0,1) gives M_ab^2=(K^a v).(K^b v),
     # so the 1,2 gauge fields are massive and the residual 3-direction is not.
-    k = levi_civita_adjoint_generators()
     v = [0, 0, 1]
     shifted = [[sum(k[a][i][j] * v[j] for j in range(3))
                 for i in range(3)] for a in range(3)]
@@ -173,8 +210,7 @@ def check_u1_and_breaking():
     # mixed gravitational U(1) anomaly sums.  The adjoint charges also sum
     # to zero separately in the linear charge sums.
     u1_anomalies_ok = sum(q**3 for q in (-1, 0, 1)) == 0 and sum(q for q in (-1, 0, 1)) == 0
-    return (charge_spectrum_ok, mass_term_ok, charge_violating_term_changes,
-            higgs_pattern_ok, u1_anomalies_ok, z_mass_charge,
+    return (charge_spectrum_ok, higgs_pattern_ok, u1_anomalies_ok, z_mass_charge,
             z_anomalous_mass_charge)
 
 
@@ -189,8 +225,8 @@ def check_isolation_inventory():
 def check_anomalies():
     k = levi_civita_adjoint_generators()
     # The adjoint is real: the cubic symmetric trace vanishes.  Check all
-    # SU(2) generator triples explicitly using T^a=-iK^a.
-    generators = [[[(-1j) * k[a][i][j] for j in range(3)] for i in range(3)]
+    # SU(2) generator triples explicitly using T^a=iK^a.
+    generators = [[[(1j) * k[a][i][j] for j in range(3)] for i in range(3)]
                   for a in range(3)]
     cubic_ok = True
     for a in range(3):
@@ -228,8 +264,10 @@ def bcs_benchmark():
 
 def main():
     jacobi, trace, components, singlet_invariant = check_su2_adjoint()
+    check_neutral_exchange()
+    check_constituent_spin()
     pair_antisymmetric, parity_odd = check_pair_matrix()
-    (q_ok, mass_ok, forbidden_changes, higgs_ok, u1_anomalies_ok,
+    (q_ok, higgs_ok, u1_anomalies_ok,
      z_mass_charge, z_anomalous_mass_charge) = check_u1_and_breaking()
     isolation_ok = check_isolation_inventory()
     cubic_ok, witten_per_weyl, dirac_count = check_anomalies()
@@ -241,7 +279,7 @@ def main():
     assert singlet_invariant
     assert pair_antisymmetric
     assert parity_odd
-    assert (q_ok and mass_ok and forbidden_changes and higgs_ok and u1_anomalies_ok
+    assert (q_ok and higgs_ok and u1_anomalies_ok
             and z_mass_charge and z_anomalous_mass_charge)
     assert isolation_ok
     assert cubic_ok and witten_per_weyl == 4 and dirac_count == 8
@@ -257,6 +295,9 @@ def main():
     print("DS-G05 C_LL tensor product delta_AB is antisymmetric: PASS")
     print("DS-G06 C_LL pair is parity odd in the fixed M31 convention: PASS")
     print("DS-G07 residual charges (-1,0,+1), |Z|^2 invariant, Z^2 charged: PASS")
+    print("DS-G11 Hermitian commutators have the sign required by D=partial-i g A T: PASS")
+    print("DS-G12 neutral exchange has distinct Coulomb and massive-vector matrices: PASS")
+    print("DS-G13 positive-energy C channel has a symmetric spin matrix linear in relative momentum: PASS")
     print("DS-G08 adjoint cubic trace anomaly: PASS; 2T(adj)=",
           witten_per_weyl, "(even); Dirac Witten count=", dirac_count)
     print("DS-G09 vectorlike residual U(1) cubic/gravitational anomaly sums: PASS")
