@@ -42,12 +42,12 @@ lord_equation,printed_page,topic,calculation_status,check_ids,check_commit,scope
 4-40,437,Transformation of the reference vectors,NOT COMPUTED,,,Program verification pending.
 4-41,437,Integrability restriction on the transformation,NOT COMPUTED,,,Program verification pending.
 4-42,437,Affine connection transformation,NOT COMPUTED,,,Program verification pending.
-4-43,437,Symmetric connection and torsion split,NOT COMPUTED,,,Program verification pending.
-4-44,437,Torsion convention,NOT COMPUTED,,,Program verification pending.
-4-45,437,Commutator on covectors,NOT COMPUTED,,,Program verification pending.
-4-46,437,Curvature coefficient for the covector commutator,NOT COMPUTED,,,Program verification pending.
-4-47,437,Commutator on spinors,NOT COMPUTED,,,Program verification pending.
-4-48,437,Curvature in the spin representation,NOT COMPUTED,,,Program verification pending.
+4-43,437,Symmetric connection and torsion split,computed,L-D29,7b446f1,"Metric-compatible symmetric part with lowered torsion, two independent witnesses."
+4-44,437,Torsion convention,computed,L-D29,7b446f1,Antisymmetric affine part and torsion sign. Coordinate tensoriality remains pending.
+4-45,437,Commutator on covectors,computed,L-D30,7b446f1,Covector Hessian commutator checked with nonzero curvature and torsion.
+4-46,437,Curvature coefficient for the covector commutator,computed,L-D30,7b446f1,Affine curvature expression checked in a commuting coordinate basis.
+4-47,437,Commutator on spinors,computed,L-D31; L-D32,a449673,Rank-one spinor commutator with torsion and corrected quarter coefficient for an ordered sum.
+4-48,437,Curvature in the spin representation,computed,L-D31,a449673,Spin curvature agrees with quarter coefficient for an ordered sum. Printed half gives twice the curvature in that convention.
 4-49,438,Jacobi identity for covariant derivatives,NOT COMPUTED,,,Program verification pending.
 4-50,438,Differential Bianchi identity with torsion,NOT COMPUTED,,,Program verification pending.
 4-51,438,Algebraic Bianchi identity with torsion,NOT COMPUTED,,,Program verification pending.
