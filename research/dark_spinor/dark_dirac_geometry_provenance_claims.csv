@@ -1,0 +1,16 @@
+id,status,claim_text,check_ids,evidence
+C-001,assumed,"The derivation uses Lorentz signature (+---), gamma anticommutation with the positive Clifford sign, the stated order of the vector curvature commutator, and zero torsion. The two backgrounds are spatially flat FLRW and the exterior of Schwarzschild. The explicit background operators set the internal gauge connection to zero. The general operator square retains the internal gauge curvature.",,"Assumptions, definitions, or procedure stated in this block."
+C-002,computed,"Commit 2c7a7b6 contains the background checks. L-D20 and L-D21 construct the vector connection from diagonal coframes, form its spin representation, and test the contracted connections on the two backgrounds. Wolfram uses the analytic backgrounds and Python uses independent rational points.",L-D20; L-D21,Background outputs at 2c7a7b6; square outputs at 562b46e; earlier Clifford and connection checks at 4fa3c07 where cited.
+C-003,computed,Commit 562b46e contains the square checks. L-D22 tests the Riemann contraction on projected basis tensors that obey the algebraic curvature symmetries. L-D23 uses two noncommuting compact generators to check the gauge-curvature sign and antisymmetric contraction. Both calculations ran in Python and in the kernel inside the local Wolfram app.,L-D22; L-D23,Background outputs at 2c7a7b6; square outputs at 562b46e; earlier Clifford and connection checks at 4fa3c07 where cited.
+C-004,assumed,"From the repository root, reproduce the runs on this Mac with the following commands.",,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"```sh
+python3 -B research/dark_spinor/code/python/dirac_backgrounds.py
+python3 -B research/dark_spinor/code/python/dirac_square.py
+cd research/dark_spinor/code/wolfram
+kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+for check in dirac_backgrounds dirac_square; do
+  gtimeout -k 5 90 ""$kernel"" \
+    -noprompt -run ""Get[\""$PWD/$check.wl\""];Exit[]""
+done
+```",,"Assumptions, definitions, or procedure stated in this block."
+C-006,assumed,"The programs check the spin terms and matrix factors under the chosen conventions. The covariant arguments supply the general formulas. The inputs keep the metric classical and prescribed, with no solved mode spectrum and no computed condensate source.",,"Assumptions, definitions, or procedure stated in this block."
