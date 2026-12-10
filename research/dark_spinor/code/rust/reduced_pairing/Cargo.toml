@@ -1,0 +1,7 @@
+[package]
+name = "reduced-pairing"
+version = "0.1.0"
+edition = "2021"
+description = "Check the static equivalence of restricted pairing functionals"
+
+[dependencies]
