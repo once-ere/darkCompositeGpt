@@ -12,18 +12,7 @@ set -u
 
 PROJECT_ROOT="/Users/nsh/Developer/github/darkCompositeGpt"
 REMOTE_URL="https://github.com/once-ere/darkCompositeGpt.git"
-SYNC_PATHS=(
-  research/dark_spinor/auto_push_every_60s.sh
-  research/dark_spinor/code
-  research/dark_spinor/results
-  research/dark_spinor/handoffs
-  research/dark_spinor/lord_section4_erratum.md
-  research/dark_spinor/lord_section4_erratum.tex
-  research/dark_spinor/lord_section4_erratum.pdf
-  research/dark_spinor/lord_section4_erratum_provenance.md
-  research/dark_spinor/lord_section4_erratum_provenance.tex
-  research/dark_spinor/lord_section4_erratum_provenance.pdf
-)
+REMOTE_BRANCH="codex/dark-spinor-research"
 
 cd "$PROJECT_ROOT" || exit 1
 
@@ -39,6 +28,11 @@ if ! git config user.name >/dev/null || ! git config user.email >/dev/null; then
 fi
 
 while true; do
+  # Re-expand the project path each cycle so newly created deliverables are
+  # included. The shell glob deliberately skips hidden files such as the
+  # unrelated nested .gitignore and OS metadata.
+  SYNC_PATHS=(research/dark_spinor/*)
+
   if ! git add -- "${SYNC_PATHS[@]}" 'NEW HARD RULES.md' 'NEW HARD RULES.tex' 'NEW HARD RULES.pdf'; then
     printf '%s\n' "Could not stage the dark-spinor project files; retrying in 60 seconds."
     sleep 60
@@ -56,7 +50,7 @@ while true; do
     fi
   fi
 
-  if ! git push "$REMOTE_URL" "HEAD:refs/heads/$branch_name"; then
+  if ! git push "$REMOTE_URL" "HEAD:refs/heads/$REMOTE_BRANCH"; then
     printf '%s\n' "Push failed; retrying in 60 seconds."
   fi
   sleep 60
