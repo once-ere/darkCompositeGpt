@@ -3,11 +3,11 @@
 ## A. Where and with what you work
 
 A1. Working directory. Your working directory for this project is
-"/Users/nsh/Developer/github/axion_composite". 
-You must 'cd "/Users/nsh/Developer/github/axion_composite"'.
+"/Users/nsh/Developer/github/darkCompositeGpt". 
+You must 'cd "/Users/nsh/Developer/github/darkCompositeGpt"'.
 
 A2. Repository. The repository for this project is
-"https://github.com/once-ere/axion_composite.git". 
+"https://github.com/once-ere/darkCompositeGpt.git". 
 Push immediately to the repo as soon as
 any object is updated or completed.
 
@@ -69,14 +69,14 @@ and "and provenance" mean: create provenance files in markdown .md, .tex and
 .pdf.
 
 C6. Symbols. Be alert and critically aware that many of the original files that
-exist in "/Users/nsh/Developer/github/axion_composite" 
+exist in "/Users/nsh/Developer/github/darkCompositeGpt" 
 often use the SAME symbol notation for
 completely different objects. You must handle 100% of this problem without
 ambiguity or error. You must prove that you have resolved this critical issue by
-creating a MASTER provenance for PROJECT 'axion_composite', which integrates a clear and well
+creating a MASTER provenance for PROJECT 'darkCompositeGpt', which integrates a clear and well
 organized discussion of your symbol identifications and your remedies/actions,
 for each and every one of these relevant files. Then you must promulgate and use
-these unique symbol definitions for your PROJECT 'axion_composite' solution.
+these unique symbol definitions for your PROJECT 'darkCompositeGpt' solution.
 
 ## D. Code, calculations, figures
 
@@ -142,5 +142,25 @@ for executable pure rust code and python code.
 
 F4. Remember, use CVODE and/or IDA integrators (two integrators of the library
 SUNDIALS). CVODE instead of RK4 always.
+
+## G. Lord Section 4: checked errata and conventions
+
+G1. Fix conventions before checking Lord's connection: for the active spinor law \(\psi'=S\psi\) and Lord's derivative \(D_a=d_a-\Gamma_a\), covariance requires
+\[
+\Gamma'_a=S\Gamma_aS^{-1}+(d_aS)S^{-1}=S\Gamma_aS^{-1}-S(d_aS^{-1}).
+\]
+Lord's printed Eqs. (4-14) and (4-31), with \(+S(d_aS^{-1})\), fail this covariance check under those conventions and leave \(2(d_aS)\psi\).
+
+G2. With four-component Dirac matrices normalized by \(\operatorname{tr}(\gamma^a\gamma_b)=4\delta^a{}_b\), derive the frame connection from Eq. (4-19) as
+\[
+C_{ba}{}^e=\frac14\operatorname{tr}\!\left[\big(d_a\gamma_b-[\Gamma_a,\gamma_b]\big)\gamma^e\right].
+\]
+The \(\tfrac12\operatorname{tr}[(d_a\gamma_b)\gamma^e]\) term printed in Eq. (4-20) is inconsistent with this four-component trace normalization. Re-derive any split into Lord's auxiliary-field term using the explicit normalization of \(\gamma^{bc}\); do not silently copy it.
+
+G3. Keep a line-by-line status table for Lord Eqs. (4-1)–(4-51). A visual read is not a program check; claim only those formulas that have been derived and checked in code. State other equations as NOT COMPUTED.
+
+## H. Rust calculation packages
+
+H1. Every Rust calculation must be delivered as a Cargo-compatible package with its own valid `Cargo.toml` and standard `src/main.rs` or `src/bin/` layout. Include explicit `cargo build` and `cargo run` instructions and execute the calculation through Cargo. Retain its run output. Do not deliver a standalone `.rs` calculation as the only buildable form.
 
 # END OF HARD RULES

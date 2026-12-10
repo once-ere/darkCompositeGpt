@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xurl,fancyvrb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\sloppy
+\title{Provenance: Lord Section 4 Erratum}
+\author{darkCompositeGpt research record}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Output and purpose}
+This record describes how the erratum in the same three formats was prepared. It isolates two formulas that fail under the conventions explicitly used by the project and records their tested corrections. It does not certify the rest of Lord's Section 4.
+
+\section{Inputs}
+\begin{enumerate}
+\item User project brief: \url{/Users/nsh/.codex/attachments/03227b6c-5e2a-4aab-9d98-32c370033100/Pasted text.txt}.
+\item \url{/Users/nsh/Developer/github/darkCompositeGpt/context_M31.md}, especially M31 Definition 7.1 and Clifford/field conventions.
+\item \url{/Users/nsh/Developer/github/darkCompositeGpt/General relativity from gauge invariance.pdf}, E. A. Lord (1971). SHA-256: \url{c928b11e5721bb37093f9b19b19e8e9d4a743fcd3f8f4779e804845fcaff2275}, matching the brief. Printed pp. 433--438 were rendered; pp. 434--437 were reread for the equations cited.
+\item \url{NEW HARD RULES.md} and \url{NEW HARD RULES.tex}; corrected conventions and Cargo requirements were appended while preserving existing user edits.
+\end{enumerate}
+The other failed project directories were not accessed.
+
+\section{Program and checks}
+Source: \texttt{research/dark\_spinor/code/wolfram/lord\_audit.wl}.\\
+Executable: \texttt{/Applications/Wolfram.app/Contents/MacOS/WolframKernel}.\\
+Output: \texttt{research/dark\_spinor/results/lord\_audit\_wolfram.txt}.
+
+The command was:
+\begin{Verbatim}[fontsize=\small]
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -run \
+'Get["/Users/nsh/Developer/github/darkCompositeGpt/research/dark_spinor/code/wolfram/lord_audit.wl"]; Exit[]'
+\end{Verbatim}
+
+\texttt{L-D01}--\texttt{L-D04} check the exact four-component Clifford algebra, trace, charge-conjugation antisymmetry, and parity transformation. \texttt{L-D05} uses the exact witness \(q=3\): Lord's printed one-half trace gives 6 where the coefficient is 3. \texttt{L-D09} reconstructs all four vector coefficients with the one-quarter trace projector. \texttt{L-D06} checks the residual left by the printed connection transformation; \texttt{L-D07} checks covariance with the corrected transformation. \texttt{L-D08} checks the bilinear under the selected z-boost representation. \texttt{L-F01} and \texttt{L-F02} label formulas that fail as printed; the program exits successfully because the failures are the findings being recorded, not software failures.
+
+The raw output was read after execution. No ODE solver was required. No new numerical claim was produced outside the installed Wolfram application. The separate Rust algebra/BCS calculation was converted to a Cargo package and built/run with \texttt{cargo run --release --manifest-path research/dark\_spinor/code/rust/dark\_spinor\_checks/Cargo.toml}; its output is retained in \texttt{results/model\_checks\_rust.txt}.
+
+\section{Derivation}
+For \(D_a=d_a-\Gamma_a\), \(\psi'=S\psi\), covariance \(D'_a\psi'=S D_a\psi\) fixes
+\[
+\Gamma'_a=S\Gamma_aS^{-1}+(d_aS)S^{-1}.
+\]
+The printed term \(+S(d_aS^{-1})\) is the negative derivative contribution because \(S(d_aS^{-1})=-(d_aS)S^{-1}\); substitution leaves \(2(d_aS)\psi\).
+
+From \(d_a\gamma_b-[\Gamma_a,\gamma_b]-C_{ba}{}^e\gamma_e=0\), multiply by \(\gamma^f\), take the four-component trace, and use \(\operatorname{tr}(\gamma_e\gamma^f)=4\delta_e{}^f\). This gives the one-quarter trace coefficient in the erratum. The reduction of the commutator part using Lord's auxiliary tensor was not implemented or claimed.
+
+\section{Document and instruction edits}
+The erratum has matching Markdown and LaTeX sources and a compiled PDF. Its claims ledger is included in the erratum; listed statuses are only \texttt{computed}, \texttt{cited}, or \texttt{assumed}. The project rule files now record the corrected Lord conventions and require line-by-line status before anyone claims the full Section 4 audit is complete. They also require each Rust calculation to have its own Cargo-compatible layout, Cargo instructions, execution, and retained output.
+
+\section{Build and visual review}
+The Markdown/LaTeX pair was authored directly. PDFs were compiled with \texttt{pdflatex} using halt-on-error. Output pages were rendered to PNG and inspected for clipping, table overflow, unreadable symbols, and missing pages.
+
+\section{Limits and status}
+The complete check of Lord equations (4-1)--(4-51), a complete Section 5 check, the reduction of the commutator term in corrected Eq. (C4.20), and an independent external audit remain not computed. This provenance and erratum do not imply otherwise. The configured \texttt{origin} URL differs from the project repository; publication is directed to the URL explicitly supplied by the user. This report omits its own commit hash to avoid self-referential provenance; the containing commit can be identified from Git path history.
+\end{document}
