@@ -33,11 +33,13 @@ The gate is a traceability check, not a proof of physics or a semantic reviewer:
 ## Build and inspection record
 
 <!-- CLAIMS: PV-009 -->
-Before each LaTeX pass, the gate was run with:
+From the `research/dark_spinor` folder, the gate was run before each LaTeX pass:
 
 <!-- CLAIMS: PV-010 -->
 ```text
-python3 research/dark_spinor/code/python/claims_gate.py --tex research/dark_spinor/model_foundation.tex --ledger research/dark_spinor/claims_ledger.csv
+python3 code/python/claims_gate.py \
+  --tex model_foundation.tex \
+  --ledger claims_ledger.csv
 ```
 
 <!-- CLAIMS: PV-011 -->
@@ -45,7 +47,8 @@ It reported `CLAIMS GATE PASS: 26 Markdown claim blocks; 26 ledger entries.` The
 
 <!-- CLAIMS: PV-012 -->
 ```text
-pdflatex -interaction=nonstopmode -halt-on-error -shell-escape -output-directory=research/dark_spinor research/dark_spinor/model_foundation.tex
+pdflatex -interaction=nonstopmode -halt-on-error -shell-escape \
+  model_foundation.tex
 ```
 
 <!-- CLAIMS: PV-013 -->

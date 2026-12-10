@@ -1,0 +1,2 @@
+pdflatex -interaction=nonstopmode -halt-on-error -shell-escape \
+  model_foundation.tex

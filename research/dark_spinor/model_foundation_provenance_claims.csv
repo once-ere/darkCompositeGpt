@@ -7,13 +7,16 @@ PV-005,assumed,"The algebraic and benchmark statements cite the Python model-che
 PV-006,cited,"The prior PDF had two three-column Markdown tables whose text ran beyond the right page edge. They were replaced by wrapped reference and claim lists. Manual numerals were removed from subsection headings because LaTeX already numbers headings, which had produced duplicate forms such as “1.1 1. M31.” The anomaly paragraph's sentence break after the adjoint index was corrected to a comma. These edits improve readability and do not change a model equation or numerical result.",,The source or bibliography is identified in this content block.
 PV-007,assumed,"The revised source retains an explicit claims ledger. A CSV ledger now records each of the 26 non-heading content blocks and its status (`computed`, `cited`, or `assumed`). Hidden `CLAIMS` annotations connect source blocks to those rows. `code/python/claims_gate.py` checks that every non-heading block has a ledger row, that each row reproduces its annotated source block, that statuses are allowed, and that check IDs cited in a block appear in its ledger entry.",,"This block records the scope, method, limitation, or build record for the artifact."
 PV-008,assumed,"The gate is a traceability check, not a proof of physics or a semantic reviewer: it cannot discover a claim that an author failed to identify or classify. No separate reviewer performed the required independent audit. The PDF therefore makes no independent-audit claim.",,"This block records the scope, method, limitation, or build record for the artifact."
-PV-009,assumed,"Before each LaTeX pass, the gate was run with:",,"This block records the scope, method, limitation, or build record for the artifact."
+PV-009,assumed,"From the `research/dark_spinor` folder, the gate was run before each LaTeX pass:",,"This block records the scope, method, limitation, or build record for the artifact."
 PV-010,assumed,"```text
-python3 research/dark_spinor/code/python/claims_gate.py --tex research/dark_spinor/model_foundation.tex --ledger research/dark_spinor/claims_ledger.csv
+python3 code/python/claims_gate.py \
+  --tex model_foundation.tex \
+  --ledger claims_ledger.csv
 ```",,"This block records the scope, method, limitation, or build record for the artifact."
 PV-011,assumed,It reported `CLAIMS GATE PASS: 26 Markdown claim blocks; 26 ledger entries.` The document was compiled twice with:,,"This block records the scope, method, limitation, or build record for the artifact."
 PV-012,assumed,"```text
-pdflatex -interaction=nonstopmode -halt-on-error -shell-escape -output-directory=research/dark_spinor research/dark_spinor/model_foundation.tex
+pdflatex -interaction=nonstopmode -halt-on-error -shell-escape \
+  model_foundation.tex
 ```",,"This block records the scope, method, limitation, or build record for the artifact."
 PV-013,cited,"The resulting PDF has six US-letter pages and is 339,435 bytes. All six pages were rendered at 110 dpi and inspected. The reference and claim lists remain within the page width; no content is clipped. The HTML claim annotations do not appear in extracted PDF text. TeX reports one 0.69-point overfull line in the Xue bibliography entry; visual inspection shows no clipped characters. The PDF SHA-256 is recorded above.",,The source or bibliography is identified in this content block.
 PV-014,assumed,"The `computed` label means the corresponding check ID exists in the listed program outputs; it does not mean every statement in the document has been independently rederived. The weak-coupling gap benchmark is dimensionless and illustrative. Assumed finite-density, mean-field, torsion-free, and canonical-composite-scalar choices are not observational inputs or derived properties of the full theory. Candidate stability and cosmological viability remain unresolved.",,"This block records the scope, method, limitation, or build record for the artifact."

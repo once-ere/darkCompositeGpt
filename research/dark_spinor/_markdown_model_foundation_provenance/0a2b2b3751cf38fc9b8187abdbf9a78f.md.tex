@@ -1,0 +1,49 @@
+\markdownRendererDocumentBegin
+\markdownRendererSectionBegin
+\markdownRendererHeadingOne{Model-foundation document: provenance and build record}\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/a66c0dc59f1febd560a90229bc403124.verbatim}\markdownRendererInterblockSeparator
+{}\markdownRendererStrongEmphasis{Prepared:} 10 December 2026. \markdownRendererStrongEmphasis{Artifact:} \markdownRendererEmphasis{Dark-Spinor Model: Definitions, Checks, and Limits}, six-page PDF, SHA-256 \markdownRendererCodeSpan{c5fa493f72005c01c0d10bf5b801b9d80898c0adc848fe7b0e43e8c295a260ee}.\markdownRendererInterblockSeparator
+{}\markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Purpose and boundary}\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/5b431ce18db666296a5a857ea17d5344.verbatim}\markdownRendererInterblockSeparator
+{}This record documents the source material, computed checks, stated assumptions, editorial corrections, and build steps for the model-foundation document. It does not claim a complete quantum-gravity model, a cosmological solution, an independently reviewed manuscript, or a viable dark-matter or dark-energy prediction.\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/706950a0bac8b7a1e6269a8200241a60.verbatim}\markdownRendererInterblockSeparator
+{}The document defines a proposed dark field and records the calculations already represented by check IDs \markdownRendererCodeSpan{DS-G01}–\markdownRendererCodeSpan{DS-G10}, \markdownRendererCodeSpan{DS-B01}, and \markdownRendererCodeSpan{L-D01}–\markdownRendererCodeSpan{L-D09}. The full noncompact gauge sector, interacting spinor stress tensor, squared Dirac operator, bound-state spectrum, relic abundance, and observational cosmology remain uncomputed.\markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Inputs and provenance}\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/cac0b27c11504ba264acbd5b479a389e.verbatim}\markdownRendererInterblockSeparator
+{}The content follows the user's project brief and the repository's hard rules. The M31 coordinate and representation conventions are taken from the supplied project context. The Lord sign and trace corrections refer to the checked Section 4 audit of E. A. Lord, “General relativity from gauge invariance,” \markdownRendererEmphasis{Proceedings of the Cambridge Philosophical Society} \markdownRendererStrongEmphasis{69}, 423–442 (1971), DOI \markdownRendererCodeSpan{10.1017/S0305004100046862}.\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/4ca6972e1b132320da28168ddc4177a9.verbatim}\markdownRendererInterblockSeparator
+{}The algebraic and benchmark statements cite the Python model-check source, the Rust dark-spinor Cargo package, and the Wolfram model-check source. Their retained outputs are the Python, Rust, and Wolfram model-check result files. The Lord audit output is also retained. The calculations were not rerun during this layout-only revision; the listed source and result artifacts provide their provenance.\markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{What was corrected}\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/09c54ddce6b703be3bd5f413d2b94d30.verbatim}\markdownRendererInterblockSeparator
+{}The prior PDF had two three-column Markdown tables whose text ran beyond the right page edge. They were replaced by wrapped reference and claim lists. Manual numerals were removed from subsection headings because LaTeX already numbers headings, which had produced duplicate forms such as “1.1 1. M31.” The anomaly paragraph's sentence break after the adjoint index was corrected to a comma. These edits improve readability and do not change a model equation or numerical result.\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/45aab5d6cc07ebe7dd127d4640a4e034.verbatim}\markdownRendererInterblockSeparator
+{}The revised source retains an explicit claims ledger. A CSV ledger now records each of the 26 non-heading content blocks and its status (\markdownRendererCodeSpan{computed}, \markdownRendererCodeSpan{cited}, or \markdownRendererCodeSpan{assumed}). Hidden \markdownRendererCodeSpan{CLAIMS} annotations connect source blocks to those rows. \markdownRendererCodeSpan{code/python/claims\markdownRendererUnderscore{}gate.py} checks that every non-heading block has a ledger row, that each row reproduces its annotated source block, that statuses are allowed, and that check IDs cited in a block appear in its ledger entry.\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/c06ba7e3bfd65fe347f69016fed590ab.verbatim}\markdownRendererInterblockSeparator
+{}The gate is a traceability check, not a proof of physics or a semantic reviewer: it cannot discover a claim that an author failed to identify or classify. No separate reviewer performed the required independent audit. The PDF therefore makes no independent-audit claim.\markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Build and inspection record}\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/7af4e0b09d90a0a6f481b7ca20844792.verbatim}\markdownRendererInterblockSeparator
+{}From the \markdownRendererCodeSpan{research/dark\markdownRendererUnderscore{}spinor} folder, the gate was run before each LaTeX pass:\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/0fed84ecd4135f0492d59e16dfceac82.verbatim}\markdownRendererInterblockSeparator
+{}\markdownRendererInputFencedCode{research/dark_spinor/_markdown_model_foundation_provenance/14cf062456b02fd863c6553950e2f781.verbatim}{text}{text}\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/62a0475b208ac6c5e8988793382692ea.verbatim}\markdownRendererInterblockSeparator
+{}It reported \markdownRendererCodeSpan{CLAIMS GATE PASS: 26 Markdown claim blocks; 26 ledger entries.} The document was compiled twice with:\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/68b74f5d81775201a0dc8380ad60bb50.verbatim}\markdownRendererInterblockSeparator
+{}\markdownRendererInputFencedCode{research/dark_spinor/_markdown_model_foundation_provenance/e5d424303c2e77b4710967fb79658bf7.verbatim}{text}{text}\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/57343eeb6ee266474d664a67ad61952a.verbatim}\markdownRendererInterblockSeparator
+{}The resulting PDF has six US-letter pages and is 339,435 bytes. All six pages were rendered at 110 dpi and inspected. The reference and claim lists remain within the page width; no content is clipped. The HTML claim annotations do not appear in extracted PDF text. TeX reports one 0.69-point overfull line in the Xue bibliography entry; visual inspection shows no clipped characters. The PDF SHA-256 is recorded above.\markdownRendererInterblockSeparator
+{}
+\markdownRendererSectionEnd \markdownRendererSectionBegin
+\markdownRendererHeadingTwo{Interpretation limits}\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/a4c9acbfc2f76f38d913e466c9b08d86.verbatim}\markdownRendererInterblockSeparator
+{}The \markdownRendererCodeSpan{computed} label means the corresponding check ID exists in the listed program outputs; it does not mean every statement in the document has been independently rederived. The weak-coupling gap benchmark is dimensionless and illustrative. Assumed finite-density, mean-field, torsion-free, and canonical-composite-scalar choices are not observational inputs or derived properties of the full theory. Candidate stability and cosmological viability remain unresolved.\markdownRendererInterblockSeparator
+{}\markdownRendererInputBlockHtmlElement{research/dark_spinor/_markdown_model_foundation_provenance/3d2c4fb9a1a681ec8b5b263458757e43.verbatim}\markdownRendererInterblockSeparator
+{}The comparison section is bibliographic. The supplied PDF named \markdownRendererEmphasis{An Automatic Invisible Axion In The SUSY Preon Model} is not Kim's 1985 paper. No open full text of Kim's article was available in the project work, and the document does not claim it was downloaded.
+\markdownRendererSectionEnd 
+\markdownRendererSectionEnd \markdownRendererDocumentEnd
