@@ -136,7 +136,12 @@ fn compact_and_pairing() {
 // with the compact angular factors normalized to one.
 fn haar_heat(epsilon: f64) -> f64 {
     // y = epsilon cosh(r), then y=epsilon+t^2 at the square-root endpoint.
-    let step = 8.0 / 32_768.0;
+    haar_scaled_through(epsilon, 8.0)
+}
+
+// The integration endpoint is in t=sqrt(epsilon*(cosh(r)-1)).
+fn haar_scaled_through(epsilon: f64, endpoint: f64) -> f64 {
+    let step = endpoint / 32_768.0;
     (0..32_768)
         .map(|i| {
             let t = (i as f64 + 0.5) * step;
@@ -147,6 +152,10 @@ fn haar_heat(epsilon: f64) -> f64 {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--variation") {
+        measure_variation();
+        return;
+    }
     check_spin_lift();
     compact_and_pairing();
     // Rescale by epsilon^2 to test the leading removal of positive damping.
@@ -155,5 +164,39 @@ fn main() {
         let scaled = haar_heat(epsilon);
         assert!(scaled < 1.0 && scaled > 1.0 - 3.0 * epsilon);
         println!("DS-G97d epsilon={epsilon:.3} scaled_Haar_heat={scaled:.12}");
+    }
+}
+
+// DS-G97m. After local time gauge, the modulus of the oscillatory
+// density factorizes over all undirected links. The coframe factor
+// cancels in the probability ratios. No phase-weighted expectation
+// is computed in this function.
+fn measure_variation() {
+    let rapidity_cap = 2.0_f64;
+    let links = 7; // The two-face graph has seven fluctuating links.
+    println!(
+        "DS-G97m epsilon,scaled_one_link_variation,scaled_seven_link_variation,compact_fraction"
+    );
+    for epsilon in [1e-1_f64, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6] {
+        let scaled_total = haar_heat(epsilon);
+        let endpoint = (epsilon * (rapidity_cap.cosh() - 1.0)).sqrt();
+        let compact = haar_scaled_through(epsilon, endpoint);
+        let fraction = (compact / scaled_total).powi(links);
+        assert!(scaled_total < 1.0 && fraction > 0.0 && fraction < 1.0);
+        println!(
+            "{epsilon:.0e},{scaled_total:.12},{:.12},{fraction:.12e}",
+            scaled_total.powi(links)
+        );
+    }
+    println!("DS-G97m scaled_radial_cutoff,epsilon,max_cdf,max_cdf_limit");
+    for y in [0.5_f64, 1.0, 2.0, 4.0, 8.0] {
+        let limit = (1.0 - (1.0 + y) * (-y).exp()).powi(links);
+        for epsilon in [1e-1_f64, 1e-3, 1e-5] {
+            // The event is epsilon*cosh(r) <= y on every link.
+            let endpoint = (y - epsilon).sqrt();
+            let cdf = (haar_scaled_through(epsilon, endpoint) / haar_heat(epsilon)).powi(links);
+            assert!((cdf - limit).abs() < epsilon + 1.0e-8);
+            println!("{y:.1},{epsilon:.0e},{cdf:.12},{limit:.12}");
+        }
     }
 }

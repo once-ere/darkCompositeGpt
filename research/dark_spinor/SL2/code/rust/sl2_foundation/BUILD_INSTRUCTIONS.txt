@@ -5,3 +5,10 @@ The package has no dependencies. It checks finite spin congruence,
 compact-sector weights and masses, pairing channel selection, and the
 noncompact Lorentz Haar normalization. Compare standard output with
 SL2/results/sl2_foundation_rust.txt.
+
+For the finite-graph total-variation calculation (DS-G97m), run
+    cargo run --release --locked --offline -- --variation
+Compare stdout with SL2/results/sl2_fluctuating_variation_rust.txt.
+The numerical example has seven links, and the coframe volume is normalized
+out of the probability ratios. It uses the absolute density of the
+oscillatory integral, rather than phase-weighted observables.
