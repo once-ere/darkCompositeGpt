@@ -51,6 +51,12 @@ The nonperiodic Matsubara calculation uses analytic reference frequency sums, fi
 <!-- CLAIMS: C-029 -->
 The dynamical spatial-regulator comparison matches the low-momentum free mass and Yukawa parameters at fixed physical box length. Its empty-state exchange term is subtracted at fixed renormalized band chemical potential. At main commit 62f8a1e the local Wolfram calculation evaluates the low-momentum limits of the free dispersion and the massive exchange kernel, the spherical-cutoff vacuum integral, and the finite cubic-lattice vacuum shifts. Rust compares the raw and matched finite grids and checks the interior temporal Ward insertion at 20ffb8a (DS-B67, DS-B68).
 
+<!-- CLAIMS: C-030 -->
+The nonlinear Cartan kinetic rank was computed in eb7e6ab and independently at 58c09d2, which also checked the symplectic pullback. The explicit Bianchi I volume-clock measure and anisotropy cutoff removal are at 1748f89. The gauge-lifted finite cell, tree gauge and classical spacing tests are at d06ce73. The exact fixed-coframe grading-form Abel factor is at 9c1edce. These calculations distinguish a finite integration density, a conditional damping limit and an actual unitary evolution in a reduced homogeneous sector (DS-G99n, DS-G99o, DS-G99p, DS-G99q, DS-G99r, DS-G99s).
+
+<!-- CLAIMS: C-031 -->
+The contact transverse response uses e89ff52 and 58c09d2. The finite-range Yukawa pairing saddle and its Wilson-path insertion use 9c2275a and 88ad363. The uniform and finite-transfer screening at the finite-range saddle use 2f1cf6f and 87e0be2, with independent finite-transfer validation at 40d5adf. The contact and finite-range calculations have different equilibrium assumptions. Both use a common-number probe for the displayed transverse response (DS-B69, DS-B70, DS-B71, DS-B72, DS-B73, DS-B74).
+
 <!-- CLAIMS: C-004 -->
 The draft uses APS PRD REVTeX 4.2. The claim ledger checks both embedded Markdown environments, the body and appendices, by extracting them into a single audit input. The LaTeX formatting treats the abstract, figure captions and references as front and back matter. The Markdown edition displays citation hyperlinks in place of the TeX citation tokens.
 
@@ -88,5 +94,5 @@ The reviewed manuscript PDF's SHA-256 is recorded below.
 
 <!-- CLAIMS: C-007 -->
 ~~~text
-94ab821d1f5347b4de7a4b741e41e4027ea58d34f9da14218b60fb44d422ff2a
+b5b4b651ef85c44b9f3efc3c1283b840b6e4f07a41211fb499d55ee4f56a5ed4
 ~~~

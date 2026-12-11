@@ -2,7 +2,7 @@
 
 Patrick Lee Nash, Ph.D.  
 PROJECT QuantumGravity  
-Research draft, 10 December 2026
+Research draft, 11 December 2026
 
 ## Abstract
 
@@ -227,6 +227,18 @@ A separate zero-temperature contact pairing saddle in three spatial dimensions h
 
 <!-- CLAIMS: PRD-073 -->
 The spatial matching of the lattice exchange model with nonwrapping Matsubara windows holds the physical box size and the massive interaction parameters fixed while its lattice spacing $\ell$ decreases. The instantaneous empty-state exchange contributes $C_\ell\tau_3$, with $\tau_3$ the third Pauli matrix in Nambu space and $C_\ell$ a linearly ultraviolet-sensitive band shift. Subtracting the empty state and imposing the reference condition $\mu_R=0.735654884161$ fixes the renormalized band chemical potential. At spatial lattice side eight and fermion half-window 12, the internal ring polarization per unit physical volume at $q=(0,0,2\pi/B)$ and boson index one is $0.661824$, where $B=4$ is the physical box side. The value with the original bare chemical potential held fixed is $0.106850$. This is a finite-volume and finite-frequency test. The limiting phase and microscopic continuum solution remain **NOT COMPUTED** (DS-B67, DS-B68).
+
+<!-- CLAIMS: PRD-074 -->
+The nonlinear Cartan curvature term couples the bilinear $f^a\wedge f^b$ to the time derivative of the Lorentz connection. The spatial area derivative has rank 12 at the regular $f=0$ branch and rank 18 arbitrarily close along a tested off-shell direction. The symplectic potential pulls back to Einstein–Cartan on the regular branch. A finite dressed lattice action with Lorentz links and site coframes has an invariant product density using the $\mathrm{SU}(2,2)/\mathrm{SL}(2,\mathbb C)$ quotient and Lorentz Haar factors. Its smooth plaquette limit reproduces the curvature of a constant noncommuting control. With the weight $e^{+iS_a}$ for lattice action $S_a$, the undamped real integration cycle has infinite absolute weight. A positive Abel damping at fixed coframe gives a finite limit $-i v\pi^2/A_b^2$ for the grading form with frame signature $(+---)$, coframe volume $v>0$ and positive quadratic coefficient $A_b$. The global oscillatory quantum measure and quantum spacing limit remain **NOT COMPUTED** (DS-G99n, DS-G99o, DS-G99q, DS-G99r, DS-G99s).
+
+<!-- CLAIMS: PRD-075 -->
+In the reduced homogeneous Bianchi I sector an expanding log-scale clock $\alpha$ gives a concrete constrained quantum measure. The phase-space gauge weight cancels the expanding-sheet energy Jacobian and leaves the canonical measure on the two anisotropies and their momenta $p$. With positive cosmological coefficient $\lambda$, evolution uses $H_\alpha=\sqrt{|p|^2+\lambda e^{6\alpha}}$. Removing the anisotropy momentum projector is strong in the two-variable Hilbert space. A normalized radial Gaussian with unit width has squared projection error $e^{-P^2}$ at momentum cutoff $P$ (DS-G99p).
+
+<!-- CLAIMS: PRD-076 -->
+For the zero-temperature continuum contact BCS saddle with mass $m_f=1$, chemical potential $1/2$, inverse scattering length zero, and a common-number probe, the transverse number stiffness at $\Omega=0$ followed by $q\to0$ is $0.07441025$. At transfer $q=0.8$ and imaginary-frequency magnitude $\Omega=0.6$, the transverse Maxwell propagator is $2.366196$ for squared probe charge $0.15$ and propagation speed $4$. In a specified two-field Gaussian extension with compliance $6$, eliminating the auxiliary transverse field gives a current-vertex factor $0.700814$ with respect to the Maxwell amplitude and a screened propagator $2.491706$ (DS-B69, DS-B70).
+
+<!-- CLAIMS: PRD-077 -->
+In a separate continuum finite-range $s$-wave Yukawa model with $m_f=3$, band chemical potential $0.7356549$, fixed normal dispersion, and equal unit number-probe charges, the zero-temperature gap at the Fermi momentum is $0.0219249$ for Yukawa strengths and masses $(g_j^2,M_j)=(4.2,1),(0.15,0.5)$. At a common finite transfer, straight and bent Wilson paths give distinct anomalous transverse vertices and the same longitudinal Ward contraction. With straight paths the fixed paired profile gives finite-transfer transverse screening when both the linear and second-order pair insertions are kept. At $q=0.8$ and imaginary-frequency magnitude $0.6$ its transverse propagator is approximately $2.2588$, for squared probe charge $0.15$ and propagation speed $4$. Dynamical gauge feedback into the frequency-dependent microscopic gap and the irreducible transverse vertex of the dark gauge action remain **NOT COMPUTED** (DS-B71, DS-B72, DS-B73, DS-B74).
 
 # Definitions
 
