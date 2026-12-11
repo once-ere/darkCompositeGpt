@@ -1,0 +1,10 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=6.5cm,grid=major,xlabel={Regulator amplitude $a$},ylabel={Fixed-point product $g_*\lambda_*$},scaled y ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3}]
+\addplot[blue!65!black,very thick,mark=*] table[x=regulator_amplitude,y=g_lambda,col sep=comma]{../results/cartan_eh_frg_results.csv};
+\end{axis}
+\end{tikzpicture}
+\end{document}
