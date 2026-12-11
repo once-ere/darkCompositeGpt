@@ -132,6 +132,46 @@ fn root(n: usize, angles: usize, dynamical: bool) -> (f64, Evaluation, f64) {
     (d, e, coupling)
 }
 
+// The same band eigenvectors determine the analytic continuation of the
+// polarization. Store transition weights once after finding the gap.
+fn spectral_weights(d: f64, n: usize, angles: usize) -> Vec<(f64, f64)> {
+    let measure = 1.0 / (n * angles) as f64;
+    let mut weights = Vec::with_capacity(4 * n * angles);
+    for i in 0..n {
+        let x = -1.0 + (2.0 * i as f64 + 1.0) / n as f64;
+        for j in 0..angles {
+            let y = -1.0 + (2.0 * j as f64 + 1.0) / angles as f64;
+            let plus = eigenpairs(x + TRANSFER * y / 2.0, d);
+            let minus = eigenpairs(x - TRANSFER * y / 2.0, d);
+            for (ep, p) in &plus[2..] {
+                for (em, m) in &minus[..2] {
+                    let energy = ep - em;
+                    let u = p.iter().zip(m).map(|(a, b)| a * b).sum::<f64>();
+                    weights.push((energy, measure * u * u * energy));
+                }
+            }
+        }
+    }
+    weights
+}
+
+fn retarded(weights: &[(f64, f64)], real: f64, width: f64) -> [f64; 4] {
+    let mut real_pi = 0.0;
+    let mut imag_pi = 0.0;
+    let imag_z2 = 2.0 * real * width;
+    for &(energy, weight) in weights {
+        let real_den = energy * energy - real * real + width * width;
+        let norm = real_den * real_den + imag_z2 * imag_z2;
+        real_pi += weight * real_den / norm;
+        imag_pi += weight * imag_z2 / norm;
+    }
+    let free = TRANSFER * TRANSFER;
+    let a = free + ALPHA * real_pi;
+    let b = ALPHA * imag_pi;
+    let norm = a * a + b * b;
+    [real_pi, imag_pi, free * a / norm, -free * b / norm]
+}
+
 fn main() {
     let (d, e, coupling) = root(96, 32, true);
     let (static_d, _, _) = root(96, 32, false);
@@ -141,6 +181,23 @@ fn main() {
     let physical_x = MIX * MIX * LEVEL / b2;
     let physical_pole = eigenpairs(physical_x, d)[2].0;
     let sigma = |w: f64| MIX * MIX * d / (w * w + b2);
+    let weights = spectral_weights(d, 96, 32);
+    let imag_axis = retarded(&weights, 0.0, 1.0);
+    assert!((imag_axis[0] - e.polarization[3]).abs() < 1e-13);
+    assert!((imag_axis[2] - ratio(e.polarization[3])).abs() < 1e-13);
+    let fine_weights = spectral_weights(d, 384, 96);
+    let probe = retarded(&fine_weights, 0.2, 0.015);
+    assert!(probe[1] > 0.0 && probe[3] < 0.0);
+    if std::env::args().nth(1).as_deref() == Some("--retarded-curve") {
+        println!("omega,re_polarization,im_polarization,re_ratio,im_ratio");
+        for i in 0..=120 {
+            let omega = i as f64 / 120.0;
+            let [pr, pi, dr, di] = retarded(&fine_weights, omega, 0.015);
+            println!("{omega:.8},{pr:.12e},{pi:.12e},{dr:.12e},{di:.12e}");
+        }
+        return;
+    }
+
     if std::env::args().nth(1).as_deref() == Some("--curve") {
         println!("frequency,anomalous,polarization,screening_ratio");
         for i in 0..5 {
@@ -160,4 +217,5 @@ fn main() {
         e.polarization[0], e.polarization[3], e.ward, e.mixed
     );
     println!("DS-B56 anomalous_zero={:.12} anomalous_at_one={:.12} physical_pole={physical_pole:.12} dressed_center={physical_x:.12}",sigma(0.0),sigma(1.0));
+    println!("DS-B57 omega=0.2 eta=0.015 retarded_pi_re={:.12} retarded_pi_im={:.12} ratio_re={:.12} ratio_im={:.12}",probe[0],probe[1],probe[2],probe[3]);
 }

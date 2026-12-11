@@ -4,7 +4,7 @@ ham[x_?NumericQ]:={{x,0.,hop,0.},{0.,-x,0.,-hop},
                   {hop,0.,level,d},{0.,-hop,d,-level}};
 eig[x_?NumericQ]:=SortBy[Transpose[Eigensystem[ham[x]]],First];
 omega={0.,.25,.5,1.,2.}; weights={.20,.25,.25,.20,.10};
-pi=ConstantArray[0.,5]; amp=0.; pairing=0.; ward=0.;
+pi=ConstantArray[0.,5]; amp=0.; pairing=0.; ward=0.; 
 Do[
   x=-1.+(2 i-1)/64.;
   pairing += Total[(#[[2,3]] #[[2,4]]&)/@eig[x][[3;;4]]]/64.;
@@ -38,3 +38,17 @@ If[Max[Abs[Flatten[delta]]]>10^-12,Exit[1]];
 pole=eig[hop^2 level/(level^2+d^2)][[3,1]];
 If[Abs[pole-.037776012978]>10^-10,Exit[1]];
 Print["DS-B56 schur_vertex_residual=",Max[Abs[Flatten[delta]]]," pole=",pole];
+piRet=0.;
+Do[
+  x=-1.+(2 i-1)/256.;
+  Do[
+    y=-1.+(2 j-1)/65.;
+    plus=eig[x+q y/2][[3;;4]]; minus=eig[x-q y/2][[1;;2]];
+    Do[en=up[[1]]-down[[1]]; u=up[[2]].down[[2]];
+       piRet += u^2 en/(en^2-(.2+.015 I)^2)/(256*65),
+       {up,plus},{down,minus}],
+    {j,65}],
+  {i,256}];
+ratioRet=q^2/(q^2+6 piRet);
+If[Im[piRet]<=0 || Im[ratioRet]>=0, Exit[1]];
+Print["DS-B57 independent_retarded_pi=",piRet," ratio=",ratioRet];

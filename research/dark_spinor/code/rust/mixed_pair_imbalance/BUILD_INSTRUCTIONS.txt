@@ -95,3 +95,5 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 Append -- --curve for the five imaginary-frequency probes. The independent
 eigensystem and Schur-vertex cross-check are in code/wolfram/causal_projected_gap.wl
 under research/dark_spinor.
+Append -- --retarded-curve instead to print the spectral continuation on the
+real-frequency axis at the stated positive imaginary probe width.
