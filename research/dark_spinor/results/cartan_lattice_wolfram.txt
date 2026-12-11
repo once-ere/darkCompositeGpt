@@ -1,0 +1,2 @@
+"DS-G99q cell="0.08057842971744585119740151325345384334`10." frame_residual="0" lift_residual_max="0" tree_residual_max="0" haar_adjoint_witness="1
+"DS-G99r continuum_curvature_residual="0
