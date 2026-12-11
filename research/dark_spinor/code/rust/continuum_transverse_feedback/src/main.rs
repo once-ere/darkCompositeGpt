@@ -336,6 +336,16 @@ impl Grid {
     }
 
     fn solve(&self, g0: f64, frozen: Option<&Response>, source: f64) -> Result {
+        self.solve_with_tolerance(g0, frozen, source, 2e-10)
+    }
+
+    fn solve_with_tolerance(
+        &self,
+        g0: f64,
+        frozen: Option<&Response>,
+        source: f64,
+        tolerance: f64,
+    ) -> Result {
         let mut p = Profile {
             constant: TARGET_INSTANTANEOUS_GAP,
             gap: vec![TARGET_INSTANTANEOUS_GAP; self.n],
@@ -379,7 +389,7 @@ impl Grid {
                 .zip(p.gap.iter().chain(&p.normal))
                 .map(|(&a, &b)| (a - b).abs())
                 .fold((p.constant - constant).abs(), f64::max);
-            if residual < 2e-10 {
+            if residual < tolerance {
                 return Result {
                     profile: p,
                     response,
@@ -399,14 +409,49 @@ impl Grid {
     }
 }
 
+fn probe_response(g0: f64) {
+    let grid = Grid::new(32, 48, 12, 6, None, 4);
+    let point = grid.solve_with_tolerance(g0, None, 0.0, 2e-13);
+    let d = point.response.photon[0];
+    let v = point.response.vertex[0];
+    println!("pair_source_step,dphi0_dh,dZ0_dh,dK0_dh,dD0_dh,dvertex0_dh,D_chain_residual,vertex_chain_residual");
+    for h in [0.00001, 0.000005] {
+        let plus = grid.solve_with_tolerance(g0, None, h, 2e-13);
+        let minus = grid.solve_with_tolerance(g0, None, -h, 2e-13);
+        let difference = |a: f64, b: f64| (a - b) / (2.0 * h);
+        let dphi = difference(plus.profile.gap[0], minus.profile.gap[0]);
+        let dz = difference(plus.profile.normal[0], minus.profile.normal[0]);
+        let dk = difference(plus.response.kt[0], minus.response.kt[0]);
+        let dd = difference(plus.response.photon[0], minus.response.photon[0]);
+        let dv = difference(plus.response.vertex[0], minus.response.vertex[0]);
+        let d_error = (dd + d * d * v * v * dk).abs();
+        let v_error = (dv + 0.7 * v * v * dk).abs();
+        assert!(
+            dk.abs() > 1e-4 && d_error < 1e-4 && v_error < 1e-5,
+            "dk={dk:.6e} d_error={d_error:.6e} v_error={v_error:.6e}"
+        );
+        println!("{h},{dphi:.12},{dz:.12},{dk:.12},{dd:.12},{dv:.12},{d_error:.4e},{v_error:.4e}");
+    }
+}
+
 fn main() {
     // Fix the coupling on a common, unbounded calibration grid. Every
     // reported regulator keeps it constant.
     let g0 = Grid::new(5, 192, 4, 2, None, 4).g0;
     let mode = std::env::args().nth(1);
+    if mode.as_deref() == Some("--probe") {
+        probe_response(g0);
+        return;
+    }
     let specs: &[(usize, usize, usize, usize, Option<f64>, usize)] = match mode.as_deref() {
         Some("--quick") => &[(20, 36, 8, 4, None, 6)],
         Some("--fine") => &[(64, 64, 16, 8, None, 3)],
+        Some("--extra-cutoffs") => &[
+            (80, 36, 8, 4, None, 6),
+            (112, 36, 8, 4, None, 6),
+            (32, 48, 12, 6, Some(8.0), 4),
+            (32, 48, 12, 6, Some(18.0), 4),
+        ],
         Some("--frequencies") => &[(32, 48, 12, 6, None, 4)],
         _ => &[
             (20, 36, 8, 4, None, 6),

@@ -5,3 +5,11 @@ From this package directory:
     cargo run --release --locked --offline -- --fine
 The default prints the projected fermion-window and momentum checks. The fine
 command extends the window and refines the radial, angular and bosonic grids.
+
+Additional retained checks:
+    cargo run --release --locked --offline -- --frequencies
+    cargo run --release --locked --offline -- --extra-cutoffs
+    cargo run --release --locked --offline -- --probe
+The frequency command reports the archived profile used by the independent
+Wolfram forward solve. The probe repeats the fully coupled solve at opposite
+static pair-source increments and checks the screening and vertex derivatives.
