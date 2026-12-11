@@ -1,0 +1,2 @@
+DS-G87 mass_tev=19.391707912 omega_h2=0.11999997166 without_capture_omega_h2=0.15180278786 total_yield=2.255238031403e-14
+DS-G88 capture_to_annihilation_at_x_30000=0.489243311769 cold_limit_ratio=0.493558269002 binding_gev=48.479269780219

@@ -34,3 +34,8 @@ The original chemical-only program remains the default Cargo target.
 Append -- --energy-moment to the kinetic_populations command to add
 the velocity-selective forward annihilation energy moment. Append
 -- --energy-moment-curve for its kinetic and chemical history.
+
+Append -- --capture to the kinetic_populations command to include
+spin-0 and spin-2 ground-state Coulomb capture and inverse ionization.
+This mode also includes velocity-selective heating. Append
+-- --capture-curve for its kinetic and chemical history.
