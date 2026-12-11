@@ -18,3 +18,6 @@ The auxiliary Cartan action and nonlinear branches are studied at 9a776cb, 64407
 <!-- CLAIMS: C-006 -->
 The torsion-free Cartan selection and the auxiliary Gaussian are tested at 5475b7d, and the real Euclidean quartic obstruction is documented at ec549ef. The causal projected gap, screening and vertex solution and its retarded continuation are at 75b82b9 and 16f8550. The conditional absolute massive-population bound is independently reproduced at 28ece35 using the proper-time pole and two-dark-photon matching at ec549ef. The gravitating vacuum density and the particle yield are distinct quantities (DS-G97, DS-G98, DS-G99a, DS-G99b, DS-G99c, DS-B54, DS-B55, DS-B56, DS-B57).
 
+<!-- CLAIMS: C-007 -->
+The quadratic Cartan measure and reduced graviton residue were checked at 864a5b7. The compact temporal-exchange Dyson and differentiated vertex tests are at d3afc6c, with cutoff variation at a3a268d and massless Coulomb mode projection at ddfac10. The finite vacuum matching condition and scale partition are at 8189061. The geometry used there is an input; the numerical regression preserves the matched density through the cancellation (DS-G99d, DS-G99e, DS-G99f, DS-G99g, DS-G99h, DS-B58, DS-B59, DS-B60, DS-B61, DS-B62).
+

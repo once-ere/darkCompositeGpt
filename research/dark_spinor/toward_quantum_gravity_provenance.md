@@ -7,7 +7,7 @@ This first assembled manuscript uses the author and affiliation placeholder spec
 The compact-model foundation is at 9d61bac, the Lord supplement and its equation ledger are at 21d7a2c, and the revised master notation is at cf7edb1. The worked M31 examples are at adbaf2b and the fixed-number illustration at 49bc1ac. The Cartan construction is at 194a7c8, the neutral particle–antiparticle test at 7d19f21, and the static vacuum bounds at 6e673da.
 
 <!-- CLAIMS: C-003 -->
-The static separable bilocal pairing calculation is at 99b79bd. The phase-gradient note and retarded-kernel note are at 976de67 and f8d5100. The tested rotating scalar model is at 6a20a6e. The manuscript draws its displayed figures from the corresponding computed figure data. Renormalized stress matching, a microscopic paired spectrum and observational viability remain open.
+The static separable bilocal pairing calculation is at 99b79bd. The phase-gradient note and retarded-kernel note are at 976de67 and f8d5100. The tested rotating scalar model is at 6a20a6e. The manuscript draws its displayed figures from the corresponding computed figure data. Predictive microscopic stress matching across regulators, a microscopic paired spectrum and observational viability remain open.
 
 <!-- CLAIMS: C-008 -->
 The initial draft was published at 57913b2. This revision adds the residual anomaly analysis at 9c9702c, the physical Goldstone count at 5d74541, the Einstein–Cartan contact at b46eeff, and the Coulomb-enhanced Boltzmann benchmark at 83a7bc5. The compact and cosmological conclusions remain conditional on the displayed field content and thermal assumptions.
@@ -38,6 +38,9 @@ The auxiliary Cartan action and nonlinear branches are studied at 9a776cb, 64407
 
 <!-- CLAIMS: C-025 -->
 The torsion-free Cartan selection and the auxiliary Gaussian are tested at 5475b7d, and the real Euclidean quartic obstruction is documented at ec549ef. The causal projected gap, screening and vertex solution and its retarded continuation are at 75b82b9 and 16f8550. The conditional absolute massive-population bound is independently reproduced at 28ece35 using the proper-time pole and two-dark-photon matching at ec549ef. The gravitating vacuum density and the particle yield are distinct quantities (DS-G97, DS-G98, DS-G99a, DS-G99b, DS-G99c, DS-B54, DS-B55, DS-B56, DS-B57).
+
+<!-- CLAIMS: C-026 -->
+The quadratic Cartan measure and reduced graviton residue were checked at 864a5b7. The compact temporal-exchange Dyson and differentiated vertex tests are at d3afc6c, with cutoff variation at a3a268d and massless Coulomb mode projection at ddfac10. The finite vacuum matching condition and scale partition are at 8189061. The geometry used there is an input; the numerical regression preserves the matched density through the cancellation (DS-G99d, DS-G99e, DS-G99f, DS-G99g, DS-G99h, DS-B58, DS-B59, DS-B60, DS-B61, DS-B62).
 
 <!-- CLAIMS: C-004 -->
 The draft uses APS PRD REVTeX 4.2. The claim ledger checks both embedded Markdown environments, the body and appendices, by extracting them into a single audit input. The LaTeX formatting treats the abstract, figure captions and references as front and back matter. The Markdown edition displays citation hyperlinks in place of the TeX citation tokens.
@@ -76,5 +79,5 @@ The reviewed manuscript PDF's SHA-256 is recorded below.
 
 <!-- CLAIMS: C-007 -->
 ~~~text
-4eadb3be1e495ae061bd992221a01482c945ddc81ba0f16e27b1b0893ca67a16
+859884d9453bb16504362722dc5f27c5f17e208266b4bd643d27a45b54eebb21
 ~~~
