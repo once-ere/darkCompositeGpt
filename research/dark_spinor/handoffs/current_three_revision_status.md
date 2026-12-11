@@ -3,7 +3,7 @@
 ## Start here
 
 <!-- CLAIMS: C-001 -->
-The project checkout on the owner's Mac is /Users/nsh/Developer/github/darkCompositeGpt. The publication destination is https://github.com/once-ere/darkCompositeGpt.git, branch main. The report set below was last published at 3fedb31 before this checkpoint. The live branch can advance after this file is published. The local checkout can contain unrelated changes and another origin, so use a separate clone to verify published work. To publish completed project objects from the original checkout, run its push_to_main.sh --once command.
+The project checkout on the owner's Mac is /Users/nsh/Developer/github/darkCompositeGpt. The publication destination is https://github.com/once-ere/darkCompositeGpt.git, branch main. The latest code and research reports cited below are on main. The live branch can advance after this file is published. The local checkout can contain unrelated changes and another origin, so use a separate clone to verify published work. To publish completed project objects from the original checkout, run its push_to_main.sh --once command.
 
 <!-- CLAIMS: C-002 -->
 The owner authorized all three numbered scopes. Keep the work dark, with gravity and its compact gauge interactions and without Standard Model matter, axions or supersymmetry. The revised brief is `research/dark_spinor/project_brief_revisions.md`, published at 5a91869. Use the installed Wolfram application or WolframScript application, a Cargo manifest and build instructions for every Rust calculation, and the project IDA/CVODE rules for differential equations. Apply the 360-second limit to each stage. If a stage times out, stop that process, record its command and purpose in a named handoff and provenance, notify the owner, then continue unaffected work.
@@ -17,13 +17,16 @@ The owner authorized all three numbered scopes. Keep the work dark, with gravity
 **Revision 2.** Two species of opposite intrinsic parity admit a spin-singlet pseudoscalar at finite density. In the massive-only reduced shell, $h$ is the chemical-potential half-mismatch and $\Delta_0$ is the balanced gap. The uniform paired-normal crossing is at $h/\Delta_0\simeq0.707104$. The finite-momentum normal-state loss of local stability is at $0.754434$. The bounded plane-wave trial crosses the uniform branch at $0.705749$. Sampled standing-wave trials yield lower grand-potential densities than the uniform, bounded single-wave and normal references at $h/\Delta_0=0.70000$, $0.73000$ and $0.74950$ on both physical quadrature grids. These results leave general spatial state selection and thermodynamic phase boundaries open (DS-B28, DS-B30, DS-B31, DS-B32, DS-B33, DS-B35, DS-B38, DS-B39).
 
 <!-- CLAIMS: C-005 -->
-For a balanced, fully gapped opposite-charge pair block, the residual Abelian static charge response starts at order squared momentum. In this block the gapped bubble supplies no uniform Debye term. A constant interaction obtained by freezing both legs to the Fermi surface still diverges logarithmically at forward transfer, while keeping the radial integration gives a finite forward contribution for the fixed gap. Continue with a momentum-dependent pairing kernel before attempting paired-state feedback. Treat the gapped block calculation, all charged branches, and gauge-consistent screening as different levels of approximation (DS-B40, DS-B41, DS-B42, DS-B43).
+For a balanced, fully gapped opposite-charge pair block, the residual Abelian static charge response starts at order squared momentum. In this block the gapped bubble supplies no uniform Debye term. A constant interaction obtained by freezing both legs to the Fermi surface still diverges logarithmically at forward transfer, while keeping the radial integration gives a finite forward contribution for the fixed gap. The momentum-dependent continuation and its feedback response are recorded below. Treat the gapped block calculation, all charged branches, and gauge-consistent screening as different levels of approximation (DS-B40, DS-B41, DS-B42, DS-B43).
 
 <!-- CLAIMS: C-006 -->
 **Revision 3.** The neutral particle–antiparticle contact model has a broken saddle above its critical coupling and an isolated retarded pole below the two-particle continuum at the tested coupling. With a sharp spatial cutoff $\Lambda$ and bare mass $m_d=0.1\Lambda$, at dimensionless contact coupling $g=1.25g_c$ relative to its threshold $g_c$, the pole is about $0.895597\Lambda$ and the continuum starts at $0.917657\Lambda$. The static two-channel gauge bound at $m_d=5m_Z$ and coupling $\alpha_d=0.1$ instead brackets the S-wave energy relative to threshold between $-0.025m_Z$ and $-0.0137377m_Z$, where $m_Z$ is the massive mediator mass. In a separate instantaneous singlet-projected gap equation, the massive and massless terms together give a row norm of about $0.311493$ for $m_d=0.1m_Z$ and cutoff $\Lambda=m_Z$, proving contraction in that stated model. The proper-time contact vacuum calculation gives the relative stress of the broken minimum, with negative relative energy density and positive relative pressure. A two-condition regulator fit matches the nonzero source and its curvature, with a residual relative vacuum-energy difference of about $-1.88628\times10^{-5}\Lambda^4$. The full gauge vacuum gap, dynamical regulator matching, and an absolute renormalized gravitating vacuum energy remain open (DS-G56, DS-G57, DS-G58, DS-G59, DS-B36, DS-B37, DS-G66, DS-G67, DS-G68, DS-G69, DS-G70, DS-G71).
 
 <!-- CLAIMS: C-007 -->
-**Shared work.** The constrained Lorentz branch and compact gauge calculations are separate from a stable microscopic completion of the noncompact sector. The one-channel thermal relic results remain conditional. The assembled APS-format research draft at 6db4f6a incorporates all three revisions through the initial standing-wave and static exchange results. Patrick Lee Nash’s approved 1984 Dirac-algebra paper remains reference 2. The authorization-required 1985 Kim full text was unavailable through the examined catalogs and publisher endpoints. Keep the reference as abstract-level background unless a full copy becomes available. APS submission remains owner-controlled.
+**Shared work.** The constrained Lorentz branch and compact gauge calculations are separate from a stable microscopic completion of the noncompact sector. The thermal relic results remain conditional on the prescribed thermal history. The assembled APS-format draft on main incorporates the calculations below. Patrick Lee Nash’s approved 1984 Dirac-algebra paper remains reference 2. The authorization-required 1985 Kim full text was unavailable through the examined catalogs and publisher endpoints. Keep the reference as abstract-level background unless a full copy becomes available. APS submission remains owner-controlled.
+
+<!-- CLAIMS: C-014 -->
+**Current results.** The compact one-loop quartic obstruction and the tuned, common-Yukawa compact trajectory are published at 160174e and f6ab985. The Yukawa-split gas neutralization check is at 6de1b6f. The off-shell, unsplit Revision 2 gap with static screening feedback and its linear response are at 7486a59 and 5a246e8. In Revision 3 the proper-time contact stress difference and curved-space Ward check are at 67cf752. The CVODE kinetic population, capture and energy-moment reports are at fd89377 and afd160e. The current manuscript compares the findings (DS-G76, DS-G77, DS-G78, DS-G79, DS-G80, DS-G81, DS-G82, DS-G83, DS-G84, DS-G85, DS-G86, DS-G87, DS-G88, DS-B44, DS-B45, DS-B46, DS-B47, DS-B48, DS-B49).
 
 ## Resume without changing the original checkout
 
@@ -75,11 +78,14 @@ In a new conversation, paste this instruction and attach this checkpoint.
 <!-- CLAIMS: C-013 -->
     Resume all three numbered darkCompositeGpt revisions from the current
     checkpoint and research/dark_spinor/project_brief_revisions.md.
-    Revision 1 is closed
-    under the original assumptions. Continue Revision 2 with off-shell
-    momentum-dependent pairing and condensed-state screening. Continue
-    Revision 3 with a regulator-controlled neutral dynamical gauge kernel.
-    Keep the outstanding gravitational stress and thermal history work
-    visible. Use the installed Wolfram apps, Cargo project structure, the
-    IDA/CVODE rules, and the 360-second handoff rule. Push each completed
-    object directly to GitHub main. Keep the approved 1984 citation.
+    Revision 1 is closed in its original sector. Continue Revision 2 from
+    the static feedback gap and its linear response. Obtain the conserving
+    frequency-dependent response, and treat the Yukawa-split spectrum as
+    a separate model. Continue Revision 3 with a neutral gauge kernel and
+    regulator-controlled dynamics. Use the archived contact stress as a
+    benchmark and keep the renormalized vacuum energy as independent input.
+    For populations, reproduce the checked CVODE baselines before adding
+    a symmetric fermion reaction network or extra capture channels.
+    Use the installed Wolfram apps, Cargo and the IDA/CVODE rules.
+    Follow the 360-second stage handoff rule and push completed work
+    directly to GitHub main. Keep the approved 1984 citation.
