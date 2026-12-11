@@ -57,3 +57,11 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 Append -- --curve for the equilibrium yield at the fixed zero-temperature
 pole mass. Installed Wolfram reproduces the pole normalization, charged
 fermion triangle, and Bose density through independent quadratures.
+
+For the finite vacuum renormalization condition and fixed-saddle proper-time
+separation check, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_vacuum_matching
+
+Append -- --curve for the low-momentum vacuum term and its compensation.
+The independent Wolfram match retains 90 digits through the subtraction.

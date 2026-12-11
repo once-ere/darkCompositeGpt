@@ -1,0 +1,3 @@
+DS-G99d rho_target_gev4=2.519314528786e-47 contact_shift_gev4=-2.270476217729e8 symmetric_reference_leading_gev4=2.270476217729e8 relative_precision=1.109597409175e-55
+DS-G99e dimensionless_low_loop_slope_at_half=-1.122747284884e-3 compensation_slope=1.122747284884e-3
+DS-G99f curvature_coefficient_gev2=6.013858936173e2 bare_to_physical_planck_squared_offset_fraction=2.027976437557e-34
