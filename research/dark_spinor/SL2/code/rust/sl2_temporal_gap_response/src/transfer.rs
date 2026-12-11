@@ -7,6 +7,32 @@ use std::f64::consts::PI;
 pub const VELOCITY: f64 = 2.0 / 3.0;
 pub const DOS: f64 = 3.0 / (PI * PI);
 
+/// A bounded, positive, even gap and the divided difference required
+/// by the temporal Ward vertex at internal frequency nu.
+pub trait FrequencyGap {
+    fn low(&self) -> f64;
+    fn integration_scale(&self) -> f64;
+    fn gap_at(&self, nu: f64) -> f64;
+    fn divided_gap(&self, nu: f64, eta: f64) -> f64;
+}
+
+impl FrequencyGap for Profile {
+    fn low(&self) -> f64 {
+        self.low
+    }
+    fn integration_scale(&self) -> f64 {
+        self.scale
+    }
+    fn gap_at(&self, nu: f64) -> f64 {
+        self.gap(nu)
+    }
+    fn divided_gap(&self, nu: f64, eta: f64) -> f64 {
+        let scale2 = self.scale * self.scale;
+        let (p, m) = (nu + eta / 2.0, nu - eta / 2.0);
+        self.low * self.shape * scale2 * (2.0 * nu) / ((scale2 + p * p) * (scale2 + m * m))
+    }
+}
+
 /// Moments of 1/(1+z^2*x^2) and x^2/(1+z^2*x^2) on x in [0,1].
 pub fn angular_moments(z: f64) -> (f64, f64) {
     let z2 = z * z;
@@ -34,22 +60,27 @@ impl Transfer {
     /// integral. Break the internal frequency half-line at eta/2, then
     /// use a hyperbolic mesh in the distance to that point and a mapped tail.
     pub fn new(eta: f64, profile: Profile, panels: usize) -> Self {
+        Self::from_gap(eta, &profile, panels)
+    }
+
+    /// Prepare a transfer for any even profile with a stable divided gap.
+    pub fn from_gap<G: FrequencyGap>(eta: f64, profile: &G, panels: usize) -> Self {
         let eta = eta.abs();
         let center = eta / 2.0;
-        let tail = eta.max(profile.scale).max(16.0 * profile.low);
+        let tail = eta
+            .max(profile.integration_scale())
+            .max(16.0 * profile.low());
         let mut samples = Vec::with_capacity(3 * panels);
         let mut add = |nu: f64, weight: f64| {
             let (p, m) = (nu + center, nu - center);
-            let (gp, gm) = (profile.gap(p), profile.gap(m));
+            let (gp, gm) = (profile.gap_at(p), profile.gap_at(m));
             let (a, b) = (p.hypot(gp), m.hypot(gm));
             let product = a * b;
             let dot = p * m + gp * gm;
             let divided = if dot >= 0.0 {
                 // Use the cross product identity and the exact divided
                 // difference of the rational gap. This includes eta=0.
-                let scale2 = profile.scale * profile.scale;
-                let diff = profile.low * profile.shape * scale2 * (2.0 * nu)
-                    / ((scale2 + p * p) * (scale2 + m * m));
+                let diff = profile.divided_gap(nu, eta);
                 let cross = (gp + gm) / 2.0 - nu * diff;
                 cross * cross / (product * (product + dot))
             } else {
@@ -63,11 +94,11 @@ impl Transfer {
         // preserves the length of the almost constant normal-state region.
         for (direction, length) in [(-1.0, center), (1.0, tail)] {
             if length > 0.0 {
-                let dx = (length / profile.low).asinh() / panels as f64;
+                let dx = (length / profile.low()).asinh() / panels as f64;
                 let mut left = 0.0;
                 for i in 0..panels {
-                    let right = profile.low * ((i + 1) as f64 * dx).sinh();
-                    let mid = profile.low * ((i as f64 + 0.5) * dx).sinh();
+                    let right = profile.low() * ((i + 1) as f64 * dx).sinh();
+                    let mid = profile.low() * ((i as f64 + 0.5) * dx).sinh();
                     add(center + direction * mid, right - left);
                     left = right;
                 }

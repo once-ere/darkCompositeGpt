@@ -105,3 +105,33 @@ cp "$s/sl2_all_transfer_gap_figure.tex" "$s/results/sl2_all_transfer_gap_figure.
 (cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_all_transfer_gap_figure.tex)
 open "$build/sl2_all_transfer_gap_figure.pdf"
 ```
+
+## Replay DS-B99b the frequency-resolved gap approximation
+
+From the project root run:
+
+```sh
+s=research/dark_spinor/SL2
+export CARGO_TARGET_DIR=$(mktemp -d)
+cargo run --manifest-path "$s/code/rust/sl2_temporal_gap_response/Cargo.toml" --release --locked --offline --bin sl2_gap_collocation
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script "$s/code/wolfram/sl2_gap_collocation.wl"
+```
+
+The Rust program iterates the gap on two transfer grids, inserts more outgoing
+frequency points, and prints a table of matched and held-out frequency values.
+The Wolfram script reads the committed Rust profile in SL2/results and
+checks its asymptotic condition independently. Compare the console output
+with sl2_gap_collocation_rust.txt and sl2_gap_collocation_wolfram.txt.
+
+Build the figure with TeX Live and PGFPlots:
+
+```sh
+s=research/dark_spinor/SL2
+build=$(mktemp -d)
+cp "$s/sl2_gap_collocation_figure.tex" "$s/results/sl2_gap_collocation_nodes.csv" "$s/results/sl2_gap_collocation_test.csv" "$build/"
+(cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_gap_collocation_figure.tex)
+open "$build/sl2_gap_collocation_figure.pdf"
+```
+
+The node CSV excludes zero because the horizontal axis is logarithmic.
+The test CSV contains the held-out frequencies.

@@ -1,0 +1,25 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathrsfs}
+\newcommand{\slashed}[1]{\not\!#1}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage[pipeTables,texMathDollars]{markdown}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{Provenance for the multifrequency SL2 gap calculation}
+\author{Project research record}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{markdown}
+# Provenance for the multifrequency SL2 gap calculation
+
+<!-- CLAIMS: C-001 -->
+DS-B99b was developed and executed on 11 December 2026. It extends the two outgoing-frequency test DS-B99a by replacing a single rational gap shape with a logarithmically interpolated profile. The angle-integrated conserving response of DS-B99 is recomputed with each new profile. The numerical result is a collocation approximation with held-out residual checks (DS-B99, DS-B99a, DS-B99b).
+
+<!-- CLAIMS: C-002 -->
+Rust implements the relaxed iteration, stable divided differences and the full transfer integrals. Wolfram independently rebuilds the saved interpolant and checks its asymptotic equation by Gauss–Legendre quadrature. The source, saved outputs and terminal instructions are part of the SL2 Cargo and Wolfram replay package (DS-B99b).
+\end{markdown}
+\end{document}
