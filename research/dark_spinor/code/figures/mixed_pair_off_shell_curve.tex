@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{pairblue}{HTML}{21588C}
+\definecolor{normalbrown}{HTML}{94512F}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+ width=12.5cm,height=7.3cm,xmin=-20,xmax=20,ymin=0.6,ymax=5.25,
+ xlabel={Radial energy $10^3\xi/m_Z$},
+ ylabel={Gap $10^4\Delta(\xi)/m_Z$},
+ tick align=outside,
+ legend style={at={(.5,-.23)},anchor=north,draw=none,legend columns=3}
+]
+\addplot[gray,thick,densely dotted] table[x expr=1000*\thisrow{xi},y expr=10000*\thisrow{massive},col sep=comma]{mixed_pair_off_shell_curve.csv};
+\addlegendentry{Massive only}
+\addplot[normalbrown,thick,dashed] table[x expr=1000*\thisrow{xi},y expr=10000*\thisrow{normal},col sep=comma]{mixed_pair_off_shell_curve.csv};
+\addlegendentry{Normal screening}
+\addplot[pairblue,very thick] table[x expr=1000*\thisrow{xi},y expr=10000*\thisrow{paired},col sep=comma]{mixed_pair_off_shell_curve.csv};
+\addlegendentry{Paired screening}
+\end{axis}
+\end{tikzpicture}
+\end{document}
