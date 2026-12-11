@@ -13,3 +13,7 @@ This prints the two sampled transverse components and their shared Ward test.
 To compute the uniform static transverse kernel and screening coefficient at
 the same finite-range saddle:
     cargo run --release --locked --offline -- --screen-uniform
+
+To compute the finite-transfer transverse Maxwell response, including the
+two straight pair Wilson-path insertions and the pair seagull term:
+    cargo run --release --locked --offline -- --screen-transverse

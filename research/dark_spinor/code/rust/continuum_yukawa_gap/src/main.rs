@@ -1,3 +1,5 @@
+mod transverse;
+
 use std::f64::consts::PI;
 
 const MASS: f64 = 3.0;
@@ -279,6 +281,10 @@ fn uniform_screening() {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--screen-transverse") {
+        transverse::run();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--screen-uniform") {
         uniform_screening();
         return;
