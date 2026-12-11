@@ -9,11 +9,11 @@
 \addplot[blue!65!black,thick,mark=*] table[x=damping,y=abs_error,col sep=comma,
   restrict expr to domain={\pdfstrcmp{\thisrow{sector}}{single}}{0:0}]
   {cartan_abel_local_finite_part_errors.csv};
-\addlegendentry{One soft value, $\epsilon$}
+\addlegendentry{One vanishing singular value, $\epsilon$}
 \addplot[orange!85!black,thick,mark=square*] table[x=damping,y=abs_error,col sep=comma,
   restrict expr to domain={\pdfstrcmp{\thisrow{sector}}{double}}{0:0}]
   {cartan_abel_local_finite_part_errors.csv};
-\addlegendentry{Two soft values, $\delta$}
+\addlegendentry{Two vanishing singular values, $\delta$}
 \end{loglogaxis}
 \end{tikzpicture}
 \end{document}

@@ -3,7 +3,7 @@
 \pgfplotsset{compat=1.18}
 \begin{document}
 \begin{tikzpicture}
-\begin{axis}[width=11cm,height=6.4cm,grid=major,xlabel={$\log(1/\epsilon)$},ylabel={Soft integral},legend pos=north west]
+\begin{axis}[width=11cm,height=6.4cm,grid=major,xlabel={$\log(1/\epsilon)$},ylabel={Integral for the vanishing singular value},legend pos=north west]
 \addplot[blue!65!black,thick,mark=*] table[x expr={-ln(\thisrow{epsilon})},y=soft_integral,col sep=comma]{cartan_rank_cycle_log.csv};
 \addlegendentry{Exact normalized integral}
 \addplot[orange!85!black,dashed,domain=4:28] {2/0.7*(x+ln(0.07))};

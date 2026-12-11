@@ -8,7 +8,7 @@
 \usepackage{longtable}
 \usepackage[pipeTables,texMathDollars]{markdown}
 \hypersetup{colorlinks=true,urlcolor=blue}
-\title{Global compact-test Cartan Abel marginal}
+\title{Logarithmic subtraction in the Cartan marginal distribution}
 \author{Project research record}
 \date{11 December 2026}
 \begin{document}
@@ -29,7 +29,7 @@ d(B)=4A\operatorname{tr}B+24\det B,\quad
 C(B)=4A I_3+24\operatorname{adj}B,\quad
 U_3(B)=2A[(\operatorname{tr}B)^2-\operatorname{tr}(B^2)] .
 $$
-For a real matrix $M$, the singular values are the nonnegative square roots of the eigenvalues of $M^{\mathsf T}M$. The rank counts its strictly positive singular values. For example, the singular values of $\operatorname{diag}(2,1,0)$ are $2,1,0$, and the rank is two. Set $\delta=2\epsilon/\alpha$. In the regulated integral each singular value $\sigma$ of $C(B)$ contributes a factor $(\sigma^2+\delta^2)^{-1/2}$. At $\sigma=0$ the factor equals $1/\delta$. Define the normalized Gaussian $\rho_\epsilon(d)=\alpha e^{-\alpha^2d^2/(4\epsilon)}/(2\sqrt{\pi\epsilon})$, with $\int_{\mathbb R}\rho_\epsilon(d)\,dd=1$. Integrate over $t,u,v$ with Lebesgue measure and divide by $(2\pi/\alpha)^4$. The resulting density with respect to Lebesgue measure on $B$ is (DS-G99v)
+Let $M\in\mathbb R^{3\times3}$, and let $M^{\mathsf T}$ denote its transpose. Define the singular values of $M$ to be the nonnegative square roots of the eigenvalues of $M^{\mathsf T}M$, counted with multiplicity. Define the kernel by $\ker M=\{x\in\mathbb R^3:Mx=0\}$ and the rank by $\operatorname{rank}M=\dim\{Mx:x\in\mathbb R^3\}$. Since $x^{\mathsf T}M^{\mathsf T}Mx=\|Mx\|_2^2$, where $\|\cdot\|_2$ is the Euclidean norm, $\ker(M^{\mathsf T}M)=\ker M$. Therefore exactly $\dim\ker M$ singular values are zero and exactly $\operatorname{rank}M$ are positive. For example, the singular values of $\operatorname{diag}(2,1,0)$ are $2,1,0$, and the rank is two. Set $\delta=2\epsilon/\alpha$. In the regulated integral each singular value $\sigma$ of $C(B)$ contributes a factor $(\sigma^2+\delta^2)^{-1/2}$. At $\sigma=0$ the factor equals $1/\delta$. Define the normalized Gaussian $\rho_\epsilon(d)=\alpha e^{-\alpha^2d^2/(4\epsilon)}/(2\sqrt{\pi\epsilon})$, with $\int_{\mathbb R}\rho_\epsilon(d)\,dd=1$. Integrate over $t,u,v$ with Lebesgue measure and divide by $(2\pi/\alpha)^4$. The resulting density with respect to Lebesgue measure on $B$ is (DS-G99v)
 $$
 p_{\alpha,\epsilon}(B)=
 \frac{\rho_\epsilon(d(B))\,e^{i\alpha U_3(B)-\epsilon\|B\|_{\mathrm F}^2}}
