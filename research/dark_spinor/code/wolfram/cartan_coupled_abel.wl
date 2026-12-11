@@ -37,4 +37,11 @@ small=j[z]+Log[z/4]+EulerGamma-I Pi/2;
 Print["DS-G99u leading_small_z_residual=",N[small,8],
  " volume_limit_v075=",N[(3/4)^(-3/2),13]," volume_limit_v125=",N[(5/4)^(-3/2),13]];
 If[Abs[small]>10^-6,Exit[6]];
+(* Large L approximation to the logarithmic factor, with the same
+   finite reference constants retained. The modulus squared gives a real log. *)
+xx=L+Log[6]-EulerGamma;
+logRatio=Log[((xx-Log[vv])^2+(Pi/2)^2)/(xx^2+(Pi/2)^2)]/2;
+coefficient=FullSimplify[Limit[L logRatio,L->Infinity,Assumptions->vv>0],vv>0];
+Print["DS-G99u product_after_v_power_coefficient=",coefficient];
+If[coefficient=!=-Log[vv],Exit[7]];
 Exit[0];

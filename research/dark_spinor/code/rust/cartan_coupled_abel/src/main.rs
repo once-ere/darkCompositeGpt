@@ -68,7 +68,7 @@ fn reduced(alpha: f64, coefficient: f64) -> (C, f64, f64) {
 }
 
 fn main() {
-    println!("spacing,volume,alpha,J_real,J_imag,remainder_tail_bound,panel_difference,abs_volume_ratio,scaled_f_log");
+    println!("spacing,volume,alpha,J_real,J_imag,remainder_tail_bound,panel_difference,abs_volume_ratio,scaled_f_log,box_log_abs,box_log_after_v_power,scaled_per_site_after_v_power");
     let coefficient = 1.0;
     for a in [0.5_f64, 0.25, 0.125, 0.0625, 0.03125, 0.015625, 0.0078125] {
         let (unit, _, _) = reduced(a.powi(4), coefficient);
@@ -83,12 +83,15 @@ fn main() {
             if a <= 0.03125 {
                 assert!((j[0] - expected).abs() < 2e-5 && (j[1] - PI / 2.0).abs() < 8e-5);
             }
-            println!(
-                "{a},{v},{alpha:.12e},{:.12},{:.12},{tail:.4e},{diff:.4e},{ratio:.12},{:.12}",
-                j[0],
-                j[1],
-                j[0] / (-alpha.ln())
-            );
+            let per_site = ratio.ln();
+            let per_site_after = per_site + 1.5 * v.ln();
+            let cells = a.powi(-4);
+            let scale_log = -a.powi(4).ln() * per_site_after;
+            if a <= 0.015625 {
+                assert!((scale_log + v.ln()).abs() < 0.03);
+            }
+            println!("{a},{v},{alpha:.12e},{:.12},{:.12},{tail:.4e},{diff:.4e},{ratio:.12},{:.12},{:.10e},{:.10e},{scale_log:.12}",
+                     j[0],j[1],j[0]/(-alpha.ln()),cells*per_site,cells*per_site_after);
         }
     }
 }
