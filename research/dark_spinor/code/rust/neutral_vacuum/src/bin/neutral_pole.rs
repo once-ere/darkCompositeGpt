@@ -1,4 +1,6 @@
-use neutral_vacuum::{radial_inverse_energy, stationary_mass, BARE_MASS, DARK_MULTIPLICITY};
+use neutral_vacuum::{
+    integrate, radial_inverse_energy, stationary_mass, BARE_MASS, DARK_MULTIPLICITY,
+};
 use std::{env, f64::consts::PI};
 
 fn moment(mass: f64, probe_squared: f64, panels: u32) -> f64 {
@@ -9,16 +11,6 @@ fn moment(mass: f64, probe_squared: f64, panels: u32) -> f64 {
         momentum.powi(2) / (energy * (4.0 * energy.powi(2) - probe_squared))
     };
     integrate(integrand, panels)
-}
-
-fn integrate(integrand: impl Fn(f64) -> f64, panels: u32) -> f64 {
-    let step = 1.0 / f64::from(panels);
-    let mut sum = integrand(0.0) + integrand(1.0);
-    for index in 1..panels {
-        let weight = if index % 2 == 0 { 2.0 } else { 4.0 };
-        sum += weight * integrand(step * f64::from(index));
-    }
-    sum * step / 3.0
 }
 
 fn main() {

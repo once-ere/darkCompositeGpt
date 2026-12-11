@@ -1,0 +1,2 @@
+DS-G64 static_spatial=0.036343111038
+DS-G65 pole_gradient=0.102533575446 dispersion_coefficient=1.102224313451

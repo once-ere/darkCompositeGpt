@@ -18,3 +18,7 @@ To compare the homogeneous and temporal HS, Hartree 2PI, and
 density-functional kernels, run
 
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_methods
+
+For the symmetric momentum-routing spatial-response check, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_gradient

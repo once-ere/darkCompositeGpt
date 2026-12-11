@@ -33,3 +33,13 @@ pub fn stationary_mass(coupling: f64) -> f64 {
     }
     (low + high) / 2.0
 }
+
+pub fn integrate(integrand: impl Fn(f64) -> f64, panels: u32) -> f64 {
+    let step = 1.0 / f64::from(panels);
+    let mut sum = integrand(0.0) + integrand(1.0);
+    for index in 1..panels {
+        let weight = if index % 2 == 0 { 2.0 } else { 4.0 };
+        sum += weight * integrand(step * f64::from(index));
+    }
+    sum * step / 3.0
+}
