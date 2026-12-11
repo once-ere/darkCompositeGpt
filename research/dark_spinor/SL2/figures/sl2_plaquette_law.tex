@@ -1,0 +1,42 @@
+% DS-G97j. Plot cumulative probabilities obtained by the Rust calculation.
+% The limiting straight line and joint-limit points are plotted for reference.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.6cm},
+  width=7.4cm,height=5.6cm,grid=major,ymin=0,ymax=1,
+  ylabel={Cumulative probability},legend style={font=\small},
+  unbounded coords=discard,filter discard warning=false]
+\nextgroupplot[xlabel={$r/\log(1/\epsilon)$},xmin=0,xmax=1,
+  title={Fixed action coefficient $\gamma=0.7$},legend pos=north west]
+\addplot[thick,blue!72!black,mark=*,restrict expr to domain={\thisrow{epsilon}*100}{0.99:1.01}]
+ table[x=fraction,y=cdf,col sep=comma]{sl2_law_fixed.csv};
+\addlegendentry{$\epsilon=10^{-2}$}
+\addplot[thick,teal!75!black,mark=square*,restrict expr to domain={\thisrow{epsilon}*10000}{0.99:1.01}]
+ table[x=fraction,y=cdf,col sep=comma]{sl2_law_fixed.csv};
+\addlegendentry{$\epsilon=10^{-4}$}
+\addplot[thick,orange!80!black,mark=triangle*,restrict expr to domain={\thisrow{epsilon}*1000000}{0.99:1.01}]
+ table[x=fraction,y=cdf,col sep=comma]{sl2_law_fixed.csv};
+\addlegendentry{$\epsilon=10^{-6}$}
+\addplot[black,dashed] coordinates {(0,0)(1,1)};
+\addlegendentry{Uniform limit}
+\nextgroupplot[xlabel={$y=\epsilon\sinh r$},xmin=0,xmax=3.1,
+  title={Joint path at $\epsilon=10^{-2}$},legend pos=south east]
+% Hollow marks give the limiting CDF at the identical plotted ordinates.
+\addplot[thick,blue!72!black,mark=*,restrict expr to domain={\thisrow{b}}{0.5:0.5}]
+ table[x=y,y=cdf,col sep=comma]{sl2_law_joint.csv};
+\addlegendentry{$\gamma/\epsilon=1/2$}
+\addplot[thick,teal!75!black,mark=square*,restrict expr to domain={\thisrow{b}}{1:1}]
+ table[x=y,y=cdf,col sep=comma]{sl2_law_joint.csv};
+\addlegendentry{$\gamma/\epsilon=1$}
+\addplot[thick,orange!80!black,mark=triangle*,restrict expr to domain={\thisrow{b}}{2:2}]
+ table[x=y,y=cdf,col sep=comma]{sl2_law_joint.csv};
+\addlegendentry{$\gamma/\epsilon=2$}
+\addplot[black,only marks,mark=o] table[x=y,y=limit,col sep=comma]{sl2_law_joint.csv};
+\addlegendentry{Limiting values}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

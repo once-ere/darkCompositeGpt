@@ -33,7 +33,59 @@ fn plaquette(epsilon: f64, coefficient: f64) -> f64 {
     ) / (2.0 * coefficient.powi(2))
 }
 
+// Use uniform spacing in t=sinh(r), where the oscillatory phase is linear.
+// Dividing by hypot(1,t) converts the integration element back to dr.
+fn fixed_rapidity_cdf(epsilon: f64, gamma: f64, fraction: f64) -> f64 {
+    let upper = (fraction * (1.0 / epsilon).ln()).sinh();
+    let numerator = integral(
+        |t| {
+            let cosh_r = t.hypot(1.0);
+            (-epsilon * cosh_r).exp() * (gamma * t).sin().powi(2) / cosh_r
+        },
+        upper,
+    );
+    numerator / (gamma.powi(2) * plaquette(epsilon, gamma))
+}
+
+// For gamma=b*epsilon the rescaled variable is y=epsilon*sinh(r).
+// At epsilon=0 evaluate the limiting integrand directly for y>0; the
+// midpoint rule uses no endpoint and sin(by)^2 cancels the apparent pole.
+fn joint_weight(epsilon: f64, ratio: f64, y: f64) -> f64 {
+    let radius = y.hypot(epsilon);
+    (-radius).exp() * (ratio * y).sin().powi(2) / radius
+}
+
+fn normalized_law() {
+    println!("DS-G97j epsilon,rapidity_fraction,cdf,uniform_limit");
+    for epsilon in [1.0e-2, 1.0e-4, 1.0e-6] {
+        for fraction in [0.25, 0.5, 0.75] {
+            let cdf = fixed_rapidity_cdf(epsilon, 0.7, fraction);
+            assert!(cdf > 0.0 && cdf < 1.0);
+            println!("{epsilon:.0e},{fraction:.2},{cdf:.10},{fraction:.10}");
+        }
+    }
+    println!("DS-G97j epsilon,coefficient_over_epsilon,y,cdf,joint_limit");
+    for epsilon in [1.0e-2_f64, 1.0e-4] {
+        for ratio in [0.5_f64, 1.0, 2.0] {
+            // Cancel the common factor 1/gamma^2 from the CDF.
+            let norm = (ratio * epsilon).powi(2) * plaquette(epsilon, ratio * epsilon);
+            let limit_norm = (4.0 * ratio.powi(2)).ln_1p() / 4.0;
+            assert!((integral(|y| joint_weight(0.0, ratio, y), 35.0) - limit_norm).abs() < 1.0e-7);
+            for y in [0.1, 1.0, 3.0] {
+                let cdf = integral(|x| joint_weight(epsilon, ratio, x), y) / norm;
+                let limit = integral(|x| joint_weight(0.0, ratio, x), y) / limit_norm;
+                assert!((cdf - limit).abs() < epsilon);
+                println!("{epsilon:.0e},{ratio:.1},{y:.1},{cdf:.10},{limit:.10}");
+            }
+        }
+    }
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--law") {
+        normalized_law();
+        return;
+    }
     let coefficient: f64 = 0.7;
     let epsilon: f64 = 0.5;
     // The angular average is (sin z/z)^2 for z=c sinh(r); multiplying by the
