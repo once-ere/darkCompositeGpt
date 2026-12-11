@@ -14,3 +14,9 @@ For the auxiliary Cartan one-form Hessian, run from the repository root
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/noncompact_gauge/Cargo.toml --bin auxiliary_cartan
 
 Append -- --curve for the Hessian eigenvalues along the isotropic curvature scan.
+
+For the fixed-curvature nonlinear auxiliary branches, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/noncompact_gauge/Cargo.toml --bin auxiliary_branches
+
+Append -- --curve for the action-density scan along aligned and split paths.

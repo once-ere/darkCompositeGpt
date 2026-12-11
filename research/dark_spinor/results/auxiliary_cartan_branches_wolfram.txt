@@ -1,0 +1,1 @@
+"DS-G94 stationary_split_branch=True normalized_action_density="-24" rank="8" eigenvalues="{-48, -48, -48, -48, 0, 0, 0, 0, 0, 0, 0, 0, 48, 48, 48, 48}
