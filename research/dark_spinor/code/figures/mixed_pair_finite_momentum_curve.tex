@@ -1,0 +1,24 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{normalcurve}{HTML}{21588C}
+\definecolor{crossing}{HTML}{94512F}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+width=12.5cm,height=7.4cm,xmin=0,xmax=2.5,ymin=.475,ymax=.8,
+xlabel={Momentum parameter $z=v_Fq/(2h)$},
+ylabel={Half-mismatch in units of the balanced gap, $h/\Delta_0$},
+tick align=outside,tick label style={font=\small},
+legend style={at={(.5,-.19)},anchor=north,draw=none,fill=none,font=\small},legend columns=2,
+legend cell align=left
+]
+\addplot[normalcurve,very thick] table[x=ratio_z,y=normal_instability_over_gap,col sep=comma]{mixed_pair_finite_momentum_curve.csv};
+\addlegendentry{Normal-state instability}
+\addplot[crossing,thick,dashed] table[x=ratio_z,y=uniform_crossing_over_gap,col sep=comma]{mixed_pair_finite_momentum_curve.csv};
+\addlegendentry{Uniform thermodynamic crossing}
+\addplot[only marks,mark=*,forget plot,normalcurve,mark size=2pt] coordinates {(1.19967864,.75443360)};
+\node[normalcurve,font=\small,anchor=south west,fill=white,inner sep=1pt] at (axis cs:1.23,.756) {$0.75443$};
+\end{axis}
+\end{tikzpicture}
+\end{document}
