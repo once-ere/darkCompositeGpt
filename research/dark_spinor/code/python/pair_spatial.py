@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/pair_spatial.py
+# Compare stdout with results/pair_spatial_python.txt.
 """Check spatial gradient coefficients for a symmetric linearized pairing shell."""
 from math import hypot, isclose, log, pi, sinh, sqrt
 
 
+# Compute the interband amplitude and phase overlaps at two opposite
+# dispersion shifts. Their respective static responses share the two-
+# particle denominator.
 def static_ratio(xi, delta, gap):
     e1, e2 = hypot(xi - delta, gap), hypot(xi + delta, gap)
     # Each diagonal transition contributes two equal spectral denominators.
@@ -11,6 +17,8 @@ def static_ratio(xi, delta, gap):
     return radial / (e1 + e2), phase / (e1 + e2)
 
 
+# Take the quadratic spatial coefficients from paired finite differences
+# and compare with the exact compact-shell integrals.
 def main():
     step = 1e-3
     gap = 0.7

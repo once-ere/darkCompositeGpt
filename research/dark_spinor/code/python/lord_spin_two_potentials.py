@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/lord_spin_two_potentials.py
+# Compare stdout with results/lord_spin_two_potentials_python.txt.
 """Check Lord's torsion-free curvature and the weak spin-two potential."""
 from fractions import Fraction as F
 from itertools import product
@@ -22,6 +25,8 @@ def lower_b(a, b, c):
     return F(h1(b, a, c) + h1(a, b, c) - h1(c, a, b), 2)
 
 
+# Use a controlled metric and symmetric tensor jet to compare the terms
+# introduced by the change of connection in the weak spin-two potential.
 def change_of_potential():
     def aux(nu, mu, rho):
         return (lower_b(mu, nu, rho) + first(nu, mu, rho)) / 2
@@ -45,6 +50,8 @@ def rescaled_curvature():
     def gamma(a, b, c):
         return q * up[c] * lower_b(a, b, c)
 
+    # Build the shifted connection separately from the Levi-Civita
+    # connection so their commutator contributions can be compared.
     def gamma_prime(x, a, b, c):
         inverse_prime = -q * up[c] * sum(up[k] * h1(x, c, k) * lower_b(a, b, k) for k in I)
         lower_prime = F(h2(x, b, a, c) + h2(x, a, b, c) - h2(x, c, a, b), 2)

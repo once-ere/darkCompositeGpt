@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/cartan_dressing_covariance.py
+# Compare stdout with results/cartan_dressing_covariance_python.txt.
 """Exact local SU(2,2) compensator and projected-spinor covariance witnesses."""
 from lord_audit import add, blocks, comm, matmul, scale, sub, trace
 from lord_spin_curvature import gamma_matrices
@@ -16,6 +19,8 @@ def multiply(*matrices):
     return result
 
 
+# Take the upper-left block of the linearized connection, subtract its
+# trace, and lift it back into the two conjugate Lorentz spin blocks.
 def infinitesimal_projection(matrix):
     a = [row[:2] for row in matrix[:2]]
     a = sub(a, scale(trace(a) / 2, ONE))
@@ -26,6 +31,8 @@ def main():
     gamma = gamma_matrices()
     hermitian = gamma[0]
 
+    # Use the preserved block Hermitian form to invert polynomial group
+    # matrices without numerical elimination.
     def inverse(matrix):
         return multiply(hermitian, adjoint(matrix), hermitian)
 
@@ -54,6 +61,8 @@ def main():
     right = sub(multiply(spin, dressed, inverse(spin)), multiply(spin_rate, inverse(spin)))
     assert after == right
     assert after != dressed
+    # Compare the fully transformed, dressed connection with the Lorentz-
+    # only connection law, including the local derivative contribution.
     print("DS-G27 full local compensator transformation leaves only the expected Lorentz connection law: PASS")
 
     projected = infinitesimal_projection(dressed)

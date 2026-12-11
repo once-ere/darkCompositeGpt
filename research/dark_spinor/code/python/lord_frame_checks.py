@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/lord_frame_checks.py
+# Compare stdout with results/lord_frame_checks_python.txt.
 """Exact independent witness for Lord's frame formulas at one point.
 
 The frame is diagonal with entries (1, 1+t, 1, 1), evaluated at t=2.
@@ -20,6 +23,9 @@ def main():
     def derivative_h(a, b):
         return F(a == 0 and b == 1)
 
+    # Differentiate the diagonal frame coefficient in the coordinate basis.
+    # Converting the other index with the inverse frame fixes which row of
+    # the affine connection is selected.
     def affine(rho, mu, a):
         return -derivative_h(a, rho) / h[rho] if rho == mu else F(0)
 
@@ -41,6 +47,8 @@ def main():
         assert d_coordinate_component + correction == h[rho]*d_frame_v
     print("L-D15 corrected covariant derivative preserves the frame-to-coordinate projection: PASS")
 
+    # Calculate the commutator of the two frame derivatives before
+    # projecting its coordinate components back to the frame.
     def bracket(a, b, c):
         return (derivative_h(a,b)*int(b==c) - derivative_h(b,a)*int(a==c))/h[c]
 

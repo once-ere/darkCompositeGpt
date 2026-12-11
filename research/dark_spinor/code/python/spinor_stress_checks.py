@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/spinor_stress_checks.py
+# Compare stdout with results/spinor_stress_checks_python.txt.
 """Verify the spin connection drops out of the symmetric tetrad variation."""
 from itertools import combinations_with_replacement, product
 from lord_audit import add, blocks, comm, matmul, scale
 
 
+# Vary the symmetric part of the coframe and form the induced linear spin
+# connection in a flat orthonormal frame.
 def main():
     one = [[1, 0], [0, 1]]
     zero2 = [[0, 0], [0, 0]]
@@ -28,6 +33,8 @@ def main():
                 if delta_omega:
                     total = add(total, scale(delta_omega, anticommutators[(c,a,b)]))
             assert total == zero4
+    # The varied spin connection multiplies the Clifford insertion tested
+    # above. The contraction is zero for the symmetric perturbation.
     print("L-D27 symmetric coframe variation cancels the spin-connection insertion: PASS")
 
 

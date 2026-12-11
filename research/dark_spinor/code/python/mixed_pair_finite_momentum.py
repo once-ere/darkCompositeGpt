@@ -1,3 +1,6 @@
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/mixed_pair_finite_momentum.py
+# Compare stdout with results/mixed_pair_finite_momentum_python.txt.
 """Numerical minimization of the logarithmic angular average in Revision 2."""
 from math import exp, log, pi, sinh
 
@@ -14,10 +17,15 @@ def log_to(limit, panels=256):
     return step / 3 * (integrand(1) + 4 * sum(points[::2]) + 2 * sum(points[1::2]))
 
 
+# Split the angle integral at the logarithmic threshold and integrate both
+# sides in a regular endpoint coordinate.
 def angular_log(z):
     return (log_to(1 + z) + log_to(z - 1)) / (2 * z)
 
 
+# The dimensionless optimum balances the derivative of the angular response
+# with the explicit momentum cost. Convert it to the shell mismatch and
+# physical momentum.
 if __name__ == "__main__":
     left, right = 1.05, 1.5
     for _ in range(53):

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/check_figure_data.py figures
+# Compare stdout with results/figures_python.txt.
 """Cross-check the Wolfram figure tables with standard-library arithmetic."""
 import csv
 import math
@@ -6,6 +9,8 @@ import sys
 from pathlib import Path
 
 
+# Check the exact column names before converting entries, then require
+# every row to be finite and have the declared length.
 def table(folder, name, columns):
     with (folder / name).open(newline="") as stream:
         rows = csv.reader(stream)
@@ -26,6 +31,8 @@ def main(folder):
     [(lam, x_min, y_min)] = table(
         folder, "bcs_benchmark_point.csv", ["lambda", "gap_ratio", "omega_ratio"])
     assert len(gap) == 191 and len(energy) == 162
+    # Recompute the gap from its coupling for every sample. Also check that
+    # the stationary benchmark is included at the exact marked location.
     for index, (x, y) in enumerate(gap, start=10):
         close(index / 200, x)
         close(1 / math.sinh(1 / x), y)

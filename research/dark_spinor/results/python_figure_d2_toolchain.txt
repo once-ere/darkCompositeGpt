@@ -1,0 +1,8 @@
+11 December 2026 America/Los_Angeles
+Python 3.15.2
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
+Both Bash figure drivers ran in a temporary copy with calculation source links.
+Python command arguments and paired digests are in python_figure_d2_replay_evidence.csv.
+The PDF comparison used pdftoppm -r 100 -singlefile.

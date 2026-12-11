@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/pair_spectrum.py
+# Run with --csv to reproduce figures/pair_retarded_kernel.csv.
+# Compare stdout with results/pair_spectrum_python.txt.
 """Homogeneous retarded pair kernels below the two-quasiparticle threshold."""
 import argparse
 import csv
@@ -6,6 +10,9 @@ from math import atan, hypot, isclose, log, pi, sinh, sqrt
 import sys
 
 
+# Below the two-particle threshold, write both real-frequency kernels using
+# the same arctangent. Their threshold behavior differs because the factors
+# of sqrt(1-u^2) occur on opposite sides of the quotient.
 def kernel(u, s):
     if u == 0:
         return 2 * s, 0.0
@@ -21,6 +28,8 @@ def main():
     lam = 5 / (2 * pi ** 2) * (4 * pi / 30) * log(5)
     x = 1 / sinh(1 / lam)
     s = 1 / hypot(1, x)
+    # The plot mode tabulates points below threshold and includes the
+    # separately evaluated zero-frequency endpoint.
     if args.csv:
         writer = csv.writer(sys.stdout)
         writer.writerow(("omega_over_2gap", "radial_over_N0", "phase_over_N0"))

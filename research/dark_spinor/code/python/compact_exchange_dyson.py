@@ -1,3 +1,10 @@
+# Run from research/dark_spinor in Terminal:
+#   state=$(mktemp)
+#   cargo run --offline --locked --release \
+#     --manifest-path code/rust/mixed_pair_imbalance/Cargo.toml \
+#     --bin compact_exchange_dyson -- --state > "$state"
+#   python3 -B code/python/compact_exchange_dyson.py "$state"
+# Compare stdout with results/compact_exchange_dyson_python.txt.
 """Independently replay rows of the periodic Dyson and RPA system."""
 import csv
 import math
@@ -5,6 +12,8 @@ from pathlib import Path
 import sys
 
 
+# Read the rows exported by the Rust finite-grid solver. Reconstruct the
+# Nambu entries in the archived momentum and frequency order.
 def lattice_state(path):
     with path.open(newline="") as reader:
         rows = list(csv.DictReader(reader))
@@ -44,10 +53,15 @@ def main(path):
     bare = [(1/(1j*fermion_frequency(p)-x),0,0,1/(1j*fermion_frequency(p)+x))
             for p,x in enumerate(xis)]
 
+    # Convolve the two propagators with the stored shifted grid and reduce
+    # the product to its trace. The lattice sum uses periodic grid
+    # indexing.
     def bubble(g, q):
         return -weight*sum(trace_product(g[shift(p,q,1)],g[p])
                            for p in range(len(g)))
 
+    # Re-evaluate the bare exchange from the discrete transfer rather than
+    # reusing the archived screening output.
     def exact_bare(q):
         n = momenta[q][3]
         nu = 2*math.pi*temp*min(n,12-n)

@@ -1,3 +1,6 @@
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/dark_radiation_entropy.py
+# Compare stdout with results/dark_radiation_entropy_python.txt.
 """Evaluate separate visible and dark entropy benchmarks."""
 from fractions import Fraction
 
@@ -6,6 +9,9 @@ VISIBLE_LATE = 2 + Fraction(7, 8) * 6 * Fraction(4, 11)
 VECTOR_LATE = 2
 
 
+# Conserve entropy separately in the visible and dark sectors while their
+# effective degrees of freedom change. Convert the resulting late
+# temperature ratio to the equivalent neutrino energy density.
 def thermal_history(initial_ratio, dark_entropy_early):
     dilution_cubed = VISIBLE_LATE * dark_entropy_early / (VISIBLE_EARLY * VECTOR_LATE)
     late_ratio = initial_ratio * float(dilution_cubed)**(1 / 3)

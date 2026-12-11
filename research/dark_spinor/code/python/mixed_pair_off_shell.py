@@ -1,3 +1,6 @@
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/mixed_pair_off_shell.py figures/mixed_pair_off_shell_curve.csv
+# Compare stdout with results/mixed_pair_off_shell_python.txt.
 """Reintegrate selected off-shell gap rows independently of the Rust grid."""
 from bisect import bisect_right
 from csv import DictReader
@@ -24,6 +27,8 @@ def simpson(f, lo, hi, n):
                    + 2 * sum(f(lo + i * step) for i in range(2, n, 2))) / 3
 
 
+# Evaluate the Euclidean wide-shell suppression before constructing the
+# screened forward denominator.
 def suppression(x):
     def angle(y):
         t = x * y / 2
@@ -61,12 +66,16 @@ for i in range(1, panels + 1):
     left = right
 
 
+# Interpolate the accumulated exchange integral after tabulating it in log
+# momentum transfer.
 def primitive(q):
     idx = (log(q) - start) / dq
     i = min(panels - 1, max(0, int(idx)))
     return prim[i] + (idx - i) * (prim[i+1] - prim[i])
 
 
+# Interpolate the saved gap as a function of the compactified dispersion
+# coordinate for the row comparison.
 def profile(z):
     j = min(len(u)-2, max(0, bisect_right(u, z) - 1))
     return gap[j] + (z-u[j]) * (gap[j+1]-gap[j]) / (u[j+1]-u[j])

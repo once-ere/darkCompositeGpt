@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/residual_lorentz_kinetic.py
+# Compare stdout with results/residual_lorentz_kinetic_python.txt.
 """Exact invariants on the residual SU(2,2)/SL(2,C) tangent complement."""
 from itertools import combinations_with_replacement, product
 
@@ -29,6 +32,8 @@ def combine(coefficients, states):
     return result
 
 
+# Represent the two off-diagonal Lorentz-vector copies and the diagonal
+# grading singlet in an explicit real basis.
 def carrier_actions():
     up = [upper(s) for s in PAULI]
     down = [lower(scale(sign, s)) for sign, s in zip(ETA, PAULI)]
@@ -53,6 +58,9 @@ def carrier_actions():
         yield action
 
 
+# Test the infinitesimal invariance equation for a general symmetric form.
+# The allowed vector block factors into a two-copy Gram matrix times the
+# Lorentz metric.
 def kinetic_invariance(actions):
     variables = list(combinations_with_replacement(I, 2))
 

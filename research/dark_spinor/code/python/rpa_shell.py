@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/rpa_shell.py
+# Compare stdout with results/rpa_shell_python.txt.
 """Static normal-state density screening for two charged adjoint flavors."""
 from math import atanh, isclose, log1p, pi, sinh, sqrt
 from screened_shell import ALPHA, FERMI, MASS, ZEUGON, DENSITY, eigenchannel
@@ -6,6 +9,9 @@ from screened_shell import ALPHA, FERMI, MASS, ZEUGON, DENSITY, eigenchannel
 CHARGES = (-1, 0, 1) * 2
 
 
+# Use the static density response in units of its zero-transfer value.
+# Supply the endpoint limits explicitly where the analytic quotient has a
+# removable singularity.
 def lindhard(x):
     if x == 0.0:
         return 1.0
@@ -14,6 +20,8 @@ def lindhard(x):
     return 0.5 + (1 - x * x) * atanh(x) / (2 * x)
 
 
+# Sum the squared gauge weights over occupied species and include both spin
+# states in the density of states.
 def normal_screening_mass_squared():
     return 4 * pi * ALPHA * sum(q * q for q in CHARGES) * MASS * FERMI / pi**2
 

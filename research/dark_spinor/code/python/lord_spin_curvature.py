@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Run from research/dark_spinor in Terminal:
+#   python3 -B code/python/lord_spin_curvature.py
+# Compare stdout with results/lord_spin_curvature_python.txt.
 """Compare Lord's spin curvature with a compatible affine curvature."""
 
 from itertools import product
@@ -23,6 +26,8 @@ def main():
     gamma_lower = [scale(sign, g) for sign, g in zip(SIGN, gamma)]
     biv = [[scale(0.5, comm(a, b)) for b in gamma] for a in gamma]
 
+    # Specify an affine connection with antisymmetric lowered Lorentz slots
+    # and nonzero coordinate derivatives.
     def affine_lower(a, m, b):
         return (a - b) * (a + b + m + 1) * (m + 1)
 
@@ -32,6 +37,9 @@ def main():
     def raise_last(a, m, b):
         return affine_lower(a, m, b) * SIGN[b]
 
+    # Contract each ordered pair of Lorentz slots with the Clifford
+    # bivector. The factor in this ordered sum fixes the curvature
+    # normalization.
     def spin_lift(coefficient):
         result = ZERO
         for a, b in product(I4, repeat=2):
@@ -46,6 +54,8 @@ def main():
     psi_slope = [[[5 - n - j] for j in I4] for n in I4]
     first = [sub(psi_slope[m], matmul(spin[m], psi)) for m in I4]
 
+    # The first derivative is a spinor with an extra covariant coordinate
+    # index. Apply both the spin and affine connections to it.
     def second(mu, nu):
         # The test spinor is affine in x and has zero second partial derivatives.
         return sub(
