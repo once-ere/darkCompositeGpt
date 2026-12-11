@@ -5,7 +5,11 @@ const EULER_MASCHERONI: f64 = 0.577_215_664_901_532_9;
 // Composite midpoint integration in rapidity. The callers choose the upper
 // endpoint so the remaining exponential damping is small.
 fn integral(f: impl Fn(f64) -> f64, max: f64) -> f64 {
-    let count = 65_536;
+    midpoint(f, max, 65_536)
+}
+
+// Allow the nested coframe integral to select its radial mesh separately.
+fn midpoint(f: impl Fn(f64) -> f64, max: f64, count: u32) -> f64 {
     let width = max / f64::from(count);
     (0..count)
         .map(|n| f((f64::from(n) + 0.5) * width))
@@ -23,13 +27,18 @@ fn k0(scale: f64) -> f64 {
 // Rationalize hypot(epsilon,2c)-epsilon and use exp_m1 to retain the small
 // difference when c/epsilon is small.
 fn plaquette(epsilon: f64, coefficient: f64) -> f64 {
+    plaquette_with_mesh(epsilon, coefficient, 65_536)
+}
+
+fn plaquette_with_mesh(epsilon: f64, coefficient: f64, panels: u32) -> f64 {
     let shift = 4.0 * coefficient.powi(2) / (epsilon.hypot(2.0 * coefficient) + epsilon);
-    integral(
+    midpoint(
         |r| {
             let c = r.cosh();
             (-epsilon * c).exp() * -(-shift * c).exp_m1()
         },
         (80.0 / epsilon).ln(),
+        panels,
     ) / (2.0 * coefficient.powi(2))
 }
 
@@ -82,6 +91,10 @@ fn normalized_law() {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--coframe-scale") {
+        coframe_scale();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--two-cells") {
         two_cells();
         return;
@@ -138,5 +151,48 @@ fn two_cells() {
         let normalization = (-5.0 * epsilon).exp() * plaquette(epsilon, gamma).powi(2);
         let scaled = normalization / (1.0 / epsilon).ln().powi(2);
         println!("{epsilon:.0e},{scaled:.12},{limit:.12}");
+    }
+}
+
+// DS-G97l. Prescribe a shared conformal coframe e=s*I at every vertex of
+// the two-face graph. The normalized scale density is (alpha+1)*s^alpha
+// on (0,1). In t=-log(s) the volume element is exp[-(alpha+1)*t] dt.
+fn averaged_faces(epsilon: f64, gamma: f64, alpha: f64) -> f64 {
+    let t_max = 0.5 * (1.0 / epsilon).ln() + 8.0;
+    (-5.0 * epsilon).exp()
+        * (alpha + 1.0)
+        * midpoint(
+            |t| {
+                let coefficient = gamma * (-2.0 * t).exp();
+                let face = plaquette_with_mesh(epsilon, coefficient, 768);
+                (-(alpha + 1.0) * t).exp() * face * face
+            },
+            t_max,
+            16_384,
+        )
+}
+
+fn coframe_scale() {
+    use std::f64::consts::PI;
+
+    let gamma = 0.7_f64;
+    println!("DS-G97l epsilon,alpha,rescaled_partition,analytic_limit");
+    for epsilon in [1e-2_f64, 1e-4, 1e-6, 1e-8, 1e-10, 1e-12] {
+        let logarithm = (1.0 / epsilon).ln();
+        // The three weights probe, respectively, a power divergence,
+        // the borderline extra logarithm, and ordinary log squared.
+        for (alpha, scale, limit) in [
+            (
+                5.0,
+                epsilon,
+                3.0 * PI * 2.0_f64.ln() / (2.0 * gamma.powi(3)),
+            ),
+            (7.0, logarithm.powi(-3), 1.0 / (3.0 * gamma.powi(4))),
+            (9.0, logarithm.powi(-2), 5.0 / (4.0 * gamma.powi(4))),
+        ] {
+            let scaled = scale * averaged_faces(epsilon, gamma, alpha);
+            assert!(scaled.is_finite() && scaled > 0.0);
+            println!("{epsilon:.0e},{alpha:.0},{scaled:.12},{limit:.12}");
+        }
     }
 }

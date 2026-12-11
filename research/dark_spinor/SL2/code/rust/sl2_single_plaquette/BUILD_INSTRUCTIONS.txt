@@ -17,3 +17,9 @@ Replay the conditional two-cell partition integral (DS-G97k):
     cargo run --release --locked --offline -- --two-cells
 Compare stdout with SL2/results/sl2_two_cells_rust.txt.
 See SL2/sl2_tree_measure_provenance.md for the measure and figure replays.
+
+Replay the two-face calculation with an integrated common coframe scale
+(DS-G97l):
+    cargo run --release --locked --offline -- --coframe-scale
+Compare stdout with SL2/results/sl2_coframe_scale_rust.txt.
+The Wolfram and figure replays are in SL2/sl2_coframe_scale_provenance.md.
