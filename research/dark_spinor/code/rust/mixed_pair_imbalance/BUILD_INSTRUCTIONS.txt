@@ -80,3 +80,10 @@ For the conserving retarded dark-charge response of the paired block, run
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin off_shell_gap -- --retarded-charge
 
 Replace --retarded-charge with --retarded-charge-curve to print the frequency scan.
+
+For the phase-restored common fermion-number response, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin off_shell_gap -- --common-phase
+
+Replace --common-phase with --common-phase-curve to print the phase-mode
+dispersion and speed in the constant-gap shell.

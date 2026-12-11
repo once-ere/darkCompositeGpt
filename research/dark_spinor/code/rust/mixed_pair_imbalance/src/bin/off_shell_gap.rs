@@ -1,4 +1,6 @@
 //! Momentum-dependent balanced gap with a static paired-screening closure.
+#[path = "off_shell_gap/common_phase.rs"]
+mod common_phase;
 #[path = "off_shell_gap/retarded.rs"]
 mod retarded;
 
@@ -360,6 +362,12 @@ fn static_response(mode: &str) {
 }
 
 fn main() {
+    if let Some(mode @ ("--common-phase" | "--common-phase-curve")) =
+        std::env::args().nth(1).as_deref()
+    {
+        common_phase::run(mode == "--common-phase-curve");
+        return;
+    }
     if let Some(mode @ ("--retarded-charge" | "--retarded-charge-curve")) =
         std::env::args().nth(1).as_deref()
     {
