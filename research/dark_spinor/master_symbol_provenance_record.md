@@ -46,5 +46,20 @@ The later audit added lord_m31_weyl_dictionary.md at d82774d, lord_mass_and_vacu
 <!-- CLAIMS: C-010 -->
 The revised manuscript and its symbol appendix were published at bf1ecc6. The added calculations are the Einstein–Cartan contact at b46eeff, the abundance integration at 4610d72 and 83a7bc5, and the dark-radiation density conversion at 2ec31df and entropy mapping at 2017d3e. Their local aliases motivated the new torsion, abundance, and temperature entries.
 
+<!-- CLAIMS: C-020 -->
+The charge definition uses the adjoint Higgs vacuum, the Hermitian generator convention and the residual charge spectrum established in the compact-model foundation at 9d61bac (DS-G07, DS-G11). The elementary ladder channels and threshold are checked in the prior decay calculation (DS-G29, DS-G30), the neutral two-vector annihilation in the threshold calculation (DS-G31, DS-G32), and the long-range Coulomb sign in the vacuum exchange and enhancement calculations (DS-G12, DS-G38). The residual fermion weights are also listed in the anomaly calculation (DS-G46). The fundamental weight comparison is the embedded subgroup $U=\exp(i\theta\sigma_3/2)$ with $\sigma_3=\operatorname{diag}(1,-1)$. In the convention that measures charge in fundamental units, the adjoint ladder has twice the fundamental weight. [Tong, monopole lectures, §2.1, p. 42](https://www.damtp.cam.ac.uk/user/tong/tasi/tasi.pdf#page=43).
+
+<!-- CLAIMS: C-021 -->
+Independent Python and installed Wolfram Language checks are archived at 9aff72a. DS-G72 tests the Higgs mass directions, the charged phases and the sign of the local connection shift. DS-G73 tests the fundamental and adjoint periods. DS-G74 checks the coupling normalization and sign products in the Coulomb coefficient. DS-G75 checks charge addition, the mass bilinear and the elementary threshold. The compact-model foundation inventories a dark sector without a visible portal (DS-G10). The charge definition assumes that the global fermion-number phase acts on the Dirac fields alone. The project calls this residual gauged subgroup $\mathrm U(1)_{\rm custodial}$. The notation $q_d$ refers to its weight (DS-G72, DS-G73, DS-G74, DS-G75).
+
+<!-- CLAIMS: C-022 -->
+~~~sh
+rs=research/dark_spinor
+python3 -B "$rs/code/python/zeugon_charge.py"
+src="$PWD/$rs/code/wolfram/zeugon_charge.wl"
+kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+gtimeout -k 5 50 "$kernel" -noprompt -run "Get[\"$src\"];Exit[]"
+~~~
+
 <!-- CLAIMS: C-009 -->
 The rule demanding a master record is C6 in the supplied NEW HARD RULES.pdf. The matching rule applies to new writing. The revised draft has a symbol appendix. A final verification of notation across all source files remains open.
