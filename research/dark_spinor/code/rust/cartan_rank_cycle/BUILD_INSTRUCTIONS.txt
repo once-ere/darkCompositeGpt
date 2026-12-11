@@ -1,0 +1,6 @@
+Requires stable Rust and Cargo. No third-party dependencies.
+From this package directory:
+    cargo build --release --offline --locked
+    cargo run --release --offline --locked
+The binary verifies the exact-form rank-two test, transverse-coordinate
+Jacobian, and the logarithmic normal form of the Abel-regulated amplitude.

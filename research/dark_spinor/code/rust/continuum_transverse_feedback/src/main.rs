@@ -452,7 +452,7 @@ fn main() {
             (32, 48, 12, 6, Some(8.0), 4),
             (32, 48, 12, 6, Some(18.0), 4),
         ],
-        Some("--frequencies") => &[(32, 48, 12, 6, None, 4)],
+        Some("--frequencies" | "--bosons") => &[(32, 48, 12, 6, None, 4)],
         _ => &[
             (20, 36, 8, 4, None, 6),
             (32, 36, 8, 4, None, 6),
@@ -462,7 +462,10 @@ fn main() {
         ],
     };
     let frequencies = mode.as_deref() == Some("--frequencies");
-    if frequencies {
+    let bosons = mode.as_deref() == Some("--bosons");
+    if bosons {
+        println!("index,omega_boson,K_at_q,D_at_q,vertex_at_q,projected_exchange");
+    } else if frequencies {
         println!("index,omega_fermion,phi,Z,phi_over_Z,phi_infinite,omega_boson,K_at_q,D_at_q,vertex_at_q,projected_exchange");
     } else {
         println!("fermion_half_window,radial_panels_per_side,angles,q_panels,radius,boson_stride,g0,steps,residual,phi_n0,phi_n5,phi_infinite,Z0,gap0,frozen_gap0,density,kt_m0,D_m0,v_m0,projected_exchange_m0,D_m8,v_m8");
@@ -483,7 +486,18 @@ fn main() {
         let gap = solved.profile.gap[0] / z;
         assert!(gap > 0.001 && gap < TARGET_INSTANTANEOUS_GAP && z > 1.0);
         assert!((solved.profile.gap[0] - solved.profile.gap[5]).abs() > 1e-5);
-        if frequencies {
+        if bosons {
+            for i in 0..=4 * n {
+                println!(
+                    "{i},{:.12},{:.12},{:.12},{:.12},{:.12}",
+                    boson(i),
+                    r.kt[i],
+                    r.photon[i],
+                    r.vertex[i],
+                    r.exchange[i]
+                );
+            }
+        } else if frequencies {
             for i in 0..n {
                 let z = solved.profile.normal[i];
                 let phi = solved.profile.gap[i];
