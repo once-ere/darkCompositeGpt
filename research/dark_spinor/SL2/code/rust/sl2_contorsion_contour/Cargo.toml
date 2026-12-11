@@ -1,0 +1,6 @@
+[package]
+name = "sl2_contorsion_contour"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
