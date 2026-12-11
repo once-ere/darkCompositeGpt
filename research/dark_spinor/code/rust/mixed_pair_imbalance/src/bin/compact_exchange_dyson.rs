@@ -111,7 +111,7 @@ struct Grid {
     weight: f64,
 }
 impl Grid {
-    fn new(l: usize, nt: usize) -> Self {
+    fn new(l: usize, nt: usize, neutral_coulomb: bool) -> Self {
         assert_eq!(nt % 2, 0);
         let n = l * l * l * nt;
         let encode = |[x, y, z, t]: [usize; 4]| ((x * l + y) * l + z) * nt + t;
@@ -138,7 +138,15 @@ impl Grid {
             grid.xi[i] = -k.map(f64::cos).sum::<f64>() / 3.0 - CHEMICAL_OFFSET;
             grid.omega[i] = ((2 * p[3] + 1) as f64 - nt as f64) * PI * TEMPERATURE;
             grid.massive[i] = MASSIVE / (1.0 + q2);
-            grid.inverse_bare[i] = (0.50_f64.powi(2) + q2) / ABELIAN;
+            grid.inverse_bare[i] = if neutral_coulomb {
+                if q2 == 0.0 {
+                    f64::INFINITY
+                } else {
+                    q2 / ABELIAN
+                }
+            } else {
+                (0.50_f64.powi(2) + q2) / ABELIAN
+            };
             for j in 0..n {
                 let q = decode(j);
                 grid.minus[i * n + j] =
@@ -214,7 +222,13 @@ impl Grid {
     fn screened(&self, pi: &[C]) -> Vec<C> {
         pi.iter()
             .enumerate()
-            .map(|(i, &p)| C(1.0, 0.0).over(C(self.inverse_bare[i], 0.0) + p))
+            .map(|(i, &p)| {
+                if self.inverse_bare[i].is_infinite() {
+                    C::default()
+                } else {
+                    C(1.0, 0.0).over(C(self.inverse_bare[i], 0.0) + p)
+                }
+            })
             .collect()
     }
     fn equilibrium(&self) -> (Vec<M>, Vec<C>, Vec<C>, f64) {
@@ -323,7 +337,7 @@ fn main() {
     let mode = std::env::args().nth(1);
     if mode.as_deref() == Some("--higher-cutoff") {
         for nt in [20, 24, 32] {
-            let grid = Grid::new(4, nt);
+            let grid = Grid::new(4, nt, false);
             let (green, _, pi, residual) = grid.equilibrium();
             let selected = (0..grid.n)
                 .min_by(|&i, &j| {
@@ -346,8 +360,13 @@ fn main() {
         12
     };
     let l = 4;
-    let grid = Grid::new(l, nt);
+    let neutral_coulomb = mode.as_deref() == Some("--neutral-coulomb");
+    let grid = Grid::new(l, nt, neutral_coulomb);
     let (g, d, pi, res) = grid.equilibrium();
+    if neutral_coulomb {
+        assert!(d[..nt].iter().all(|x| x.norm() == 0.0));
+    }
+
     if mode.as_deref() == Some("--state") {
         println!("i,d_re,d_im,p_re,p_im,g00_re,g00_im,g01_re,g01_im,g10_re,g10_im,g11_re,g11_im");
         for i in 0..grid.n {
@@ -423,4 +442,7 @@ fn main() {
     let induced = dp.iter().map(|z| z.norm()).fold(0.0, f64::max);
     println!("DS-B59 finite_transfer_vertex_ward={ward:.6e} polarization_pure_gauge={pol_ward:.6e} linear_residual={:.6e}",r.max(r_t).max(r_l));
     println!("DS-B60 pair_source_induced_vertex_max={dressed:.12} pair_source_induced_polarization_max={induced:.12} frozen_screen_vertex_difference={screening_vertex:.12}");
+    if neutral_coulomb {
+        println!("DS-B62 massless_nonzero_mode_gap={:.12} nonzero_spatial_screen={:.12} projected_uniform_screen={:.12}",phi.0,d[l*l*nt].0,d[0].0);
+    }
 }

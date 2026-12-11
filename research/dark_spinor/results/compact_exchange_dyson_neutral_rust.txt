@@ -1,0 +1,4 @@
+DS-B58 lattice=4 cubed matsubara=12 gap_low=0.141801934987 residual=2.665890e-11 pi_static=0.128099814546 pi_next_frequency=0.012166820210
+DS-B59 finite_transfer_vertex_ward=7.553653e-12 polarization_pure_gauge=5.622156e-16 linear_residual=2.903549e-10
+DS-B60 pair_source_induced_vertex_max=0.421640897146 pair_source_induced_polarization_max=2.403206846052 frozen_screen_vertex_difference=0.000344138548
+DS-B62 massless_nonzero_mode_gap=0.141801934987 nonzero_spatial_screen=0.070294780812 projected_uniform_screen=0.000000000000

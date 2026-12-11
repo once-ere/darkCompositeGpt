@@ -1,1 +1,2 @@
 "DS-B59 exact_coordinate_bubble_invariance=True exact_exchange_covariance=True"
+"DS-B62 spatial_uniform_mode_removed=True nonzero_spatial_modes="63

@@ -109,3 +109,5 @@ research/dark_spinor. The charge vertex is the derivative of the finite
 Dyson system, including the screening derivative for the source response.
 Append -- --higher-cutoff for the stationary 20-, 24-, and 32-frequency
 comparison at the same temperature and spatial lattice.
+Append -- --neutral-coulomb for massless residual Coulomb exchange with
+the spatially uniform potential projected out of the periodic box.
