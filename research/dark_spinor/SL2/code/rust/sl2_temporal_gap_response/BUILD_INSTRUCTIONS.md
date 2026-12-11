@@ -78,3 +78,30 @@ cp "$s/sl2_transfer_response_figure.tex" "$s/results/sl2_transfer_response_figur
 (cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_transfer_response_figure.tex)
 open "$build/sl2_transfer_response_figure.pdf"
 ```
+
+## Replay DS-B99a continuous transfers with two gap conditions
+
+Run from the project root:
+
+```sh
+s=research/dark_spinor/SL2
+export CARGO_TARGET_DIR=$(mktemp -d)
+cargo run --manifest-path "$s/code/rust/sl2_temporal_gap_response/Cargo.toml" --release --locked --offline --bin sl2_all_transfer_gap
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script "$s/code/wolfram/sl2_all_transfer_gap.wl"
+```
+
+Rust finds the two-condition profile on three grids and checks its
+finite-frequency residual. Wolfram computes the large-frequency condition
+independently at the finest Rust profile. Compare the terminal output to
+sl2_all_transfer_gap_rust.txt and sl2_all_transfer_gap_wolfram.txt in
+SL2/results. The CSV used in the figure is the finite-frequency table.
+
+To rebuild the figure with TeX Live and PGFPlots:
+
+```sh
+s=research/dark_spinor/SL2
+build=$(mktemp -d)
+cp "$s/sl2_all_transfer_gap_figure.tex" "$s/results/sl2_all_transfer_gap_figure.csv" "$build/"
+(cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_all_transfer_gap_figure.tex)
+open "$build/sl2_all_transfer_gap_figure.pdf"
+```

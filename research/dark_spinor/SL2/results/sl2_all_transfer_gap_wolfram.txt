@@ -1,0 +1,4 @@
+"Finest Rust reference amplitude: "1.225314610194`15.*^-12
+"Independently integrated asymptotic ratio: "2.70155090240982786748189745200848190243`12.
+"Finest Rust trial asymptotic ratio: "2.701135015857`12.
+"Asymptotic residual at the finest Rust profile: "0.00041588655282786748189745200848190243`9.
