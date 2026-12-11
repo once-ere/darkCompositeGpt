@@ -12,3 +12,9 @@ cargo build --offline --locked --release --manifest-path research/dark_spinor/co
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/compact_gauge_uv/Cargo.toml --bin compact_yukawa_ray
 
 Append -- --curve for the normalized couplings along the one-loop rays.
+
+For the neutral free-gas limit of the Yukawa-split spectrum run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/compact_gauge_uv/Cargo.toml --bin neutral_split_gas
+
+Append -- --curve for the fixed-density Fermi radii versus mass splitting.
