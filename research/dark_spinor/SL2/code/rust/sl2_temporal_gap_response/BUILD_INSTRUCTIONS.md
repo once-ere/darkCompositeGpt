@@ -54,3 +54,27 @@ open "$build/sl2_frequency_feedback_figure.pdf"
 ```
 
 The figure CSV is the outgoing-frequency table from the Rust output.
+
+## Replay DS-B99 exact polar-angle response
+
+From the repository root run:
+
+```sh
+s=research/dark_spinor/SL2
+export CARGO_TARGET_DIR=$(mktemp -d)
+cargo run --manifest-path "$s/code/rust/sl2_temporal_gap_response/Cargo.toml" --release --locked --offline --bin sl2_transfer_response
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script "$s/code/wolfram/sl2_transfer_response.wl"
+```
+
+The result files are sl2_transfer_response_rust.txt and
+sl2_transfer_response_wolfram.txt in SL2/results. Both codes test the
+angular reduction. The Rust table in the figure begins on output line 2.
+Build the figure in a temporary directory with TeX Live and PGFPlots:
+
+```sh
+s=research/dark_spinor/SL2
+build=$(mktemp -d)
+cp "$s/sl2_transfer_response_figure.tex" "$s/results/sl2_transfer_response_figure.csv" "$build/"
+(cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_transfer_response_figure.tex)
+open "$build/sl2_transfer_response_figure.pdf"
+```

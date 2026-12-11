@@ -1,0 +1,17 @@
+% DS-B99. Display both response components using checked quadrature data.
+\documentclass[border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.5cm,xlabel={Momentum transfer $q$},ylabel={Response},
+ grid=major,legend pos=south east]
+\addplot[blue,thick] table[x=q,y=chi_static,col sep=comma]{sl2_transfer_response_figure.csv};
+\addlegendentry{Static density}
+\addplot[red,dashed,thick] table[x=q,y=chi_dynamic,col sep=comma]{sl2_transfer_response_figure.csv};
+\addlegendentry{Density at $\eta=0.09$}
+\addplot[black,dotted,thick] table[x=q,y=K_dynamic,col sep=comma]{sl2_transfer_response_figure.csv};
+\addlegendentry{Transverse current at $\eta=0.09$}
+\end{axis}
+\end{tikzpicture}
+\end{document}
