@@ -7,3 +7,10 @@ transverse loop kernel before and after integration over Euclidean
 frequency at fixed spatial loop momentum.
 Compare stdout with SL2/results/sl2_transverse_vertex_rust.txt.
 See SL2/sl2_transverse_vertex_provenance.md for the Wolfram and figure replays.
+
+Replay the four-momentum transverse loop calculation and its two
+subtractions (DS-B87):
+    cargo run --release --locked --offline -- --polarization
+Compare stdout with SL2/results/sl2_pauli_polarization_rust.txt.
+The independent Wolfram and figure commands are documented in
+SL2/sl2_pauli_polarization_provenance.md.

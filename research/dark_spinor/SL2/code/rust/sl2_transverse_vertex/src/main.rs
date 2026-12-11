@@ -105,17 +105,21 @@ fn propagator(gamma: &[Matrix; 4], p: [f64; 4], mass: f64) -> Matrix {
     )
 }
 
-fn kernel(gamma: &[Matrix; 4], energy: f64, q: [f64; 4], mass: f64, c: f64) -> f64 {
-    // Fix the spatial loop momentum to zero. The two probe vertices carry
-    // opposite momentum, so the Pauli term has opposite signs at them.
-    let plus = propagator(gamma, [energy + q[0], 0.0, 0.0, q[3]], mass);
-    let minus = propagator(gamma, [energy, 0.0, 0.0, 0.0], mass);
+fn trace_kernel(gamma: &[Matrix; 4], p: [f64; 4], q: [f64; 4], mass: f64, c: f64) -> f64 {
+    // The two probe vertices carry opposite momentum, so the Pauli term
+    // has opposite signs at them. The component probed is the first spatial direction.
+    let plus = propagator(gamma, std::array::from_fn(|i| p[i] + q[i]), mass);
+    let minus = propagator(gamma, p, mass);
     let v_plus = vertex(gamma, 1, q, c);
     let v_minus = vertex(gamma, 1, q.map(|x| -x), c);
     let loop_matrix = product(product(plus, v_plus), product(minus, v_minus));
     let trace = (0..4).fold(ZERO, |sum, k| sum + loop_matrix[k][k]);
     assert!(trace.1.abs() < 1e-13);
     trace.0
+}
+
+fn kernel(gamma: &[Matrix; 4], energy: f64, q: [f64; 4], mass: f64, c: f64) -> f64 {
+    trace_kernel(gamma, [energy, 0.0, 0.0, 0.0], q, mass, c)
 }
 
 fn frequency_integral(gamma: &[Matrix; 4], q: [f64; 4], mass: f64, c: f64) -> f64 {
@@ -136,6 +140,10 @@ fn frequency_integral(gamma: &[Matrix; 4], q: [f64; 4], mass: f64, c: f64) -> f6
 
 fn main() {
     let gamma = gamma();
+    if std::env::args().nth(1).as_deref() == Some("--polarization") {
+        polarization(&gamma);
+        return;
+    }
     for i in 0..4 {
         for j in 0..4 {
             let expected = if i == j {
@@ -180,5 +188,110 @@ fn main() {
             let integral = frequency_integral(&gamma, q, mass, c);
             println!("{nu:.2},{c:.3},{difference:.12},{integral:.12}");
         }
+    }
+}
+
+// Four-dimensional radial kernels after Feynman parameterization.
+// The first result is the integral without the factor 1/(16*pi^2); the
+// second is its derivative with respect to the squared shifted mass.
+#[derive(Clone, Copy)]
+enum Regulator {
+    Sharp,
+    Smooth,
+}
+
+impl Regulator {
+    fn weight(self, cutoff: f64, d: f64) -> (f64, f64) {
+        let cutoff_squared = cutoff * cutoff;
+        let ratio = cutoff_squared / (cutoff_squared + d);
+        let log = (cutoff_squared / d).ln_1p();
+        match self {
+            Self::Sharp => (log - ratio, -ratio * ratio / d),
+            Self::Smooth => (log, -ratio / d),
+        }
+    }
+}
+
+fn midpoint01(f: impl Fn(f64) -> f64) -> f64 {
+    let n = 4096;
+    let h = 1.0 / f64::from(n);
+    (0..n).map(|i| f((f64::from(i) + 0.5) * h)).sum::<f64>() * h
+}
+
+fn raw_form_factor(m: f64, c: f64, u: f64, cutoff: f64, profile: Regulator) -> f64 {
+    let a = m * m * c * c - 2.0 * m * c;
+    midpoint01(|x| {
+        let b = x * (1.0 - x);
+        (a - c * c * b * u) * profile.weight(cutoff, m * m + b * u).0
+    }) / (4.0 * PI * PI)
+}
+
+fn subtracted_form_factor(m: f64, c: f64, u: f64, cutoff: f64, profile: Regulator) -> f64 {
+    let a = m * m * c * c - 2.0 * m * c;
+    let (f0, derivative0) = profile.weight(cutoff, m * m);
+    // Subtract the value and first derivative in U=Q^2 at zero transfer.
+    // Group terms before integration to avoid subtracting whole large integrals.
+    midpoint01(|x| {
+        let bu = x * (1.0 - x) * u;
+        let difference = profile.weight(cutoff, m * m + bu).0 - f0;
+        (a - c * c * bu) * difference - a * bu * derivative0
+    }) / (4.0 * PI * PI)
+}
+
+fn continuum_form_factor(m: f64, c: f64, u: f64) -> f64 {
+    let a = m * m * c * c - 2.0 * m * c;
+    midpoint01(|x| {
+        let bu = x * (1.0 - x) * u;
+        let y = bu / (m * m);
+        -(a - c * c * bu) * y.ln_1p() + a * y
+    }) / (4.0 * PI * PI)
+}
+
+fn polarization(gamma: &[Matrix; 4]) {
+    let m = 3.0;
+    let c = 0.25;
+    // Check the general-momentum scalar numerator against independent
+    // matrix multiplication. The probe direction is orthogonal to Q.
+    let q: [f64; 4] = [0.5, 0.0, -0.75, 0.8];
+    let p: [f64; 4] = [0.12, -0.9, 0.8, -0.35];
+    let dot = |a: [f64; 4], b: [f64; 4]| a.iter().zip(b).map(|(a, b)| a * b).sum::<f64>();
+    let shifted = std::array::from_fn(|i| p[i] + q[i]);
+    let u = dot(q, q);
+    let numerator = 4.0
+        * u
+        * (-2.0 * m * c
+            + c * c
+                * (m * m + 2.0 * p[1] * p[1] + 2.0 * dot(p, q) * dot(shifted, q) / u
+                    - dot(p, shifted)));
+    let expected = numerator / ((m * m + dot(p, p)) * (m * m + dot(shifted, shifted)));
+    assert!(
+        (trace_kernel(gamma, p, q, m, c) - trace_kernel(gamma, p, q, m, 0.0) - expected).abs()
+            < 1e-13
+    );
+
+    println!(
+        "DS-B87 cutoff,raw_sharp_at_4,subtracted_sharp_at_4,subtracted_smooth_at_4,continuum_at_4"
+    );
+    for cutoff in [4.0, 8.0, 16.0, 32.0, 64.0, 128.0] {
+        let raw = raw_form_factor(m, c, 4.0, cutoff, Regulator::Sharp);
+        let sharp = subtracted_form_factor(m, c, 4.0, cutoff, Regulator::Sharp);
+        let smooth = subtracted_form_factor(m, c, 4.0, cutoff, Regulator::Smooth);
+        let limit = continuum_form_factor(m, c, 4.0);
+        let predicted_slope = (m * m * c * c - 2.0 * m * c - c * c * 4.0 / 6.0) / (4.0 * PI * PI);
+        if cutoff == 128.0 {
+            let previous = raw_form_factor(m, c, 4.0, cutoff / 2.0, Regulator::Sharp);
+            let slope = (raw - previous) / (4.0_f64.ln());
+            assert!((slope - predicted_slope).abs() < 1.0e-4);
+            assert!((sharp - limit).abs() < 3.0e-6 && (smooth - limit).abs() < 3.0e-6);
+        }
+        println!("{cutoff:.0},{raw:.12},{sharp:.12},{smooth:.12},{limit:.12}");
+    }
+    println!("DS-B87 u,form_factor_c_1_8,form_factor_c_1_4");
+    for u in [0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0] {
+        println!(
+            "{u:.2},{:.12},{:.12}",
+            continuum_form_factor(m, 0.125, u),
+            continuum_form_factor(m, c, u)
+        );
     }
 }
