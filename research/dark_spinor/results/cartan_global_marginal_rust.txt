@@ -1,0 +1,10 @@
+DS-G99y distinct: rank=2 wedge2=1044
+DS-G99y singular: rank=2 wedge2=116
+DS-G99y jordan_plus: rank=2 wedge2=80
+DS-G99y jordan_minus: rank=2 wedge2=80
+DS-G99y rank_one_plus: rank=1 wedge2=0
+DS-G99y rank_one_minus: rank=1 wedge2=0
+DS-G99z damping_scale=0.5 log_subtracted=1.386294361120
+DS-G99z damping_scale=1.0 log_subtracted=0.000000000000
+DS-G99z damping_scale=3.0 log_subtracted=-2.197224577336
+DS-G99z boost_norm_squared=1156/256 original=1
