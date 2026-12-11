@@ -1,0 +1,12 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=12.5cm,height=7.1cm,
+xlabel={Curvature offset $\chi$},ylabel={Relative half-log determinant},
+grid=major]
+\addplot[blue!65!black,very thick] table[x=chi,y=half_log_abs_det_relative,col sep=comma]{cartan_vacuum_test_curve.csv};
+\end{axis}
+\end{tikzpicture}
+\end{document}
