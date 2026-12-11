@@ -14,7 +14,7 @@ $$
 $$
 
 <!-- CLAIMS: C-004 -->
-The four numbers $V^a$ are the frame components of the vector $V$. This describes one vector at one point in two bases (DS-G97s, DS-G97y).
+Here $V^\mu$ are the coordinate components of $V$, and $V^a$ are its frame components. This describes one vector at one point in two bases (DS-G97s, DS-G97y).
 
 <!-- CLAIMS: C-005 -->
 A **Lorentzian metric** is a nondegenerate symmetric bilinear form on each tangent space. It takes two tangent vectors and returns a scalar linearly in each. Nondegeneracy means that the zero vector is the only vector whose metric pairing with every vector is zero. In an orthonormal Lorentz frame the matrix of this form is $\eta=\operatorname{diag}(1,-1,-1,-1)$, with the first direction timelike and the other three spacelike. The coordinate metric is
@@ -77,7 +77,7 @@ $$
 $$
 
 <!-- CLAIMS: C-020 -->
-This is a linear map on the four real vector components and preserves the determinant. Denote its Lorentz matrix by $L(S)$. It preserves the metric form $\eta$ and satisfies $L(S_1S_2)=L(S_1)L(S_2)$. The kernel of the map $S\mapsto L(S)$ consists of $I_2$ and $-I_2$. Indeed, if the map fixes every Hermitian $X$, its action on $I_2$ forces $SS^\dagger=I_2$, and its action on the Pauli matrices forces $S$ to be scalar. The determinant-one condition then gives exactly the two signs (DS-G97b, DS-G97y).
+This is a linear map on the four real vector components and preserves the determinant. Denote its Lorentz matrix by $L(S)$ (DS-G97b, DS-G97y). It preserves the metric form $\eta$ and satisfies $L(S_1S_2)=L(S_1)L(S_2)$. The kernel of the map $S\mapsto L(S)$ consists of $I_2$ and $-I_2$. Indeed, if the map fixes every Hermitian $X$, its action on $I_2$ forces $SS^\dagger=I_2$, and its action on the Pauli matrices forces $S$ to be scalar. The determinant-one condition then gives exactly the two signs (DS-G97b, DS-G97y).
 
 <!-- CLAIMS: C-021 -->
 For example, $S(\theta)=\operatorname{diag}(e^{-i\theta/2},e^{i\theta/2})$ gives the spatial rotation through angle $\theta$ in the $1$–$2$ plane. Acting on $X=\sigma_1$ gives $\cos\theta\,\sigma_1+\sin\theta\,\sigma_2$. At $\theta=2\pi$ the vector rotation is the identity and the spin rotation is $-I_2$. At $\theta=4\pi$ the spin rotation is $I_2$. These statements concern a continuously lifted rotation of frames. The example is a comparison of transformation rules (DS-G97b, DS-G97y).
@@ -158,7 +158,7 @@ $$
 $$
 
 <!-- CLAIMS: C-040 -->
-Completing the square in $y$ separates the part that varies with geometry from the conditional connection distribution. The latter is a unit-variance Gaussian centered at $-x$. At each $x$, integrating the unnormalized factor $\exp[-(y+x)^2/2]$ over $y$ supplies the same factor $\sqrt{2\pi}$. The geometry marginal is a centered Gaussian with variance one. Its density and the general centered Gaussian density of variance $\sigma^2$ are
+Completing the square in $y$ separates the part that varies with geometry from the conditional connection distribution. The latter is a unit-variance Gaussian centered at $-x$. At each $x$, integrating the unnormalized factor $\exp[-(y+x)^2/2]$ over $y$ supplies the same factor $\sqrt{2\pi}$. The geometry marginal is a centered Gaussian with variance one. Its density and the general centered Gaussian density of variance $\sigma^2$ are given below (DS-G97x).
 
 <!-- CLAIMS: C-041 -->
 $$
@@ -166,7 +166,7 @@ $$
 $$
 
 <!-- CLAIMS: C-042 -->
-Here $\sigma^2>0$. Its mean is zero and its variance is the expectation of $X^2$. The reference geometry density was $\exp(-x^2)/\sqrt\pi$, with variance $1/2$. The coupling broadens the geometry distribution. The covariance of $X$ and $Y$, defined by $\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]$, is $-1$. This mixed correlation is an additional property of the joint law (DS-G97x).
+For a centered Gaussian with $\sigma^2>0$, the mean is zero and the variance $\sigma^2$ is the expectation of $X^2$. The reference geometry density was $\exp(-x^2)/\sqrt\pi$, with variance $1/2$. The coupling broadens the geometry distribution. The covariance of $X$ and $Y$, defined by $\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]$, is $-1$. This mixed correlation is an additional property of the joint law (DS-G97x).
 
 <!-- CLAIMS: C-043 -->
 ![A tilted joint Gaussian and the wider geometry marginal obtained by integrating over the vertical coordinate.](sl2_measure_tutorial_gaussian.pdf)
