@@ -1,0 +1,20 @@
+% DS-G98b. Real/imaginary locally subtracted log and finite contact part.
+\documentclass[border=4pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.35cm},
+ width=7.0cm,height=5.2cm,xmode=log,log basis x=2,xlabel={Fourier cutoff $N$},
+ grid=major,legend style={font=\footnotesize}]
+\nextgroupplot[ylabel={Locally subtracted source logarithm},legend pos=south east]
+\addplot[blue,thick,mark=*] table[x=N,y=local_real_log,col sep=comma]{sl2_metric_source_figure.csv};
+\addlegendentry{Real part}
+\addplot[red,thick,mark=square*] table[x=N,y=imaginary_log,col sep=comma]{sl2_metric_source_figure.csv};
+\addlegendentry{Imaginary part}
+\nextgroupplot[ylabel={Contact coefficient times $10^3$}]
+\addplot[black,thick,mark=*] table[x=N,y expr={1000*\thisrow{contact_constant}},col sep=comma]{sl2_metric_source_figure.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
