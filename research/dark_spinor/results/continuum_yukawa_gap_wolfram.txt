@@ -1,2 +1,3 @@
 "DS-B71 Gauss_legendre_gap_kF="0.021924894711380323" gap_residual="1.9116513927386336*^-12" eigen_T045="0.706991606138615" Tc="0.012419264228384057
 "DS-B72 straight_transverse="-0.0002987905587278746" bent_transverse="-0.000542388980545353" Ward_residual="-9.540979117872439*^-18" mirror_residual="0
+"DS-B73 density="0.31323992297652553" stiffness="0.10441330765884184" screening_mass_squared="0.19681444816681704" interband_overlap="0" uniform_Wilson="0

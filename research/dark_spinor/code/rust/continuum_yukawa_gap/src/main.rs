@@ -228,7 +228,61 @@ fn sample_vertex() {
     }
 }
 
+fn uniform_screening() {
+    const PROBE_CHARGE_SQUARED: f64 = 0.15;
+    println!("cutoff,panels,n,stiffness,screening_mass_squared,interband_overlap,q0_wilson_odd");
+    for (cutoff, panels) in [
+        (Some(16.0), 192),
+        (Some(64.0), 192),
+        (None, 192),
+        (None, 384),
+        (None, 768),
+    ] {
+        let problem = Problem::new(panels, cutoff);
+        let (delta, _) = problem.solve(0.0);
+        let density: f64 = delta
+            .iter()
+            .zip(&problem.xi)
+            .zip(&problem.weights)
+            .map(|((&d, &xi), &w)| {
+                let energy = xi.hypot(d);
+                let occupation = if xi > 0.0 {
+                    d * d / (energy * (energy + xi))
+                } else {
+                    1.0 - xi / energy
+                };
+                w * occupation
+            })
+            .sum();
+        let max_interband = delta
+            .iter()
+            .zip(&problem.xi)
+            .map(|(&d, &xi)| {
+                let e = xi.hypot(d);
+                0.5 * (1.0 - (d / e).powi(2) - (xi / e).powi(2))
+            })
+            .map(f64::abs)
+            .fold(0.0, f64::max);
+        assert!(max_interband < 3e-16);
+        let stiffness = density / MASS;
+        // At zero spatial transfer the interband identity overlap is zero.
+        // The Wilson phases of the two straight or bent links also cancel.
+        let input = problem.pair_input(&delta, 0.0);
+        let [wx, bent, wz, residual] = pairing_link(&problem, &input, 1.1, 0.7, 0.0);
+        assert_eq!([wx, bent, wz, residual], [0.0; 4]);
+        let label = cutoff.map_or_else(|| "infinite".to_owned(), |x| x.to_string());
+        println!(
+            "{label},{panels},{density:.12},{stiffness:.12},{:.12},{max_interband:.4e},0",
+            4.0 * PI * PROBE_CHARGE_SQUARED * stiffness
+        );
+    }
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--screen-uniform") {
+        uniform_screening();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--vertex") {
         sample_vertex();
         return;

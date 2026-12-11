@@ -1,0 +1,13 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=6.5cm,xlabel={Momentum transfer $q$},ylabel={Static transverse kernel},grid=major,legend style={at={(0.5,-0.18)},anchor=north,legend columns=2}]
+\addplot[blue!65!black,thick,mark=*] table[x=q,y=K_T,col sep=comma]{continuum_transverse_static.csv};
+\addlegendentry{Contact saddle $K_T$}
+\addplot[orange!85!black,thick,mark=square*] table[x=q,y expr=\thisrow{K_T}*\thisrow{aux_vertex},col sep=comma]{continuum_transverse_static.csv};
+\addlegendentry{After auxiliary response}
+\end{axis}
+\end{tikzpicture}
+\end{document}

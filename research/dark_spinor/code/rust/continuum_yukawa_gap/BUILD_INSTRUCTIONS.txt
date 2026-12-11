@@ -9,3 +9,7 @@ To evaluate the straight and bent Wilson-path anomalous vertices at the same
 zero-temperature saddle:
     cargo run --release --locked --offline -- --vertex
 This prints the two sampled transverse components and their shared Ward test.
+
+To compute the uniform static transverse kernel and screening coefficient at
+the same finite-range saddle:
+    cargo run --release --locked --offline -- --screen-uniform

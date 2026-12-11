@@ -45,4 +45,15 @@ Print["DS-B72 straight_transverse=",straight," bent_transverse=",bent,
    " Ward_residual=",check," mirror_residual=",mirror];
 If[Abs[straight-(-.000298783700)]>10^-7 || Abs[bent-(-.000542376230)]>10^-7 ||
    Abs[check]>10^-10 || mirror=!=0,Exit[2]];
+filling=MapThread[If[#2>0,#1^2/(Hypot[#1,#2] (Hypot[#1,#2]+#2)),1-#2/Hypot[#1,#2]]&,{gap,xi}];
+(* Use a two-term square root on kernels without a Hypot built-in. *)
+filling=filling /. Hypot[aa_,bb_] :> Sqrt[aa^2+bb^2];
+density=wm.filling;
+pos=(IdentityMatrix[2]+ss PauliMatrix[1]+tt PauliMatrix[3])/2;
+uniformOverlap=Together[Expand[Tr[pos.(IdentityMatrix[2]-pos)]]/.tt^2->1-ss^2];
+uniformWilson=FullSimplify[Integrate[zz,{ii,0,1/2}]+Integrate[zz,{ii,0,-1/2}]];
+Print["DS-B73 density=",density," stiffness=",density/mass,
+   " screening_mass_squared=",4 Pi (3/20) density/mass,
+   " interband_overlap=",uniformOverlap," uniform_Wilson=",uniformWilson];
+If[uniformOverlap=!=0 || uniformWilson=!=0 || !NumericQ[density] || Abs[density-.313241626313]>3 10^-6,Exit[3]];
 Exit[0];
