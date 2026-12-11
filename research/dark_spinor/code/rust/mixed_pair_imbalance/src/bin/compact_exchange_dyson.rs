@@ -321,6 +321,25 @@ impl Grid {
 
 fn main() {
     let mode = std::env::args().nth(1);
+    if mode.as_deref() == Some("--higher-cutoff") {
+        for nt in [20, 24, 32] {
+            let grid = Grid::new(4, nt);
+            let (green, _, pi, residual) = grid.equilibrium();
+            let selected = (0..grid.n)
+                .min_by(|&i, &j| {
+                    (grid.omega[i].abs() + grid.xi[i].abs())
+                        .total_cmp(&(grid.omega[j].abs() + grid.xi[j].abs()))
+                })
+                .unwrap();
+            let gap = (grid.bare(selected) - green[selected].inv()).0[1].0;
+            println!(
+                "DS-B61 matsubara={nt} gap_low={gap:.12} residual={residual:.6e} pi_static={:.12}",
+                pi[0].0
+            );
+        }
+        return;
+    }
+
     let nt = if mode.as_deref() == Some("--fine") {
         16
     } else {
