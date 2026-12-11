@@ -20,4 +20,9 @@ name = "zeugon_boltzmann"
 version = "0.1.0"
 dependencies = [
  "cvode_rs",
+ "zeugon_coulomb",
 ]
+
+[[package]]
+name = "zeugon_coulomb"
+version = "0.1.0"

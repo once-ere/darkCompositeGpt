@@ -1,5 +1,13 @@
 use cvode_rs::prelude::*;
-use std::{any::Any, f64::consts::PI};
+use std::{any::Any, env, f64::consts::PI};
+use zeugon_coulomb::{tail_multiplier, thermal_enhancement};
+
+const ALPHA_D: f64 = 0.1;
+
+struct Reaction {
+    lambda: f64,
+    enhanced: bool,
+}
 
 const TARGET: f64 = 0.120;
 const CONVERSION_PER_GEV: f64 = 2891.2 / 1.053672e-5;
@@ -17,10 +25,20 @@ fn derivative(
     rate: &N_Vector,
     user_data: &mut Option<Box<dyn Any>>,
 ) -> i32 {
-    let lambda = *user_data.as_ref().unwrap().downcast_ref::<f64>().unwrap();
+    let reaction = user_data
+        .as_ref()
+        .unwrap()
+        .downcast_ref::<Reaction>()
+        .unwrap();
     let inverse_yield = N_VGetArrayPointer(state).unwrap()[0];
-    let scaled_equilibrium = lambda * equilibrium_yield(x) * inverse_yield;
-    N_VGetArrayPointer(rate).unwrap()[0] = (1.0 - scaled_equilibrium.powi(2)) / x.powi(2);
+    let scaled_equilibrium = reaction.lambda * equilibrium_yield(x) * inverse_yield;
+    let enhancement = if reaction.enhanced {
+        thermal_enhancement(ALPHA_D, x, 256)
+    } else {
+        1.0
+    };
+    N_VGetArrayPointer(rate).unwrap()[0] =
+        enhancement * (1.0 - scaled_equilibrium.powi(2)) / x.powi(2);
     0
 }
 
@@ -28,11 +46,10 @@ fn require_success(status: i32, operation: &str) {
     assert_eq!(status, 0, "{operation} failed");
 }
 
-fn density(mass_gev: f64, start: f64, end: f64, tolerance: f64) -> f64 {
-    let eta = 0.1_f64;
+fn density(mass_gev: f64, start: f64, end: f64, tolerance: f64, enhanced: bool, tail: f64) -> f64 {
     let count = 106.75_f64;
     let lambda =
-        (PI / 45.0).sqrt() * count.sqrt() * 1.2209e19 * 2.0 * (19.0 * PI * eta.powi(2) / 9.0)
+        (PI / 45.0).sqrt() * count.sqrt() * 1.2209e19 * 2.0 * (19.0 * PI * ALPHA_D.powi(2) / 9.0)
             / mass_gev;
 
     let mut context = None;
@@ -46,7 +63,7 @@ fn density(mass_gev: f64, start: f64, end: f64, tolerance: f64) -> f64 {
     let solver = CVodeCreate(CV_BDF, &context).expect("CVODE BDF solver");
     require_success(CVodeInit(&solver, derivative, start, &state), "CVodeInit");
     require_success(
-        CVodeSetUserData(&solver, Some(Box::new(lambda))),
+        CVodeSetUserData(&solver, Some(Box::new(Reaction { lambda, enhanced }))),
         "CVodeSetUserData",
     );
     require_success(
@@ -68,30 +85,48 @@ fn density(mass_gev: f64, start: f64, end: f64, tolerance: f64) -> f64 {
     );
     assert!((reached - end).abs() < 1e-10);
 
-    let inverse_yield_infinity = N_VGetArrayPointer(&state).unwrap()[0] + 1.0 / end;
+    let inverse_yield_infinity = N_VGetArrayPointer(&state).unwrap()[0] + tail;
     CONVERSION_PER_GEV * mass_gev / (lambda * inverse_yield_infinity)
 }
 
 fn main() {
-    let mut lower = 6000.0;
-    let mut upper = 12000.0;
-    assert!(density(lower, 14.0, 100.0, 1e-9) < TARGET);
-    assert!(density(upper, 14.0, 100.0, 1e-9) > TARGET);
+    let enhanced = match env::args().nth(1).as_deref() {
+        None => false,
+        Some("--coulomb") => true,
+        Some(argument) => panic!("unknown argument {argument}; expected --coulomb"),
+    };
+    let tail = |end| {
+        if enhanced {
+            tail_multiplier(ALPHA_D, end, 768) / end
+        } else {
+            1.0 / end
+        }
+    };
+    let baseline_tail = tail(100.0);
+    let baseline_density = |mass| density(mass, 14.0, 100.0, 1e-9, enhanced, baseline_tail);
+    let (mut lower, mut upper) = if enhanced {
+        (12000.0, 24000.0)
+    } else {
+        (6000.0, 12000.0)
+    };
+    assert!(baseline_density(lower) < TARGET);
+    assert!(baseline_density(upper) > TARGET);
     for _ in 0..34 {
         let middle = (lower + upper) / 2.0;
-        if density(middle, 14.0, 100.0, 1e-9) < TARGET {
+        if baseline_density(middle) < TARGET {
             lower = middle;
         } else {
             upper = middle;
         }
     }
     let mass = (lower + upper) / 2.0;
-    let baseline = density(mass, 14.0, 100.0, 1e-9);
-    let earlier_start = density(mass, 12.0, 60.0, 1e-10);
+    let baseline = baseline_density(mass);
+    let earlier_start = density(mass, 12.0, 60.0, 1e-10, enhanced, tail(60.0));
     assert!((baseline - TARGET).abs() < 1e-8);
     assert!((earlier_start - TARGET).abs() < 5e-7);
+    let check_id = if enhanced { "DS-G50" } else { "DS-G41" };
     println!(
-        "DS-G41 CVODE M/TeV={:.9} Omega_h2={baseline:.11} alternative={earlier_start:.11}",
+        "{check_id} CVODE M/TeV={:.9} Omega_h2={baseline:.11} alternative={earlier_start:.11}",
         mass / 1000.0
     );
 }

@@ -11,3 +11,10 @@ It requires access to that GitHub repository. The next two commands
 compile and run with Cargo's cached copy. The source prints the mass
 for the unenhanced reaction and checks stability under altered
 integration endpoints and tolerances.
+
+For the Coulomb-enhanced branch with the same thermal background, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/zeugon_boltzmann/Cargo.toml -- --coulomb
+
+Keep the sibling zeugon_coulomb Cargo package, which supplies the enhancement
+and tail integrals. Running without an argument reproduces the tree branch.

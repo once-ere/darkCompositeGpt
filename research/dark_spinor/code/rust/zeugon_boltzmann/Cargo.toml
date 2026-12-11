@@ -5,6 +5,7 @@ edition = "2021"
 publish = false
 
 [dependencies]
+zeugon_coulomb = { path = "../zeugon_coulomb" }
 cvode_rs = { git = "https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git", rev = "5360157f4f6160978f66400566c31b2ae25dd44d" }
 
 [workspace]
