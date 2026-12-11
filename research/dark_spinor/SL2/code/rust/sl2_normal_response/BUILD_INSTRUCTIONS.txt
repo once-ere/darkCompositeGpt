@@ -1,0 +1,7 @@
+Run from this package directory with stable Rust and Cargo.
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+The executable uses no dependencies. It evaluates the leading
+nonrelativistic normal-state density and current correlators and the
+tree-level adjoint exchange matrix. Compare its output with
+SL2/results/sl2_normal_response_rust.txt.
