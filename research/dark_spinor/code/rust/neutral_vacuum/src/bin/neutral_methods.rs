@@ -1,3 +1,5 @@
+// DS-G62 and DS-G63. Compare the auxiliary-field potential with the
+// Legendre-transformed density functional at the same finite cutoff.
 use neutral_vacuum::{
     potential, radial_inverse_energy, stationary_mass, BARE_MASS, DARK_MULTIPLICITY,
 };
@@ -8,6 +10,9 @@ fn main() {
     let g = 1.25 / (prefactor * radial_inverse_energy(BARE_MASS));
     let mass = stationary_mass(g);
     let field = (mass.powi(2) - BARE_MASS.powi(2)).sqrt();
+    // The expectation p(j) is minus the derivative of the fermion
+    // determinant contribution w(j). The auxiliary-field and density
+    // functionals agree when j=g p(j).
     let expectation = |j: f64| j * prefactor * radial_inverse_energy(BARE_MASS.hypot(j));
     let w = |j: f64| potential(j, g) - j.powi(2) / (2.0 * g);
     let density_form = |j: f64| {
@@ -21,6 +26,9 @@ fn main() {
     assert!((field - g * p).abs() < 1e-14);
     assert!((potential(field, g) - density_form(field)).abs() < 1e-14);
 
+    // The susceptibility is the source derivative of p(j). The inverse
+    // density response is obtained by inversion of the susceptibility before
+    // subtracting the interaction term.
     let u = mass.recip().asinh();
     let r = 1.0 / 1.0_f64.hypot(mass);
     let chi = prefactor * (radial_inverse_energy(mass) - field.powi(2) * (u - r));

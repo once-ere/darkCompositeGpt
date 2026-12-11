@@ -1,3 +1,5 @@
+// DS-G38 and DS-G39. Maxwell weight and late-time tail for Coulomb-enhanced
+// annihilation in the prescribed temperature-ratio model.
 use std::f64::consts::PI;
 use zeugon_coulomb::{tail_multiplier, thermal_enhancement};
 
@@ -9,6 +11,9 @@ const PLANCK_MASS_GEV: f64 = 1.2209e19;
 const OMEGA_H2: f64 = 0.120;
 
 fn benchmark_mass_gev(tail_ratio: f64) -> f64 {
+    // Compute the total equilibrium yield for the two charge states and
+    // evaluate the inverse-yield correction after the designated matching
+    // point.
     let yield_at_match = 12.0 * (X_F / (2.0 * PI)).powf(1.5) * (-X_F).exp() * XI_F.powi(3)
         / (2.0 * PI.powi(2) * RELATIVISTIC_COUNT / 45.0);
     let ell_gev = (PI / 45.0).sqrt() * RELATIVISTIC_COUNT.sqrt() * PLANCK_MASS_GEV / XI_F
@@ -27,6 +32,8 @@ fn main() {
             tail_multiplier(ALPHA_D, X_F, panels),
         )
     };
+    // Compare two quadrature resolutions independently for the instantaneous
+    // thermal average and the integral of the late-time enhancement.
     let (coarse_average, coarse_tail) = evaluate(768);
     let (average, tail) = evaluate(1536);
     assert!(

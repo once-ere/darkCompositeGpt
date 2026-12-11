@@ -1,5 +1,7 @@
 Required tools: stable Rust and Cargo. The package has no third-party dependencies.
 From this package directory:
+    cargo build --release --offline --locked
     cargo run --release --offline --locked
 The program writes its fixed-point, residual, and convergence table to stdout.
 The independent Wolfram flow uses the locally installed Wolfram kernel separately.
+Compare standard output with research/dark_spinor/results/cartan_eh_frg_results.csv.

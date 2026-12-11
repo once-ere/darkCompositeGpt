@@ -1,3 +1,6 @@
+// DS-G41 and DS-G50. Chemical abundance of a symmetric charged-vector
+// population. Compare the tree cross section with the Coulomb-enhanced case
+// in a prescribed thermal background.
 use cvode_rs::prelude::*;
 use std::{any::Any, env, f64::consts::PI};
 use zeugon_coulomb::{tail_multiplier, thermal_enhancement};
@@ -12,6 +15,9 @@ struct Reaction {
 const TARGET: f64 = 0.120;
 const CONVERSION_PER_GEV: f64 = 2891.2 / 1.053672e-5;
 
+// The independent variable x is mass divided by dark temperature. Divide the
+// nonrelativistic equilibrium density of the two charge states by the
+// visible entropy density.
 fn equilibrium_yield(x: f64) -> f64 {
     let count = 106.75;
     let ratio = 0.5_f64;
@@ -30,6 +36,9 @@ fn derivative(
         .unwrap()
         .downcast_ref::<Reaction>()
         .unwrap();
+    // Evolve 1/(lambda Y), where Y is the total yield and lambda the rate
+    // coefficient. This variable approaches a smooth limit after the
+    // equilibrium population becomes negligible.
     let inverse_yield = N_VGetArrayPointer(state).unwrap()[0];
     let scaled_equilibrium = reaction.lambda * equilibrium_yield(x) * inverse_yield;
     let enhancement = if reaction.enhanced {
@@ -52,6 +61,9 @@ fn density(mass_gev: f64, start: f64, end: f64, tolerance: f64, enhanced: bool, 
         (PI / 45.0).sqrt() * count.sqrt() * 1.2209e19 * 2.0 * (19.0 * PI * ALPHA_D.powi(2) / 9.0)
             / mass_gev;
 
+    // The SUNDIALS CVODE solver uses a backward differentiation formula for
+    // the stiff one-component equation. Start the population at its
+    // equilibrium yield.
     let mut context = None;
     require_success(
         SUNContext_Create(SUN_COMM_NULL, &mut context),
@@ -85,6 +97,8 @@ fn density(mass_gev: f64, start: f64, end: f64, tolerance: f64, enhanced: bool, 
     );
     assert!((reached - end).abs() < 1e-10);
 
+    // Append the separately integrated late-time tail to the inverse yield,
+    // then convert the surviving comoving yield to Omega times h squared.
     let inverse_yield_infinity = N_VGetArrayPointer(&state).unwrap()[0] + tail;
     CONVERSION_PER_GEV * mass_gev / (lambda * inverse_yield_infinity)
 }
@@ -123,6 +137,8 @@ fn main() {
     };
     let baseline_tail = tail(100.0);
     let baseline_density = |mass| density(mass, 14.0, 100.0, 1e-9, enhanced, baseline_tail);
+    // Bisect in mass to reproduce the selected abundance. Repeat at earlier
+    // initial and final x and tighter tolerance to test the inferred mass.
     let (mut lower, mut upper) = if enhanced {
         (12000.0, 24000.0)
     } else {

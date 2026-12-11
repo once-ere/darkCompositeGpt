@@ -1,5 +1,10 @@
+// Einstein–Hilbert functional renormalization group calculation in a two-
+// coupling truncation. The dimensionless Newton and cosmological parameters
+// are g and lambda.
 use std::f64::consts::PI;
 
+// Integrate the cutoff threshold functions on 0<=y<=1 using composite
+// Simpson quadrature. The weighted variant inserts an extra factor 1-y.
 fn threshold(n: i32, p: i32, w: f64, a: f64, weighted: bool, panels: usize) -> f64 {
     let step = 1.0 / panels as f64;
     let mut sum = 0.0;
@@ -18,6 +23,9 @@ fn threshold(n: i32, p: i32, w: f64, a: f64, weighted: bool, panels: usize) -> f
     sum * step / 3.0
 }
 
+// The admissibility bound keeps the denominator positive throughout the
+// integration interval. Assemble the auxiliary coefficients for the
+// anomalous dimension and both beta functions.
 fn coefficients(lambda: f64, a: f64, panels: usize) -> [f64; 4] {
     assert!(2.0 * lambda < a.min(1.0));
     let threshold = |n, p, w| threshold(n, p, w, a, false, panels);
@@ -39,6 +47,8 @@ fn beta(g: f64, lambda: f64, a: f64, panels: usize) -> [f64; 2] {
     [(2.0 + eta) * g, g * (l1 + eta * l2) - (2.0 - eta) * lambda]
 }
 
+// For a nonzero Newton coupling its beta function vanishes when eta=-2.
+// Eliminate g analytically and bisect only in lambda.
 fn fixed_point(a: f64, panels: usize) -> (f64, f64) {
     let eliminate_g = |lambda| {
         let [b1, b2, l1, l2] = coefficients(lambda, a, panels);
@@ -59,6 +69,9 @@ fn fixed_point(a: f64, panels: usize) -> (f64, f64) {
     (eliminate_g(lambda).0, lambda)
 }
 
+// Central differences estimate the Jacobian of the beta functions. The
+// critical exponents are the negatives of its eigenvalues; this benchmark
+// has a complex conjugate pair.
 fn stability(g: f64, lambda: f64, a: f64, panels: usize, step: f64) -> (f64, f64) {
     let gp = beta(g + step, lambda, a, panels);
     let gm = beta(g - step, lambda, a, panels);
