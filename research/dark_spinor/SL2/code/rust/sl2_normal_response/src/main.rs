@@ -124,6 +124,10 @@ fn pair_matrix(q: f64) {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--paired-neutral") {
+        paired_neutral();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--forward") {
         forward_scattering();
         return;
@@ -236,6 +240,101 @@ fn forward_scattering() {
             // The full kernel and its logarithmic part are undefined at
             // equal momenta. Only the subtracted kernel is evaluated there.
             println!("{offset:.4},{nu:.1},,,{remainder:.12}");
+        }
+    }
+}
+
+// DS-B91. The Nambu charge is the identity because a hole of charge -1
+// has charge +1. The bare charge vertex therefore connects projectors
+// at opposite Bogoliubov energies with a difference of their directions.
+fn paired_density_scaled(w: f64, alpha: f64) -> f64 {
+    // Dimensionless momentum w=v_F*q/(2*Delta). Integrate t=xi/Delta
+    // over all real values via its even half and a tangent map.
+    midpoint(
+        |s| {
+            let theta = PI * s / 2.0;
+            let t = theta.tan();
+            let angular = midpoint(
+                |x| {
+                    let shift = w * x;
+                    let plus = t + shift;
+                    let minus = t - shift;
+                    let e_plus = plus.hypot(1.0);
+                    let e_minus = minus.hypot(1.0);
+                    let product = e_plus * e_minus;
+                    let sum = e_plus + e_minus;
+                    // Rationalize one minus the projector dot product.
+                    let overlap = 4.0 * shift * shift / (product * (product + 1.0 + plus * minus));
+                    overlap * sum / (4.0 * alpha * alpha + sum * sum)
+                },
+                0.0,
+                1.0,
+                256,
+            );
+            angular * (PI / 2.0) / theta.cos().powi(2)
+        },
+        0.0,
+        1.0,
+        4096,
+    )
+}
+
+// For the uniform transverse response, the current carries tau_3,
+// whose projector overlap opens an interband channel. The diamagnetic
+// term is separated before the cancellation at zero frequency.
+fn transverse_fraction(alpha: f64) -> f64 {
+    midpoint(
+        |u| {
+            let term = alpha * alpha * (1.0 - u * u);
+            term / (1.0 + term)
+        },
+        0.0,
+        1.0,
+        65_536,
+    )
+}
+
+fn paired_neutral() {
+    // Compare the two real-energy parts of the inverse propagator; the
+    // imaginary time part contributes the same i*nu times the identity
+    // on both sides of the Ward identity.
+    let xi = 0.375_f64;
+    let delta = 0.125_f64;
+    let gap = 0.25_f64;
+    let inverse_real = |x: f64| [[-x, -gap], [-gap, x]];
+    let plus = inverse_real(xi + delta);
+    let minus = inverse_real(xi - delta);
+    assert_eq!(
+        [
+            [plus[0][0] - minus[0][0], plus[0][1] - minus[0][1]],
+            [plus[1][0] - minus[1][0], plus[1][1] - minus[1][1]]
+        ],
+        [[-2.0 * delta, 0.0], [0.0, 2.0 * delta]]
+    );
+    println!("DS-B91 alpha,w,density_divided_by_w_squared,small_w_limit,transverse_fraction");
+    for alpha in [0.0_f64, 0.5, 1.0, 2.0, 4.0] {
+        let coefficient = midpoint(
+            |u| {
+                let shape = 1.0 - u * u;
+                shape / (1.0 + alpha * alpha * shape)
+            },
+            0.0,
+            1.0,
+            65_536,
+        ) / 3.0;
+        assert_eq!(paired_density_scaled(0.0, alpha), 0.0);
+        let transverse = transverse_fraction(alpha);
+        assert!((transverse - 3.0 * alpha * alpha * coefficient).abs() < 1.0e-12);
+        if alpha == 0.0 {
+            assert_eq!(transverse, 0.0);
+            assert!((coefficient - 2.0 / 9.0).abs() < 1.0e-10);
+        }
+        for w in [0.2_f64, 0.05, 0.01] {
+            let density = paired_density_scaled(w, alpha) / (w * w);
+            if w == 0.01 {
+                assert!((density - coefficient).abs() < 3.0e-5);
+            }
+            println!("{alpha:.1},{w:.2},{density:.12},{coefficient:.12},{transverse:.12}");
         }
     }
 }

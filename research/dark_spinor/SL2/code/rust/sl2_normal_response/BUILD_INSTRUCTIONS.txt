@@ -12,3 +12,9 @@ pairing kernel (DS-B88):
 Compare stdout with SL2/results/sl2_forward_screening_rust.txt.
 The independent Wolfram calculation and figure commands are in
 SL2/sl2_forward_screening_provenance.md.
+
+Replay the neutral paired-block response (DS-B91):
+    cargo run --release --locked --offline -- --paired-neutral
+Compare stdout with SL2/results/sl2_paired_neutral_response_rust.txt.
+The charged constituents have opposite residual charges. The uniform
+gap is prescribed and the current vertices come from the quadratic action.
