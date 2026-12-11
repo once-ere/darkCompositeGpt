@@ -28,6 +28,9 @@ For a balanced, fully gapped opposite-charge pair block, the residual Abelian st
 <!-- CLAIMS: C-014 -->
 **Current results.** The compact one-loop quartic obstruction and the tuned, common-Yukawa compact trajectory are published at 160174e and f6ab985. The Yukawa-split gas neutralization check is at 6de1b6f. The off-shell, unsplit Revision 2 gap with static screening feedback and its linear response are at 7486a59 and 5a246e8. In Revision 3 the proper-time contact stress difference and curved-space Ward check are at 67cf752. The CVODE kinetic population, capture and energy-moment reports are at fd89377 and afd160e. The current manuscript compares the findings (DS-G76, DS-G77, DS-G78, DS-G79, DS-G80, DS-G81, DS-G82, DS-G83, DS-G84, DS-G85, DS-G86, DS-G87, DS-G88, DS-B44, DS-B45, DS-B46, DS-B47, DS-B48, DS-B49).
 
+<!-- CLAIMS: C-015 -->
+**Later continuation.** The local auxiliary Cartan branch and additional fixed-curvature stationary configurations are on main at 644079a and a3f4ee4. The longitudinal Ward response for residual dark charge and its distinct constant-gap common-number phase response are published at 7112cec and 205f89e. The neutral contact thermal onset, cooling evolution and radiation-era near-onset check are at 7112cec and a3f4ee4. The outstanding calculations are vacuum selection including the noncompact quantum dynamics, the conserving frequency-dependent gap and screening kernel in one off-shell approximation, and thermal reaction and fluctuation dynamics sufficient to compute absolute condensed populations (DS-G89, DS-G90, DS-G91, DS-G92, DS-G93, DS-G94, DS-G95, DS-G96, DS-B50, DS-B51, DS-B52, DS-B53).
+
 ## Resume without changing the original checkout
 
 <!-- CLAIMS: C-008 -->
@@ -78,14 +81,16 @@ In a new conversation, paste this instruction and attach this checkpoint.
 <!-- CLAIMS: C-013 -->
     Resume all three numbered darkCompositeGpt revisions from the current
     checkpoint and research/dark_spinor/project_brief_revisions.md.
-    Revision 1 is closed in its original sector. Continue Revision 2 from
-    the static feedback gap and its linear response. Obtain the conserving
-    frequency-dependent response, and treat the Yukawa-split spectrum as
-    a separate model. Continue Revision 3 with a neutral gauge kernel and
-    regulator-controlled dynamics. Use the archived contact stress as a
-    benchmark and keep the renormalized vacuum energy as independent input.
-    For populations, reproduce the checked CVODE baselines before adding
-    a symmetric fermion reaction network or extra capture channels.
-    Use the installed Wolfram apps, Cargo and the IDA/CVODE rules.
-    Follow the 360-second stage handoff rule and push completed work
-    directly to GitHub main. Keep the approved 1984 citation.
+    Preserve the original one-species selection result. For Revision 2,
+    reproduce both longitudinal Ward checks before constructing a single
+    frequency-dependent off-shell gap, polarization and vertex system.
+    Treat the Yukawa-split spectrum as a separate model.
+    For Revision 3, reproduce the thermal onset and formation trajectories.
+    Compute friction, fluctuations, and reaction kinetics needed for the
+    absolute condensed abundance. Match the neutral gauge kernel and
+    absolute renormalized stress. The cutoff contact result
+    and assigned radiation history are benchmarks.
+    For the noncompact branch, distinguish the local Einstein–Cartan
+    reduction from full vacuum selection and quantum dynamics.
+    Use installed Wolfram apps, Cargo, IDA/CVODE and the 360-second rule.
+    Push completed work directly to main. Keep the approved 1984 citation.

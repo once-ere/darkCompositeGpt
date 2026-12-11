@@ -11,3 +11,7 @@ Verification of the earlier checkpoint used a clean clone at e21ddc28f2a1ae47414
 
 <!-- CLAIMS: C-004 -->
 The current checkpoint takes its compact one-loop and split-spectrum results from 160174e, f6ab985 and 6de1b6f. The unsplit Revision 2 feedback gap and the static linear response of the gap are from 7486a59 and 5a246e8. The Revision 3 first-order stress calculation is from 67cf752. The population results are from fd89377, f2c55cd, 8e51bc3, and the companion reports at afd160e (DS-G76, DS-G77, DS-G78, DS-G79, DS-G80, DS-G81, DS-G82, DS-G83, DS-G84, DS-G85, DS-G86, DS-G87, DS-G88, DS-B44, DS-B45, DS-B46, DS-B47, DS-B48, DS-B49).
+
+<!-- CLAIMS: C-005 -->
+The auxiliary Cartan action and nonlinear branches are studied at 9a776cb, 644079a, 205f89e and a3f4ee4. The residual dark-charge tensor and common-number phase calculations are distinct and were checked at a7962ba and 5bad329. The neutral thermal onset and homogeneous growth use prescribed backgrounds, friction and seeds, with independent Wolfram IDA integrations at dbb1a7c and a3f4ee4 (DS-G89, DS-G90, DS-G91, DS-G92, DS-G93, DS-G94, DS-G95, DS-G96, DS-B50, DS-B51, DS-B52, DS-B53).
+
