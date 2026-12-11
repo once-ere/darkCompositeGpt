@@ -1,0 +1,21 @@
+% DS-B99e. Numerical check at fixed transferred Euclidean frequency 0.08.
+\documentclass[border=4pt]{standalone}
+\usepackage{amsmath,pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.8cm},
+ width=7.3cm,height=5.05cm,xlabel={Spatial transfer $q$},grid=major,
+ xtick={.25,.45,.75},legend style={font=\footnotesize}]
+\nextgroupplot[ylabel={Transverse change $\delta\Pi_{22}$},legend pos=north west]
+\addplot[blue,mark=*,thick] table[x=q,y=transverse,col sep=comma]{sl2_completed_loop_figure.csv};
+\addlegendentry{Complete insertion}
+\addplot[red,dashed,mark=square*,thick] table[x=q,y=kinetic_only_transverse,col sep=comma]{sl2_completed_loop_figure.csv};
+\addlegendentry{Kinetic only}
+\nextgroupplot[ylabel={Absolute Ward residual},ymode=log]
+\addplot[blue,mark=*,thick] table[x=q,y=ward,col sep=comma]{sl2_completed_loop_figure.csv};
+\addplot[red,dashed,mark=square*,thick] table[x=q,y=kinetic_only_ward,col sep=comma]{sl2_completed_loop_figure.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

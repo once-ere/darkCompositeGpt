@@ -208,3 +208,30 @@ awk -F, '
   active && $2!="inf" && $2+0==0.035 {mid=$3}
 ' research/dark_spinor/SL2/results/sl2_energy_frequency_gap_rust.txt
 ```
+
+## Replay DS-B99e the completed spatial-gap polarization
+
+From the repository root run:
+
+```sh
+s=research/dark_spinor/SL2
+export CARGO_TARGET_DIR=$(mktemp -d)
+cargo run --manifest-path "$s/code/rust/sl2_temporal_gap_response/Cargo.toml" --release --locked --offline --bin sl2_completed_loop
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script "$s/code/wolfram/sl2_completed_loop.wl"
+```
+
+The Rust results include a trace check at one loop momentum, the integrated
+density and transverse differences, and two Ward residuals. The Wolfram
+script independently evaluates the matrix trace at that loop momentum.
+Compare with sl2_completed_loop_rust.txt and sl2_completed_loop_wolfram.txt
+in SL2/results. The figure uses the finest rows at transferred frequency 0.08.
+
+For the figure, use TeX Live and PGFPlots:
+
+```sh
+s=research/dark_spinor/SL2
+build=$(mktemp -d)
+cp "$s/sl2_completed_loop_figure.tex" "$s/results/sl2_completed_loop_figure.csv" "$build/"
+(cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_completed_loop_figure.tex)
+open "$build/sl2_completed_loop_figure.pdf"
+```
