@@ -1,0 +1,19 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{loglogaxis}[width=11cm,height=6.8cm,grid=major,
+  xlabel={Damping parameter},ylabel={Absolute error from finite limit},
+  legend pos=north west]
+\addplot[blue!65!black,thick,mark=*] table[x=damping,y=abs_error,col sep=comma,
+  restrict expr to domain={\pdfstrcmp{\thisrow{sector}}{single}}{0:0}]
+  {cartan_abel_local_finite_part_errors.csv};
+\addlegendentry{One soft value, $\epsilon$}
+\addplot[orange!85!black,thick,mark=square*] table[x=damping,y=abs_error,col sep=comma,
+  restrict expr to domain={\pdfstrcmp{\thisrow{sector}}{double}}{0:0}]
+  {cartan_abel_local_finite_part_errors.csv};
+\addlegendentry{Two soft values, $\delta$}
+\end{loglogaxis}
+\end{tikzpicture}
+\end{document}
