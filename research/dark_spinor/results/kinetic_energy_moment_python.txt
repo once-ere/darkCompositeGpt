@@ -1,0 +1,1 @@
+DS-G85 second_to_first=1.000000000091 deposited_temperature_factor=0.499999999909 omega_h2_from_yield=0.11999997518

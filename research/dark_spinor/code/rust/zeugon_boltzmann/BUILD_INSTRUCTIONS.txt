@@ -30,3 +30,7 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 
 Append -- --curve for the dark temperature, kinetic ratio, yield and drag history.
 The original chemical-only program remains the default Cargo target.
+
+Append -- --energy-moment to the kinetic_populations command to add
+the velocity-selective forward annihilation energy moment. Append
+-- --energy-moment-curve for its kinetic and chemical history.

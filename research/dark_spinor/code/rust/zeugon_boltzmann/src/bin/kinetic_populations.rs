@@ -45,6 +45,7 @@ struct Reaction {
     mass: f64,
     lambda: f64,
     drag: bool,
+    energy_moment: bool,
 }
 
 impl Reaction {
@@ -52,6 +53,7 @@ impl Reaction {
         Self {
             mass,
             drag,
+            energy_moment: false,
             lambda: (PI / 45.0).sqrt() * EARLY_COUNT.sqrt() * MPL * (19.0 * PI * A.powi(2) / 9.0)
                 / (EARLY_RATIO * mass),
         }
@@ -91,6 +93,26 @@ impl Reaction {
     }
 }
 
+// The second moment averages w^2 S(v) with v=2w/sqrt(x_Z).
+// Its strong-attraction leading term equals the leading zeroth moment.
+fn thermal_energy_moment(x: f64) -> f64 {
+    let c = PI * A * x.sqrt();
+    let n = 192;
+    let correction = |w: f64| {
+        if w == 0.0 {
+            return 0.0;
+        }
+        4.0 / PI.sqrt() * w.powi(4) * (-w * w).exp() * (c / w) / (c / w).exp_m1()
+    };
+    let h = 10.0 / f64::from(n);
+    let mut sum = correction(0.0) + correction(10.0);
+    for i in 1..n {
+        let weight = if i % 2 == 0 { 2.0 } else { 4.0 };
+        sum += weight * correction(f64::from(i) * h);
+    }
+    2.0 * c / PI.sqrt() + sum * h / 3.0
+}
+
 fn derivative(t: f64, state: &N_Vector, rate: &N_Vector, data: &mut Option<Box<dyn Any>>) -> i32 {
     let reaction = data.as_ref().unwrap().downcast_ref::<Reaction>().unwrap();
     let state = N_VGetArrayPointer(state).unwrap();
@@ -107,8 +129,13 @@ fn derivative(t: f64, state: &N_Vector, rate: &N_Vector, data: &mut Option<Box<d
         0.0
     };
     rate[0] = factor / x * (forward - inverse);
+    let heating = if reaction.energy_moment {
+        factor / (3.0 * x * state[0]) * (1.5 * forward - thermal_energy_moment(kinetic_x))
+    } else {
+        0.0
+    };
     rate[1] = if reaction.drag {
-        -1.0 + 2.0 * drag_h * (-w).exp_m1()
+        -1.0 + 2.0 * drag_h * (-w).exp_m1() + heating
     } else {
         0.0
     };
@@ -126,11 +153,13 @@ fn solve(
     tolerance: f64,
     curve: bool,
     switch_rate: f64,
+    energy_moment: bool,
 ) -> (f64, f64, f64) {
     let reaction = Reaction::new(mass, drag);
     let initial_u = 1.0 / (reaction.lambda * equilibrium(start));
     let kinetic_x = reaction.drag_crossing(1.0);
     let switch_t = reaction.drag_crossing(switch_rate).ln();
+    assert!(switch_t > 100.0_f64.ln());
     let mut tight = drag;
     let lambda = reaction.lambda;
     let end = mass / (late_ratio() * PHOTON_T_NOW);
@@ -179,7 +208,13 @@ fn solve(
                 "kinetic reinitialization",
             );
             ok(
-                CVodeSetUserData(&solver, Some(Box::new(Reaction::new(mass, true)))),
+                CVodeSetUserData(
+                    &solver,
+                    Some(Box::new(Reaction {
+                        energy_moment,
+                        ..Reaction::new(mass, true)
+                    })),
+                ),
                 "kinetic user data",
             );
             tight = false;
@@ -205,13 +240,13 @@ fn solve(
     (CONVERSION * mass * yield_now, mass / kinetic_x, yield_now)
 }
 
-fn fit() -> f64 {
+fn fit(energy_moment: bool) -> f64 {
     let (mut lo, mut hi) = (10000.0, 26000.0);
-    assert!(solve(lo, true, 14.0, 2e-8, false, 500.0).0 < TARGET);
-    assert!(solve(hi, true, 14.0, 2e-8, false, 500.0).0 > TARGET);
+    assert!(solve(lo, true, 14.0, 2e-8, false, 500.0, energy_moment).0 < TARGET);
+    assert!(solve(hi, true, 14.0, 2e-8, false, 500.0, energy_moment).0 > TARGET);
     for _ in 0..29 {
         let m = (lo + hi) / 2.0;
-        if solve(m, true, 14.0, 2e-8, false, 500.0).0 < TARGET {
+        if solve(m, true, 14.0, 2e-8, false, 500.0, energy_moment).0 < TARGET {
             lo = m;
         } else {
             hi = m;
@@ -221,14 +256,30 @@ fn fit() -> f64 {
 }
 
 fn main() {
-    let mass = fit();
-    if std::env::args().nth(1).as_deref() == Some("--curve") {
-        solve(mass, true, 14.0, 2e-9, true, 500.0);
+    let arg = std::env::args().nth(1);
+    let energy_moment = matches!(
+        arg.as_deref(),
+        Some("--energy-moment" | "--energy-moment-curve")
+    );
+    let mass = fit(energy_moment);
+    if matches!(arg.as_deref(), Some("--curve" | "--energy-moment-curve")) {
+        solve(mass, true, 14.0, 2e-9, true, 500.0, energy_moment);
         return;
     }
-    let (density, decoupling, population) = solve(mass, true, 14.0, 2e-9, false, 500.0);
-    let (_, _, pop_alt) = solve(mass, true, 12.0, 2e-10, false, 250.0);
-    let (forced, _, _) = solve(mass, false, 14.0, 2e-9, false, 500.0);
+    let (density, decoupling, population) =
+        solve(mass, true, 14.0, 2e-9, false, 500.0, energy_moment);
+    let (_, _, pop_alt) = solve(mass, true, 12.0, 2e-10, false, 250.0, energy_moment);
+    if energy_moment {
+        let baseline = solve(mass, true, 14.0, 2e-9, false, 500.0, false).0;
+        let x = 30000.0;
+        let moment_ratio = thermal_energy_moment(x) / thermal_enhancement(A, x, 192);
+        assert!((moment_ratio - 1.0).abs() < 1e-7);
+        assert!(baseline < density && (density - TARGET).abs() < 5e-7);
+        assert!((pop_alt / population - 1.0).abs() < 5e-6);
+        println!("DS-G85 mass_tev={:.9} omega_h2={density:.11} no_heating_omega_h2={baseline:.11} total_yield={population:.12e} coulomb_second_to_first={moment_ratio:.12}", mass/1000.0);
+        return;
+    }
+    let (forced, _, _) = solve(mass, false, 14.0, 2e-9, false, 500.0, energy_moment);
     assert!((density - TARGET).abs() < 5e-7 && (pop_alt / population - 1.0).abs() < 5e-6);
     assert!(density < forced && decoupling < 0.1);
     println!("DS-G78 mass_tev={:.9} dark_kinetic_crossing_gev={decoupling:.12} omega_h2={density:.11} forced_kinetic_omega_h2={forced:.11} total_yield={population:.12e}",mass/1000.0);
