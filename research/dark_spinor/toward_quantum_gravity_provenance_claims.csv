@@ -33,5 +33,6 @@ printf '%s\n' ""$artifact_dir/toward_quantum_gravity.pdf""
 ~~~",,"Assumptions, definitions, or procedure stated in this block."
 C-006,assumed,The reviewed manuscript PDF's SHA-256 is recorded below.,,Digest computed from the manuscript PDF by hashlib.sha256.
 C-007,assumed,"~~~text
-fe0ac090a0e06beff1d1bf3cd443d51e715b48dcb142f78049316c5acfc57c3b
+639c841811b03ef76f6cf4a5d29f8f5f71d7b3537fd7cb452814aaa7fb190b5b
 ~~~",,Digest computed from the manuscript PDF by hashlib.sha256.
+C-009,computed,"This revision incorporates the three numbered scopes from 5a91869 into the research draft. The updated abstract is supported by manuscript ledger entries PRD-012, PRD-048, PRD-049, PRD-050 and PRD-051. The added results use the one-field parity record at 62d96b9, the finite-momentum record at 1d6511e, the plane-wave note at 85b4c13, and the standing-wave and static exchange notes at 01988c4. The neutral contact saddle and response use 82f8ef1 and 2c1d2e4, with massive matching at 26d96ee and the common truncation at 2bc6d5d (DS-G53, DS-B31, DS-B32, DS-B35, DS-B37, DS-G56, DS-G58, DS-G61, DS-G63).",DS-G53; DS-B31; DS-B32; DS-B35; DS-B37; DS-G56; DS-G58; DS-G61; DS-G63,Published project records named in the text and manuscript claim ledger PRD-012 and PRD-048 through PRD-051.
