@@ -135,3 +135,32 @@ open "$build/sl2_gap_collocation_figure.pdf"
 
 The node CSV excludes zero because the horizontal axis is logarithmic.
 The test CSV contains the held-out frequencies.
+
+## Replay DS-B99c straight-segment gauge vertices
+
+From the repository root run:
+
+```sh
+s=research/dark_spinor/SL2
+export CARGO_TARGET_DIR=$(mktemp -d)
+cargo run --manifest-path "$s/code/rust/sl2_temporal_gap_response/Cargo.toml" --release --locked --offline --bin sl2_spacetime_vertices
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script "$s/code/wolfram/sl2_spacetime_vertices.wl"
+```
+
+Compare with sl2_spacetime_vertices_rust.txt and
+sl2_spacetime_vertices_wolfram.txt in SL2/results. Rust verifies both Ward
+contractions by quadrature and tabulates the anomalous transverse coefficients.
+Wolfram derives the contractions for a polynomial test and independently
+integrates the Gaussian benchmark.
+
+For the plot, use TeX Live and PGFPlots:
+
+```sh
+s=research/dark_spinor/SL2
+build=$(mktemp -d)
+cp "$s/sl2_spacetime_vertices_figure.tex" "$s/results/sl2_spacetime_vertices_figure.csv" "$build/"
+(cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_spacetime_vertices_figure.tex)
+open "$build/sl2_spacetime_vertices_figure.pdf"
+```
+
+The CSV starts on line three of the Rust output.
