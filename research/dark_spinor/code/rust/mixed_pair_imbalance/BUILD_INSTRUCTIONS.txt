@@ -7,3 +7,10 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 
 All calculations use the Rust standard library. Append -- --curve to
 cargo run to print the stationary branch energies as CSV.
+
+To reproduce the normal-state finite-momentum instability, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin finite_momentum
+
+Append -- --curve for its CSV curve. Cargo run without --bin still runs
+the uniform-imbalance benchmark.

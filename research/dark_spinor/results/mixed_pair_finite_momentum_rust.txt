@@ -1,0 +1,2 @@
+DS-B30 optimal_z=1.199678640258 angular_log=-0.411367363173
+DS-B31 mismatch_over_gap=0.754433597525 mismatch_over_cutoff=0.004319669284 momentum_over_vector_mass=0.001036442995
