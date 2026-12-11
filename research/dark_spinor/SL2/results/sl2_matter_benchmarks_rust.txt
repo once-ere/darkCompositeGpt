@@ -1,0 +1,7 @@
+DS-B78 inverse_kmu_as=-0.5 gap_over_mu=0.507256168434
+DS-B78 inverse_kmu_as=0.0 gap_over_mu=1.162200561575
+DS-B79 Gc=0.456998806606 gap=1.792963767875 threshold=4.105956196996 delta_potential=-0.257243428412
+DS-B79 cutoff=32 delta_potential=-1.023256837919 log_slope=-0.388787732203
+DS-B79 cutoff=64 delta_potential=-1.294752322526 log_slope=-0.391685189267
+DS-B79 cutoff=128 delta_potential=-1.566754626132 log_slope=-0.392416374523
+DS-B79 predicted_log_slope=-0.392660826277

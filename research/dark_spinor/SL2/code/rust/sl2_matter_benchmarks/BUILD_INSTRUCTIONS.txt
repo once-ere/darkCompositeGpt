@@ -1,0 +1,9 @@
+Run from this package directory with stable Rust and Cargo.
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+The executable uses no dependencies. It computes two independent
+low-energy matter benchmarks, a subtracted finite-density contact gap
+and a neutral pseudoscalar vacuum at finite cutoff. The running-coupling
+rows quantify the obstruction to keeping the bare quartic counterterm
+absent at fixed vacuum gap. Compare standard output with the retained
+SL2/results/sl2_matter_benchmarks_rust.txt.
