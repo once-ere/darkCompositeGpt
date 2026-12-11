@@ -10,7 +10,7 @@ The internal factor uses the real adjoint and a canonically normalized adjoint H
 For a normalized angular Haar factor the radial measure is $\sinh^2 r\,dr$. Rust rescales $y=\epsilon\cosh r$ and integrates the square-root endpoint in a regular coordinate. Wolfram independently obtains the exact Bessel expression $K_1(\epsilon)/\epsilon$ and the radial ball mass (DS-G97d).
 
 <!-- CLAIMS: C-004 -->
-The geometric action uses minus the commutator scalar and the minimal symmetrized Dirac kinetic term. In an orthonormal frame the contorsion has 24 independent entries. Rust constructs the exact-quadratic action Hessian by polarization and verifies stationarity for a timelike, a spacelike, and a mixed axial current. Wolfram differentiates the full polynomial symbolically and gives Hessian determinant $256/\kappa_{\rm grav}^{24}$ and contact coefficient $3\kappa_{\rm grav}/16$, with $\kappa_{\rm grav}=8\pi G_N>0$ (DS-G97e).
+The geometric action uses minus the commutator scalar and the minimal symmetrized Dirac kinetic term. In an orthonormal frame the contorsion has 24 independent entries. Rust constructs the Hessian of the quadratic action in the contorsion components by polarization and verifies stationarity for a timelike, a spacelike, and a mixed axial current. Wolfram differentiates the full polynomial symbolically and gives Hessian determinant $256/\kappa_{\rm grav}^{24}$ and contact coefficient $3\kappa_{\rm grav}/16$, with $\kappa_{\rm grav}=8\pi G_N>0$ (DS-G97e).
 
 <!-- CLAIMS: C-005 -->
 Run on the project computer from the repository root.

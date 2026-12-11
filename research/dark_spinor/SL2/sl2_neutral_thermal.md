@@ -19,7 +19,7 @@ At fixed $T>0$, $\tanh(E_p/(2T))/E_p$ decreases with $E_p$. For $x>0$ the functi
 ## Pole and pair continuum
 
 <!-- CLAIMS: C-003 -->
-Use $\eta=\operatorname{diag}(1,-1,-1,-1)$ and Dirac matrices $\gamma^a$ with this signature. Put $\gamma^5=i\gamma^0\gamma^1\gamma^2\gamma^3$ and $\Gamma_P=i\gamma^0\gamma^5$. The one-particle Hamiltonian in the ordered background is $H=\gamma^0\gamma^i p_i+\gamma^0 m+\Gamma_P P$. If $Q_\pm=(I_4\pm H/E_p)/2$ are its energy projectors, the zero-transfer interband vertex trace is $\operatorname{tr}(Q_-\Gamma_P Q_+\Gamma_P)=2(1-P^2/E_p^2)$. In the collisionless quadratic response of the same Hubbard–Stratonovich theory, the inverse retarded response at zero spatial momentum and nonzero frequency $\omega$ is (DS-B82)
+Let $\eta=\operatorname{diag}(1,-1,-1,-1)$ and let the Dirac matrices satisfy $\{\gamma^a,\gamma^b\}=2\eta^{ab}I_4$, with $I_4$ the $4\times4$ identity. Put $\gamma^5=i\gamma^0\gamma^1\gamma^2\gamma^3$ and $\Gamma_P=i\gamma^0\gamma^5$. Let $p_i$, for $1\le i\le3$, denote the Cartesian momentum components. The one-particle Hamiltonian is $H=\sum_{i=1}^3\gamma^0\gamma^i p_i+\gamma^0m+\Gamma_P P$. If $Q_\pm=(I_4\pm H/E_p)/2$ are the projectors onto the energies $\pm E_p$, the vertex trace between the two energy subspaces at zero spatial momentum transfer is $\operatorname{tr}(Q_-\Gamma_P Q_+\Gamma_P)=2(1-P^2/E_p^2)$. In the collisionless quadratic response of the same Hubbard–Stratonovich theory, the inverse retarded response at zero spatial momentum and nonzero frequency $\omega$ is (DS-B82)
 $$
 \mathcal D_P^{-1}(\omega)=\frac1G-
 2D\int_0^\Lambda\frac{p^2\,dp}{2\pi^2 E_p}
@@ -34,7 +34,7 @@ $$
 2D\int_0^\Lambda\frac{p^2\,dp\ \tanh(E_p/(2T))}
  {2\pi^2 E_p[4E_p^2-(\omega+i0)^2]} .
 $$
-Below the interband threshold the integral is positive, so a simple pole lies at $\omega_P=2|P|$. The threshold is $2\sqrt{m^2+P^2}$, which is strictly higher at $m>0$. At $T=0$ the two values are $\omega_P\simeq3.58592754$ and $2\sqrt{m^2+P^2}\simeq4.10595620$. Finite-temperature intraband contributions at exactly zero frequency can enter the thermodynamic derivative. The displayed retarded response is the zero-spatial-momentum interband response continued at nonzero frequency. Scattering widths, finite-momentum poles and additional interaction channels are NOT COMPUTED (DS-B82).
+For real frequencies $|\omega|<2\sqrt{m^2+P^2}$ the integral is positive, so a simple pole lies at $\omega_P=2|P|$. The threshold is $2\sqrt{m^2+P^2}$, which is strictly higher at $m>0$. At $T=0$ the two values are $\omega_P\simeq3.58592754$ and $2\sqrt{m^2+P^2}\simeq4.10595620$. Finite-temperature intraband contributions at exactly zero frequency can enter the thermodynamic derivative. The displayed retarded response is the zero-spatial-momentum interband response continued at nonzero frequency. Scattering widths, finite-momentum poles and additional interaction channels are NOT COMPUTED (DS-B82).
 
 ## Cooling benchmark
 

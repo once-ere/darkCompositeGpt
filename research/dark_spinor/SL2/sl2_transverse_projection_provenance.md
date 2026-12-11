@@ -1,14 +1,14 @@
 # Provenance of the SL2 transverse projection and frequency limit
 
 <!-- CLAIMS: C-001 -->
-The model prescribes two shifted current patches with dispersions $\pm0.18$, temperature $0.006$, transfer $0.8$, a Nambu identity insertion, and a two-field transverse inverse block. The instantaneous pairing calibration gives $0.025$ at zero dynamical exchange. Rust solves the projected gap and normal map using independent loop arithmetic. Wolfram verifies the exact pole summation, the matrix reduction, and the full forward map on the same inputs. The exchange responds to both amplitudes through the exact current ring (DS-B80).
+The projected model uses two prescribed one-particle energies $\pm0.18$ relative to the chemical potential, temperature $0.006$, and spatial momentum transfer of magnitude $0.8$. The transverse current vertex on the particle and hole space is the identity matrix. The quadratic form for the Maxwell and auxiliary amplitudes supplies the exchanged covariance. The instantaneous pairing coefficient is chosen to give a gap $0.025$ when transverse exchange is absent. Rust solves for the anomalous self-energy and the coefficient of the fermionic frequency. Wolfram independently checks the Matsubara sum from the energy projectors, the inverse Gaussian matrix, and the residual of the fixed-point equations. The transverse polarization is recomputed as the anomalous self-energy and frequency coefficient vary (DS-B80).
 
 <!-- CLAIMS: C-002 -->
-The infinite-frequency check uses the weighted norm
+Let $\delta\phi$ and $\delta Z$ denote displacements from the reference point. The infinite-frequency check uses the weighted norm
 $$
 \max(|\delta\phi|,|\delta Z|/5)
 $$
-about the center $\phi=0.02320073178666$ and $Z=1.00159591540854$. The two languages independently evaluate the derivative bounds and the finite-map defect. The 45-digit Wolfram evaluation uses 8192 positive fermion indices and their mirrors. The proof adds an analytic tail bound to that defect and uses the uniform contraction constant $0.65$. The stated bound $5\times10^{-10}$ is a local bound for the projected fixed point (DS-B81).
+about the center $\phi=0.02320073178666$ and $Z=1.00159591540854$. The two languages independently evaluate the derivative bounds and the residual of the truncated fixed-point equations. The 45-digit Wolfram evaluation uses the 8192 indices $n=0,\ldots,8191$ and the reflected indices $-n-1$. The proof adds an analytic tail bound to that residual and uses the uniform contraction constant $0.65$. The stated bound $5\times10^{-10}$ is a local bound for the projected fixed point (DS-B81).
 
 <!-- CLAIMS: C-003 -->
 Run on the project computer from the repository root with stable Cargo.
