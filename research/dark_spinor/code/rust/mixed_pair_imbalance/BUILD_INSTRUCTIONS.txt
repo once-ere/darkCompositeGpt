@@ -87,3 +87,11 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 
 Replace --common-phase with --common-phase-curve to print the phase-mode
 dispersion and speed in the constant-gap shell.
+
+For the self-consistent causal projected gap, screening, and vertex, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin causal_projected_gap
+
+Append -- --curve for the five imaginary-frequency probes. The independent
+eigensystem and Schur-vertex cross-check are in code/wolfram/causal_projected_gap.wl
+under research/dark_spinor.
