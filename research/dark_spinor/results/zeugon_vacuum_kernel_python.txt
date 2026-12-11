@@ -1,0 +1,2 @@
+DS-B36 numerical_angle massive=0.759125881138 massless=4.620981203733
+DS-B37 radial_quadrature trial_upper=-0.013737720082

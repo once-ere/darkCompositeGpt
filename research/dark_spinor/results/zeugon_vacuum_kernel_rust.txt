@@ -1,0 +1,2 @@
+DS-B36 p=0.3 k=0.5 massive=0.759125881138 massless=4.620981203733
+DS-B37 lower=-0.025000000000 trial_upper=-0.013737720082 charged_range=0.28058540 neutral_range=0.61926231 trial_neutral_fraction=0.01551076 coulomb_only=-0.012500000000

@@ -12,3 +12,13 @@ From the repository root, run:
 Compare the two reported benchmark lines with the archived output at
 research/dark_spinor/results/zeugon_vacuum_bounds_rust.txt (relative
 to the repository root). No ODE is solved by this calculation.
+
+Revision 3 finite-transfer S-wave projection and two-channel variational bound
+
+From the repository root, run
+
+cargo build --offline --locked --release --manifest-path research/dark_spinor/code/rust/zeugon_vacuum_bounds/Cargo.toml --bins
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/zeugon_vacuum_bounds/Cargo.toml --bin vacuum_kernel
+
+This binary uses only the Rust standard library. Cargo run without --bin
+still runs the original massive-only and pure Coulomb bounds.
