@@ -12,3 +12,9 @@ Compare stdout with SL2/results/sl2_fluctuating_variation_rust.txt.
 The numerical example has seven links, and the coframe volume is normalized
 out of the probability ratios. It uses the absolute density of the
 oscillatory integral, rather than phase-weighted observables.
+
+Check Lorentz link subdivision with common and unequal damping (DS-G97n):
+    cargo run --release --locked --offline -- --subdivision
+Compare stdout with SL2/results/sl2_link_subdivision_rust.txt. This mode
+compares direct angular and radial quadrature with the invariant Bessel
+formula for the Haar density induced on the product of the two links.

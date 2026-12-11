@@ -152,6 +152,10 @@ fn haar_scaled_through(epsilon: f64, endpoint: f64) -> f64 {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--subdivision") {
+        subdivision();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--variation") {
         measure_variation();
         return;
@@ -197,6 +201,70 @@ fn measure_variation() {
             let cdf = (haar_scaled_through(epsilon, endpoint) / haar_heat(epsilon)).powi(links);
             assert!((cdf - limit).abs() < epsilon + 1.0e-8);
             println!("{y:.1},{epsilon:.0e},{cdf:.12},{limit:.12}");
+        }
+    }
+}
+
+// DS-G97n. Directly integrate the damping for a subdivided edge. By
+// rotational invariance take the coarse boost along the third direction
+// and average over the polar cosine of the intermediate link's boost.
+fn subdivision_direct(first: f64, second: f64, r: f64) -> f64 {
+    let plus_time = first + second * r.cosh();
+    let spatial = second * r.sinh();
+    let low_exponent = first + second * (-r).exp();
+    let step = (80.0 / low_exponent).ln() / 32_768.0;
+    (0..32_768)
+        .map(|i| {
+            let t = (f64::from(i) + 0.5) * step;
+            let z = spatial * t.sinh();
+            // Integrate exp(z*x) dx/2. Write the product with the
+            // other exponential together to avoid sinh(z) overflow.
+            let offset = (low_exponent * t.exp() + (plus_time + spatial) * (-t).exp()) / 2.0;
+            let angular = if z == 0.0 {
+                1.0
+            } else {
+                -(-2.0 * z).exp_m1() / (2.0 * z)
+            };
+            t.sinh().powi(2) * (-offset).exp() * angular
+        })
+        .sum::<f64>()
+        * step
+}
+
+// The induced density relative to coarse Haar measure is J(s), where
+// s is the Minkowski length of the weighted sum of the endpoint normals.
+fn subdivision_scaled(first: f64, second: f64, r: f64) -> (f64, f64) {
+    let total = first + second;
+    let ratio = first / total;
+    let norm_squared = 1.0 + 2.0 * ratio * (1.0 - ratio) * (r.cosh() - 1.0);
+    let scale = total * norm_squared.sqrt();
+    (haar_heat(scale) / norm_squared, norm_squared.recip())
+}
+
+fn subdivision() {
+    println!("DS-G97n direct_angular_quadrature");
+    for (first, second, r) in [
+        (0.1_f64, 0.1_f64, 0.0_f64),
+        (0.1, 0.1, 2.0),
+        (0.03, 0.01, 3.0),
+    ] {
+        let formula = subdivision_scaled(first, second, r).0;
+        let direct = (first + second).powi(2) * subdivision_direct(first, second, r);
+        assert!((direct - formula).abs() < 2.0e-11);
+        println!("{first:.2},{second:.2},{r:.0},{direct:.12},{formula:.12}");
+    }
+    println!(
+        "DS-G97n total_damping,rapidity,symmetric,asymmetric,symmetric_limit,asymmetric_limit"
+    );
+    for total in [0.1_f64, 0.01, 0.001, 0.0001] {
+        for r in [0.0, 1.0, 2.0, 3.0, 4.0] {
+            let symmetric = subdivision_scaled(total / 2.0, total / 2.0, r);
+            // The damping fraction on the first fine edge tends to zero.
+            let asymmetric = subdivision_scaled(total * total, total * (1.0 - total), r);
+            println!(
+                "{total:.4},{r:.0},{:.12},{:.12},{:.12},1",
+                symmetric.0, asymmetric.0, symmetric.1
+            );
         }
     }
 }

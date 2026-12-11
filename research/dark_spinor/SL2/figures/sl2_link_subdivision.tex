@@ -1,0 +1,25 @@
+% DS-G97n. Plot numerical samples at a common total regulator alongside
+% the local damping-free densities for the two subdivision paths.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=10.8cm,height=6.4cm,grid=major,
+ title={Damping under Lorentz link subdivision},
+ xlabel={Coarse rapidity $r$},
+ ylabel={Rescaled density relative to Haar measure},
+ xmin=0,xmax=4.18,ymin=0,ymax=1.08,legend pos=south west]
+\addplot[blue!75!black,thick,mark=*]
+ table[x=rapidity,y=symmetric,col sep=comma]{sl2_link_subdivision.csv};
+\addlegendentry{Equal damping at total $10^{-2}$}
+\addplot[teal!75!black,thick,mark=square*]
+ table[x=rapidity,y=asymmetric,col sep=comma]{sl2_link_subdivision.csv};
+\addlegendentry{Unequal damping at total $10^{-2}$}
+\addplot[blue!75!black,dashed,domain=0:4,samples=80]{1/(cosh(x/2)^2)};
+\addlegendentry{Equal damping limit}
+\addplot[teal!75!black,dashed] coordinates {(0,1)(4,1)};
+\addlegendentry{Unequal damping limit}
+\end{axis}
+\end{tikzpicture}
+\end{document}
