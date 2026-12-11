@@ -3,6 +3,7 @@
 use std::f64::consts::PI;
 
 pub mod all_transfer;
+pub mod matched_response;
 pub mod parabolic_response;
 pub mod profile_grid;
 pub mod quadrature;

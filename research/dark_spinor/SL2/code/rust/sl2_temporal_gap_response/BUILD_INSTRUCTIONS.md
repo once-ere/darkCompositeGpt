@@ -259,3 +259,51 @@ cp "$s/sl2_parabolic_response_figure.tex" "$s/results/sl2_parabolic_response_fig
 (cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_parabolic_response_figure.tex)
 open "$build/sl2_parabolic_response_figure.pdf"
 ```
+
+## Replay DS-B99g joint screened projection
+
+The command-line integers give the Gaussian quadrature order for each
+external transfer half-line and for each panel of the polarization
+difference. The constant-gap reference uses twice the latter order.
+Run these commands with stable Rust and Cargo installed.
+
+~~~sh
+cd /Users/nsh/Developer/github/darkCompositeGpt/research/dark_spinor/SL2
+export CARGO_TARGET_DIR="$(mktemp -d /tmp/sl2-projection-target.XXXXXX)"
+build="$(mktemp -d /tmp/sl2-projection-output.XXXXXX)"
+manifest=code/rust/sl2_temporal_gap_response/Cargo.toml
+cargo build --offline --locked --release --manifest-path "$manifest" --bin sl2_screened_projection
+bin="$CARGO_TARGET_DIR/release/sl2_screened_projection"
+"$bin" 8 12 > "$build/sl2_screened_projection_8.rust.csv"
+"$bin" 10 16 > "$build/sl2_screened_projection_10.rust.csv"
+"$bin" 12 20 > "$build/sl2_screened_projection_12.rust.csv"
+"$bin" 16 16 > "$build/sl2_screened_projection_16.rust.csv"
+"$bin" 20 16 > "$build/sl2_screened_projection_20.rust.csv"
+"$bin" 24 24 > "$build/sl2_screened_projection_24.rust.csv"
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script code/wolfram/sl2_screened_projection.wl "$build/sl2_screened_projection_20.rust.csv" > "$build/sl2_screened_projection_wolfram.txt"
+~~~
+
+Each CSV starts with fixed-point iterations and ends with six pointwise
+response and vertex probes. Compare the converged amplitudes and
+responses with the files under results/. The fixed-point residual and
+the change in amplitude under refinement measure different errors.
+The Wolfram script uses the archived response as input to an independent
+covariance inversion and integrates the shell independently. The
+provenance records the scope of the cross-check.
+
+To recreate the figure and PDFs from the same SL2 directory, leave the
+build variable set to the preceding output directory. TeX Live must
+include PGFPlots and the Markdown package.
+
+~~~sh
+cp sl2_screened_projection*.tex "$build/"
+printf 'order,amplitude\n' > "$build/sl2_screened_projection_figure.csv"
+for order in 8 10 12 16 20 24; do
+    awk -F, 'NR>1 && NF==8 {order=$1; amp=$4} END {print order "," amp}' \
+        "$build/sl2_screened_projection_$order.rust.csv" >> "$build/sl2_screened_projection_figure.csv"
+done
+cd "$build"
+pdflatex -halt-on-error sl2_screened_projection_figure.tex
+pdflatex -halt-on-error -shell-escape sl2_screened_projection.tex
+pdflatex -halt-on-error -shell-escape sl2_screened_projection_provenance.tex
+~~~

@@ -1,0 +1,4 @@
+"Direct two-field inverse reproduces both covariance and vertex."
+"Shell convergence inputs: "{0.009395608204653, 0.0003124972067472049, 0.0003125011952976, -1.1991787769900786*^-7, 1.204687391509*^-12}
+"Amplitude, shell integral, and residual: "{0.009395608204653, 0.0003124972067472049, -1.1991787769900786*^-7}
+"Largest screening or vertex difference over six probes: "3.312905505481467*^-12

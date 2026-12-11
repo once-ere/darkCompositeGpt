@@ -1,0 +1,25 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathrsfs}
+\newcommand{\slashed}[1]{\not\!#1}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage[pipeTables,texMathDollars]{markdown}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{Provenance of the joint screened projection}
+\author{Project research record}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{markdown}
+# Provenance of the joint screened projection
+
+<!-- CLAIMS: C-001 -->
+DS-B99g was derived and executed on 11 December 2026. The charge-one parabolic band and matched contact come from DS-B99f. DS-B99e supplies the straight-segment polarization difference, now evaluated at the fitted amplitude. The earlier fixed-amplitude replay continues to use its original four probe transfers. The two-field covariance and separable kernel in this note are explicitly specified model choices (DS-B99e, DS-B99f, DS-B99g).
+
+<!-- CLAIMS: C-002 -->
+Rust computes the closed iteration, finite polarization difference, numerical Ward contraction, and quadrature refinements. Wolfram independently inverts the two-field matrix and integrates the parabolic shell at the archived amplitude. The matrix inversion check at the six transfers ingests the Rust polarization coefficients. It checks the screening and vertex calculation given those coefficients. The replay instructions give the Cargo build, the local Wolfram application command, and the figure and PDF build (DS-B99g).
+\end{markdown}
+\end{document}
