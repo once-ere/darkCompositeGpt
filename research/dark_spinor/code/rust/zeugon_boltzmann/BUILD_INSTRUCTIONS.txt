@@ -18,3 +18,7 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 
 Keep the sibling zeugon_coulomb Cargo package, which supplies the enhancement
 and tail integrals. Running without an argument reproduces the tree branch.
+
+To regenerate the mass grid used by the abundance figure, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/zeugon_boltzmann/Cargo.toml -- --mass-grid > research/dark_spinor/figures/zeugon_relic_curve.csv

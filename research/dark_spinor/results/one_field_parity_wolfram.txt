@@ -1,0 +1,2 @@
+"DS-G52 adjoint commutant dimension 1 with basis identity"
+"DS-G53 J=0 and S=0 force L=0; identical eta^2=1 gives pair parity +1"

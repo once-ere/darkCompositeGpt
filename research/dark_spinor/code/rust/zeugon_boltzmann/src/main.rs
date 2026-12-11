@@ -89,11 +89,30 @@ fn density(mass_gev: f64, start: f64, end: f64, tolerance: f64, enhanced: bool, 
     CONVERSION_PER_GEV * mass_gev / (lambda * inverse_yield_infinity)
 }
 
+fn print_mass_grid() {
+    let (start, end, tolerance) = (14.0, 100.0, 1e-9);
+    let tree_tail = 1.0 / end;
+    let coulomb_tail = tail_multiplier(ALPHA_D, end, 768) / end;
+
+    println!("mass_tev,tree_omega_h2,coulomb_omega_h2");
+    for mass_tev in 6..=22 {
+        let mass_gev = 1000.0 * f64::from(mass_tev);
+        let tree = density(mass_gev, start, end, tolerance, false, tree_tail);
+        let coulomb = density(mass_gev, start, end, tolerance, true, coulomb_tail);
+        println!("{mass_tev},{tree:.12},{coulomb:.12}");
+    }
+}
+
 fn main() {
-    let enhanced = match env::args().nth(1).as_deref() {
+    let argument = env::args().nth(1);
+    let enhanced = match argument.as_deref() {
         None => false,
         Some("--coulomb") => true,
-        Some(argument) => panic!("unknown argument {argument}; expected --coulomb"),
+        Some("--mass-grid") => {
+            print_mass_grid();
+            return;
+        }
+        Some(argument) => panic!("unknown argument {argument}; expected --coulomb or --mass-grid"),
     };
     let tail = |end| {
         if enhanced {
