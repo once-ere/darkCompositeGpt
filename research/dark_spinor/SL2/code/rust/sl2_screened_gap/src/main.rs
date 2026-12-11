@@ -152,6 +152,10 @@ impl Gap {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--retarded-bound") {
+        retarded_bound();
+        return;
+    }
     println!("DS-B85 scale,log_energy_cutoff,momentum_cap,z_at_onset,temperature_at_onset");
     for (scale, u, cap) in [
         (1, 120.0, None),
@@ -175,4 +179,50 @@ fn main() {
     for z in [20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0] {
         println!("{z:.0},{:.9}", gap.eigenvalue(z));
     }
+}
+
+// DS-B89. The screened density and massive exchange are bounded by
+// unscreened static Coulomb exchange. The two-component charge matrix
+// has largest eigenvalue 2, which supplies the multiplier below.
+fn operator_bound(temperature: f64) -> (f64, f64, f64) {
+    let t = 2.0 * temperature / MU;
+    let cap = (1.0 + t).sqrt() / t;
+    let ell = (2.0 * cap).asinh();
+    let log_integral_bound = 1.0 + ell + 0.5 * ell * ell;
+    let prefactor = 2.0 * G2 * KF / (8.0 * PI * PI * MU);
+    (prefactor * log_integral_bound, cap, ell)
+}
+
+fn retarded_bound() {
+    let prefactor = 2.0 * G2 * KF / (8.0 * PI * PI * MU);
+    let ell_at_one = (2.0 / prefactor - 1.0).sqrt() - 1.0;
+    let cap_at_one = ell_at_one.sinh() / 2.0;
+    let t_at_one = 2.0 / ((1.0 + 4.0 * cap_at_one.powi(2)).sqrt() - 1.0);
+    let temperature_at_one = MU * t_at_one / 2.0;
+    assert!((operator_bound(temperature_at_one).0 - 1.0).abs() < 1e-12);
+    assert!(operator_bound(0.006).0 < 0.257);
+
+    println!("DS-B89 temperature,closed_norm_bound,integrated_envelope_bound");
+    for temperature in [1e-6, 1e-5, 2e-5, 1e-4, 1e-3, 0.006, 0.02, 0.1] {
+        let (bound, cap, ell) = operator_bound(temperature);
+        let x0 = (-ell).exp();
+        // The envelope's tail has exact integral ell^2/2. Integrate the
+        // core by putting x=x0*s^2, which smooths its log endpoint.
+        let panels = 32_768;
+        let step = 1.0 / f64::from(panels);
+        let core = 4.0
+            * cap
+            * step
+            * (0..panels)
+                .map(|index| {
+                    let s = (f64::from(index) + 0.5) * step;
+                    let x = x0 * s * s;
+                    -2.0 * x0 * s * x.ln() / (1.0 - x * x)
+                })
+                .sum::<f64>();
+        let integrated = prefactor * (ell * ell / 2.0 + core);
+        assert!(integrated <= bound + 1e-9);
+        println!("{temperature:.9e},{bound:.12},{integrated:.12}");
+    }
+    println!("DS-B89 closed_bound_equals_one={temperature_at_one:.12e}");
 }

@@ -9,3 +9,9 @@ onset and the leading eigenvalue at selected temperatures. A momentum cap
 of zero in the output stands for the mapped interval extending to infinity.
 Replay the independent Wolfram calculation and the plot using
 SL2/sl2_screened_gap_provenance.md.
+
+Check the all-frequency linear pairing bound (DS-B89):
+    cargo run --release --locked --offline -- --retarded-bound
+Compare stdout with SL2/results/sl2_retarded_bound_rust.txt. This mode
+bounds a normal-state density-exchange closure. It does not include an
+ordered-state transverse vertex or iterate a screened nonlinear gap.

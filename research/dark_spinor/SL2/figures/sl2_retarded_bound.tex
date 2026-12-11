@@ -1,0 +1,19 @@
+% DS-B89. The bound below one excludes a linearized pairing solution.
+% The line is a bound and does not give the critical temperature.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=10.8cm,height=6.4cm,xmode=log,log basis x=10,grid=major,
+ title={Upper bound for the linear pairing operator},
+ xlabel={Temperature $T$ in model units},ylabel={Upper bound},
+ ymin=0,ymax=1.53,legend pos=north east]
+\addplot[blue!75!black,thick,mark=*]
+ table[x=temperature,y=closed_norm_bound,col sep=comma]{sl2_retarded_bound.csv};
+\addlegendentry{Analytic bound}
+\addplot[black,dashed] coordinates {(0.000001,1)(0.1,1)};
+\addlegendentry{Unit eigenvalue}
+\end{axis}
+\end{tikzpicture}
+\end{document}
