@@ -1,0 +1,17 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.75cm},width=6.2cm,height=5.9cm,grid=major,
+scaled ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=4}]
+\nextgroupplot[xlabel={Fermion frequency $\omega_n$},ylabel={Gap ratio $\phi_n/Z_n$}]
+\addplot[blue!65!black,thick,mark=none] table[x=omega_fermion,y=phi_over_Z,col sep=comma]{../results/continuum_transverse_feedback_profile_rust.csv};
+\nextgroupplot[xlabel={Boson frequency $\nu_m$},ylabel={Photon $D_T(0.8,\nu_m)$}]
+\addplot[orange!85!black,thick,mark=none] table[x=omega_boson,y=D_at_q,col sep=comma]{../results/continuum_transverse_feedback_profile_rust.csv};
+\nextgroupplot[xlabel={Boson frequency $\nu_m$},ylabel={Vertex factor $v_T(0.8,\nu_m)$}]
+\addplot[teal!65!black,thick,mark=none] table[x=omega_boson,y=vertex_at_q,col sep=comma]{../results/continuum_transverse_feedback_profile_rust.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
