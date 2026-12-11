@@ -54,6 +54,12 @@ For a balanced, fully gapped opposite-charge pair block, the residual Abelian st
 <!-- CLAIMS: C-017 -->
 **Constrained quantization, finite lattice, and matched density.** The local quadratic second-class phase-space reduction and the two-helicity residue pass at 864a5b7. The finite compact temporal-exchange Dyson and induced Ward calculations, cutoff test and neutral Coulomb projection are at d3afc6c, a3a268d, and ddfac10. The absolute vacuum density is fixed by the present Friedmann condition at 8189061 with the matching note at a3a268d. Quantization across singular auxiliary surfaces, removing the regulators in a full microscopic gauge calculation, and prediction of the vacuum datum from independent microphysics remain open (DS-G99d, DS-G99e, DS-G99f, DS-G99g, DS-G99h, DS-B58, DS-B59, DS-B60, DS-B61, DS-B62).
 
+<!-- CLAIMS: C-018 -->
+The reduced Euclidean metric Einstein–Hilbert projection has an interacting two-coupling fixed point, checked by Rust and local Wolfram IDA at 725490f and 668d1cc and reported at 78d631f. The independent local four-derivative spin-two calculation and its spectral obstruction are at 8143e38 and 752567e. The original interacting noncompact theory, its unrestricted vacuum, and unitary physical correlators remain **NOT COMPUTED** (DS-G99i, DS-G99j, DS-G99l, DS-G99m).
+
+<!-- CLAIMS: C-019 -->
+Revision 2 now has analytic reference sums on a lattice with nonwrapping Matsubara windows, a separate cutoff-removed continuum contact BCS and Coulomb-response benchmark, and an explicit empty-state exchange subtraction for matched spatial refinement at finite volume. The report commits are d190b6d and 0a36635. The complete microscopic spatial-continuum saddle, dynamic transverse vertex and physical phase remain **NOT COMPUTED**. The revised Toward Quantum Gravity draft is on main at d7abe32 (DS-B63, DS-B64, DS-B65, DS-B66, DS-B67, DS-B68).
+
 ## Resume without changing the original checkout
 
 <!-- CLAIMS: C-008 -->
@@ -98,6 +104,43 @@ In that clone, build the three packages and confirm that their reported results 
     cmp "$ref_dir/standing-fine.txt" "$rs/results/mixed_pair_standing_scan_fine.txt"
     )
 
+<!-- CLAIMS: C-020 -->
+Use the same Terminal tab and clean clone created above so that the reference-directory variable and working directory are available. The following block replays and compares the new results on the branch you cloned. The byte-for-byte baseline was main at 20ffb8a on this Mac. The metric calculation evolves with the coarse-graining scale. The contact gap uses a separate effective theory. The spatial comparison selects the two matched side-six rows at fermion half-windows 8 and 12.
+
+
+<!-- CLAIMS: C-021 -->
+    (
+    set -e
+    set -o pipefail
+    cd "${ref_dir:?Run the clone block first}/repo"
+    rs=research/dark_spinor
+    for spec in \
+      cartan_eh_frg:cartan_eh_frg_results.csv \
+      matsubara_exchange:matsubara_exchange_results.csv \
+      continuum_bcs_response:continuum_bcs_response_results.csv \
+      cartan_spin2_spectral:cartan_spin2_spectral_rust.txt; do
+      pkg="${spec%%:*}"
+      archive="${spec#*:}"
+      CARGO_TARGET_DIR="$ref_dir/$pkg" cargo run --offline --locked --release \
+        --manifest-path "$rs/code/rust/$pkg/Cargo.toml" |
+        diff - "$rs/results/$archive"
+    done
+    spatial="$rs/results/matsubara_spatial_matching_results.csv"
+    { head -n 1 "$spatial"; awk -F, '$1=="matched" && $2==6' "$spatial"; } \
+      > "$ref_dir/spatial_expected.csv"
+    pkg=matsubara_exchange
+    CARGO_TARGET_DIR="$ref_dir/$pkg" cargo run --offline --locked --release \
+      --manifest-path "$rs/code/rust/$pkg/Cargo.toml" -- --matched-grid 6 8 12 |
+      diff - "$ref_dir/spatial_expected.csv"
+    kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+    for check in cartan_eh_frg cartan_spin2_spectral \
+      matsubara_exchange_ward continuum_bcs_response matsubara_spatial_matching; do
+      "$kernel" -noprompt -script "$PWD/$rs/code/wolfram/$check.wl" |
+        diff - "$rs/results/${check}_wolfram.txt"
+    done
+    )
+
+
 <!-- CLAIMS: C-012 -->
 In a new conversation, paste this instruction and attach this checkpoint.
 
@@ -106,9 +149,16 @@ In a new conversation, paste this instruction and attach this checkpoint.
     Keep the one-species selection result. Use the constrained Cartan
     quadratic measure as the local baseline for noncompact quantization.
     A full completion requires an interacting action and quantum measure.
-    Begin Revision 2 with the finite Dyson and induced vertex checks.
-    Treat cutoff drift, transverse exchange, and the internal polarization
-    vertex together before extracting a regulator-independent pole.
+    Construct an interacting action and quantum measure for the original
+    noncompact connection. Derive its relation to the reduced metric
+    benchmark and test physical correlators. Keep the spectral test for
+    the conventional local four-derivative quadratic ansatz.
+    For Revision 2, replay the nonwrapping Matsubara and matched spatial
+    results. Hold the renormalized mass, exchange parameters and chemical
+    potential fixed across regulators. Specify a common microscopic gap,
+    screening and vertex closure that includes the transverse exchange.
+    Increase the temporal and spatial cutoffs and physical box separately
+    before claiming a regulator-independent pole or continuum phase.
     Use the established Friedmann condition and fixed-saddle partition
     for the vacuum density. Separate that matching datum from any
     proposed microscopic prediction of it.

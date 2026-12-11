@@ -21,3 +21,6 @@ The torsion-free Cartan selection and the auxiliary Gaussian are tested at 5475b
 <!-- CLAIMS: C-007 -->
 The quadratic Cartan measure and reduced graviton residue were checked at 864a5b7. The compact temporal-exchange Dyson and differentiated vertex tests are at d3afc6c, with cutoff variation at a3a268d and massless Coulomb mode projection at ddfac10. The finite vacuum matching condition and scale partition are at 8189061. The geometry used there is an input; the numerical regression preserves the matched density through the cancellation (DS-G99d, DS-G99e, DS-G99f, DS-G99g, DS-G99h, DS-B58, DS-B59, DS-B60, DS-B61, DS-B62).
 
+<!-- CLAIMS: C-008 -->
+A clean clone of main at 20ffb8a replayed all four new Cargo packages plus the matched spatial run at side six. It also replayed five independent installed Wolfram checks, including the reduced metric IDA flow, the symbolic spin-two analysis, the nonwrapping frequency Ward insertion, the spatial-continuum contact calculation and the empty-state shift. These outputs matched their archived reports byte-for-byte on the host. The updated research manuscript is at d7abe32 (DS-G99i, DS-G99j, DS-G99l, DS-G99m, DS-B63, DS-B64, DS-B65, DS-B66, DS-B67, DS-B68).
+
