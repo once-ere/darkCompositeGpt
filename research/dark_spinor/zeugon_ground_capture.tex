@@ -1,0 +1,28 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathrsfs}
+\newcommand{\slashed}[1]{\not\!#1}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage[pipeTables,texMathDollars]{markdown}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{Ground-state radiative capture in the zeugon population model}
+\author{Project research record}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{markdown}
+# Ground-state radiative capture in the zeugon population model
+
+<!-- CLAIMS: C-001 -->
+Retain the charge-symmetric benchmark at $\alpha_d=0.1$ and the previous entropy, expansion, Thomson drag, and Maxwell closure. Include direct annihilation, velocity-selective energy removal, and leading electric-dipole Coulomb capture into the ground state of an oppositely charged pair. Assume a spin-independent leading capture matrix element and a quasi-steady ground-state population. Keep the two-photon decay branches with total spin $J=0,2$ and exclude $J=1$ from the bound-state inventory (DS-G32, DS-G33, DS-G78, DS-G85).
+
+<!-- CLAIMS: C-002 -->
+Let $M$ be the zeugon mass and $v$ the relative speed. In units of $\pi\alpha_d^2/M^2$ the vacuum capture coefficient $\sigma_{\rm cap}v$ is $S_{\rm ann}(\zeta)(512/3)\zeta^4(1+\zeta^2)^{-2}\exp[-4\zeta\arctan(1/\zeta)]$ with $\zeta=\alpha_d/v$. The factor $S_{\rm ann}=2\pi\zeta/(1-e^{-2\pi\zeta})$ enhances direct annihilation. The thermal average includes stimulated emission at the bath temperature. The ground binding is $E_B=M\alpha_d^2/4$. With thermal ionization rate $\Gamma_{\rm ion}$ fixed by detailed balance, the effective sink multiplies the spin-independent forward average by $\sum_{J=0,2}(2J+1)\Gamma_J/[9(\Gamma_J+\Gamma_{\rm ion})]$. The widths used are $\Gamma_0=3M\alpha_d^5/4$ and $\Gamma_2=4M\alpha_d^5/5$. The inverse sink uses the equilibrium bath average. [Coulomb capture formula, Eq. 2.5](https://arxiv.org/pdf/1407.7874#page=4). (DS-G32, DS-G33, DS-G87, DS-G88.)
+
+<!-- CLAIMS: C-003 -->
+The coupled CVODE fit to $\Omega_Zh^2=0.120$ gives approximately $M=19.392\,{\rm TeV}$, $E_B=48.4793\,{\rm GeV}$, and the late total yield $Y_Z=2.25524\times10^{-14}$. The calculation with radiative capture omitted gives $\Omega_Zh^2=0.15180$ at that same mass. At $x=M/T_d=30000$ with $T_Z=T_d$, Wolfram and Rust give an effective capture-to-direct rate ratio of $0.4892433$, with cold limit $0.4935583$. The temperature equality in this ratio is a quadrature benchmark. Excited levels, the evolution of $J=1$ populations, validation of the quasi-steady approximation, and kinetic redistribution from capture followed by reionization remain NOT COMPUTED (DS-G87, DS-G88).
+\end{markdown}
+\end{document}
