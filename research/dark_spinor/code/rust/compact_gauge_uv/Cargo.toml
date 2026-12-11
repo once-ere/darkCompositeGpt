@@ -1,5 +1,6 @@
 [package]
 name = "compact_gauge_uv"
+default-run = "compact_gauge_uv"
 version = "0.1.0"
 edition = "2021"
 publish = false

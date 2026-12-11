@@ -1,0 +1,3 @@
+DS-G83 Weyl trace equals four per adjoint and Yukawa sandwich equals one: PASS
+DS-G84 adjoints=1 r=0.349963923105 z=0.958333333333 mass_split_over_mz=0.978945010373
+DS-G84 adjoints=2 r=0.590175042244 z=0.861111111111 mass_split_over_mz=0.927960727138

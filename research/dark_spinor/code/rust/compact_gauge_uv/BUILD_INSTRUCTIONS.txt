@@ -5,3 +5,10 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 
 Append -- --curve to print the one-loop gauge-to-quartic ratio scan as CSV.
 The binary uses the Rust standard library and a closed solution of the flow.
+
+For the separate real-adjoint Yukawa extension, build and run
+
+cargo build --offline --locked --release --manifest-path research/dark_spinor/code/rust/compact_gauge_uv/Cargo.toml --bins
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/compact_gauge_uv/Cargo.toml --bin compact_yukawa_ray
+
+Append -- --curve for the normalized couplings along the one-loop rays.
