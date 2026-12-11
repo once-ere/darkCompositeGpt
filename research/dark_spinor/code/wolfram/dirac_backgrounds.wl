@@ -1,3 +1,7 @@
+(* From dark_spinor under research, run in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/dirac_backgrounds.wl
+   Compare stdout with results/dirac_backgrounds_wolfram.txt. *)
 (* Derive the torsion-free spin connection from diagonal coframes and
    contract it with gamma^mu on FLRW and exterior Schwarzschild. *)
 check[id_, condition_, note_] := If[TrueQ[condition],
@@ -10,6 +14,9 @@ gamma = Prepend[(ArrayFlatten[{{zero,#},{-#,zero}}] & /@ pauli),
 eta = {1,-1,-1,-1};
 comm[a_, b_] := a.b-b.a;
 
+(* For a diagonal coframe, reconstruct the torsion-free connection from
+   the exterior derivatives, then contract its spin lift with the Dirac
+   matrices. *)
 geometry[coords_List, h_List, assumptions_] := Module[
   {met, christoffel, omega, spin, contract, metricCheck},
   met = eta h^2;

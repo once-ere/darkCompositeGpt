@@ -1,3 +1,7 @@
+(* From dark_spinor/SL2 under research, run in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/sl2_normal_response.wl
+   Compare stdout with results/sl2_normal_response_wolfram.txt. *)
 (* DS-B83: the spin-one representation generates the tree-level color matrix. *)
 (* Use the charge-weight order (+1,0,-1). Raising and lowering weights
    together preserves total charge, and indices 3,5,7 select (+,-), (0,0),

@@ -1,3 +1,7 @@
+(* From dark_spinor/SL2 under research, run in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/sl2_transverse_projection.wl
+   Compare stdout with results/sl2_transverse_projection_wolfram.txt. *)
 (* DS-B80: check the thermal trace and solve a separate vectorized map. *)
 (* Combine the two opposite-energy particle-hole terms. Equal-energy
    transitions contribute the derivative of the Fermi occupation at zero

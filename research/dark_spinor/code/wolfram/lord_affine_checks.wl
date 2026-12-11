@@ -1,3 +1,7 @@
+(* From dark_spinor under research, run in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/lord_affine_checks.wl
+   Compare stdout with results/lord_affine_checks_wolfram.txt. *)
 (* Exact witnesses for Lord (4-43) through (4-46).
    First lower connection index is the field slot. *)
 check[id_, yes_, note_] := If[TrueQ[yes], Print[id <> " " <> note <> ": PASS"],
@@ -7,6 +11,8 @@ coords = {t, x, y, z};
 metric = DiagonalMatrix[{1, -(1 + t^2), -1, -1}];
 levi[a_, b_, c_] := (D[metric[[a, c]], coords[[b]]] +
     D[metric[[b, c]], coords[[a]]] - D[metric[[a, b]], coords[[c]]])/2;
+(* Add a simple antisymmetric connection difference to the Levi-Civita
+   term to test a metric-compatible connection with torsion. *)
 lowered[a_, b_, c_] := levi[a, b, c] + (a - c) (a + c + b t);
 torsion[a_, b_, c_] := lowered[a, b, c] - lowered[b, a, c];
 check["L-D29",

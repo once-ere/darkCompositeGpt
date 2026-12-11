@@ -1,9 +1,16 @@
+(* From dark_spinor under research, run in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/gravity_sources.wl
+   Compare stdout with results/gravity_sources_wolfram.txt. *)
 (* Einstein tensors and scalar-source consistency with +--- signature
    and R^rho_{sigma mu nu} from the vector curvature commutator. *)
 check[id_, result_, note_] := If[TrueQ[result],
   Print[id <> " " <> note <> ": PASS"],
   Print[id <> " " <> note <> ": FAIL"]; Exit[1]];
 
+(* Contract the Levi-Civita connection to Ricci curvature and subtract
+   half the scalar curvature times the metric. The signs follow the
+   supplied metric. *)
 einstein[coords_List, met_List, assumptions_] := Module[{connection, ricci, scalar},
   connection = Table[Simplify[
      (KroneckerDelta[row,v] D[met[[row]],coords[[u]]] +

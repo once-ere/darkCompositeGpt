@@ -1,8 +1,16 @@
+(* From dark_spinor under research, run in Terminal:
+   export DARK_SPINOR_FIGURE_DIR="$(mktemp -d)"
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/figures.wl
+   This writes BCS tables to DARK_SPINOR_FIGURE_DIR. Compare the text
+   report with results/figures_wolfram.txt and tables with figures/*.csv. *)
 (* Sample the two dimensionless DS-B01 curves using only the Wolfram kernel.
    The wrapper supplies a staging directory for CSV output. *)
 out = Environment["DARK_SPINOR_FIGURE_DIR"];
 If[!StringQ[out] || !DirectoryQ[out], Print["Missing figure output directory."]; Exit[1]];
 
+(* Sample the positive dimensionless shell coupling in steps of 1/200. The
+   potential grid separately includes the analytic stationary point. *)
 lambdaValues = Range[10, 200]/200;
 gapRatio[lambda_] := Csch[1/lambda];
 gapRows = N[({#, gapRatio[#]} & /@ lambdaValues), 16];

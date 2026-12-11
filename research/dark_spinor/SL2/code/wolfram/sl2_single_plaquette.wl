@@ -1,3 +1,7 @@
+(* From dark_spinor/SL2 under research, run in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/sl2_single_plaquette.wl
+   Compare stdout with results/sl2_single_plaquette_wolfram.txt. *)
 (* DS-G97h: calculate the Lorentz matrix entry and both angular averages. *)
 (* Choose a unit boost direction n and an exact spatial rotation. Compare the
    time-to-first-space entry of L-L^-1 with its boost-polar formula. *)

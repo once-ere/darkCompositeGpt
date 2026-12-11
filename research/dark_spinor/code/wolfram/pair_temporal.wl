@@ -1,3 +1,7 @@
+(* From dark_spinor under research, run in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/pair_temporal.wl
+   Compare stdout with results/pair_temporal_wolfram.txt. *)
 (* Homogeneous low-frequency response of the symmetric reduced pairing shell. *)
 check[id_, ok_, note_] := If[TrueQ[ok], Print[id<>" "<>note<>": PASS"],
   Print[id<>": FAIL"];Exit[1]];
@@ -7,6 +11,9 @@ p2 = {{0,-I},{I,0}};
 p3 = {{1,0},{0,-1}};
 en = Sqrt[u^2+d^2];
 h = u p3-d p1;
+(* The projectors select the two energies of the paired Hamiltonian. The
+   first and second Pauli matrices represent the real amplitude and phase
+   insertions. *)
 plus = (eye+h/en)/2; minus = (eye-h/en)/2;
 amplitude = Tr[minus.p1.plus.p1];
 phase = Tr[minus.p2.plus.p2];

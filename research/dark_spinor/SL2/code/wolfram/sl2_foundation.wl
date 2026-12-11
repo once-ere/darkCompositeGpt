@@ -1,3 +1,7 @@
+(* From dark_spinor/SL2 under research, run in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/sl2_foundation.wl
+   Compare stdout with results/sl2_foundation_wolfram.txt. *)
 (* DS-G97b: SL(2,C) acting on real Lorentz vectors and on Dirac fields. *)
 (* Use I and the Pauli matrices as the Hermitian vector basis. The two off-
    diagonal Weyl blocks have opposite spatial signs, giving the Dirac
