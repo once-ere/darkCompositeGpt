@@ -88,6 +88,10 @@ fn residual(gap: f64) -> f64 {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--external-frequency") {
+        external_frequency();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--continuous-transfer") {
         continuous_transfer();
         return;
@@ -205,6 +209,12 @@ fn projected_exchange(gap: f64, xi: f64, nu2: f64, mesh: Mesh) -> (f64, f64) {
 }
 
 fn continuous_strength(log_gap: f64, mesh: Mesh) -> (f64, f64) {
+    frequency_strength(log_gap, 0.0, mesh)
+}
+
+// Keep the internal fermion frequency in the denominator, but evaluate
+// both signed transfer frequencies in the exchange propagators.
+fn frequency_strength(log_gap: f64, omega: f64, mesh: Mesh) -> (f64, f64) {
     let gap = SHELL * (-log_gap).exp();
     // xi=gap*sinh(u) and nu=sqrt(xi^2+gap^2)*tan(theta) cancel
     // the anomalous propagator weight in the projected gap integral.
@@ -221,11 +231,15 @@ fn continuous_strength(log_gap: f64, mesh: Mesh) -> (f64, f64) {
         let energy = gap * u.cosh();
         for j in 0..mesh.frequency {
             let theta = (f64::from(j) + 0.5) * frequency_step;
-            let nu2 = (energy * theta.tan()).powi(2);
-            let plus = projected_exchange(gap, xi, nu2, mesh);
-            let minus = projected_exchange(gap, -xi, nu2, mesh);
-            longitudinal += radial_weight * (plus.0 + minus.0);
-            transverse += radial_weight * (plus.1 + minus.1);
+            let internal = energy * theta.tan();
+            let transfers = [(internal - omega).powi(2), (internal + omega).powi(2)];
+            let cases = if omega == 0.0 { 1 } else { 2 };
+            for transfer in &transfers[..cases] {
+                let plus = projected_exchange(gap, xi, *transfer, mesh);
+                let minus = projected_exchange(gap, -xi, *transfer, mesh);
+                longitudinal += radial_weight * (plus.0 + minus.0) / cases as f64;
+                transverse += radial_weight * (plus.1 + minus.1) / cases as f64;
+            }
         }
     }
     let scale = 1.0 / (2.0 * f64::from(mesh.frequency));
@@ -300,4 +314,66 @@ fn continuous_transfer() {
         let (dl, dt) = continuous_strength(l, grids[1]);
         println!("{l:.0},{dl:.9},{dt:.9},{:.9}", dl + dt);
     }
+}
+
+/// DS-B96. In the large-external-frequency limit the density exchange
+/// is the bare Coulomb covariance and the transverse term goes to zero.
+/// Integrate the transfer and internal frequency analytically first.
+fn high_frequency_limit(gap: f64, panels: u32) -> f64 {
+    let extent = (SHELL / gap).asinh();
+    let dt = 1.0 / f64::from(panels);
+    let mut integral = 0.0;
+    for i in 0..panels {
+        let t = (f64::from(i) + 0.5) * dt;
+        let xi = gap * (extent * t * t).sinh();
+        for sign in [-1.0, 1.0] {
+            let p = (KF * KF + 2.0 * MASS * sign * xi).sqrt();
+            let log_ratio = 4.0 * (KF + p).ln() - 2.0 * (2.0 * MASS * xi).ln();
+            integral += 2.0 * extent * t * dt * G2 * DOS / (8.0 * KF * p) * log_ratio;
+        }
+    }
+    integral
+}
+
+/// Replace p by its upper bound in the positive weight, replace KF+p
+/// by its lower bound in the logarithm, and use sinh(u) <= exp(u)/2.
+fn high_frequency_lower_bound(gap: f64) -> f64 {
+    let extent = (SHELL / gap).asinh();
+    let max_p = (KF * KF + 2.0 * MASS * SHELL).sqrt();
+    let min_sum = KF + (KF * KF - 2.0 * MASS * SHELL).sqrt();
+    let log_constant = 4.0 * min_sum.ln() - 2.0 * (MASS * gap).ln();
+    G2 * DOS / (4.0 * KF * max_p) * extent * (log_constant - extent)
+}
+
+fn external_frequency() {
+    // Freeze the reference trial gap at the independently computed DS-B95 root.
+    let log_gap: f64 = 28.638;
+    let gap = SHELL * (-log_gap).exp();
+    let mesh = Mesh {
+        radial: 56,
+        frequency: 40,
+        transfer: 68,
+        patch: 36,
+    };
+    println!("omega_over_gap,omega,longitudinal,transverse,total");
+    for ratio in [
+        0.0,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1.0e4,
+        1.0e8,
+        0.1 / gap,
+        10.0 / gap,
+    ] {
+        let omega = gap * ratio;
+        let (l, t) = frequency_strength(log_gap, omega, mesh);
+        println!("{ratio:.12e},{omega:.12e},{l:.12},{t:.12},{:.12}", l + t);
+    }
+    let limit = high_frequency_limit(gap, 65_536);
+    let bound = high_frequency_lower_bound(gap);
+    assert!((limit - high_frequency_limit(gap, 32_768)).abs() < 1e-7);
+    assert!(limit > bound && bound > 1.0);
+    println!("large-frequency ratio {limit:.12}, analytic lower bound {bound:.12}");
 }

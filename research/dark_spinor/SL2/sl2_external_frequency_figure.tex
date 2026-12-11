@@ -1,0 +1,21 @@
+% DS-B96. Show how the density and transverse contributions change with
+% outgoing frequency. The plotted points are the Rust quadrature values.
+\documentclass[border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=13cm,height=6cm,xlabel={Absolute outgoing Euclidean frequency in model units},
+ ylabel={Right-hand side divided by the trial gap},grid=major,
+ legend pos=north west,ymin=0,ymax=3.55,xtick={1e-14,1e-11,1e-8,1e-5,1e-2,1e1}]
+\addplot+[mark=*,thick] table[x=omega,y=total,col sep=comma]{sl2_external_frequency_figure.csv};
+\addlegendentry{Total}
+\addplot+[mark=square*,thick] table[x=omega,y=longitudinal,col sep=comma]{sl2_external_frequency_figure.csv};
+\addlegendentry{Density}
+\addplot+[mark=triangle*,thick] table[x=omega,y=transverse,col sep=comma]{sl2_external_frequency_figure.csv};
+\addlegendentry{Transverse}
+\addplot[black,dashed] coordinates {(1e-15,1) (10,1)};
+\addlegendentry{Gap condition}
+\end{semilogxaxis}
+\end{tikzpicture}
+\end{document}

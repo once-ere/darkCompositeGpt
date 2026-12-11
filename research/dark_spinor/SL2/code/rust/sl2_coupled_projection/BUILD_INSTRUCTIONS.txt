@@ -12,3 +12,22 @@ For the continuous-transfer scalar projection (DS-B95), use
 Compare with SL2/results/sl2_continuous_gap_rust.txt. The gap remains
 constant on the shell. The transfers in the density and transverse
 polarizations and the conditional vertex factor are integrated variables.
+
+For the outgoing-frequency test (DS-B96), use
+    cargo run --release --locked --offline -- --external-frequency
+Compare stdout with SL2/results/sl2_external_frequency_rust.txt. The
+first column is frequency divided by the trial gap. The next column is
+frequency in model units. The last three are the density contribution,
+transverse contribution and total, each divided by the trial gap.
+Run the independent Wolfram calculation from the repository root:
+    /Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script research/dark_spinor/SL2/code/wolfram/sl2_external_frequency.wl
+Compare stdout with SL2/results/sl2_external_frequency_wolfram.txt.
+The Wolfram output uses *^ for exponential notation.
+
+To rebuild the DS-B96 graph from the repository root, run:
+    s=research/dark_spinor/SL2
+    build=$(mktemp -d)
+    cp "$s/sl2_external_frequency_figure.tex" "$s/results/sl2_external_frequency_figure.csv" "$build/"
+    (cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_external_frequency_figure.tex)
+    open "$build/sl2_external_frequency_figure.pdf"
+The figure CSV contains the positive-frequency rows of the Rust table.
