@@ -1,0 +1,1 @@
+"DS-G97a exact_scaled_integral="(E^eps*Sqrt[Pi]*Erfc[Sqrt[eps]])/4" limit="Sqrt[Pi]/4" sample_1e_minus_8="0.44306346715718032290933848258142312493`14.
