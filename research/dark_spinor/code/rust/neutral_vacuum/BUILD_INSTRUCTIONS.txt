@@ -30,3 +30,10 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 
 The output lists massive and residual massless row contributions and the
 total operator-norm bounds at fixed cutoff Lambda=m_Z and alpha_d=0.1.
+
+For the neutral contact potential with a Euclidean proper-time cutoff, run
+
+cargo build --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bins
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_proper_time
+
+Append -- --curve to print the below- and above-threshold potentials as CSV.
