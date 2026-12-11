@@ -1,3 +1,7 @@
+# Compute the prescribed matching estimate for a symmetric vector relic.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/zeugon_freezeout.py
+# Compare stdout with results/zeugon_freezeout_python.txt.
 """Evaluate the prescribed one-channel zeugon freeze-out approximation."""
 import math
 
@@ -11,6 +15,8 @@ CONVERSION_PER_GEV = 2891.2 / 1.053672e-5
 TARGET_OMEGA_H2 = 0.120
 
 
+# Use the nonrelativistic equilibrium yield at the chosen matching point.
+# Integrate the inverse yield beyond it with the tree-level rate.
 def matching_estimate():
     y_eq = (
         6 * (X_F / (2 * math.pi))**1.5 * math.exp(-X_F)
@@ -33,6 +39,8 @@ def matching_estimate():
     return mass_gev, y_infinity, y_eq * tail_term / mass_gev
 
 
+# The main report gives the mass in TeV and an independent dark-radiation
+# conversion from the late temperature ratio.
 if __name__ == "__main__":
     mass, yield_final, rate_over_hubble = matching_estimate()
     delta_neff = (8 / 7) * (11 / 4)**(4 / 3) * TEMPERATURE_RATIO**4

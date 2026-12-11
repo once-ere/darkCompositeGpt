@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Verify the spinor-to-vector convention changes used in the M31
+# calculation.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/lord_m31_dictionary.py
+# Compare stdout with results/lord_m31_dictionary_python.txt.
 """Exact dyadic/Gaussian matrix witnesses for Lord and the M31 conventions."""
 from itertools import product
 
@@ -13,6 +18,8 @@ PAULI = [ONE, [[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]]
 SIGN = [1, -1, -1, -1]
 
 
+# The adjugate is the transpose of the cofactor matrix. Dividing it by
+# the determinant gives the inverse when the determinant is nonzero.
 def cofactor(m):
     return [[m[1][1], -m[0][1]], [-m[1][0], m[0][0]]]
 
@@ -21,10 +28,13 @@ def three(a, b, c):
     return matmul(matmul(a, b), c)
 
 
+# Build the Clifford block giving the slashed form of a real vector.
 def clifford(x):
     return blocks(ZERO, x, cofactor(x), ZERO)
 
 
+# Compare the two block orderings and their Lorentz transformations with the
+# same numerical spin element.
 def main():
     gamma = gamma_matrices()
     swap = gamma[0]

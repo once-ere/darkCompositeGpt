@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
+# Verify the massive-only channel bound and a Coulomb variational estimate.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/zeugon_vacuum_bounds.py
+# Compare stdout with results/zeugon_vacuum_bounds_python.txt.
 """Exact benchmark checks of the static vacuum two-body inequalities."""
 from fractions import Fraction as F
 from math import factorial, sqrt
 
 alpha = F(1, 10)
 mu = F(5, 2)  # mediator mass units
+# Square the dimensionless massive-exchange strength to compare exact
+# rational inputs before taking the root.
 strength2 = 8 * mu**2 * alpha**2
 assert strength2 == F(1, 2)
 assert strength2 < 1
 print(f"DS-B26 massive-only vacuum bound {sqrt(strength2):.12f} < 1: PASS")
 
+# Use the minimum principal quantum number for the selected orbital angular
+# momentum. The Coulomb eigenstate supplies a variational upper bound.
 def trial_energy(l):
     k = l + 1
     beta = mu * alpha / k

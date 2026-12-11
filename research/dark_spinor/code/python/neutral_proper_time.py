@@ -1,3 +1,7 @@
+# Evaluate the proper-time-regulated neutral pseudoscalar saddle and stress.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/neutral_proper_time.py
+# Compare stdout with results/neutral_proper_time_python.txt.
 """Independent exponential-integral and metric checks of the vacuum benchmark."""
 from math import exp, log, pi, prod, sqrt
 
@@ -6,6 +10,8 @@ M2 = 0.01
 A = 3 / (4 * pi ** 2)
 
 
+# Use the series for the exponential integral at positive dimensionless mass
+# squared. The next two integrals follow by integration by parts.
 def e1(z):
     assert 0 < z <= 2
     term = total = -z
@@ -26,6 +32,8 @@ def j3(z):
 critical = 1 / (A * j2(M2))
 g = 1.25 * critical
 z = 0.08
+# Solve the scalar gap equation for dressed mass squared and recover the
+# field amplitude from the difference of mass squares.
 for _ in range(8):
     z += (j2(z) - 1 / (A * g)) / e1(z)
 s = sqrt(z - M2)
@@ -39,6 +47,8 @@ def action(inverse_diagonal):
     return -potential / sqrt(abs(prod(inverse_diagonal)))
 
 
+# Differentiate with respect to the diagonal inverse-metric component at
+# fixed field to test the stress tensor signs.
 def stress(index):
     plus, minus = [1, -1, -1, -1], [1, -1, -1, -1]
     dx = 1e-5

@@ -1,3 +1,8 @@
+# Compute the velocity-selective annihilation energy moment in the Maxwell
+# approximation.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/kinetic_energy_moment.py
+# Compare stdout with results/kinetic_energy_moment_python.txt.
 """Verify the Coulomb energy moment and the relic-density conversion."""
 from math import exp, expm1, pi, sqrt
 
@@ -5,12 +10,16 @@ x, alpha = 30000, 0.1
 c = pi * alpha * sqrt(x)
 
 
+# Use the Coulomb correction expressed in the dimensionless relative-speed
+# variable w, with a limiting form at large exponent.
 def correction(w, exponent):
     if not w or c/w > 80:
         return 0.0
     return 4 / sqrt(pi) * w**exponent * exp(-w*w) * (c/w) / expm1(c/w)
 
 
+# Change the speed moment by inserting the indicated power of w before
+# quadrature. Their ratio sets the loss of kinetic energy per annihilation.
 def integral(exponent):
     n = 4096
     h = 10 / n

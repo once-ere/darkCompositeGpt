@@ -1,3 +1,7 @@
+# Check stress conservation for the local homogeneous curvature coupling.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/neutral_curvature_flrw.py
+# Compare stdout with results/neutral_curvature_flrw_python.txt.
 """Numerical check of the covariant FLRW stress reduction and vacuum shift."""
 
 
@@ -25,12 +29,17 @@ def v(t):
     return -.003 + .002*t + .008*t*t
 
 
+# Evaluate the density and pressure obtained by varying the local curvature
+# term including the time derivatives of its coefficient.
 def stress(t, offset):
     return (v(t)+offset+6*c(t)*h(t)**2+6*h(t)*cdot(t),
             -v(t)-offset-2*c(t)*(2*hdot(t)+3*h(t)**2)
             -2*(cddot(t)+2*h(t)*cdot(t)))
 
 
+# Use an explicit time-dependent background and order-parameter history to
+# check the sourced conservation identity. Also test a constant energy and
+# pressure shift.
 for t in (-.3, .1, .7):
     eps = 1e-5
     rho, p = stress(t, 0)

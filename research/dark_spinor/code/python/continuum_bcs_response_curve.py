@@ -1,3 +1,8 @@
+# Collect finite-cutoff and infinite-domain response data into one figure
+# table.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/continuum_bcs_response_curve.py results "$output"
+# Set output to a new CSV path. Compare it with figures/continuum_bcs_response_curve.csv.
 """Build the cutoff figure table from the stored Rust and Wolfram outputs."""
 import csv
 from pathlib import Path
@@ -7,6 +12,9 @@ import sys
 
 def main():
     results, output = map(Path, sys.argv[1:])
+    # Select one transfer and frequency and the finest retained common
+    # radial panel count. These rows supply the positive inverse-cutoff
+    # points.
     with (results / "continuum_bcs_response_results.csv").open() as stream:
         selected = [
             row for row in csv.DictReader(stream)
@@ -18,6 +26,8 @@ def main():
     def field(label):
         return re.search(re.escape(label) + r'="([\d.]+)', wolfram).group(1)
 
+    # Use the independent Wolfram infinite-domain result at inverse cutoff
+    # zero, followed by the sorted finite-radius points.
     rows = [(0.0, field("DS-B65 gap"), field(" pi"), field(" D"))]
     rows += sorted(
         (1 / float(row["cutoff"]), row["gap"], row["conserving_pi"], row["screened"])

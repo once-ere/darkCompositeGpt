@@ -1,3 +1,7 @@
+# Build the spin and adjoint matrices for the Weyl Yukawa contractions.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/compact_yukawa_ray.py
+# Compare stdout with results/compact_yukawa_ray_python.txt.
 """Independent Weyl-matrix contractions for the real adjoint Yukawa."""
 import itertools
 from math import sqrt
@@ -23,6 +27,8 @@ def trace(a):
 
 
 s = [[0, 1], [-1, 0]]
+# The alternating symbol gives the three Hermitian adjoint generators. Form
+# the Weyl Yukawa matrices as a product of the spin and internal tensors.
 t = [[[-1j*ep(a,i,j) for j in range(3)] for i in range(3)] for a in range(3)]
 Y = [[[s[i//3][j//3]*g[i%3][j%3] for j in range(6)] for i in range(6)] for g in t]
 for a,b in itertools.product(range(3), repeat=2):
@@ -33,6 +39,8 @@ for a in Y:
     norm = times(H(a), a)
     assert trace(times(norm,norm)) == 4
 print("DS-G83 Weyl trace equals four per adjoint and Yukawa sandwich equals one: PASS")
+# Evaluate the fixed ratios of Yukawa and scalar couplings to the gauge
+# coupling for one and two adjoint species.
 for n in (1,2):
     b=(21-8*n)/3
     z=(12-b)/(4+4*n)

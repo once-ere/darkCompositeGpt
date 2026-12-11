@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Verify that the manuscript blocks agree with the companion claim ledger.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/claims_gate.py --tex SL2/sl2_calculation_replay.tex --ledger SL2/sl2_calculation_replay_claims.csv
 """Pre-build gate for a Markdown body embedded in a LaTeX file.
 
 Every non-heading Markdown block must carry a hidden CLAIMS annotation whose
@@ -34,6 +37,8 @@ def main() -> int:
     args = parser.parse_args()
 
     tex = args.tex.read_text(encoding="utf-8")
+    # Only the Markdown content inside the TeX environment participates in
+    # the claim ledger.
     opening = "\\begin{markdown}\n"
     closing = "\n\\end{markdown}"
     if opening not in tex or closing not in tex:
@@ -49,6 +54,8 @@ def main() -> int:
     if not rows or not required.issubset(rows[0]):
         return fail(f"ledger must contain columns: {', '.join(sorted(required))}")
 
+    # Index by claim identifier and reject invalid statuses, duplicates,
+    # missing evidence, or malformed computation identifiers.
     by_id: dict[str, dict[str, str]] = {}
     for row in rows:
         claim_id = row["id"].strip()
@@ -65,6 +72,8 @@ def main() -> int:
             return fail(f"{claim_id} contains a malformed check ID")
         by_id[claim_id] = row
 
+    # Split at blank lines and compare each annotated block with its
+    # declared ledger text, folding only whitespace.
     blocks = [block.strip() for block in re.split(r"\n\s*\n", body.strip()) if block.strip()]
     annotated_count = 0
     for number, block in enumerate(blocks, start=1):

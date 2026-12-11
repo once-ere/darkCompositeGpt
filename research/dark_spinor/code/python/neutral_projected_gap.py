@@ -1,3 +1,7 @@
+# Bound the positive projected vacuum gap integral operator.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/neutral_projected_gap.py
+# Compare stdout with results/neutral_projected_gap_python.txt.
 """Independent midpoint checks of the two projected exchange row norms."""
 from math import asinh, hypot, log1p, pi
 
@@ -8,12 +12,16 @@ def midpoint(f, n):
     return sum(f((i + 0.5) / n) for i in range(n)) / n
 
 
+# Average the exchange over the polar angle at nonzero sampled radii.
+# The zero external radius is integrated separately using its limit.
 def kernel(momentum, source, mass):
     spread = 4 * momentum * source
     base = (momentum - source) ** 2 + mass * mass
     return log1p(spread / base) / spread
 
 
+# Bound the operator in the maximum norm by integrating its largest row;
+# compare this bound with the separate finite-momentum row.
 for bare, expected in ((0.1, 0.311492508995), (1.0, 0.104397765448), (5.0, 0.024072717205)):
     weight = lambda k: k * k / hypot(k, bare)
     massive = 4 * SCALE * midpoint(lambda k: weight(k) / (1 + k * k), 32768)

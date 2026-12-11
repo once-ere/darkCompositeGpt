@@ -1,3 +1,7 @@
+# Compute spatial derivatives of the interband pseudoscalar response.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/neutral_vacuum_gradient.py
+# Compare stdout with results/neutral_vacuum_gradient_python.txt.
 """Direct small-momentum integration of the neutral contact response."""
 from math import hypot, pi, sqrt
 from neutral_vacuum import radial_integral
@@ -6,6 +10,8 @@ BARE = 0.1
 PREF = 3 / pi**2
 
 
+# Use the symmetric routing of the external momentum into plus and minus
+# shifts and include the corresponding interband matrix element.
 def susceptibility(q, t, mass, field_squared):
     def shell(p):
         def angular(cosine):
@@ -20,6 +26,8 @@ def susceptibility(q, t, mass, field_squared):
     return PREF * radial_integral(shell, panels=512)
 
 
+# Extract the coefficient quadratic in momentum at zero frequency and at the
+# pole using centered differences in momentum squared.
 if __name__ == "__main__":
     zero_gap = radial_integral(lambda p: p**2 / hypot(p, BARE))
     low, high = BARE, 2.0

@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Check the homogeneous rotating complex scalar equation of state.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/rotating_fluid.py
+# Compare stdout with results/rotating_fluid_python.txt.
+# Pass --csv to regenerate figures/rotating_fluid_eos.csv.
 """Adiabatic canonical scalar equation of state on the rotating branch."""
 import argparse
 import csv
@@ -7,6 +12,8 @@ from math import isclose, sqrt
 import sys
 
 
+# The dimensionless quartic-to-quadratic contribution y determines the
+# pressure-to-density ratio and the adiabatic sound speed.
 def eos(y):
     return y / (2 + 3 * y), y / (1 + 3 * y)
 
@@ -15,6 +22,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", action="store_true", help="sample equation of state for the plot")
     args = parser.parse_args()
+    # The plotting mode emits the same algebraic formulas on a logarithmic
+    # sampling grid.
     if args.csv:
         writer = csv.writer(sys.stdout)
         writer.writerow(("quartic_ratio", "w", "sound_speed_squared"))

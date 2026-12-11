@@ -1,3 +1,8 @@
+# Independently integrate retarded density response from the stored
+# discretized gap.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/mixed_pair_retarded_ward.py figures/mixed_pair_off_shell_curve.csv
+# Compare stdout with results/mixed_pair_retarded_ward_python.txt.
 """Independently integrate the retarded paired density from archived gap data."""
 from bisect import bisect_left
 from cmath import phase
@@ -28,6 +33,8 @@ def integrate(path):
         profile = [(float(r["xi"]), float(r["paired"])) for r in csv.DictReader(stream)]
     xs, gaps = zip(*profile)
 
+    # Interpolate between adjacent dispersion grid points and use the
+    # nearest stored value beyond the tabulated ends.
     def gap(x):
         upper = bisect_left(xs, x)
         if upper == 0:
@@ -37,6 +44,9 @@ def integrate(path):
         lower = upper - 1
         return gaps[lower] + (gaps[upper] - gaps[lower]) * (x - xs[lower]) / (xs[upper] - xs[lower])
 
+    # Use the mean of the two central gap nodes to set the dimensionless
+    # probe scale. The hyperbolic change of variable resolves the small
+    # energy region.
     gap_f = (gaps[47] + gaps[48]) / 2.0
     span = math.asinh(0.02 / gap_f)
     probes = [0, 1.25 + 0.03j, 2.4 + 0.03j]
@@ -52,6 +62,9 @@ def integrate(path):
             upper, lower = center + offset, center - offset
             p = complex(upper, gap(upper))
             m = complex(lower, gap(lower))
+            # The angle of each complex dispersion-gap pair is its particle-
+            # hole mixing angle. Their difference gives the interband
+            # overlap.
             overlap = math.sin((phase(p) - phase(m)) / 2.0) ** 2
             energy = abs(p) + abs(m)
             numerator = 0.5 * angular * measure * overlap * energy

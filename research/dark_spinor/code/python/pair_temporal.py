@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Derive amplitude and phase response weights and temporal coefficients in
+# the pairing shell.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/pair_temporal.py
+# Compare stdout with results/pair_temporal_python.txt.
 """Check Nambu transition weights and homogeneous temporal coefficients."""
 from math import asinh, hypot, log, pi, sinh
 from model_checks import matmul
@@ -8,6 +13,8 @@ i2 = [[1, 0], [0, 1]]
 t1, t2, t3 = ([[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]])
 
 
+# Build spectral projectors of the two-band Nambu Hamiltonian and take the
+# trace for an interband transition induced by each vertex.
 def transition(xi, gap, left, right):
     h = add(scale(xi,t3),scale(-gap,t1))
     rotation = scale(1/hypot(xi,gap),h)
@@ -16,6 +23,8 @@ def transition(xi, gap, left, right):
     return trace(matmul(matmul(matmul(lower,left),upper),right))
 
 
+# Check the zero-frequency curvatures separately from the quadratic
+# frequency expansion, using the gap equation in both.
 if __name__ == "__main__":
     for xi in (-3, 0, 3):
         assert abs(transition(xi,4,t1,t1)-(xi/hypot(xi,4))**2) < 1e-15

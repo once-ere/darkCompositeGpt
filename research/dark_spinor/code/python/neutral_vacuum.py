@@ -1,7 +1,13 @@
+# Evaluate the neutral pseudoscalar saddle at a fixed sharp spatial cutoff.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/neutral_vacuum.py
+# Compare stdout with results/neutral_vacuum_python.txt.
 """Independent quadrature for the Revision 3 parity-breaking vacuum benchmark."""
 import math
 
 
+# Apply composite Simpson quadrature up to unit cutoff. The caller puts
+# the radial phase-space factor p squared into the integrand.
 def radial_integral(func, panels=4096):
     step = 1 / panels
     total = func(0.0) + func(1.0)
@@ -10,6 +16,9 @@ def radial_integral(func, panels=4096):
     return total * step / 3
 
 
+# The inverse zero-field susceptibility fixes the critical coupling.
+# Above it, solve the nonzero-field condition and test the curvature and
+# energy difference.
 if __name__ == "__main__":
     m = 0.1
     prefactor = 3 / math.pi**2

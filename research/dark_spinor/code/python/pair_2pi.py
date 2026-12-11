@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Check the reduced two-particle-irreducible pairing functional on simple
+# Nambu matrices.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/pair_2pi.py
+# Compare stdout with results/pair_2pi_python.txt.
 """Directional 2PI variation and stationary potential in the separable shell."""
 from cmath import log as complex_log
 from math import asinh, hypot, isclose, log, pi, sinh
@@ -9,10 +14,13 @@ def determinant(g):
     return g[0][0] * g[1][1] - g[0][1] * g[1][0]
 
 
+# The two-by-two matrix inverse is the adjugate divided by the determinant.
 def inverse(g):
     return scale(1 / determinant(g), [[g[1][1], -g[0][1]], [-g[1][0], g[0][0]]])
 
 
+# Sum the trace and log determinant over retained frequency samples. The
+# pairing interaction couples the anomalous sums.
 def value(samples, inverse_free, weights, lam):
     plus = sum(w * g[0][1] for w, g in zip(weights, samples))
     minus = sum(w * g[1][0] for w, g in zip(weights, samples))
@@ -20,6 +28,8 @@ def value(samples, inverse_free, weights, lam):
                for w, a, g in zip(weights, inverse_free, samples)) - lam * plus * minus
 
 
+# Check the matrix variation by directional finite differences and compare
+# the stationary solution with the auxiliary-field gap.
 def main():
     samples = ([[2, 0.3j], [0.1 + 0.2j, 1]], [[1.2, 0.4j], [-0.1j, 0.8]])
     directions = ([[0.3, -0.1j], [0.5, -0.4]], [[-0.2, 0.7], [0.1j, 0.2]])

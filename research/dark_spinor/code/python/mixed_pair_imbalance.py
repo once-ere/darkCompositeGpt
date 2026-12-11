@@ -1,7 +1,13 @@
+# Compute the uniform mixed-pair gap and its stability at a species
+# mismatch.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/mixed_pair_imbalance.py
+# Compare stdout with results/mixed_pair_imbalance_python.txt.
 """Independently integrate the finite-shell Revision 2 grand potential."""
 import math
 
 
+# Use composite Simpson quadrature over the dimensionless radial shell.
 def integrate(f, start, end, panels=4096):
     step = (end - start) / panels
     total = f(start) + f(end)
@@ -10,6 +16,8 @@ def integrate(f, start, end, panels=4096):
     return total * step / 3
 
 
+# Locate the homogeneous energy crossing and the normal instability
+# separately. The blocked gapless solution is evaluated with its curvature.
 if __name__ == "__main__":
     inverse_coupling = 3 * math.pi / math.log(5)
     gap = 1 / math.sinh(inverse_coupling)

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Check the adjoint gauge matrix element and the tree-level fermion width.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/zeugon_decay_width.py
+# Compare stdout with results/zeugon_decay_width_python.txt.
 """Exact compact charge vertices and one-adjoint tree vector width."""
 from fractions import Fraction as F
 from lord_audit import add, blocks, matmul, scale, trace
@@ -6,6 +10,8 @@ from lord_spin_curvature import gamma_matrices
 from noncompact_gauge import adjoint
 
 
+# Use the alternating tensor to build the generators in the real adjoint
+# basis.
 def epsilon(a, b, c):
     if len({a, b, c}) != 3:
         return 0
@@ -16,6 +22,8 @@ def norm(v):
     return matmul(adjoint(v), v)[0][0].real
 
 
+# Rotate to charge eigenstates before comparing adjacent weights. Include
+# the equal-mass two-body phase-space factor for open channels.
 def main():
     t1,t2,t3=[[[-1j*epsilon(a,b,c) for c in range(3)] for b in range(3)] for a in range(3)]
     up=add(t1,scale(1j,t2))

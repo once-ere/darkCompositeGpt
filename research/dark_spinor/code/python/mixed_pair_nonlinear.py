@@ -1,3 +1,8 @@
+# Verify finite-amplitude plane-wave free energy with independent
+# quadrature.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/mixed_pair_nonlinear.py
+# Compare stdout with results/mixed_pair_nonlinear_python.txt.
 """Cross-check nonlinear plane-wave energies using angular quadrature."""
 from math import asinh, hypot, log, pi, sinh, sqrt
 
@@ -11,6 +16,9 @@ def simpson_unit(f, n=1024):
             + 2 * sum(f(i/n) for i in range(2,n,2))) / (3*n)
 
 
+# Below the excitation threshold there is no blocked quasiparticle
+# contribution. Above threshold take the exact zero-temperature occupation
+# condition.
 def blocked(x, d):
     if x <= d:
         return 0.0
@@ -18,6 +26,8 @@ def blocked(x, d):
     return x*r - d*d*asinh(r/d)
 
 
+# Split each integral at the square-root onset before quadrature to keep
+# panels on a smooth branch.
 def segment(d, bottom, top):
     """Integrate the blocked portion with a regular threshold coordinate."""
     if top <= d:
@@ -30,6 +40,8 @@ def segment(d, bottom, top):
     return simpson_unit(integrand)
 
 
+# Average over the angle between pair momentum and constituent momentum. The
+# mismatch and Doppler shift combine before applying the blocking condition.
 def energy(d, u, b):
     if d == 0.0:
         return 0.0

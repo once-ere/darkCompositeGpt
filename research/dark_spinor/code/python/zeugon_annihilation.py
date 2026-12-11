@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Check the charged-vector annihilation amplitudes with exact contractions.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/zeugon_annihilation.py
+# Compare stdout with results/zeugon_annihilation_python.txt.
 """Exact charged-vector annihilation tensor at threshold."""
 from fractions import Fraction
 from itertools import product
@@ -14,12 +18,16 @@ def metric(a, b):
     return ETA[a] if a == b else 0
 
 
+# Use the Yang–Mills cubic tensor with all momenta incoming and the stated
+# Lorentz metric.
 def vertex(a, b, c, p, q, k):
     return (metric(a, b) * ETA[c] * (p[c] - q[c])
             + metric(b, c) * ETA[a] * (q[a] - k[a])
             + metric(c, a) * ETA[b] * (k[b] - p[b]))
 
 
+# Connect two cubic vertices with the massive-vector numerator. Both photon
+# orderings enter the total exchange amplitude.
 def exchange(a, b, i, j, first, second):
     transfer = tuple(x-y for x,y in zip(P,first))
     neg_transfer = tuple(-q for q in transfer)
@@ -41,6 +49,8 @@ def amplitude(a,b,i,j):
     return exchange(a,b,i,j,K1,K2)+exchange(a,b,j,i,K2,K1)-contact(a,b,i,j)
 
 
+# Test the Ward identity by replacing either outgoing polarization with its
+# momentum. Then sum physical polarizations and decompose the initial spin.
 def main():
     spin = range(1,4)
     transverse = range(1,3)

@@ -1,3 +1,8 @@
+# Check the determinant and archived trial energies of a standing-wave
+# pairing state.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/mixed_pair_standing_wave.py results
+# Compare stdout with results/mixed_pair_standing_wave_python.txt.
 """Audit the standing-wave transcripts against a direct chain determinant."""
 from math import isclose, log
 from pathlib import Path
@@ -7,6 +12,8 @@ import sys
 RESULTS = Path(sys.argv[1]) if len(sys.argv) == 2 else Path(__file__).resolve().parents[2] / "results"
 
 
+# Eliminate by row pivoting and track the sign of each row swap in the
+# determinant.
 def determinant(matrix):
     value = 1
     for col in range(len(matrix)):
@@ -23,6 +30,8 @@ def determinant(matrix):
     return value
 
 
+# Form the determinant of the finite mode chain with the chosen pairing
+# harmonics before taking the logarithm.
 def logdet(chain, amplitudes):
     harmonics = list(range(-3, 5))
     matrix = [[0j for _ in harmonics] for _ in harmonics]
@@ -37,6 +46,8 @@ spot = sum(
     logdet(j, (0.13, 0.13)) - logdet(j, (0.13, 0)) - logdet(j, (0, 0.13)) + logdet(j, (0, 0))
     for j in range(2)
 )
+# Compare the Rust and Wolfram transcripts for the same spectral test and
+# use the retained Rust grid for the coarse-fine energy comparison.
 rust = (RESULTS / "mixed_pair_standing_wave_rust.txt").read_text()
 wolfram = (RESULTS / "mixed_pair_standing_wave_wolfram.txt").read_text()
 for transcript in (rust, wolfram):

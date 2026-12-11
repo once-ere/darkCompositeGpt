@@ -1,3 +1,8 @@
+# Check a kinetic decoupling crossing and late dark-radiation conversion for
+# the prescribed background.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/kinetic_populations.py
+# Compare stdout with results/kinetic_populations_python.txt.
 """Recompute the entropy, drag crossing and reported present populations."""
 from math import log, pi
 
@@ -9,11 +14,15 @@ today = 2.348e-13
 equal = 0.8e-9
 
 
+# Use a smooth interpolation between adjacent effective relativistic counts
+# before forming the expansion and drag ratios.
 def smooth(t, middle, halfspan):
     u = min(1, max(0, (1 + log(t / middle) / halfspan) / 2))
     return u*u*(3-2*u)
 
 
+# Compare Thomson drag from the dark radiation bath with the Hubble
+# expansion rate, using the entropy-adjusted temperature ratio.
 def drag(t):
     common = sum(a*smooth(t,b,c) for a,b,c in
                  ((20.5,40,.65),(24.5,.8,.65),(44.5,.055,.65),(6.5,.027,.55)))
@@ -37,6 +46,8 @@ for _ in range(50):
         lo = mid
 crossing = (lo+hi)/2
 assert abs(crossing-.023549553507)<2e-12
+# Convert the retained comoving yield to matter abundance independently of
+# the drag crossing.
 yield_now = 2.541918053458e-14
 omega = M * yield_now * (2891.2 / 1.053672e-5)
 assert abs(omega-.12)<5e-7

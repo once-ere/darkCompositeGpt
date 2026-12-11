@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Compare linear equations on first derivatives of right-handed Weyl spinors
+# in flat spacetime.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/lord_bw_jets.py
+# Compare stdout with results/lord_bw_jets_python.txt.
 """Exact flat-frame jet comparison of Weyl BW, divergence and cyclic tensor maps."""
 from fractions import Fraction
 from itertools import product
@@ -11,6 +16,8 @@ W = range(2)
 ETA = (1, -1, -1, -1)
 
 
+# Reduce the supplied columns over the rationals. Count pivots to obtain the
+# exact real dimension of the image.
 def rank(columns):
     pivots = {}
     for column in columns:
@@ -26,6 +33,8 @@ def rank(columns):
     return len(pivots)
 
 
+# Lower the vector indices before forming the Clifford commutators and
+# extract the right-handed two-component block.
 def bivector_pairs(gamma):
     charge = scale(1j, matmul(gamma[2], gamma[0]))
     low = [scale(factor, g) for factor, g in zip(ETA, gamma)]
@@ -36,6 +45,8 @@ def bivector_pairs(gamma):
     return matrices
 
 
+# A symmetric spinor component is labeled by the count of indices equal to
+# one. Sum those components to construct its real tensor representative.
 def tensor_basis(pairs, spin_rank, ones, weight):
     components = {}
     for slots in product(I, repeat=spin_rank):
@@ -51,6 +62,9 @@ def tensor_basis(pairs, spin_rank, ones, weight):
     return components
 
 
+# A first derivative is labeled by its derivative direction, spinor
+# component, and real or imaginary part. For each basis derivative build
+# columns for the three linear maps.
 def jet_maps(spin_rank, gamma, tensors):
     bw, divergence, cyclic = [], [], []
     for derivative, count, phase in product(I, range(spin_rank + 1), (1, 1j)):
@@ -87,6 +101,8 @@ def main():
                     assert values[a, b, c, d] + values[b, c, a, d] + values[c, a, b, d] == 0
                 for b, d in product(I, repeat=2):
                     assert sum(ETA[a] * values[a, b, a, d] for a in I) == 0
+        # Equality of row-space dimensions before and after stacking the
+        # linear maps tests equality of kernels.
         bw, div, cyc = jet_maps(spin_rank, gamma, tensors)
         if spin_rank == 4:
             total = [a + b + c for a, b, c in zip(bw, div, cyc)]

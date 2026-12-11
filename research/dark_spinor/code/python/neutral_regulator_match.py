@@ -1,3 +1,7 @@
+# Match the source and curvature between spatial and proper-time cutoffs.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/neutral_regulator_match.py
+# Compare stdout with results/neutral_regulator_match_python.txt.
 """Cross-check the matched source and curvature by real radial quadrature."""
 from math import exp, log, pi, sqrt
 
@@ -6,6 +10,7 @@ M2 = 0.01
 GAMMA = 0.5772156649015328606
 
 
+# Integrate up to unit spatial cutoff using the midpoint rule.
 def integrate(f, n=8192):
     return (f(0) + f(1) + 4 * sum(f(i / n) for i in range(1, n, 2))
             + 2 * sum(f(i / n) for i in range(2, n, 2))) / (3 * n)
@@ -31,6 +36,9 @@ s = 0.447798737522
 a = M2 + s * s
 g3 = 1.25 / (C * integrate(lambda p: p * p / sqrt(p * p + M2)))
 assert abs(C * integrate(lambda p: p * p / sqrt(p * p + a)) - 1 / g3) < 1e-12
+# Use the common stationary field to match the second derivative of the
+# potential. The proper-time scale follows from the fitted dimensionless
+# dressed mass.
 curvature = C * s * s * integrate(lambda p: p * p / (p * p + a) ** 1.5)
 scaled_mass = 0.2
 for _ in range(10):
@@ -38,6 +46,8 @@ for _ in range(10):
     scaled_mass += 2 * value * scaled_mass / (C * s * s * exp(-scaled_mass))
 scale = sqrt(a / scaled_mass)
 gpt = 4 / (C * scale ** 2 * e2(scaled_mass))
+# The normal state fixes the additive energy zero separately for each
+# regulated potential before comparing them.
 v3 = s * s / (2 * g3) - C * integrate(lambda p: p * p * (sqrt(p * p + a) - sqrt(p * p + M2)))
 vpt = s * s / (2 * gpt) + C * scale ** 4 / 8 * (e3(scaled_mass) - e3(M2 / scale ** 2))
 assert abs(scale - 1.027112314730) < 2e-12

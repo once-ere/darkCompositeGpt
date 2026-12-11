@@ -1,3 +1,13 @@
+# Compare bounded standing-wave trial states using the existing Cargo
+# driver.
+# From research/dark_spinor, run with Python 3:
+#   cargo build --manifest-path code/rust/mixed_pair_imbalance/Cargo.toml \
+#     --bin nonlinear_standing_wave --release --locked --offline
+# Set bin to the resulting binary and run:
+#   python3 -B code/python/mixed_pair_standing_scan.py "$bin" \
+#     figures/mixed_pair_nonlinear_curve.csv
+# Add --fine-csv figures/mixed_pair_standing_scan.csv for the refinement.
+# Compare stdout with the archived scan CSV or results/mixed_pair_standing_scan_fine.txt.
 """Compare bounded standing-wave candidates at five fixed mismatches."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -27,6 +37,8 @@ def search(pool, binary, b):
         energies = pool.map(lambda point: record(binary, cutoff, b, *point, orders), candidates)
         return min(zip(energies, candidates))
 
+    # First search a fixed rectangular candidate grid. Refine the candidate
+    # locally before changing the physical integration cutoff.
     coarse = [(d, u) for d in (0.04, 0.10, 0.16, 0.22, 0.28, 0.34, 0.40, 0.46, 0.52, 0.58)
               for u in (0.60, 0.70, 0.80, 0.90, 1.00, 1.10)]
     _, (d_hint, u_hint) = evaluate(coarse)
@@ -40,6 +52,8 @@ def fine_check(binary, scan):
     with scan.open(newline="") as stream:
         rows = {row["b"]: row for row in csv.DictReader(stream)}
 
+    # Increase the integration orders at the same selected trial and compare
+    # the refined energy with the lowest of three competitors.
     def check(b):
         row = rows[b]
         d, u = float(row["gap_per_harmonic"]), float(row["doppler"])
@@ -76,6 +90,8 @@ def main():
             selected.append((b, d, u, reduced))
         print("b,gap_per_harmonic,doppler,reduced_trial,physical_trial,uniform,plane_wave,normal", flush=True)
 
+        # Report a separate trial using the physical cutoff. The reduced-
+        # cutoff scan serves only to locate candidates.
         def check(item):
             b, d, u, diagnostic = item
             physical = record(args.binary, "174.65077716590787", b, d, u, ("28", "16", "12"))

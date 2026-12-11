@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
+# Match the finite-range attraction to the dimensionless shell coupling.
+# From research/dark_spinor, run with Python 3:
+#   python3 -B code/python/zeugon_matching.py
+# Compare stdout with results/zeugon_matching_python.txt.
 """Independent antiderivative check for the massive exchange angular projection."""
 from math import asinh, hypot, log, log1p, pi, sinh
 
 
+# Integrate the angle of momentum exchange at both constituent momenta on
+# the Fermi sphere.
 def endpoint_projection(alpha, kf, mz):
     """Evaluate the logarithmic antiderivative at each end of the angle range."""
     a, b = mz*mz + 2*kf*kf, 2*kf*kf
     return (8*pi*alpha/(3*b))*(log(a+b) - log(a-b))
 
 
+# The coefficients determine the dimensionless gap in cutoff units and the
+# corresponding relative trial energy.
 if __name__ == "__main__":
     alpha, kf, mz, mass, cutoff = 0.1, 1, 1, 5, 0.02
     strength = 4*pi*alpha/(3*kf*kf)*log1p(4*kf*kf/(mz*mz))
