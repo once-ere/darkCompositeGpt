@@ -1,0 +1,31 @@
+% DS-B84. Read the static and frequency samples printed by the Rust
+% normal-state response check. The panels use different axis scales.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.45cm},
+  width=7.5cm,height=5.4cm,grid=major,legend style={font=\small}]
+\nextgroupplot[title={Static polarization},xmode=log,ymode=log,
+ xlabel={Momentum magnitude $q$},ylabel={Static polarization},
+ legend pos=south east]
+\addplot[thick,blue!72!black,mark=*]
+ table[x=q,y=chi,col sep=comma]{sl2_static_response.csv};
+\addlegendentry{Density $\chi$}
+\addplot[thick,orange!82!black,mark=square*]
+ table[x=q,y=transverse,col sep=comma]{sl2_static_response.csv};
+\addlegendentry{Transverse $K_T$}
+\nextgroupplot[title={Screened propagators at $q=0.8$},
+ xlabel={Euclidean frequency $\nu$},ylabel={Propagator},
+ xtick={0.1,0.3,0.6},legend style={at={(0.98,0.96)},anchor=north east}]
+\addplot[thick,blue!72!black,mark=*]
+ table[x=nu,y=D00,col sep=comma]{sl2_dynamic_response.csv};
+\addlegendentry{$D_{00}$}
+\addplot[thick,orange!82!black,mark=square*]
+ table[x=nu,y=DT,col sep=comma]{sl2_dynamic_response.csv};
+\addlegendentry{$D_T$}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
