@@ -12,7 +12,7 @@ edge=Last[table][[1]];
 interpolation=Interpolation[({Log[1+#[[1]]/a],#[[2]]}& /@ table),InterpolationOrder->1];
 shape[n_?NumericQ] := If[n<=edge,interpolation[Log[1+n/a]],ratio+(Last[table][[2]]-ratio)(edge/n)^2];
 span=ArcSinh[0.1/a];
-rule[n_] := Module[{x,d,roots}, 
+rule[n_] := Module[{x,d,roots},
   roots=N[x/.NSolve[LegendreP[n,x]==0,x,Reals,WorkingPrecision->90],75];
   d=D[LegendreP[n,x],x];
   {N[(1+roots)/2],N[(1/((1-#^2)(d/.x->#)^2)& /@ roots)]}];
