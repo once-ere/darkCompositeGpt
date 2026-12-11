@@ -1,0 +1,5 @@
+Required tools: stable Rust and Cargo. No third-party dependencies.
+From this package directory:
+    cargo run --release --offline --locked
+The program checks the linearized scalar curvature on a complete transverse
+traceless basis and the poles and residues of the four-derivative propagator.

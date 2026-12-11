@@ -146,6 +146,9 @@ struct Reference {
 
 impl Reference {
     fn new(h: M) -> Self {
+        let [a, b, c, d] = h.0;
+        assert!((a + d).norm() < 1e-12 && a.1.abs() < 1e-12);
+        assert!((b - C(c.0, -c.1)).norm() < 1e-12);
         let energy = h.0[0].0.hypot(h.0[1].norm());
         let direction = h.scale(1.0 / energy);
         Self {
@@ -285,6 +288,7 @@ fn equilibrium(lattice: &Lattice, half: i32, source: f64, warm: Option<&Solution
         for q in 0..MOMENTA {
             for m in 0..=half {
                 let mut pi = 0.0;
+                let mut imaginary_pi = 0.0;
                 for p in 0..MOMENTA {
                     let pq = lattice.add[p][q];
                     pi += h[p].bubble(&h[pq], m) / MOMENTA as f64;
@@ -292,11 +296,13 @@ fn equilibrium(lattice: &Lattice, half: i32, source: f64, warm: Option<&Solution
                     for n in -half - m..half {
                         let old = ext(p, n);
                         let new = ext(pq, n + m);
-                        pi -= weight
-                            * (green[old].trace_product(green[new]).0
-                                - reference[old].trace_product(reference[new]).0);
+                        let difference = green[old].trace_product(green[new])
+                            - reference[old].trace_product(reference[new]);
+                        pi -= weight * difference.0;
+                        imaginary_pi -= weight * difference.1;
                     }
                 }
+                assert!(imaginary_pi.abs() < 1e-12);
                 let index = transfer(q, m);
                 assert!(1.0 + lattice.d0[q] * pi > 0.0);
                 polarization[index] = pi;
@@ -398,14 +404,9 @@ fn equilibrium(lattice: &Lattice, half: i32, source: f64, warm: Option<&Solution
 
 fn main() {
     let lattice = Lattice::new();
-    let p = (0..MOMENTA)
-        .min_by(|a, b| {
-            lattice.bare_h[*a].0[0]
-                .0
-                .abs()
-                .total_cmp(&lattice.bare_h[*b].0[0].0.abs())
-        })
-        .expect("nonempty lattice");
+    // Choose the same representative of the near-Fermi-level modes on every host.
+    // It has spatial momentum (3*pi/2, 3*pi/2, 3*pi/2) and fermion index zero.
+    let p = MOMENTA - 1;
     println!("half_window,gap_low,pi_static,pi_q1_m1,screen_static,static_amplitude_vertex,screen_response,nonlinear_residual,ward_sigma_error,ward_pi_error");
     let mut windows: Vec<_> = std::env::args()
         .skip(1)
