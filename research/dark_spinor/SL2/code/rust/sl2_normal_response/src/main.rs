@@ -124,6 +124,10 @@ fn pair_matrix(q: f64) {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--paired-current") {
+        paired_current();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--paired-neutral") {
         paired_neutral();
         return;
@@ -257,14 +261,7 @@ fn paired_density_scaled(w: f64, alpha: f64) -> f64 {
             let angular = midpoint(
                 |x| {
                     let shift = w * x;
-                    let plus = t + shift;
-                    let minus = t - shift;
-                    let e_plus = plus.hypot(1.0);
-                    let e_minus = minus.hypot(1.0);
-                    let product = e_plus * e_minus;
-                    let sum = e_plus + e_minus;
-                    // Rationalize one minus the projector dot product.
-                    let overlap = 4.0 * shift * shift / (product * (product + 1.0 + plus * minus));
+                    let (overlap, _, sum) = paired_overlaps(t, shift);
                     overlap * sum / (4.0 * alpha * alpha + sum * sum)
                 },
                 0.0,
@@ -337,4 +334,89 @@ fn paired_neutral() {
             println!("{alpha:.1},{w:.2},{density:.12},{coefficient:.12},{transverse:.12}");
         }
     }
+}
+
+// Density and current have distinct interband projector overlaps.
+// Rationalized numerators avoid subtracting nearly parallel projectors
+// at large energy. The current conjugates the lower projector by tau_3.
+fn paired_overlaps(t: f64, shift: f64) -> (f64, f64, f64) {
+    let plus = t + shift;
+    let minus = t - shift;
+    let e_plus = plus.hypot(1.0);
+    let e_minus = minus.hypot(1.0);
+    let product = e_plus * e_minus;
+    let sum = e_plus + e_minus;
+    let density = 4.0 * shift * shift / (product * (product + 1.0 + plus * minus));
+    // The current form 1-dot is well-conditioned near its maximum
+    // at low t, including t=0 where its rationalized form is 0/0.
+    let current = if plus * minus > 1.0 {
+        4.0 * t * t / (product * (product - 1.0 + plus * minus))
+    } else {
+        1.0 - (plus * minus - 1.0) / product
+    };
+    (density, current, sum)
+}
+
+fn current_fraction(w: f64, alpha: f64, longitudinal: bool) -> f64 {
+    midpoint(
+        |s| {
+            let theta = PI * s / 2.0;
+            let t = theta.tan();
+            let angular = midpoint(
+                |x| {
+                    let (_, overlap, e_sum) = paired_overlaps(t, w * x);
+                    let weight = if longitudinal {
+                        x * x
+                    } else {
+                        (1.0 - x * x) / 2.0
+                    };
+                    // The static loop integrates to the matched diamagnetic
+                    // term at every angle. Subtract it at the integrand level.
+                    let frequency_squared = 4.0 * alpha * alpha;
+                    3.0 * weight * overlap / e_sum * frequency_squared
+                        / (frequency_squared + e_sum * e_sum)
+                },
+                0.0,
+                1.0,
+                512,
+            );
+            angular * (PI / 2.0) / theta.cos().powi(2)
+        },
+        0.0,
+        1.0,
+        4096,
+    )
+}
+
+fn paired_current() {
+    // Verify the independent integrated static current before using its
+    // cancellation. Check also the interband matrix-element Ward relation.
+    for shift in [0.0_f64, 0.25, 1.0, 4.0] {
+        let integral = midpoint(
+            |s| {
+                let theta = PI * s / 2.0;
+                let (_, current, sum) = paired_overlaps(theta.tan(), shift);
+                current / sum * (PI / 2.0) / theta.cos().powi(2)
+            },
+            0.0,
+            1.0,
+            16_384,
+        );
+        assert!((integral - 1.0).abs() < 1.0e-8);
+        for t in [0.0, 0.125, 1.0, 3.0, 12.0] {
+            let (d, j, sum) = paired_overlaps(t, shift);
+            assert!((d * sum * sum - 4.0 * shift * shift * j).abs() < 1.0e-10);
+        }
+    }
+    println!("DS-B92 w,alpha,K_T_over_K_dia,K_L_over_K_dia,K_L_from_density");
+    for w in [0.2_f64, 1.0, 2.0, 4.0] {
+        for alpha in [0.0_f64, 0.5, 1.0, 2.0] {
+            let transverse = current_fraction(w, alpha, false);
+            let longitudinal = current_fraction(w, alpha, true);
+            let from_density = 3.0 * alpha * alpha / (w * w) * paired_density_scaled(w, alpha);
+            assert!((longitudinal - from_density).abs() < 1.0e-5);
+            println!("{w:.1},{alpha:.1},{transverse:.12},{longitudinal:.12},{from_density:.12}");
+        }
+    }
+    assert!((current_fraction(0.0, 1.0, false) - transverse_fraction(1.0)).abs() < 1.0e-6);
 }

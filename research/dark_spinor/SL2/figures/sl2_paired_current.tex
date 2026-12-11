@@ -1,0 +1,23 @@
+% DS-B92. Longitudinal and transverse current response at finite
+% spatial transfer, both divided by the same diamagnetic scale.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=10.7cm,height=6.2cm,grid=major,
+ title={Finite-momentum current at $\nu=2\Delta$},
+ xlabel={$w=v_F q/(2\Delta)$},ylabel={Current response / diamagnetic scale},
+ xmin=0,xmax=4.25,ymin=0,ymax=0.45,legend pos=south west]
+\addplot[blue!75!black,thick,mark=*]
+ table[x=w,y=K_T_over_K_dia,col sep=comma]{sl2_paired_current.csv};
+\addlegendentry{Transverse}
+\addplot[teal!75!black,thick,mark=square*]
+ table[x=w,y=K_L_over_K_dia,col sep=comma]{sl2_paired_current.csv};
+\addlegendentry{Longitudinal}
+\addplot[black,only marks,mark=o]
+ table[x=w,y=K_L_from_density,col sep=comma]{sl2_paired_current.csv};
+\addlegendentry{From density via Ward identity}
+\end{axis}
+\end{tikzpicture}
+\end{document}

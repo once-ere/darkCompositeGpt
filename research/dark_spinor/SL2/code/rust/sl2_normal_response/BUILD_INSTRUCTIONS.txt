@@ -18,3 +18,10 @@ Replay the neutral paired-block response (DS-B91):
 Compare stdout with SL2/results/sl2_paired_neutral_response_rust.txt.
 The charged constituents have opposite residual charges. The uniform
 gap is prescribed and the current vertices come from the quadratic action.
+
+Replay the finite-momentum longitudinal and transverse current response
+(DS-B92):
+    cargo run --release --locked --offline -- --paired-current
+Compare stdout with SL2/results/sl2_paired_current_rust.txt. The density
+and spatial loops are evaluated independently in the same quadratic
+neutral paired block with a fixed gap.
