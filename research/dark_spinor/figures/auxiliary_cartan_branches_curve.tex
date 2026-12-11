@@ -1,0 +1,15 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=12.5cm,height=7.0cm,
+ xlabel={Auxiliary amplitude $t$},ylabel={Normalized action-density difference $U_f$},
+ grid=major,legend pos=north west]
+\addplot[blue!65!black,very thick] table[x=amplitude,y=aligned,col sep=comma]{auxiliary_cartan_branches_curve.csv};
+\addlegendentry{Aligned trial}
+\addplot[orange!85!black,thick,dashed] table[x=amplitude,y=split,col sep=comma]{auxiliary_cartan_branches_curve.csv};
+\addlegendentry{Split trial}
+\end{axis}
+\end{tikzpicture}
+\end{document}

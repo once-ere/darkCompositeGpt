@@ -1,4 +1,5 @@
 [package]
+default-run = "neutral_formation"
 name = "neutral_formation"
 version = "0.1.0"
 edition = "2021"
