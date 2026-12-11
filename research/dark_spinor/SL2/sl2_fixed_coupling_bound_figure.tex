@@ -1,0 +1,18 @@
+% DS-G97u. Show the checked aligned radial phase, without a full-lattice
+% simulation. The scale t multiplies the four scaled Lorentz matrices.
+\documentclass[border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=11.8cm,height=5.65cm,xlabel={Phase scale $t$},
+ ylabel={Modulus of aligned radial factor},grid=major,legend pos=north east]
+\addplot[blue,thick] table[x=phase_scale,y=epsilon_0p3,col sep=comma]{sl2_fixed_coupling_bound_figure.csv};
+\addlegendentry{$\epsilon=0.3$}
+\addplot[red,dashdotted,thick] table[x=phase_scale,y=epsilon_0p1,col sep=comma]{sl2_fixed_coupling_bound_figure.csv};
+\addlegendentry{$\epsilon=0.1$}
+\addplot[black,dashed,thick] table[x=phase_scale,y=epsilon_0,col sep=comma]{sl2_fixed_coupling_bound_figure.csv};
+\addlegendentry{Scaled radial limit}
+\end{semilogyaxis}
+\end{tikzpicture}
+\end{document}
