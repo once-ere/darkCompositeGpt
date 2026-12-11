@@ -1,0 +1,8 @@
+Run with stable Rust and Cargo from this package directory.
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+There are no dependencies. The executable solves a two-momentum-patch
+variation with fixed external Matsubara index and variable anomalous and
+normal amplitudes. It prints the screened kernel and vertex along with
+bounds on the infinite retarded Matsubara tails. Compare output with
+SL2/results/sl2_transverse_projection_rust.txt.
