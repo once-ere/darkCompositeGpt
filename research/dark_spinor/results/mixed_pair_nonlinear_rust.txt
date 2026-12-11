@@ -1,0 +1,2 @@
+DS-B32 uniform_ff_cross=0.705749080560 gap=0.242338786964 shift=0.906238428752 common_energy=-0.001914137381
+DS-B33 sample=0.73 gap=0.174020764232 shift=0.907043882779 energy=-0.000503074146 normal_coefficient_at_linear_edge=0.000000500044
