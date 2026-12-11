@@ -4,3 +4,8 @@ From this package directory:
     cargo run --release --locked --offline
 The output is a CSV table of the Yukawa s-wave gap, the sampled finite-cutoff
 and infinite-domain runs, the normal eigenvalue and the linearized onset.
+
+To evaluate the straight and bent Wilson-path anomalous vertices at the same
+zero-temperature saddle:
+    cargo run --release --locked --offline -- --vertex
+This prints the two sampled transverse components and their shared Ward test.

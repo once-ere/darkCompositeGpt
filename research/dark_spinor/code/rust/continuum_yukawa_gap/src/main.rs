@@ -147,7 +147,92 @@ impl Problem {
     }
 }
 
+fn potential_slope(k: f64, p: f64) -> f64 {
+    assert!(k > 0.0 && p > 0.0);
+    EXCHANGES
+        .iter()
+        .map(|&(coupling, mass)| {
+            let (plus, minus) = (k + p, k - p);
+            let (upper, lower) = (plus * plus + mass * mass, minus * minus + mass * mass);
+            let log = (4.0 * k * p / lower).ln_1p();
+            let log_slope = 2.0 * plus / upper - 2.0 * minus / lower;
+            coupling * (log_slope - log / k) / (4.0 * k * p)
+        })
+        .sum()
+}
+
+fn pairing_link(problem: &Problem, input: &[f64], kx: f64, kz: f64, q: f64) -> [f64; 4] {
+    let gradient = |shift: f64| {
+        let z = kz + shift;
+        let radius = kx.hypot(z);
+        let slope: f64 = problem
+            .momenta
+            .iter()
+            .zip(input)
+            .map(|(&p, &value)| potential_slope(radius, p) * value)
+            .sum();
+        [slope * kx / radius, slope * z / radius]
+    };
+    // Along a straight pair link the two endpoints carry opposite shifts.
+    // A turn in the path that takes the z segment first puts the entire
+    // transverse source on the endpoint transverse segment.
+    let panels = 96;
+    let step = 0.5 / panels as f64;
+    let mut straight = [0.0; 2];
+    for i in 0..=panels {
+        let shift = i as f64 * step * q;
+        let plus = gradient(shift);
+        let minus = gradient(-shift);
+        let weight = if i == 0 || i == panels {
+            1.0
+        } else if i % 2 == 0 {
+            2.0
+        } else {
+            4.0
+        };
+        for component in 0..2 {
+            straight[component] += weight * (plus[component] - minus[component]) * step / 3.0;
+        }
+    }
+    let rectangular_x = 0.5 * (gradient(q / 2.0)[0] - gradient(-q / 2.0)[0]);
+    let endpoint = problem.at(kx.hypot(kz + q / 2.0), input)
+        + problem.at(kx.hypot(kz - q / 2.0), input)
+        - 2.0 * problem.at(kx.hypot(kz), input);
+    [
+        straight[0],
+        rectangular_x,
+        straight[1],
+        q * straight[1] - endpoint,
+    ]
+}
+
+fn sample_vertex() {
+    let problem = Problem::new(384, None);
+    let (delta, _) = problem.solve(0.0);
+    let input = problem.pair_input(&delta, 0.0);
+    let component = (MASS * MU).sqrt();
+    println!("kx,kz,q,straight_x,rectangular_x,common_z,ward_residual");
+    for (kx, kz) in [(component, component), (component, 0.0)] {
+        for q in [0.4, 0.8, 1.2] {
+            let [straight, rectangular, z, residual] = pairing_link(&problem, &input, kx, kz, q);
+            assert!(residual.abs() < 1e-10);
+            if kz == 0.0 {
+                assert_eq!([straight, rectangular], [0.0, 0.0]);
+            } else {
+                assert!((straight - rectangular).abs() > 1e-5);
+            }
+            println!(
+                "{kx:.12},{kz:.12},{q},{straight:.12},{rectangular:.12},{z:.12},{residual:.4e}"
+            );
+        }
+    }
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--vertex") {
+        sample_vertex();
+        return;
+    }
     println!("cutoff,panels_per_side,gap_k0,gap_kF,gap_k4,gap_k8,gap_k16,gap_k32,max_residual,normal_eig_T045,critical_temperature");
     for (cutoff, panels) in [
         (Some(8.0), 192),
