@@ -5,3 +5,10 @@ The executable uses no dependencies. It evaluates the leading
 nonrelativistic normal-state density and current correlators and the
 tree-level adjoint exchange matrix. Compare its output with
 SL2/results/sl2_normal_response_rust.txt.
+
+Replay the forward density propagator and the subtracted angular
+pairing kernel (DS-B88):
+    cargo run --release --locked --offline -- --forward
+Compare stdout with SL2/results/sl2_forward_screening_rust.txt.
+The independent Wolfram calculation and figure commands are in
+SL2/sl2_forward_screening_provenance.md.

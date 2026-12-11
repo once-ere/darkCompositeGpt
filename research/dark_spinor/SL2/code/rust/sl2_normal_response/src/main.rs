@@ -124,6 +124,10 @@ fn pair_matrix(q: f64) {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--forward") {
+        forward_scattering();
+        return;
+    }
     pair_matrix(0.8);
     for q in [0.8, 0.4, 0.2, 0.1, 0.05] {
         let (chi, kt) = static_response(q);
@@ -146,5 +150,92 @@ fn main() {
         let dl = 1.0 / (q * q + chi);
         let dt = 1.0 / (nu * nu + q * q + kt);
         println!("DS-B84 q={q:.2} nu={nu:.1} density={chi:.12} transverse={kt:.12} D00={dl:.12} DT={dt:.12} ward_residual={residual:.3e}");
+    }
+}
+
+// DS-B88. At nonzero Euclidean frequency the angle-integrated Lindhard
+// response is O(q^2). Return its q^2 coefficient minus the exact forward
+// coefficient, evaluating the difference under the radial integral.
+fn density_ratio_correction(q: f64, nu: f64) -> f64 {
+    let recoil = q * q / (2.0 * MASS);
+    let nu2 = nu * nu;
+    density_prefactor() / MASS
+        * midpoint(
+            |p| {
+                let transfer = p * q / MASS;
+                let shifted2 = (recoil - transfer).powi(2);
+                let denominator = nu2 + shifted2;
+                let w = 4.0 * recoil * transfer / denominator;
+                // Expand log(1+w)/w - 1 when direct subtraction
+                // would lose its leading small-w term.
+                let log_shift = if w < 1e-4 {
+                    w * (-0.5 + w * (1.0 / 3.0 + w * (-0.25 + w / 5.0)))
+                } else {
+                    w.ln_1p() / w - 1.0
+                };
+                p * p * (log_shift - shifted2 / nu2) / denominator
+            },
+            0.0,
+            KF,
+            1024,
+        )
+}
+
+// Integrate the angular kernel after subtracting its explicit forward
+// pole in s=q^2. The difference is bounded at s=0. A square-root
+// coordinate is convenient where the response varies on a small q scale.
+fn angular_remainder(k: f64, p: f64, nu: f64) -> f64 {
+    let plasma_ratio = diamagnetic() / (nu * nu);
+    let remainder = midpoint(
+        |q| {
+            let correction = density_ratio_correction(q, nu);
+            -2.0 * correction / (q * (1.0 + plasma_ratio) * (1.0 + plasma_ratio + correction))
+        },
+        (k - p).abs(),
+        k + p,
+        1024,
+    );
+    GAUGE_COUPLING.powi(2) * remainder / (4.0 * k * p)
+}
+
+fn forward_scattering() {
+    let static_polarization = density_prefactor() * MASS * KF;
+    println!("DS-B88 q,nu,chi,scaled_propagator,scaled_forward_limit");
+    for q in [0.001_f64, 0.003, 0.01, 0.03, 0.1, 0.3, 0.8] {
+        for nu in [0.0_f64, 0.2, 0.6] {
+            let (chi, scaled, limit) = if nu == 0.0 {
+                let chi = static_polarization * lindhard_factor(q / (2.0 * KF));
+                (chi, q * q / (q * q + chi), 0.0)
+            } else {
+                let plasma_ratio = diamagnetic() / (nu * nu);
+                let ratio = plasma_ratio + density_ratio_correction(q, nu);
+                (
+                    q * q * ratio,
+                    1.0 / (1.0 + ratio),
+                    1.0 / (1.0 + plasma_ratio),
+                )
+            };
+            println!("{q:.3},{nu:.1},{chi:.12},{scaled:.12},{limit:.12}");
+        }
+    }
+
+    println!("DS-B88 p_minus_k,nu,angular_kernel,logarithm,remainder");
+    for offset in [0.1_f64, 0.01, 0.001, 0.0001, 0.0] {
+        let p = KF + offset;
+        let nu = 0.2;
+        let remainder = angular_remainder(KF, p, nu);
+        if offset > 0.0 {
+            let coefficient =
+                GAUGE_COUPLING.powi(2) / (4.0 * KF * p * (1.0 + diamagnetic() / (nu * nu)));
+            let singular = coefficient * 2.0 * ((KF + p) / offset).ln();
+            println!(
+                "{offset:.4},{nu:.1},{:.12},{singular:.12},{remainder:.12}",
+                remainder + singular
+            );
+        } else {
+            // The full kernel and its logarithmic part are undefined at
+            // equal momenta. Only the subtracted kernel is evaluated there.
+            println!("{offset:.4},{nu:.1},,,{remainder:.12}");
+        }
     }
 }
