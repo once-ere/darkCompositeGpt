@@ -1,0 +1,2 @@
+DS-B48 frozen_log_response=4.417428490066 feedback_log_response=4.464806627738 frozen_resolve=4.417428372155 feedback_resolve=4.464806514347
+DS-B49 frozen_weighted_norm=0.773648638999 feedback_weighted_norm=0.776065325429

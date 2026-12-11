@@ -147,6 +147,10 @@ impl Grid {
 
     fn update(&self, values: &[f64], screen: Screen) -> Vec<f64> {
         let kernel = Kernel::new(screen, Self::surface(values));
+        self.apply(values, &kernel)
+    }
+
+    fn apply(&self, values: &[f64], kernel: &Kernel) -> Vec<f64> {
         let response: Vec<_> = self
             .xi
             .iter()
@@ -159,7 +163,7 @@ impl Grid {
                 response
                     .iter()
                     .enumerate()
-                    .map(|(j, &value)| value * self.radial_kernel(&kernel, i, j))
+                    .map(|(j, &value)| value * self.radial_kernel(kernel, i, j))
                     .sum()
             })
             .collect()
@@ -215,7 +219,150 @@ impl Grid {
     }
 }
 
+// Solve the static linearized equation for a uniform rescaling of the kernel.
+fn linear_response(matrix: &[Vec<f64>], source: &[f64]) -> Vec<f64> {
+    let mut state = source.to_vec();
+    for _ in 0..260 {
+        let next: Vec<_> = matrix
+            .iter()
+            .zip(source)
+            .map(|(row, drive)| drive + row.iter().zip(&state).map(|(a, b)| a * b).sum::<f64>())
+            .collect();
+        let step = next
+            .iter()
+            .zip(&state)
+            .map(|(a, b)| (a - b).abs())
+            .fold(0.0, f64::max);
+        state = next;
+        if step < 1e-14 {
+            return state;
+        }
+    }
+    panic!("static linear response did not converge");
+}
+
+// Cross-check the linearization by solving the full nonlinear problem at
+// positive and negative source values. The perturbation scales only the
+// output kernel, so the Debye-mass normalization inside it is fixed.
+fn resolve(grid: &Grid, baseline: &[f64], strength: f64, feedback: bool) -> Vec<f64> {
+    let frozen = Kernel::new(Screen::Paired, Grid::surface(baseline));
+    let mut state = baseline.to_vec();
+    for _ in 0..260 {
+        let mut next = if feedback {
+            grid.update(&state, Screen::Paired)
+        } else {
+            grid.apply(&state, &frozen)
+        };
+        for value in &mut next {
+            *value *= strength;
+        }
+        let step = next
+            .iter()
+            .zip(&state)
+            .map(|(a, b)| (a - b).abs())
+            .fold(0.0, f64::max);
+        state = next;
+        if step < 1e-15 {
+            return state;
+        }
+    }
+    panic!("perturbed gap profile did not converge");
+}
+
+fn static_response(mode: &str) {
+    let grid = Grid::new(96);
+    let (gap, _) = grid.solve(Screen::Paired, 0.001);
+    let n = gap.len();
+    let surface = Grid::surface(&gap);
+    let baseline = Kernel::new(Screen::Paired, surface);
+    let delta = surface * 1e-4;
+    let positive = grid.apply(&gap, &Kernel::new(Screen::Paired, surface + delta));
+    let negative = grid.apply(&gap, &Kernel::new(Screen::Paired, surface - delta));
+    let frozen: Vec<Vec<_>> = (0..n)
+        .map(|i| {
+            (0..n)
+                .map(|j| {
+                    let xi = grid.xi[j];
+                    let derivative =
+                        0.5 * N0 * grid.weight[j] * xi.powi(2) / xi.hypot(gap[j]).powi(3);
+                    grid.radial_kernel(&baseline, i, j) * derivative
+                })
+                .collect()
+        })
+        .collect();
+    let mut feedback = frozen.clone();
+    // The screening only sees the average of the two central grid gaps.
+    for i in 0..n {
+        let derivative = (positive[i] - negative[i]) / (4.0 * delta);
+        feedback[i][n / 2 - 1] += derivative;
+        feedback[i][n / 2] += derivative;
+    }
+    let fixed_response = linear_response(&frozen, &gap);
+    let full_response = linear_response(&feedback, &gap);
+    let weighted_norm = |matrix: &[Vec<f64>]| {
+        matrix
+            .iter()
+            .zip(&gap)
+            .map(|(row, d)| {
+                row.iter()
+                    .zip(&gap)
+                    .map(|(value, weight)| value.abs() * weight)
+                    .sum::<f64>()
+                    / d
+            })
+            .fold(0.0, f64::max)
+    };
+    let frozen_norm = weighted_norm(&frozen);
+    let full_norm = weighted_norm(&feedback);
+    assert!(frozen_norm < full_norm && full_norm < 1.0);
+    if mode == "--static-matrix" {
+        println!("i,j,source,frozen,feedback");
+        for i in 0..n {
+            for j in 0..n {
+                println!(
+                    "{i},{j},{:.15e},{:.15e},{:.15e}",
+                    gap[i], frozen[i][j], feedback[i][j]
+                );
+            }
+        }
+    } else if mode == "--static-curve" {
+        println!("xi,frozen,feedback");
+        for i in 0..n {
+            println!(
+                "{:.14e},{:.14e},{:.14e}",
+                grid.xi[i],
+                fixed_response[i] / gap[i],
+                full_response[i] / gap[i]
+            );
+        }
+    } else {
+        let normalized = |response: &[f64]| Grid::surface(response) / surface;
+        let exact = |active| {
+            let step = 5e-5;
+            let high = Grid::surface(&resolve(&grid, &gap, 1.0 + step, active));
+            let low = Grid::surface(&resolve(&grid, &gap, 1.0 - step, active));
+            (high - low) / (2.0 * step * surface)
+        };
+        let fixed = normalized(&fixed_response);
+        let full = normalized(&full_response);
+        let fixed_difference = exact(false);
+        let full_difference = exact(true);
+        assert!((fixed - fixed_difference).abs() < 2e-5);
+        assert!((full - full_difference).abs() < 2e-5);
+        println!("DS-B48 frozen_log_response={fixed:.12} feedback_log_response={full:.12} frozen_resolve={fixed_difference:.12} feedback_resolve={full_difference:.12}");
+        println!(
+            "DS-B49 frozen_weighted_norm={frozen_norm:.12} feedback_weighted_norm={full_norm:.12}"
+        );
+    }
+}
+
 fn main() {
+    if let Some(mode @ ("--static-response" | "--static-matrix" | "--static-curve")) =
+        std::env::args().nth(1).as_deref()
+    {
+        static_response(mode);
+        return;
+    }
     assert!((wide_shell(1.0) - 0.049760394883).abs() < 2e-8);
     let coarse = Grid::new(48);
     let grid = Grid::new(96);
