@@ -1,0 +1,26 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{response}{HTML}{245883}
+\definecolor{threshold}{HTML}{A84C24}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+width=12.3cm,height=7.0cm,
+xmin=.70,xmax=.93,ymin=-.0055,ymax=.023,
+xlabel={Probe frequency $\omega/\Lambda$},
+ylabel={Retarded inverse response $K_R$ in units of $\Lambda^2$},
+tick align=outside,tick label style={font=\small},
+scaled y ticks=false,
+ytick={-.005,0,.005,.01,.015,.02},
+yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3}
+]
+\addplot[response,thick] table[x=frequency_over_cutoff,y=inverse_response,col sep=comma]{neutral_vacuum_response_curve.csv};
+\addplot[gray,densely dashed] coordinates{(.70,0) (.93,0)};
+\addplot[threshold,densely dashed] coordinates{(.917657254809,-.0055) (.917657254809,.023)};
+\addplot[only marks,mark=*,mark size=2pt,response] coordinates{(.895597475043,0)};
+\node[font=\small,text=response,anchor=north east,inner sep=3pt] at (axis cs:.894,-.0003) {Pole};
+\node[font=\small,text=threshold,anchor=north east,inner sep=3pt] at (axis cs:.916,.022) {Continuum threshold};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,2 @@
+"DS-G60 matrix coefficient "1", Grassmann coefficient "-1", massive singlet trace fraction "4/9
+"DS-G61 matched_g="0.55850536063818546461558104591635630175`17." minimum_critical_g="6.57973626739290574588966066658410625727`17." ratio_to_critical="0.08276102305370521549607888950771581343`17.
