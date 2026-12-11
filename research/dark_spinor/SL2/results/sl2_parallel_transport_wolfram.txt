@@ -1,0 +1,4 @@
+"Parallel vector components: "{Cos[t], -Sin[t]}
+"Spin lift at full angles 2 Pi and 4 Pi: "{{{-1, 0}, {0, -1}}, {{1, 0}, {0, 1}}}
+"Plaquette holonomy and vector image: "{{{3, -1}, {1, 0}}, {{10, 3}, {3, 1}}}
+"Frame-change covariance and second-order plaquette term verified"

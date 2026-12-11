@@ -41,3 +41,31 @@ cp "$s/sl2_measure_tutorial_gaussian.tex" "$s/sl2_measure_tutorial_phase.tex" "$
 (cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_measure_tutorial_phase.tex)
 open "$build/sl2_measure_tutorial_gaussian.pdf" "$build/sl2_measure_tutorial_phase.pdf"
 ```
+
+## Replay DS-G97y parallel and lattice transport
+
+From the project root run the two independent checks:
+
+```sh
+s=research/dark_spinor/SL2
+export CARGO_TARGET_DIR=$(mktemp -d)
+cargo run --manifest-path "$s/code/rust/sl2_coframe_marginal/Cargo.toml" --release --locked --offline --bin sl2_parallel_transport
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script "$s/code/wolfram/sl2_parallel_transport.wl"
+```
+
+Compare the output with sl2_parallel_transport_rust.txt and
+sl2_parallel_transport_wolfram.txt in SL2/results. Rust checks the frame
+components, the spin signs and the matrix loop with distinct vertex frame
+changes. Wolfram additionally checks the covariant derivative in the rotating
+basis and the second-order expansion of the smooth plaquette.
+
+To rebuild the frame and plaquette diagrams using TeX Live and TikZ:
+
+```sh
+s=research/dark_spinor/SL2
+build=$(mktemp -d)
+cp "$s/sl2_measure_tutorial_frames.tex" "$s/sl2_measure_tutorial_plaquette.tex" "$build/"
+(cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_measure_tutorial_frames.tex)
+(cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_measure_tutorial_plaquette.tex)
+open "$build/sl2_measure_tutorial_frames.pdf" "$build/sl2_measure_tutorial_plaquette.pdf"
+```
