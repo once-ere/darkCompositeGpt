@@ -4,3 +4,7 @@ From the package directory:
     cargo run --release --locked --offline
 It tests the nonlinear Cartan cell, rooted gauge covariance, tree link removal,
 and the small-spacing plaquette curvature against a smooth control field.
+
+The damping check for one grading-form site is available as:
+    cargo run --release --locked --offline -- --grading
+It compares the damped four-component Fresnel factor with its Abel limit.

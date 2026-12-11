@@ -100,7 +100,38 @@ fn cell(links: [M; 4], e: M, f: M, h: Option<[M; 4]>, a: f64) -> f64 {
     a.powi(4) * value
 }
 
+fn grading_fresnel() {
+    let coframe_det = 1.25;
+    let coefficient: f64 = 2.0;
+    let pi = std::f64::consts::PI;
+    let limit = -coframe_det * pi.powi(2) / coefficient.powi(2);
+    println!("damping,real,imaginary,undamped_absolute_integrand,test_box_width");
+    for damping in [0.5_f64, 0.2, 0.1, 0.05, 0.01, 0.0] {
+        // Four real frame components have signs (+---). Wick damping
+        // regulates their separated Fresnel integrals on this gauge slice.
+        let radius = damping.hypot(coefficient);
+        let arg = coefficient.atan2(damping);
+        let magnitude = coframe_det * pi.powi(2) / radius.powi(2);
+        assert!((arg.cos().powi(2) + arg.sin().powi(2) - 1.0).abs() < 3e-16);
+        if damping == 0.0 {
+            assert!((magnitude * arg.sin() + limit).abs() < 5e-16);
+        }
+        // For a single unrestricted real coordinate the absolute integral grows as 2 B.
+        let box_radius = if damping == 0.0 { 100.0 } else { 1.0 / damping };
+        println!(
+            "{damping},{:.12},{:.12},1,{:.6}",
+            magnitude * arg.cos(),
+            -magnitude * arg.sin(),
+            2.0 * box_radius
+        );
+    }
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--grading") {
+        grading_fresnel();
+        return;
+    }
     let h = [boost(3, 0.3), boost(2, -0.2), boost(1, 0.6), boost(2, 0.1)];
     let e = [
         [1.1, 0.2, 0., 0.],
