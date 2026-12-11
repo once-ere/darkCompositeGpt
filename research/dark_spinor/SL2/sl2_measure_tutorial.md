@@ -66,32 +66,32 @@ Here $\partial_\mu$ is a coordinate derivative, and $x$ and $y$ are the initial 
 ## What a spinor is and how vectors transform
 
 <!-- CLAIMS: C-017 -->
-A **representation** assigns an invertible linear map to each element of a group so that group multiplication agrees with composition of the linear maps. A **spinor** is an element of a complex vector space carrying a spin representation. Locally the two components of a left Weyl spinor form a column in $\mathbb C^2$. In the SL2 Lorentz sector a frame change $S$ acts on this column by $\psi\mapsto S\psi$, where $\mathrm{SL}(2,\mathbb C)$ is the group of complex $2\times2$ matrices of determinant one. The other Weyl representation used here transforms by $(S^\dagger)^{-1}$, where $\dagger$ means conjugate transpose. A Dirac spinor is a pair of these two Weyl components, and the action on its four components is $\operatorname{diag}(S,(S^\dagger)^{-1})$. These are rules for the local spinor fibers. Using them globally requires a spin structure: compatible lifts of Lorentz changes of frame on overlapping neighborhoods to spin frame changes, with compositions preserved (DS-G97b, DS-G97y).
+A **representation** assigns an invertible linear map to each element of a group so that group multiplication agrees with composition of the linear maps. A **spinor** is an element of a complex vector space carrying a spin representation. Locally the two components of a left Weyl spinor form a column in $\mathbb C^2$. In the SL2 Lorentz sector a frame change $G_{\rm s}$ acts on this column by $\psi\mapsto G_{\rm s}\psi$, where $\mathrm{SL}(2,\mathbb C)$ is the group of complex $2\times2$ matrices of determinant one. The other Weyl representation used here transforms by $(G_{\rm s}^\dagger)^{-1}$, where $\dagger$ means conjugate transpose. A Dirac spinor is a pair of these two Weyl components, and the action on its four components is $\operatorname{diag}(G_{\rm s},(G_{\rm s}^\dagger)^{-1})$. These are rules for the local spinor fibers. Using them globally requires a spin structure: compatible lifts of Lorentz changes of frame on overlapping neighborhoods to spin frame changes, with compositions preserved (DS-G97b, DS-G97y).
 
 <!-- CLAIMS: C-018 -->
-To express a four-vector in the same matrix language, define the Pauli matrices $\sigma_1=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, $\sigma_2=\bigl(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\bigr)$, and $\sigma_3=\bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$, with $i^2=-1$. The vector with real frame components $v^a$ is represented by the Hermitian matrix $X(v)=v^0 I_2+\sum_{j=1}^3 v^j\sigma_j$. A Hermitian matrix equals its conjugate transpose, and $I_2$ is the two-dimensional identity. The matrix determinant is $(v^0)^2-\sum_{j=1}^3(v^j)^2$. Under the spin frame change $S$, the vector transforms by
+To express a four-vector in the same matrix language, define the Pauli matrices $\sigma_1=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, $\sigma_2=\bigl(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\bigr)$, and $\sigma_3=\bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$, with $i^2=-1$. The vector with real frame components $v^a$ is represented by the Hermitian matrix $H(v)=v^0 I_2+\sum_{j=1}^3 v^j\sigma_j$. A Hermitian matrix equals its conjugate transpose, and $I_2$ is the two-dimensional identity. The matrix determinant is $(v^0)^2-\sum_{j=1}^3(v^j)^2$. Under the spin frame change $G_{\rm s}$, the vector transforms by
 
 <!-- CLAIMS: C-019 -->
 $$
- X(v)\longmapsto S X(v) S^\dagger .
+ H(v)\longmapsto G_{\rm s} H(v) G_{\rm s}^\dagger .
 $$
 
 <!-- CLAIMS: C-020 -->
-This is a linear map on the four real vector components and preserves the determinant. Denote its Lorentz matrix by $L(S)$ (DS-G97b, DS-G97y). It preserves the metric form $\eta$ and satisfies $L(S_1S_2)=L(S_1)L(S_2)$. The kernel of the map $S\mapsto L(S)$ consists of $I_2$ and $-I_2$. Indeed, if the map fixes every Hermitian $X$, its action on $I_2$ forces $SS^\dagger=I_2$, and its action on the Pauli matrices forces $S$ to be scalar. The determinant-one condition then gives exactly the two signs (DS-G97b, DS-G97y).
+This is a linear map on the four real vector components and preserves the determinant. Denote its Lorentz matrix by $L(G_{\rm s})$ (DS-G97b, DS-G97y). It preserves the metric form $\eta$ and satisfies $L(G_1G_2)=L(G_1)L(G_2)$. The kernel is the set of spin matrices whose induced vector action is the identity. It consists of $I_2$ and $-I_2$. Indeed, if the map fixes every Hermitian $H$, its action on $I_2$ forces $G_{\rm s}G_{\rm s}^\dagger=I_2$, and its action on the Pauli matrices forces $G_{\rm s}$ to be scalar. The determinant-one condition then gives exactly the two signs (DS-G97b, DS-G97y).
 
 <!-- CLAIMS: C-021 -->
-For example, $S(\theta)=\operatorname{diag}(e^{-i\theta/2},e^{i\theta/2})$ gives the spatial rotation through angle $\theta$ in the $1$–$2$ plane. Acting on $X=\sigma_1$ gives $\cos\theta\,\sigma_1+\sin\theta\,\sigma_2$. At $\theta=2\pi$ the vector rotation is the identity and the spin rotation is $-I_2$. At $\theta=4\pi$ the spin rotation is $I_2$. These statements concern a continuously lifted rotation of frames. The example is a comparison of transformation rules (DS-G97b, DS-G97y).
+For example, $G_{\rm s}(\theta)=\operatorname{diag}(e^{-i\theta/2},e^{i\theta/2})$ gives the spatial rotation through angle $\theta$ in the $1$–$2$ plane. Acting on $H=\sigma_1$ gives $\cos\theta\,\sigma_1+\sin\theta\,\sigma_2$. At $\theta=2\pi$ the vector rotation is the identity and the spin rotation is $-I_2$. At $\theta=4\pi$ the spin rotation is $I_2$. These statements concern a continuously lifted rotation of frames. The example is a comparison of transformation rules (DS-G97b, DS-G97y).
 
 <!-- CLAIMS: C-022 -->
-A **spin connection** is a connection on the spinor fibers. In this SL2 formulation it uses traceless complex $2\times2$ matrices $A_\mu$ in the left Weyl transport equation. For the corresponding vector, the covariant derivative written in Hermitian matrix form is
+A **spin connection** is a connection on the spinor fibers. In this SL2 formulation it uses complex $2\times2$ matrices with zero trace $A_\mu$ in the left Weyl transport equation. For the corresponding vector, the covariant derivative written in Hermitian matrix form is
 
 <!-- CLAIMS: C-023 -->
 $$
- D_t X=\frac{dX}{dt}+A_t X+X A_t^\dagger.
+ D_t H=\frac{dH}{dt}+A_tH+H A_t^\dagger.
 $$
 
 <!-- CLAIMS: C-024 -->
-Indeed, if $P$ solves $dP/dt=-A_tP$ with $P=I_2$ initially, differentiating $P X_{\rm initial} P^\dagger$ gives the vector equation $D_tX=0$. The spinor transport is multiplication by $P$, and the vector transport is the induced action by $L(P)$. Tracelessness of $A_t$ keeps $\det P=1$ because $(d/dt)\det P=-\operatorname{tr}(A_t)\det P$, where $\operatorname{tr}$ is the sum of diagonal entries (DS-G97b, DS-G97y).
+Indeed, if $P$ solves $dP/dt=-A_tP$ with $P=I_2$ initially, differentiating $P H_{\rm initial} P^\dagger$ gives the vector equation $D_tH=0$. The spinor transport is multiplication by $P$, and the vector transport is the induced action by $L(P)$. Tracelessness of $A_t$ keeps $\det P=1$ because $(d/dt)\det P=-\operatorname{tr}(A_t)\det P$, where $\operatorname{tr}$ is the sum of diagonal entries (DS-G97b, DS-G97y).
 
 ## What a lattice link does
 
@@ -144,7 +144,7 @@ $$
 $$
 
 <!-- CLAIMS: C-037 -->
-Here the subscript $E$ indicates the variable retained. When the matrices vary continuously, sums are replaced by integrals against the chosen measure. The measure on the retained variable is called the **marginal**. Formally, for any allowed set $A$ of coframes, the coframe marginal is $\mu_E(A)=\mu(\{(E,U):E\in A\})$. This definition also works for complex weights. The same coframe marginal can arise from different joint measures, so mixed observables involving $U$ need the joint measure itself (DS-G97w).
+Here the subscript $E$ indicates the variable retained. When the matrices vary continuously, sums are replaced by integrals against the chosen measure. The measure on the retained variable is called the **marginal**. Formally, for any allowed set $\mathcal A$ of coframes, the coframe marginal is $\mu_E(\mathcal A)=\mu(\{(E,U):E\in\mathcal A\})$. This definition also works for complex weights. The same coframe marginal can arise from different joint measures, so mixed observables involving $U$ need the joint measure itself (DS-G97w).
 
 ## Continuous example with positive weights
 
