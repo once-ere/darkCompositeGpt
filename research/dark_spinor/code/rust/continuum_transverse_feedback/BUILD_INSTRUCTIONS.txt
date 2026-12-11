@@ -1,0 +1,7 @@
+Requires stable Rust and Cargo. No third-party dependencies.
+From this package directory:
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+    cargo run --release --locked --offline -- --fine
+The default prints the projected fermion-window and momentum checks. The fine
+command extends the window and refines the radial, angular and bosonic grids.
