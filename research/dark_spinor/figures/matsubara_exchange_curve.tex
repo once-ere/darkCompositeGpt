@@ -1,0 +1,14 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=2.2cm},width=8cm,height=6cm,grid=major,xlabel={Fermionic half-window $N$},xtick={4,8,16,24,32}]
+\nextgroupplot[ylabel={Anomalous $\Sigma_{12}$ at $n=0$},scaled y ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=6}]
+\addplot[blue!65!black,thick,mark=*] table[x=half_window,y=gap_low,col sep=comma]{../results/matsubara_exchange_results.csv};
+\nextgroupplot[ylabel={Static amplitude vertex},scaled y ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=4,/pgf/number format/fixed zerofill}]
+\addplot[orange!85!black,thick,mark=square*] table[x=half_window,y=static_amplitude_vertex,col sep=comma]{../results/matsubara_exchange_results.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
