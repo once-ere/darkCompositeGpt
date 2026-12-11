@@ -1,0 +1,8 @@
+DS-B94. Run from this directory with stable Rust and Cargo, leaving the
+neighboring sl2_normal_response crate in place for the offline dependency.
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+The program solves the constant-gap, fixed-transfer projection with
+density and transverse screening calculated at the candidate gap.
+It checks a global bracket and a strict derivative bound on that bracket.
+Compare stdout with SL2/results/sl2_coupled_projection_rust.txt.

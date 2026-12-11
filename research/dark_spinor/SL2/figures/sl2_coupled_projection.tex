@@ -1,0 +1,21 @@
+% DS-B94. Show the unique zero of the projected gap residual and the
+% transverse vertex multiplier computed along the same gap interval.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=2cm},
+ width=7.3cm,height=5.4cm,grid=major,xlabel={Trial gap $\Delta$},scaled x ticks=false,xtick={0.004,0.007,0.010,0.013},
+ xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3}]
+\nextgroupplot[title={Gap residual},ylabel={$\lambda(\Delta)\operatorname{arsinh}(\Omega/\Delta)-1$}]
+\addplot[blue!75!black,thick] table[x=gap,y=residual,col sep=comma]{sl2_coupled_projection.csv};
+\addplot[black,dashed] coordinates {(0.0038,0)(0.015,0)};
+\nextgroupplot[title={Transverse vertex factor},ylabel={$Z_T$},scaled y ticks=false,
+ yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=5}]
+\addplot[teal!75!black,thick] table[x=gap,y=vertex,col sep=comma]{sl2_coupled_projection.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
