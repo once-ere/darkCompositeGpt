@@ -1,0 +1,2 @@
+DS-G58 spin-block trace agrees with 2(1-s²/E²).
+DS-G59 pole=0.895597475043 threshold=0.917657254809 binding=0.022059779766 residue=10.749886645988 static_kernel=0.037316882356 time_coefficient=0.028408997856

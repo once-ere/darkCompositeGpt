@@ -7,3 +7,9 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 
 The calculation uses only the Rust standard library. To print the potential
 curve in CSV form, add -- --curve to the cargo run command.
+
+The zero-spatial-momentum collective-response check is a separate binary.
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_pole
+
+Append -- --curve to that command to generate an inverse-response CSV.
