@@ -1,0 +1,18 @@
+% DS-G97i. Compare integer contractions with the symbolic cubic
+% for the scaled algebraic family whose Ricci contraction is zero.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=6cm,grid=major,xtick={-2,-1,0,1,2},
+ xlabel={Curvature scale $s$},ylabel={Ordered cubic contraction $\mathcal I$},
+ legend pos=north west]
+\addplot[domain=-2:2,samples=81,thick,blue!70!black] {96*x^3};
+\addlegendentry{Symbolic $96s^3$}
+\addplot[only marks,mark=square*,orange!80!black]
+ table[x=scale,y=ordered_cubic,col sep=comma]{sl2_cubic_curvature_curve.csv};
+\addlegendentry{Exact integer contraction}
+\end{axis}
+\end{tikzpicture}
+\end{document}
