@@ -1,0 +1,20 @@
+% DS-G97k. Divide the two-cell integral by log(1/epsilon)^2
+% and compare with the analytic leading coefficient at fixed spacing.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6.1cm,xmode=log,log basis x=10,x dir=reverse,
+ grid=major,legend pos=south east,title={Damping removal for two fixed-coframe faces},
+ xlabel={Positive damping $\epsilon$},
+ ylabel={$Z_\epsilon/\log^2(1/\epsilon)$}]
+\addplot[blue!75!black,thick,mark=*]
+ table[x=epsilon,y=log_squared_scaled_two_cell_integral,col sep=comma]{sl2_two_cells.csv};
+\addlegendentry{Two-face integral}
+\addplot[black,dashed]
+ table[x=epsilon,y=limit,col sep=comma]{sl2_two_cells.csv};
+\addlegendentry{Limiting coefficient}
+\end{axis}
+\end{tikzpicture}
+\end{document}

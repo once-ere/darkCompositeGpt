@@ -39,6 +39,10 @@ fn z_boost(r: f64) -> Spin {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--tree") {
+        check_tree();
+        return;
+    }
     // A link changes by independent Lorentz frames at its two ends.
     let link = x_boost(0.31);
     let gx = z_boost(0.18);
@@ -83,4 +87,91 @@ fn main() {
         println!("DS-G97f spacing={a:.4} commutator_error={error:.10}");
         previous = error;
     }
+}
+
+// DS-G97k. Use the bottom row and three vertical links as a spanning
+// tree of two adjacent squares. The two top edges complete the cycles.
+const EDGES: [(usize, usize); 7] = [(0, 1), (1, 2), (0, 3), (1, 4), (2, 5), (3, 4), (4, 5)];
+const IDENTITY: Spin = [[1.0, 0.0], [0.0, 1.0]];
+
+fn rooted_links(links: [Spin; 7]) -> ([Spin; 6], [Spin; 7]) {
+    let mut frames = [IDENTITY; 6];
+    // This example orders the tree links from parent to child.
+    for (i, &(x, y)) in EDGES[..5].iter().enumerate() {
+        frames[y] = multiply(frames[x], links[i]);
+    }
+    let transported = std::array::from_fn(|i| {
+        let (x, y) = EDGES[i];
+        multiply(multiply(frames[x], links[i]), inverse(frames[y]))
+    });
+    (frames, transported)
+}
+
+fn residual(a: Spin, b: Spin) -> f64 {
+    (0..2)
+        .flat_map(|i| (0..2).map(move |j| (a[i][j] - b[i][j]).abs()))
+        .fold(0.0, f64::max)
+}
+
+fn check_tree() {
+    let links = [
+        x_boost(0.4),
+        z_boost(0.2),
+        z_boost(0.3),
+        x_boost(-0.6),
+        z_boost(-0.4),
+        x_boost(0.7),
+        z_boost(0.5),
+    ];
+    let normals: [Vector; 6] =
+        std::array::from_fn(|i| transform(x_boost(f64::from(i as u32) / 6.0), [1.0, 0.0, 0.0]));
+    let (frames, reduced) = rooted_links(links);
+    let mut tree_error: f64 = 0.0;
+    let mut damping_error: f64 = 0.0;
+    for (i, &(x, y)) in EDGES.iter().enumerate() {
+        if i < 5 {
+            tree_error = tree_error.max(residual(reduced[i], IDENTITY));
+        }
+        let before = inner(normals[x], transform(links[i], normals[y]));
+        let after = inner(
+            transform(frames[x], normals[x]),
+            transform(reduced[i], transform(frames[y], normals[y])),
+        );
+        damping_error = damping_error.max((before - after).abs());
+    }
+    // The orientation runs across the bottom, up the right side, and
+    // then right to left along the two top edges. Keep the product order.
+    let mut boundary = IDENTITY;
+    for i in [0, 1, 4] {
+        boundary = multiply(boundary, links[i]);
+    }
+    for i in [6, 5, 2] {
+        boundary = multiply(boundary, inverse(links[i]));
+    }
+    let outer_expected = multiply(inverse(reduced[6]), inverse(reduced[5]));
+    let outer_error = residual(boundary, outer_expected);
+    let order_error = residual(
+        outer_expected,
+        multiply(inverse(reduced[5]), inverse(reduced[6])),
+    );
+
+    // Independent frame changes at the vertices leave the rooted chord
+    // pair conjugated only by the transformation at the root.
+    let local: [Spin; 6] = std::array::from_fn(|i| z_boost(0.75 - f64::from(i as u32) / 4.0));
+    let gauged = std::array::from_fn(|i| {
+        let (x, y) = EDGES[i];
+        multiply(multiply(local[x], links[i]), inverse(local[y]))
+    });
+    let (_, new_reduced) = rooted_links(gauged);
+    let chord_error = (5..7)
+        .map(|i| {
+            residual(
+                new_reduced[i],
+                multiply(multiply(local[0], reduced[i]), inverse(local[0])),
+            )
+        })
+        .fold(0.0, f64::max);
+    assert!(tree_error < 1e-12 && damping_error < 1e-12 && chord_error < 1e-12);
+    assert!(outer_error < 1e-12 && order_error > 1e-2);
+    println!("DS-G97k tree={tree_error:.3e} damping={damping_error:.3e} chord={chord_error:.3e} outer_boundary={outer_error:.3e} reversed_order={order_error:.9}");
 }

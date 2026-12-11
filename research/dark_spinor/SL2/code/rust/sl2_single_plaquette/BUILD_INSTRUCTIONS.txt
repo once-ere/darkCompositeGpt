@@ -12,3 +12,8 @@ Replay the normalized rapidity law and its two regulator paths (DS-G97j):
 Compare stdout with SL2/results/sl2_plaquette_law_rust.txt.
 The independent Wolfram kernel and figure commands are in
 SL2/sl2_plaquette_law_provenance.md.
+
+Replay the conditional two-cell partition integral (DS-G97k):
+    cargo run --release --locked --offline -- --two-cells
+Compare stdout with SL2/results/sl2_two_cells_rust.txt.
+See SL2/sl2_tree_measure_provenance.md for the measure and figure replays.

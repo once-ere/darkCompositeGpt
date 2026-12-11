@@ -1,0 +1,1 @@
+DS-G97k tree=4.441e-16 damping=1.332e-15 chord=4.441e-16 outer_boundary=4.441e-16 reversed_order=0.507445192

@@ -82,6 +82,10 @@ fn normalized_law() {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--two-cells") {
+        two_cells();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--law") {
         normalized_law();
         return;
@@ -120,5 +124,19 @@ fn main() {
             assert!((normalized - limit).abs() < 2.0 * epsilon);
             println!("{epsilon:.4},{ratio:.1},{normalized:.12},{limit:.12}");
         }
+    }
+}
+
+// DS-G97k. With all tree-fixed coframes prescribed equal, the tree links
+// each have cosh(rapidity)=1. The two face integrals are independent even
+// though the physical faces meet along one tree edge.
+fn two_cells() {
+    let gamma = 0.7_f64;
+    let limit = 1.0 / (4.0 * gamma.powi(4));
+    println!("DS-G97k epsilon,log_squared_scaled_two_cell_integral,limit");
+    for epsilon in [0.1_f64, 0.01, 0.001, 0.0001, 0.000001] {
+        let normalization = (-5.0 * epsilon).exp() * plaquette(epsilon, gamma).powi(2);
+        let scaled = normalization / (1.0 / epsilon).ln().powi(2);
+        println!("{epsilon:.0e},{scaled:.12},{limit:.12}");
     }
 }
