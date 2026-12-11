@@ -97,3 +97,13 @@ eigensystem and Schur-vertex cross-check are in code/wolfram/causal_projected_ga
 under research/dark_spinor.
 Append -- --retarded-curve instead to print the spectral continuation on the
 real-frequency axis at the stated positive imaginary probe width.
+
+For the periodic cubic-lattice compact temporal-exchange equations, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin compact_exchange_dyson
+
+Append -- --fine to check the Matsubara cutoff, -- --curve for the plotted
+frequency scans, or -- --state for the converged matrices read by
+code/python/compact_exchange_dyson.py. These files live under
+research/dark_spinor. The charge vertex is the derivative of the finite
+Dyson system, including the screening derivative for the source response.
