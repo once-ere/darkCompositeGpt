@@ -1,0 +1,17 @@
+% Plot the all-transfer inverse bounds derived in DS-B99h.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,xlabel={Gap amplitude \(d\)},
+ylabel={Lower bound on inverse offset},grid=major,ymin=0,ymax=.10,
+legend style={draw=none,at={(0.03,0.05)},anchor=south west},
+scaled x ticks=false,xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3}]
+\addplot[blue!75!black,thick] table[x=amplitude,y=density_inverse,col sep=comma]{sl2_screened_bounds_rust.csv};
+\addlegendentry{Density}
+\addplot[red!70!black,thick,dashed] table[x=amplitude,y=transverse_inverse,col sep=comma]{sl2_screened_bounds_rust.csv};
+\addlegendentry{Transverse gauge field}
+\end{axis}
+\end{tikzpicture}
+\end{document}
