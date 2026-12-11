@@ -1,5 +1,5 @@
 // DS-B83 and DS-B84. Tree-level pair interaction and normal-state response.
-use sl2_normal_response::lindhard_factor;
+use sl2_normal_response::{lindhard_factor, paired_patch_factor};
 use std::f64::consts::PI;
 
 // Use a balanced zero-temperature nonrelativistic gas in fixed flat
@@ -124,6 +124,10 @@ fn pair_matrix(q: f64) {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--paired-form") {
+        paired_form();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--paired-current") {
         paired_current();
         return;
@@ -419,4 +423,74 @@ fn paired_current() {
         }
     }
     assert!((current_fraction(0.0, 1.0, false) - transverse_fraction(1.0)).abs() < 1.0e-6);
+}
+
+// DS-B93. The patch formula analytically integrates both loop variables.
+// Average only over the remaining Fermi-surface directions.
+fn paired_form_euclidean(w: f64, alpha: f64) -> (f64, f64) {
+    let density = midpoint(
+        |x| {
+            let d = w * x;
+            d * d * paired_patch_factor(alpha * alpha + d * d)
+        },
+        0.0,
+        1.0,
+        4096,
+    );
+    let transverse = midpoint(
+        |x| {
+            let d = w * x;
+            1.5 * alpha * alpha * (1.0 - x * x) * paired_patch_factor(alpha * alpha + d * d)
+        },
+        0.0,
+        1.0,
+        4096,
+    );
+    (density, transverse)
+}
+
+// Positive-frequency absorptive part of the analytically continued
+// density convention. x=sqrt(z^2-1)*sin(theta)/w removes the
+// square-root endpoint where a pair of quasiparticles first fits.
+fn paired_density_spectrum(w: f64, z: f64) -> f64 {
+    let excess = z * z - 1.0;
+    if excess <= 0.0 {
+        return 0.0;
+    }
+    let endpoint = (w / excess.sqrt()).min(1.0).asin();
+    PI * excess / (2.0 * w)
+        * midpoint(
+            |theta| theta.sin().powi(2) / (1.0 + excess * theta.cos().powi(2)).powf(1.5),
+            0.0,
+            endpoint,
+            8192,
+        )
+}
+
+fn paired_form() {
+    println!("DS-B93 w,alpha,closed_density,direct_density,closed_transverse,direct_transverse");
+    for w in [0.2_f64, 1.0, 2.0, 4.0] {
+        for alpha in [0.0_f64, 0.5, 1.0, 2.0] {
+            let (density, transverse) = paired_form_euclidean(w, alpha);
+            let direct = paired_density_scaled(w, alpha);
+            let direct_transverse = current_fraction(w, alpha, false);
+            assert!((density - direct).abs() < 3.0e-6);
+            assert!((transverse - direct_transverse).abs() < 3.0e-6);
+            println!("{w:.1},{alpha:.1},{density:.12},{direct:.12},{transverse:.12},{direct_transverse:.12}");
+        }
+    }
+    println!("DS-B93 z,spectrum_w_0_5,spectrum_w_1,spectrum_w_2");
+    for z in [
+        0.95_f64, 1.0, 1.001, 1.01, 1.03, 1.05, 1.1, 1.2, 1.4, 1.7, 2.0, 2.5, 3.0,
+    ] {
+        println!(
+            "{z:.3},{:.12},{:.12},{:.12}",
+            paired_density_spectrum(0.5, z),
+            paired_density_spectrum(1.0, z),
+            paired_density_spectrum(2.0, z)
+        );
+    }
+    let z = 1.000_001_f64;
+    let slope = paired_density_spectrum(1.0, z) / (z * z - 1.0);
+    assert!((slope - PI * PI / 8.0).abs() < 2.0e-6);
 }

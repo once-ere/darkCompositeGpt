@@ -25,3 +25,9 @@ Replay the finite-momentum longitudinal and transverse current response
 Compare stdout with SL2/results/sl2_paired_current_rust.txt. The density
 and spatial loops are evaluated independently in the same quadratic
 neutral paired block with a fixed gap.
+
+Replay the closed paired-block screening and absorption calculation (DS-B93):
+    cargo run --release --locked --offline -- --paired-form
+Compare stdout with SL2/results/sl2_paired_form_rust.txt. This mode checks
+the analytically reduced Euclidean response against the unreduced loops
+and evaluates the positive-frequency pair-breaking threshold.

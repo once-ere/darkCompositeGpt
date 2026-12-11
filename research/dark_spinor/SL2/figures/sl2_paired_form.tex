@@ -1,0 +1,23 @@
+% DS-B93. Plot the positive-frequency absorptive density from the
+% continued scalar patch form at three fixed spatial momentum ratios.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=10.9cm,height=6.3cm,grid=major,
+ title={Pair-breaking absorption in the neutral paired block},
+ xlabel={Real frequency $\omega/(2\Delta)$},ylabel={Absorptive density / normal scale},
+ xmin=0.91,xmax=3.04,ymin=0,ymax=1.16,legend pos=north east]
+\addplot[blue!75!black,thick,mark=*]
+ table[x=z,y=spectrum_w_0_5,col sep=comma]{sl2_paired_spectrum.csv};
+\addlegendentry{$v_Fq/(2\Delta)=0.5$}
+\addplot[teal!75!black,thick,mark=square*]
+ table[x=z,y=spectrum_w_1,col sep=comma]{sl2_paired_spectrum.csv};
+\addlegendentry{$v_Fq/(2\Delta)=1$}
+\addplot[orange!85!black,thick,mark=triangle*]
+ table[x=z,y=spectrum_w_2,col sep=comma]{sl2_paired_spectrum.csv};
+\addlegendentry{$v_Fq/(2\Delta)=2$}
+\end{axis}
+\end{tikzpicture}
+\end{document}
