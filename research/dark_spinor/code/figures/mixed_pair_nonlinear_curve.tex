@@ -1,0 +1,28 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ffcurve}{HTML}{21588C}
+\definecolor{uniformcurve}{HTML}{94512F}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+width=12.5cm,height=7.4cm,xmin=.699,xmax=.759,ymin=-.0055,ymax=.004,
+xlabel={Half-mismatch in units of the balanced gap, $h/\Delta_0$},
+ylabel={Relative grand potential per $N_0\Delta_0^2$},
+yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+tick align=outside,tick label style={font=\small},
+legend style={at={(.5,-.19)},anchor=north,draw=none,fill=none,font=\small},legend columns=3,
+legend cell align=left
+]
+\addplot[gray,thick,densely dotted] coordinates {(.699,0) (.759,0)};
+\addlegendentry{Normal}
+\addplot[uniformcurve,thick,dashed] table[x=b,y=uniform,col sep=comma]{mixed_pair_nonlinear_curve.csv};
+\addlegendentry{Uniform}
+\addplot[ffcurve,very thick] table[x=b,y=plane_wave,col sep=comma]{mixed_pair_nonlinear_curve.csv};
+\addlegendentry{Plane wave}
+\addplot[only marks,mark=*,forget plot,black,mark size=1.9pt] coordinates {(.70574908,-.00191414)};
+\draw[gray] (axis cs:.7062,-.00204) -- (axis cs:.708,-.00345);
+\node[font=\small,anchor=west,inner sep=2pt] at (axis cs:.708,-.00345) {$0.70575$};
+\end{axis}
+\end{tikzpicture}
+\end{document}
