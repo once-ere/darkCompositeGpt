@@ -30,6 +30,9 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 gtimeout -k 5 50 "$kernel" -noprompt -run "Get[\"$src\"];Exit[]"
 ~~~
 
+<!-- CLAIMS: C-023 -->
+The ultraviolet, finite-density, curved-space and cosmological results use distinct benchmark assumptions. The compact gauge flow is at 160174e. The tuned common-Yukawa extension is at f6ab985 and its neutral split Fermi sea at 6de1b6f. The static feedback gap is at 7486a59 and the curved contact-model source with its conservation check at 67cf752. The kinetic population, energy moment and capture calculations are at fd89377, f2c55cd and 8e51bc3 (DS-G76, DS-G77, DS-G78, DS-G79, DS-G80, DS-G81, DS-G82, DS-G83, DS-G84, DS-G85, DS-G86, DS-G87, DS-G88, DS-B44, DS-B45, DS-B46, DS-B47).
+
 <!-- CLAIMS: C-004 -->
 The draft uses APS PRD REVTeX 4.2. The claim ledger checks both embedded Markdown environments, the body and appendices, by extracting them into a single audit input. The LaTeX formatting treats the abstract, figure captions and references as front and back matter. The Markdown edition displays citation hyperlinks in place of the TeX citation tokens.
 
@@ -67,5 +70,5 @@ The reviewed manuscript PDF's SHA-256 is recorded below.
 
 <!-- CLAIMS: C-007 -->
 ~~~text
-0be84f2f1ea4af826404b5513e49e00d988b62caac337af70181422c5d513bd7
+6461e91daac47dc21c1c219ed5be7c8b7b6fd792f4b4e25145f82b685da6e0a5
 ~~~
