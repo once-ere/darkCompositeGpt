@@ -69,3 +69,31 @@ cp "$s/sl2_measure_tutorial_frames.tex" "$s/sl2_measure_tutorial_plaquette.tex" 
 (cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_measure_tutorial_plaquette.tex)
 open "$build/sl2_measure_tutorial_frames.pdf" "$build/sl2_measure_tutorial_plaquette.pdf"
 ```
+
+## Replay DS-G98a teaching examples and diagrams
+
+Run these commands from the project root:
+
+```sh
+s=research/dark_spinor/SL2
+export CARGO_TARGET_DIR=$(mktemp -d)
+cargo run --manifest-path "$s/code/rust/sl2_coframe_marginal/Cargo.toml" --release --locked --offline --bin sl2_fiber_examples
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script "$s/code/wolfram/sl2_fiber_examples.wl"
+```
+
+Compare with sl2_fiber_examples_rust.txt and sl2_fiber_examples_wolfram.txt
+in SL2/results. The example calculations check the two circle tangents,
+the action of a dual basis on a displacement, and the four-state coframe
+marginal. The diagrams draw these checked values.
+
+To compile the three standalone diagrams, run from the repository root:
+
+```sh
+s=research/dark_spinor/SL2
+build=$(mktemp -d)
+for name in tangent_fibers coframe_units weight_table; do
+  cp "$s/sl2_measure_tutorial_$name.tex" "$build/"
+  (cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode "sl2_measure_tutorial_$name.tex")
+done
+open "$build"/sl2_measure_tutorial_{tangent_fibers,coframe_units,weight_table}.pdf
+```

@@ -1,0 +1,20 @@
+% DS-G98a. Sum each row of the four-state complex example before normalizing.
+\documentclass[border=5pt]{standalone}
+\usepackage{amsmath,array,booktabs}
+\usepackage[table]{xcolor}
+\definecolor{ink}{HTML}{144960}
+\definecolor{pale}{HTML}{E6F1F6}
+\begin{document}
+\small\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}cc>{\columncolor{pale}}c>{\columncolor{pale}}c}
+\toprule
+\textcolor{ink}{Coframe} & \textcolor{ink}{Link $+$} & \textcolor{ink}{Link $-$} &
+ \textcolor{ink}{Sum over links} & \textcolor{ink}{Divide by $3/4$}\\
+\midrule
+Spatial scale $1$ & $\tfrac14$ & $\tfrac14$ & $\tfrac12$ & $\tfrac23$\\
+Spatial scale $2$ & $\tfrac14 e^{i\pi/3}$ & $\tfrac14 e^{-i\pi/3}$ & $\tfrac14$ & $\tfrac13$\\
+\midrule
+Total & & & $\tfrac34$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{document}

@@ -1,0 +1,44 @@
+% DS-G98a. The same tangent bundle is pictured as arrows pinned to the
+% circle and as a local chart whose vertical lines collect signed speeds.
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{144960}
+\definecolor{pblue}{HTML}{116A9A}
+\definecolor{qred}{HTML}{A3402C}
+\begin{document}
+\begin{tikzpicture}[x=1.35cm,y=1.35cm,>=Stealth,font=\small]
+ \node[ink,font=\small\bfseries,anchor=west] at (-1.45,2.12) {The circle and its tangent lines};
+ \draw[gray!28] (-1.2,0)--(1.78,0) (0,-1.1)--(0,1.55);
+ \draw[ink,thick] (0,0) circle (1);
+ \draw[pblue!70,dashed] (1,-.66)--(1,1.36);
+ \draw[qred!70,dashed] (-1.32,1)--(.94,1);
+ \draw[pblue,line width=1.35pt,->] (1,0)--(1,.82);
+ \draw[qred,line width=1.35pt,->] (0,1)--(-.83,1);
+ \draw[pblue,opacity=.55,densely dotted,->] (.06,1.03)--(.06,1.54);
+ \fill[pblue] (1,0) circle (2pt) node[below right] {$p=(1,0)$};
+ \fill[qred] (0,1) circle (2pt) node[above left] {$q=(0,1)$};
+ \node[pblue,anchor=west] at (1.10,.66) {$c'(0)$};
+ \node[qred,anchor=east] at (-.85,1.3) {$c'(\pi/2)$};
+ \node[pblue!75,anchor=west,font=\footnotesize] at (.18,1.57) {Copied arrow at $q$};
+ \node[align=left,text width=4.5cm,anchor=north west,font=\footnotesize] at (-1.42,-1.26)
+   {A tangent arrow points along the line at its own point. The copied upward arrow points outward at $q$.};
+
+ \begin{scope}[xshift=6.4cm]
+ \node[ink,font=\small\bfseries,anchor=west] at (-.42,2.12) {The same fibers in angle--speed coordinates};
+ \draw[gray!70,->] (-.4,0)--(3.65,0) node[right] {$\theta$};
+ \draw[gray!70,->] (0,-.94)--(0,1.7) node[above] {Signed speed $a$};
+ \foreach \x in {.55,1.20,1.85,2.50,3.15}{\draw[ink!22,line width=.6pt] (\x,-.85)--(\x,1.43);}
+ \draw[pblue,line width=1pt] (.55,-.85)--(.55,1.43);
+ \draw[qred,line width=1pt] (3.15,-.85)--(3.15,1.43);
+ \draw[gray,densely dashed] (0,1)--(3.15,1);
+ \fill[pblue] (.55,1) circle (2pt);
+ \fill[qred] (3.15,1) circle (2pt);
+ \node[anchor=east] at (-.02,1) {$1$};
+ \node[pblue,anchor=north] at (.55,-.9) {$p:\ \theta=0$};
+ \node[qred,anchor=north] at (3.15,-.9) {$q:\ \theta=\pi/2$};
+ \node[align=left,text width=5.3cm,anchor=north west,font=\footnotesize] at (-.4,-1.26)
+   {Each vertical line is a separate fiber. Both dots have signed speed one in their own tangent basis.};
+ \end{scope}
+\end{tikzpicture}
+\end{document}

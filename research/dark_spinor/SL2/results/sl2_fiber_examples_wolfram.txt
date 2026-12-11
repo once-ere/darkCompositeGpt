@@ -1,0 +1,3 @@
+"Tangents and the incorrect translated tangent test: "{{0, 1}, {-1, 0}, 1}
+"Duality, frame components, squared length: "{{{1, 0}, {0, 1}}, {2, 1}, 5}
+"Unnormalized and normalized geometry weights: "{{1/2, 1/4}, {2/3, 1/3}}

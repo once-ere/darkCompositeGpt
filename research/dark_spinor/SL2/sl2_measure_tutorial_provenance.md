@@ -1,7 +1,7 @@
-# Provenance for the transport and coupled-measure tutorial
+# Provenance for the SL2 teaching guide
 
 <!-- CLAIMS: C-001 -->
-The tutorial was revised on 11 December 2026 to give the definitions needed before introducing lattice links. It uses the Hermitian-vector spin representation verified in DS-G97b and the backward-link convention of the all-link calculation DS-G97s. The new transport checks use a rotating orthonormal basis, a continuously lifted rotation of a Weyl spinor, and an exactly evaluated plaquette with distinct changes of frame at its vertices. DS-G97y also checks the second-order expansion for a smooth edge transport (DS-G97b, DS-G97s, DS-G97y).
+The guide was expanded on 11 December 2026 for a first-year graduate reader who should be able to teach the material. DS-G98a supplies the circle, coframe, and row-sum examples, with new drawings that separate base points from fiber coordinates and track units through a coframe. DS-G97y supplies the rotating-frame, spin lift, oriented plaquette, and curvature checks (DS-G97y, DS-G98a).
 
 <!-- CLAIMS: C-002 -->
-The finite marginal example uses the definitions of DS-G97w. The Gaussian and complex-phase plots draw on DS-G97x. The continuum discussion uses the coframe marginal bound of DS-G97t and the fixed-coupling normalization bound of DS-G97u. The commented Rust and local Wolfram replays and the two new figure sources reproduce the checked examples (DS-G97t, DS-G97u, DS-G97w, DS-G97x, DS-G97y).
+The probability and continuum sections use the exact finite example of DS-G97w, the Gaussian and phase examples of DS-G97x, and the all-link and marginal analysis in DS-G97s, DS-G97t, and DS-G97u. Each example has a traceable derivation or replay. The Rust and local Wolfram sources and the standalone figure sources accompany the manuscript (DS-G97s, DS-G97t, DS-G97u, DS-G97w, DS-G97x, DS-G98a).
