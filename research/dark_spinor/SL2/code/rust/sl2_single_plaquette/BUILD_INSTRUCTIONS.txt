@@ -1,0 +1,8 @@
+Run from this package directory with stable Rust and Cargo.
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+The package has no dependencies. It checks the oscillatory integral over
+one unfixed SL(2,C) transporter in a single plaquette with fixed coframe
+and fixed boundary transporters. The two output tables separate the
+fixed-action and joint-regulator limits. Compare the printed output with
+SL2/results/sl2_single_plaquette_rust.txt.
