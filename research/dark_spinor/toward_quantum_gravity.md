@@ -213,6 +213,21 @@ We fix the absolute gravitating vacuum density at the neutral broken saddle by i
 
 
 
+<!-- CLAIMS: PRD-069 -->
+In a Euclidean metric Einstein–Hilbert projection of the reduced branch, the dimensionless Newton and cosmological couplings are $g=k^2G(k)$ and $\lambda=\Lambda(k)/k^2$, with $k$ the coarse-graining momentum. For a unit-amplitude optimized cutoff shape there is an interacting ultraviolet root $(g_*,\lambda_*)=(0.707321,0.193201)$. The two critical exponents are $1.4753\pm3.0432i$ and a perturbed flow approaches the root as $k$ increases. All five tested regulator amplitudes retain that locally ultraviolet-attractive fixed point within the two-coupling projection. A continuum quantum theory of the original noncompact connection and a physical Lorentzian spectrum remain **NOT COMPUTED** (DS-G99i, DS-G99j).
+
+<!-- CLAIMS: PRD-070 -->
+In the flat reduced transverse traceless sector the linear scalar curvature vanishes. With the conventional pole prescription, a local Weyl-squared term gives a tensor propagator $[z(M^2+a z)]^{-1}$, where $z$ is Euclidean momentum squared, $M^2>0$ is the Einstein kinetic coefficient and $a$ is the quadratic Weyl coefficient in this projection. For $a>0$ the massive pole has negative residue, and for $a<0$ the additional pole has negative mass squared. An unsubtracted positive spectral measure with a massless residue $1/M^2$ would require $z/[z(M^2+a z)]\geq1/M^2$ for every $z>0$, which fails for $a>0$ (DS-G99l, DS-G99m).
+
+<!-- CLAIMS: PRD-071 -->
+A nonperiodic Matsubara implementation of the finite-volume exchange problem restores the analytic equal-time and ring sums of a self-consistent reference Green function. The remaining dynamic term uses a frequency window with no wraparound. At temperature $T=0.045$ and lattice side four the lowest-mode anomalous self-energy at $N=32$ is $0.19656490$ in units of the band half-width and changes by $8.0\times10^{-8}$ between fermion half-windows 24 and 32. The uniform temporal Ward insertion agrees with the charge rotation in the retained interior, and the static amplitude derivative includes the change of screening. Bounds for the omitted frequency terms and the full momentum-dependent vertex remain **NOT COMPUTED** (DS-B63, DS-B64).
+
+<!-- CLAIMS: PRD-072 -->
+A separate zero-temperature contact pairing saddle in three spatial dimensions holds the scattering length fixed as momentum cutoffs are removed by vacuum two-body subtraction. It uses a uniform real gap and solves the Gaussian amplitude, phase and scalar Coulomb response together. At inverse scattering length zero and $m_f=1$, $\mu=1/2$, the gap is $0.58110028$ in the chosen units. For momentum transfer $0.8$, imaginary-frequency magnitude $0.6$ and squared probe charge $0.15$, the conserving density polarization is $0.0763766$ and the screened interaction $D=[q^2/(4\pi e_d^2)+\Pi_{\rm ext}]^{-1}$ is $2.404383$, where $e_d^2$ is the squared probe charge and $\Pi_{\rm ext}$ is the conserving density polarization. The exact uniform density Ward cancellation holds at zero momentum and nonzero imaginary frequency. The contact saddle omits Coulomb exchange in equilibrium and uses the scattering length as an input. The spatial-continuum microscopic gap of the dark gauge theory remains **NOT COMPUTED** (DS-B65, DS-B66).
+
+<!-- CLAIMS: PRD-073 -->
+The spatial matching of the lattice exchange model with nonwrapping Matsubara windows holds the physical box size and the massive interaction parameters fixed while its lattice spacing $\ell$ decreases. The instantaneous empty-state exchange contributes $C_\ell\tau_3$, with $\tau_3$ the third Pauli matrix in Nambu space and $C_\ell$ a linearly ultraviolet-sensitive band shift. Subtracting the empty state and imposing the reference condition $\mu_R=0.735654884161$ fixes the renormalized band chemical potential. At spatial lattice side eight and fermion half-window 12, the internal ring polarization per unit physical volume at $q=(0,0,2\pi/B)$ and boson index one is $0.661824$, where $B=4$ is the physical box side. The value with the original bare chemical potential held fixed is $0.106850$. This is a finite-volume and finite-frequency test. The limiting phase and microscopic continuum solution remain **NOT COMPUTED** (DS-B67, DS-B68).
+
 # Definitions
 
 <!-- CLAIMS: PRD-030 -->

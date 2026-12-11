@@ -42,6 +42,15 @@ The torsion-free Cartan selection and the auxiliary Gaussian are tested at 5475b
 <!-- CLAIMS: C-026 -->
 The quadratic Cartan measure and reduced graviton residue were checked at 864a5b7. The compact temporal-exchange Dyson and differentiated vertex tests are at d3afc6c, with cutoff variation at a3a268d and massless Coulomb mode projection at ddfac10. The finite vacuum matching condition and scale partition are at 8189061. The geometry used there is an input; the numerical regression preserves the matched density through the cancellation (DS-G99d, DS-G99e, DS-G99f, DS-G99g, DS-G99h, DS-B58, DS-B59, DS-B60, DS-B61, DS-B62).
 
+<!-- CLAIMS: C-027 -->
+The reduced metric ultraviolet flow uses a two-coupling Einstein–Hilbert truncation. Rust and local Wolfram use 725490f and 668d1cc, with the reviewed text at 78d631f. The local flat spin-two pole and scalar-curvature checks are evaluated independently at 8143e38 and documented at 752567e. The two tests concern distinct assumptions about the reduced metric sector. Neither constructs a full noncompact quantum action (DS-G99i, DS-G99j, DS-G99l, DS-G99m).
+
+<!-- CLAIMS: C-028 -->
+The nonperiodic Matsubara calculation uses analytic reference frequency sums, finite-window remainders and the interior temporal Ward insertion. The Rust source and exact Wolfram insertion are at 8143e38 and 7736079. The independent continuum contact calculation and its conserving two-component pairing vertex are at 78b04b4 and 3f3c154, with both response reports at d190b6d. The former keeps a spatial lattice. The latter removes the spatial contact regulator by scattering-length matching (DS-B63, DS-B64, DS-B65, DS-B66).
+
+<!-- CLAIMS: C-029 -->
+The dynamical spatial-regulator comparison matches the low-momentum free mass and Yukawa parameters at fixed physical box length. Its empty-state exchange term is subtracted at fixed renormalized band chemical potential. At main commit 62f8a1e the local Wolfram calculation evaluates the low-momentum limits of the free dispersion and the massive exchange kernel, the spherical-cutoff vacuum integral, and the finite cubic-lattice vacuum shifts. Rust compares the raw and matched finite grids and checks the interior temporal Ward insertion at 20ffb8a (DS-B67, DS-B68).
+
 <!-- CLAIMS: C-004 -->
 The draft uses APS PRD REVTeX 4.2. The claim ledger checks both embedded Markdown environments, the body and appendices, by extracting them into a single audit input. The LaTeX formatting treats the abstract, figure captions and references as front and back matter. The Markdown edition displays citation hyperlinks in place of the TeX citation tokens.
 
@@ -79,5 +88,5 @@ The reviewed manuscript PDF's SHA-256 is recorded below.
 
 <!-- CLAIMS: C-007 -->
 ~~~text
-859884d9453bb16504362722dc5f27c5f17e208266b4bd643d27a45b54eebb21
+94ab821d1f5347b4de7a4b741e41e4027ea58d34f9da14218b60fb44d422ff2a
 ~~~
