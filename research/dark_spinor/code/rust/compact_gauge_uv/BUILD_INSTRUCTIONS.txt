@@ -1,0 +1,7 @@
+Run from the repository root.
+
+cargo build --offline --locked --release --manifest-path research/dark_spinor/code/rust/compact_gauge_uv/Cargo.toml
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/compact_gauge_uv/Cargo.toml
+
+Append -- --curve to print the one-loop gauge-to-quartic ratio scan as CSV.
+The binary uses the Rust standard library and a closed solution of the flow.
