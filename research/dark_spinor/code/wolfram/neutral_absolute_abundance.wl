@@ -23,3 +23,27 @@ number=pole^2 td/(2 Pi^2) Sum[BesselK[2,k pole/td]/k,{k,1,12}];
 yield=number/((2 Pi^2/45)gstar tg^3);
 If[Abs[yield-1.682883599077 10^-7]>10^-16,Exit[1]];
 Print["DS-G99c equilibrium_yield=",N[yield,12]];
+(* DS-G99b exact polarization contraction, checked with the tensor itself. *)
+eps=Normal[LeviCivitaTensor[4]];
+k1={1,0,0,1}; k2={1,0,0,-1}; metric=DiagonalMatrix[{1,-1,-1,-1}];
+basis={{0,1,0,0},{0,0,1,0}};
+dot[a_,b_]:=a.metric.b;
+scalar[e_,f_]:=dot[k1,k2] dot[e,f]-dot[k1,f] dot[k2,e];
+dual[e_,f_]:=Sum[eps[[i,j,k,l]] k1[[i]]e[[j]] k2[[k]]f[[l]],{i,4},{j,4},{k,4},{l,4}];
+interference=Total[Flatten[Table[scalar[e,f] dual[e,f],{e,basis},{f,basis}]]];
+If[interference!=0,Exit[1]];
+Print["DS-G99b polarization_interference=",interference];
+(* DS-G99c exact late matter-plus-vacuum time interval and thermal bound. *)
+h0=100 (674/1000)/(30856775814913673*1000) (6582119569/10^34);
+vfrac=685/1000; mf=1-vfrac;
+dt=2/(3 h0 Sqrt[vfrac]) (ArcSinh[Sqrt[vfrac/mf]]-ArcSinh[Sqrt[vfrac/mf]/2^(3/2)]);
+tdmax=2348/10^16;
+pref=(Sqrt[2]/2)^3/(Pi^2 (2 Pi^2 (391/100)/45));
+logTherm=Log[2 pref]-pole/(Sqrt[2] tdmax);
+absolute=(Max[logTherm,-width dt/2]+Log[2 (28912/10)/(1053672/10^11) pole])/Log[10];
+If[Abs[absolute/10^14+6.950557156]>10^-7,Exit[1]];
+Print["DS-G99c independent_late_log10_omega_upper=",N[absolute,12]];
+referenceVacuum=3 h0^2 (12209 10^15)^2 vfrac/(8 Pi);
+If[Abs[(referenceVacuum/Abs[v])/10^-55-1.11]>.02,Exit[1]];
+Print["DS-G99a friedmann_reference_density=",N[referenceVacuum,12],
+      " ratio_to_contact_difference=",N[referenceVacuum/Abs[v],12]];

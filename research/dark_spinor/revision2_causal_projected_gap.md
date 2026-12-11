@@ -1,0 +1,17 @@
+# Coupled dynamical gap, longitudinal screening, and vertex in a causal projection
+
+<!-- CLAIMS: C-001 -->
+Use a dimensionless two-orbital model for a single balanced opposite-charge Nambu block at zero temperature. The energy unit is the half-width of the radial shell, $\xi\in[-1,1]$. The auxiliary orbital is a charged proxy for a retarded interaction. It is an assumed pole representation of the self-energy. With two-dimensional Pauli matrices $\tau_i$ in Nambu space the Hermitian Hamiltonian is
+$$
+H(\xi)=\begin{pmatrix}\xi\tau_3&t\tau_3\\t\tau_3&\epsilon_b\tau_3+d\tau_1\end{pmatrix}.
+$$
+Set hybridization $t=0.15$, auxiliary detuning $\epsilon_b=0.25$, and let $d>0$ be the auxiliary pairing saddle. Both orbitals carry the same residual Nambu charge representation $I_4$ because each hole has the opposite charge of the partner fermion. The half-width and auxiliary parameters are inputs of this projection, without matching to the full microscopic exchange.
+
+<!-- CLAIMS: C-002 -->
+Set longitudinal transfer $Q=0.4$ in energy units and write $\xi_\pm=\xi\pm Qy/2$ for directional cosine $y$. For positive and negative states at the two shifted arguments use density transition $u=\langle+,\xi_+|I_4|-,\xi_-\rangle$ and energy difference $E=E_+-E_->0$. Define $\Pi(z)=\langle\sum u^2 E/(E^2-z^2)\rangle_{\xi,y}$, with the uniform average on the shell and on $-1\le y\le1$. Define $D(z)=[Q^2+6\Pi(z)]^{-1}$ and $D_0=Q^{-2}$. The projected gap equation is $d=G_{\rm eff}(d)\,F_b(d)$, where $F_b$ is the shell average of the sum of products of the two auxiliary components of each real positive-energy eigenvector. Use $G_{\rm eff}=0.60+0.35\sum_i w_iD(i\Omega_i)/D_0$, $\Omega_i=(0,0.25,0.5,1,2)$ and $w_i=(0.20,0.25,0.25,0.20,0.10)$. Both the density kernel and the pairing expectation are recomputed for every trial $d$. Frequency-dependent screening gives $d=0.22619$, while using the zero-frequency screening at every probe gives $d=0.16170$. The $96\times32$ and $48\times20$ projections differ in the first solution by $4.11\times10^{-5}$ (DS-B54, DS-B55).
+
+<!-- CLAIMS: C-003 -->
+The physical Green function after eliminating the auxiliary orbital is $G^{-1}(z,\xi)=zI_2-\xi\tau_3-TG_b(z)T$, with $T=t\tau_3$ and $G_b(z)=[zI_2-\epsilon_b\tau_3-d\tau_1]^{-1}$. The anomalous self-energy on the imaginary-frequency axis is $t^2d/(\omega^2+\epsilon_b^2+d^2)$. It decreases from $0.0447755$ at $\omega=0$ to $0.0045698$ at $\omega=1$. At the shifted center $\xi=t^2\epsilon_b/(\epsilon_b^2+d^2)$ the lowest positive pole is $0.0377760$. The full-space current is the finite difference of $H$ divided by $Q$. Its interband elements obey $Qj_L=Eu$. The matched amputated temporal vertex is $\Gamma^0=I_2+T G_b(z_+)G_b(z_-)T$, so $(z_+-z_-)\Gamma^0-(\xi_+-\xi_-)\tau_3=G^{-1}(z_+,\xi_+)-G^{-1}(z_-,\xi_-)$. This tests the residual longitudinal charge vertex of the converged projected Green function (DS-B55, DS-B56).
+
+<!-- CLAIMS: C-004 -->
+At $z=0.2+0.015i$, the spectral continuation gives $\Pi=0.374173+0.445064i$ and $D/D_0=0.0297949-0.0330821i$. The positive imaginary probe width specifies the evaluation point. At $z=i$ the continuation reproduces the screening used by the gap equation. The model uses an explicitly chosen projection and an on-saddle longitudinal vertex. A microscopic calculation of all induced interaction derivatives, the transverse vertex, and the full off-shell gap and screening system remains NOT COMPUTED (DS-B55, DS-B56, DS-B57).

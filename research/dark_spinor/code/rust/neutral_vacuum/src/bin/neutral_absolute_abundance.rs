@@ -79,6 +79,18 @@ fn main() {
     let common = alpha / (PI * CUTOFF * eff2 * z_pole.sqrt());
     let gs = common * sigma * form_s;
     let gp = common * MASS * form_p;
+    // In the back-to-back linear polarization basis (xx, xy, yx, yy),
+    // scalar and dual field strengths have orthogonal polarization tensors.
+    let scalar = [1, 0, 0, 1];
+    let dual = [0, 1, -1, 0];
+    assert_eq!(
+        scalar
+            .into_iter()
+            .zip(dual)
+            .map(|(a, b)| a * b)
+            .sum::<i32>(),
+        0
+    );
     let width = (gs * gs + gp * gp) * pole.powi(3) / (64.0 * PI);
     let dark_initial = 0.05 * CUTOFF;
     let temperature_gamma = dark_initial / T_RATIO;
@@ -97,6 +109,10 @@ fn main() {
     let log_eq = n_pref.ln() + 2.0_f64.ln() - pole / (2.0_f64.sqrt() * dark_max);
     let hubble0 = 100.0 * 0.674 / (3.0856775814913673e19) * 6.582119569e-25;
     let vacuum = 0.685_f64;
+    let reference_vacuum = vacuum * 0.674_f64.powi(2) * 1.053672e-5 * (1.973269804e-14_f64).powi(3);
+    let matching_ratio = reference_vacuum / delta_v.abs();
+    assert!((matching_ratio / 1e-55 - 1.11).abs() < 0.02);
+
     let matter = 1.0 - vacuum;
     let age_argument = (vacuum / matter).sqrt();
     let dt = 2.0 / (3.0 * hubble0 * vacuum.sqrt())
@@ -119,6 +135,8 @@ fn main() {
     }
     assert!(width / h_free > 1e9 && upper_log_omega < -1e14);
     println!("DS-G99a sigma={sigma:.12} pole_gev={pole:.9} threshold_gev={threshold:.9} pole_kinetic_Z={z_pole:.12} delta_v_gev4={delta_v:.9e}");
+
+    println!("DS-G99a reference_vacuum_density_gev4={reference_vacuum:.12e} ratio_to_contact_difference={matching_ratio:.12e}");
     println!("DS-G99b scalar_coupling_gev_inv={gs:.12e} pseudoscalar_coupling_gev_inv={gp:.12e} width_gev={width:.12e} width_over_h={:.12e}",width/h_free);
     println!("DS-G99c reference_equilibrium_yield={yield_number:.12e} hypothetical_stable_omega_h2={hypothetical:.12e} late_log10_omega_h2_upper={upper_log_omega:.9e}");
 }

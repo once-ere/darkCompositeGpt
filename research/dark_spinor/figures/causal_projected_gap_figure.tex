@@ -1,0 +1,17 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.8cm},width=7.6cm,height=6cm,grid=major]
+\nextgroupplot[xlabel={Imaginary-axis frequency $\Omega$},ylabel={Screening ratio $D(i\Omega)/D_0$},ymin=0,ymax=1]
+\addplot[blue!65!black,very thick,mark=*] table[x=frequency,y=screening_ratio,col sep=comma]{causal_projected_gap_curve.csv};
+\nextgroupplot[xlabel={Real probe frequency $\omega$},ylabel={Screening ratio $D(\omega+0.015i)/D_0$},legend pos=south west]
+\addplot[blue!65!black,very thick] table[x=omega,y=re_ratio,col sep=comma]{causal_projected_retarded_curve.csv};
+\addlegendentry{Real part}
+\addplot[orange!85!black,thick,dashed] table[x=omega,y=im_ratio,col sep=comma]{causal_projected_retarded_curve.csv};
+\addlegendentry{Imaginary part}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
