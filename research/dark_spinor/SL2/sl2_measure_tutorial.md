@@ -158,35 +158,43 @@ $$
 $$
 
 <!-- CLAIMS: C-040 -->
-Completing the square in $y$ separates the part that varies with geometry from the conditional connection distribution. The latter is a unit-variance Gaussian centered at $-x$. At each $x$, integrating the unnormalized factor $\exp[-(y+x)^2/2]$ over $y$ supplies the same factor $\sqrt{2\pi}$. The geometry marginal is therefore $p_X(x)=\exp(-x^2/2)/\sqrt{2\pi}$, a centered Gaussian with variance one. A centered Gaussian of variance $\sigma^2$ has density $\exp[-x^2/(2\sigma^2)]/\sqrt{2\pi\sigma^2}$. Its mean is zero and its variance is the expectation of $X^2$. The reference geometry density was $\exp(-x^2)/\sqrt\pi$, with variance $1/2$. The coupling broadens the geometry distribution. The covariance of $X$ and $Y$, defined by $\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]$, is $-1$. This mixed correlation is an additional property of the joint law (DS-G97x).
+Completing the square in $y$ separates the part that varies with geometry from the conditional connection distribution. The latter is a unit-variance Gaussian centered at $-x$. At each $x$, integrating the unnormalized factor $\exp[-(y+x)^2/2]$ over $y$ supplies the same factor $\sqrt{2\pi}$. The geometry marginal is a centered Gaussian with variance one. Its density and the general centered Gaussian density of variance $\sigma^2$ are
 
 <!-- CLAIMS: C-041 -->
+$$
+ p_X(x)=\frac{\exp(-x^2/2)}{\sqrt{2\pi}},\qquad p_\sigma(x)=\frac{\exp[-x^2/(2\sigma^2)]}{\sqrt{2\pi\sigma^2}}.
+$$
+
+<!-- CLAIMS: C-042 -->
+Here $\sigma^2>0$. Its mean is zero and its variance is the expectation of $X^2$. The reference geometry density was $\exp(-x^2)/\sqrt\pi$, with variance $1/2$. The coupling broadens the geometry distribution. The covariance of $X$ and $Y$, defined by $\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]$, is $-1$. This mixed correlation is an additional property of the joint law (DS-G97x).
+
+<!-- CLAIMS: C-043 -->
 ![A tilted joint Gaussian and the wider geometry marginal obtained by integrating over the vertical coordinate.](sl2_measure_tutorial_gaussian.pdf)
 
 ## Oscillatory example with complex weights
 
-<!-- CLAIMS: C-042 -->
+<!-- CLAIMS: C-044 -->
 An action is a real function of the whole field configuration in the examples here. In a Euclidean calculation one can use the positive factor $\exp(-S_{\rm E})$ for a real Euclidean action $S_{\rm E}$. The Lorentzian calculation uses a metric with one timelike and three spacelike directions and weights configurations by the phase $\exp(iS)$ of a real action $S$, where $i^2=-1$. A phase has absolute value one. Phases can reinforce or cancel when added. For example, the two equal half-weights $\tfrac12 e^{i\pi/3}$ and $\tfrac12 e^{-i\pi/3}$ have real parts $1/4$ and opposite imaginary parts. Their sum is the real number $1/2$. The arrows in the figure show the addition in the complex plane (DS-G97w, DS-G97x).
 
-<!-- CLAIMS: C-043 -->
+<!-- CLAIMS: C-045 -->
 ![At one coframe value the two link contributions have opposite imaginary parts, reducing the total conditional weight.](sl2_measure_tutorial_phase.pdf)
 
-<!-- CLAIMS: C-044 -->
+<!-- CLAIMS: C-046 -->
 Take two coframes with unit time scale and spatial scales $1$ and $2$. Their spatial metric components $g_{11}$ are $-1$ and $-4$. Give the coframes equal reference probability and allow two equally likely link values at either coframe. At spatial scale $1$ use zero action for both links, so their conditional phase average is $1$. At scale $2$ use opposite actions $\pm\pi/3$, so their conditional phase average is $1/2$. Multiplying by the original coframe probabilities gives unnormalized weights $1/2$ and $1/4$. Dividing by their sum $3/4$ gives the marginal weights $2/3$ and $1/3$. The average of $g_{11}$ changes from $-5/2$ under the reference law to $-2$ under the marginal. Real-time marginals can have complex weights. This example has real marginal weights because its phases come in conjugate pairs (DS-G97w, DS-G97x).
 
 ## Reading the SL2 formulas
 
-<!-- CLAIMS: C-045 -->
+<!-- CLAIMS: C-047 -->
 At fixed nonzero lattice spacing, write $\mathbb P$ for the positive reference law on $(E,U)$ and $\mathbb P_E$ for its coframe marginal. The probability of the links at a specified coframe array is $\mathbb P(dU\mid E)$. Let $F(E)$ be their conditional phase average, $F(E)=\int e^{iS(E,U)}\mathbb P(dU\mid E)$. Let $Z=\int F(E)\mathbb P_E(dE)$ be the sum or integral over the remaining coframes. When $Z\ne0$, the joint and marginal weights are
 
-<!-- CLAIMS: C-046 -->
+<!-- CLAIMS: C-048 -->
 $$
  d\mu(E,U)=\frac{e^{iS(E,U)}}{Z}\,\mathbb P(dE,dU),\qquad
  d\mu_E(E)=\frac{F(E)}{Z}\,\mathbb P_E(dE).
 $$
 
-<!-- CLAIMS: C-047 -->
+<!-- CLAIMS: C-049 -->
 The coframe marginal is the place to inspect how the links reweight the geometry. The coupled measure is needed to inspect geometry–curvature correlations. Normalization requires the complex number $Z$, so cancellations matter for the existence and stability of both measures (DS-G97s, DS-G97w).
 
-<!-- CLAIMS: C-048 -->
+<!-- CLAIMS: C-050 -->
 A refinement is a sequence with $h\to0$. Damping is the additional positive factor used to render the reference link integral finite. In this SL2 calculation it contains $e^{-\epsilon_h\cosh r}$ with $\epsilon_h>0$ and boost rapidity $r$, the parameter for a Lorentz boost mixing time and a spatial direction through $\cosh r$ and $\sinh r$. For $\epsilon_h\to0$, consider the SL2 refinement with bare coupling $\kappa_h=\bar\kappa\epsilon_h^{-4}$ and fixed $\bar\kappa>0$. In this refinement, the coframe marginal tends to the prescribed coframe law on each lattice, uniformly in observables bounded by one in absolute value. In the same refinement, the total variation of the marginal of an unscaled plaquette holonomy tends to zero on every compact set. The total variation of a complex measure on a set is the supremum of sums of absolute weights over partitions of that set. It measures size without cancellations. A compact set of holonomies is a closed bounded subset in the matrix coordinates. Thus one can control the geometry marginal while the link degrees of freedom still fail the compact-set control needed for a joint continuum with unscaled holonomies. At fixed bare coupling in the same damping prescription, $Z$ tends to zero and the normalized joint total variation is unbounded along the refinements where it is defined (DS-G97s, DS-G97t, DS-G97u).
