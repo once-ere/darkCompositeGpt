@@ -1,0 +1,2 @@
+DS-B52 q0_raw_density=1.043576805349 q0_restored_density=3.74523e-11 q03_raw_density=1.034668937654 q03_restored_density=-0.173006203110 max_ward_residual=1.8726e-11
+DS-B53 small_q_speed_over_vf=0.577298149776 omega_over_gap_at_q03=0.172853500467 radial_grid_difference=4.2974e-12
