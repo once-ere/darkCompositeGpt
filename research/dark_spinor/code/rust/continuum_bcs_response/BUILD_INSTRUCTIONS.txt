@@ -4,3 +4,9 @@ From this package directory:
 The program writes finite-cutoff, mapped infinite-domain, resolution, gap,
 vertex, screening, and uniform Ward-identity checks in CSV format on stdout.
 The separate local Wolfram check tests the uniform density identity.
+
+To build both binaries and run the transverse-current extension:
+    cargo build --bins --release --offline --locked
+    cargo run --release --offline --locked --bin transverse
+The legacy scalar response is still the default. The transverse command prints
+the contact-gap, number, current, Maxwell and auxiliary-mode checks to stdout.
