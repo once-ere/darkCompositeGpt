@@ -1,0 +1,9 @@
+Revision 3 neutral pseudoscalar vacuum benchmark
+
+Run these commands in Terminal from the darkCompositeGpt repository root.
+
+cargo build --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml
+
+The calculation uses only the Rust standard library. To print the potential
+curve in CSV form, add -- --curve to the cargo run command.
