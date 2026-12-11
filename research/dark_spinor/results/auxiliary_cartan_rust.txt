@@ -1,0 +1,3 @@
+DS-G90 wedge_hessian_rank=16 trace_eigenvalue=12 antisymmetric_eigenvalue=4 symmetric_traceless_eigenvalue=-4 multiplicities=1,6,9
+DS-G90 grading_rank=4 auxiliary_rank=20 unlifted_auxiliary_rank_at_flat_cartan_curvature=4
+DS-G91 isotropic_benchmark_kappa=1 beta=1 degeneracy_chi=-0.5

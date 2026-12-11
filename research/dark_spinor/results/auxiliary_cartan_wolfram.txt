@@ -1,0 +1,3 @@
+"DS-G89 mixed_vector_bracket_is_grading=True grading_vector_bracket_has_no_Lorentz_projection=True"
+"DS-G90 opposite_wedge_rank="16" grading_rank="4
+"DS-G91 first_rank_loss_chi="-1/2

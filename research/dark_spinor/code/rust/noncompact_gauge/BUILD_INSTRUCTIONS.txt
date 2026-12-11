@@ -8,3 +8,9 @@ The Rust 2021 binary uses exact Gaussian integers in the two-dimensional
 active block of the four-dimensional fundamental representation. It uses
 the standard library only. The retained run is
 research/dark_spinor/results/noncompact_gauge_rust.txt.
+
+For the auxiliary Cartan one-form Hessian, run from the repository root
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/noncompact_gauge/Cargo.toml --bin auxiliary_cartan
+
+Append -- --curve for the Hessian eigenvalues along the isotropic curvature scan.
