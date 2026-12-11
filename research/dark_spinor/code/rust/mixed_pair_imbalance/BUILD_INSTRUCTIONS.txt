@@ -53,3 +53,10 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 
 Append -- --curve for its momentum-response CSV. The zero-momentum
 response and its leading quadratic coefficient are checked independently.
+
+For the gapped-block forward kernel, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin paired_forward_kernel
+
+This tests the on-shell logarithm and the off-shell radial limit in
+the small-transfer dielectric approximation.
