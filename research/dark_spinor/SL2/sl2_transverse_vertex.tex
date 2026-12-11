@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathrsfs}
+\newcommand{\slashed}[1]{\not\!#1}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage[pipeTables,texMathDollars]{markdown}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{Transverse vertex freedom under the SL2.2 Ward identity}
+\author{Project research record}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{markdown}
+# Transverse vertex freedom under the SL2.2 Ward identity
+
+## Fixed-background Abelian calculation
+
+<!-- CLAIMS: C-001 -->
+Use the residual internal Abelian gauge field of the SL2.2 sector on a fixed flat Euclidean background. This calculation uses one charged Dirac component with probe charge normalized to one. Let $\mu,\rho\in\{0,1,2,3\}$ denote Euclidean indices. Write $\gamma^\mu$ for the $4\times4$ Dirac matrices with $\gamma^\mu\gamma^\rho+\gamma^\rho\gamma^\mu=2\delta^{\mu\rho}I_4$, where $\delta^{\mu\rho}$ is the Kronecker delta and $I_4$ is the identity. For real Euclidean four-momentum $P$, put $\slashed P=\sum_\mu\gamma^\mu P_\mu$ and $P^2=\sum_\mu P_\mu^2$. The free inverse propagator is $S^{-1}(P)=mI_4+i\slashed P$ for fermion mass $m>0$ and $i^2=-1$. The propagator $S(P)$ is its matrix inverse (DS-B86).
+
+<!-- CLAIMS: C-002 -->
+Let $\Gamma^\mu(P+Q,P)$ be the one-probe vertex, the coefficient of the gauge potential $A_\mu$ multiplying the fermion bilinear in the action. All momenta entering the vertex from the probe are $Q$, with Fourier convention $e^{iQ\cdot x}$. The Abelian Ward identity in these conventions relates the contraction with the probe momentum to the inverse propagator difference,
+$$
+\sum_\mu Q_\mu\Gamma^\mu(P+Q,P)=S^{-1}(P+Q)-S^{-1}(P).
+$$
+For the stated free inverse propagator, the right side is $i\slashed Q$. This fixes the contraction of the vertex. A contribution whose contraction with $Q$ vanishes is called transverse (DS-B86).
+
+## A transverse term permitted by the identity
+
+<!-- CLAIMS: C-003 -->
+Write $[X,Y]=XY-YX$. For a real coefficient $c$ of mass dimension $-1$, define
+$$
+\Gamma_c^\mu(Q)=i\gamma^\mu+\frac{c}{2}[\gamma^\mu,\slashed Q].
+$$
+The extra contraction is proportional to $[\slashed Q,\slashed Q]=0$. For any $Q$ with $Q_1=0$ and $Q^2>0$, the first spatial component of the extra vertex is $c\gamma^1\slashed Q$, which is nonzero for $c\ne0$ since $(\slashed Q)^2=Q^2I_4$. All members of the family retain the same Ward contraction and free inverse propagator. The matrices obey the same Euclidean vector parity rule under reflection of the three spatial coordinates (DS-B86).
+
+<!-- CLAIMS: C-004 -->
+In position space this vertex follows from a Pauli interaction, the term $(c/2)\bar\psi\,\sigma^{\mu\rho}F_{\mu\rho}\psi$ summed over both Euclidean indices. Here $\psi,\bar\psi$ are the Dirac field and its independent Euclidean conjugate, $\sigma^{\mu\rho}=(i/2)[\gamma^\mu,\gamma^\rho]$, and $F_{\mu\rho}=\partial_\mu A_\rho-\partial_\rho A_\mu$. With the chosen Fourier convention the coefficient of $A_\mu$ is $(c/2)[\gamma^\mu,\slashed Q]$. When the probe vanishes this interaction contributes nothing to the tree-level inverse propagator. The family is an example within the fixed-background residual Abelian action (DS-B86).
+
+## Effect on a loop after the frequency integration
+
+<!-- CLAIMS: C-005 -->
+Define $Q=(\nu,0,0,q)$, where $\nu$ is the external Euclidean frequency and $q>0$ the spatial momentum transfer. Fix the spatial loop momentum to zero and write $P=(s,0,0,0)$ for loop frequency $s$. One trace of two transverse current insertions is
+$$
+B_c(s;\nu,q)=\operatorname{tr}\big[
+ S(P+Q)\Gamma_c^1(Q)S(P)\Gamma_c^1(-Q)\big].
+$$
+This trace is an integrand of the current polarization, before any overall sign, other terms, or spatial momentum integration. Write $U=\nu^2+q^2$. At $s=0$ the Clifford relations give
+$$
+B_c(0;\nu,q)-B_0(0;\nu,q)=
+  \frac{4(mc^2-2c)U}{m(m^2+U)}.
+$$
+The signs follow from $\gamma^1\slashed Q=-\slashed Q\gamma^1$ and from the opposite probe momenta at the two vertices (DS-B86).
+
+<!-- CLAIMS: C-006 -->
+At fixed $Q$ each propagator decays as $1/|s|$ at large $|s|$. The vertices are independent of $s$, so the difference of traces is absolutely integrable with measure $ds/(2\pi)$ over the full real line. Define $\mathcal J_c(\nu,q)=\int_{-\infty}^\infty [B_c(s;\nu,q)-B_0(s;\nu,q)]\,ds/(2\pi)$. For $m=3$ and $q=0.8$, at $\nu=1$ it is approximately $-0.03277346$ for $c=1/8$ and $-0.04683178$ for $c=1/4$ in the chosen model units. The accompanying figure shows the values as $\nu$ varies. In this trace the effect of the transverse term persists after removal of the loop frequency cutoff (DS-B86).
+
+## Implication for the microscopic equations
+
+<!-- CLAIMS: C-007 -->
+The Ward identity by itself permits the family above. The coefficient of a transverse operator and the momentum dependence generated by interactions must be obtained from a specified microscopic action and renormalization prescription, or fixed by matching when working in an effective theory. This example neither adds a Pauli term to the SL2 baseline nor assigns it a microscopic coefficient. The spatially integrated ordered-state polarization, fully dressed transverse vertex, and solution of the resulting coupled gap equation are NOT COMPUTED here (DS-B86).
+\end{markdown}
+\end{document}

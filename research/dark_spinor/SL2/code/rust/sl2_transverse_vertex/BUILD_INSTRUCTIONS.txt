@@ -1,0 +1,9 @@
+From this package directory, use stable Rust and Cargo.
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+This self-contained package checks the Euclidean Clifford relations,
+the Ward contraction of a Pauli vertex, and the change in its
+transverse loop kernel before and after integration over Euclidean
+frequency at fixed spatial loop momentum.
+Compare stdout with SL2/results/sl2_transverse_vertex_rust.txt.
+See SL2/sl2_transverse_vertex_provenance.md for the Wolfram and figure replays.
