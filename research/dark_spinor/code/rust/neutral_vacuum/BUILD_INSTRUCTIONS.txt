@@ -37,3 +37,9 @@ cargo build --offline --locked --release --manifest-path research/dark_spinor/co
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_proper_time
 
 Append -- --curve to print the below- and above-threshold potentials as CSV.
+
+To match the stationary source and curvature of the two contact regulators, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_regulator_match
+
+The two regulated vacuum energies are compared in common spatial-cutoff units.

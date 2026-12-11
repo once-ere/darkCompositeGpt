@@ -1,0 +1,2 @@
+DS-G70 source=0.447798737522 common_curvature=0.037316882356 cutoff_ratio=1.027112314730
+DS-G71 spatial_relative_energy=-0.001221233001 proper_time_relative_energy=-0.001240095817 difference=-0.000018862816
