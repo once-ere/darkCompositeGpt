@@ -35,7 +35,42 @@ fn regulated_finite_part(
     2.0 * (inner + outer + matching / alpha)
 }
 
+fn double_soft() {
+    let beta: f64 = 1.3;
+    let pi_squared = std::f64::consts::PI.powi(2);
+    let exact = -pi_squared * (EULER_GAMMA + beta.ln()) / beta;
+    println!("normalized_damping,finite_part,exact_limit,abs_error,quadrature_difference");
+    for epsilon in [1e-2_f64, 3e-3, 1e-3, 3e-4, 1e-4, 3e-5, 1e-5] {
+        let integrand = |r: f64| {
+            // The angular determinant is uniform on [-1/2,1/2] at unit radius.
+            // Combine the angular asinh and the counterterm log before quadrature.
+            let a = r * r / (2.0 * r.hypot(epsilon));
+            let finite = (a + a.hypot(epsilon)).ln();
+            r * (-beta * r * r).exp() * finite
+        };
+        let value = 4.0
+            * pi_squared
+            * (integrate(integrand, 0.0, 1.0, 65536) + integrate(integrand, 1.0, 12.0, 65536));
+        let check = 4.0
+            * pi_squared
+            * (integrate(integrand, 0.0, 1.0, 32768) + integrate(integrand, 1.0, 12.0, 32768));
+        assert!((value - check).abs() < 1e-7);
+        if epsilon <= 1e-4 {
+            assert!((value - exact).abs() < 2e-5);
+        }
+        println!(
+            "{epsilon:.6e},{value:.12},{exact:.12},{:.4e},{:.4e}",
+            (value - exact).abs(),
+            (value - check).abs()
+        );
+    }
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--double-soft") {
+        double_soft();
+        return;
+    }
     let (alpha, beta) = (0.7_f64, 1.3_f64);
     let exact = (2.0 * alpha.ln() - beta.ln() - EULER_GAMMA) / alpha;
     let tail_bound = (-144.0 * beta).exp() / (144.0 * beta * alpha);

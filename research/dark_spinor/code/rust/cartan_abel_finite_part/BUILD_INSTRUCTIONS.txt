@@ -4,3 +4,8 @@ From this package directory:
     cargo run --release --locked --offline
 The binary integrates the subtracted simple-rank Abel normal form for a Gaussian
 test profile and checks both the matching-radius cancellation and finite limit.
+
+To check the finite part across the double-soft normal form:
+    cargo run --release --locked --offline -- --double-soft
+The damping in this CSV is the normalized singular-value regulator, with
+the fixed action factor scaled out.

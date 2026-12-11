@@ -1,0 +1,2 @@
+"DS-G99x soft_chart="{{-hh[2, 2], hh[1, 2]}, {hh[2, 1], -hh[1, 1]}}" chart_det="-1" determinant_identity="0" norm_identity="0
+"DS-G99x angular_residual="0" exact_finite_part="-6.3740936661283163570579830288098776613`14." last_damped="-6.37409347969008978730544496096113305192`14.
