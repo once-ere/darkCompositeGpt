@@ -1,0 +1,25 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathrsfs}
+\newcommand{\slashed}[1]{\not\!#1}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage[pipeTables,texMathDollars]{markdown}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{Provenance for the quadratic coframe observable}
+\author{Project research record}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{markdown}
+# Provenance for the quadratic coframe observable
+
+<!-- CLAIMS: C-001 -->
+DS-G97z was derived and executed on 11 December 2026. It tests a Euclidean massive Gaussian amplitude on the four-dimensional unit torus. The analytic argument obtains the coefficient of the logarithmic variance, the finite relative susceptibility, and the Gaussian limit after logarithmic rescaling of the Wick square. The calculation is conditional on this specified reference and does not derive a law for the interacting Lorentzian metric (DS-G97z).
+
+<!-- CLAIMS: C-002 -->
+The Rust program counts triple lattice radii before summing the remaining Fourier component. The Wolfram program independently enumerates the four components. Both compute the sharp-sphere convolutions and the squared-difference form. The build instructions provide the source commands and plot replay (DS-G97z).
+\end{markdown}
+\end{document}
