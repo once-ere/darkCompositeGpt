@@ -1,0 +1,9 @@
+[package]
+name = "sl2_temporal_gap_response"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+sl2_normal_response = { path = "../sl2_normal_response" }
