@@ -1,0 +1,9 @@
+Revision 2 population imbalance in a homogeneous mixed-parity Cooper shell
+
+From the repository root in Terminal, run
+
+cargo build --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml
+
+All calculations use the Rust standard library. Append -- --curve to
+cargo run to print the stationary branch energies as CSV.
