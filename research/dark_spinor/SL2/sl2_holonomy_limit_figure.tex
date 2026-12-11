@@ -1,0 +1,25 @@
+% DS-G97t. Compare the compact-set probability with its bound and show
+% convergence of the scaled radial cosine at two fixed thresholds.
+\documentclass[border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{loglogaxis}[width=7cm,height=5.5cm,xlabel={Damping $\epsilon$},ylabel={Probability},
+ grid=major,legend pos=south east,legend style={font=\small},xmin=.025,xmax=.65,
+ ymin=1e-5,ymax=2,title={Unscaled plaquette cosine $C_P\le10$}]
+\addplot+[mark=*,thick] table[x=epsilon,y=compact_cdf_10,col sep=comma]{sl2_holonomy_limit_figure.csv};
+\addlegendentry{Sampled}
+\addplot+[mark=square*,dashed] table[x=epsilon,y=compact_bound_10,col sep=comma]{sl2_holonomy_limit_figure.csv};
+\addlegendentry{Upper bound}
+\end{loglogaxis}
+\begin{semilogxaxis}[xshift=8.5cm,width=7cm,height=5.5cm,xlabel={Damping $\epsilon$},
+ ylabel={Probability},grid=major,legend pos=south west,legend style={font=\small},
+ xmin=.025,xmax=.65,ymin=0,ymax=1,title={Scaled plaquette cosine}]
+\addplot+[mark=*,thick] table[x=epsilon,y=scaled_cdf_4,col sep=comma]{sl2_holonomy_limit_figure.csv};
+\addlegendentry{$\epsilon^4 C_P\le4$}
+\addplot+[mark=square*,thick] table[x=epsilon,y=scaled_cdf_16,col sep=comma]{sl2_holonomy_limit_figure.csv};
+\addlegendentry{$\epsilon^4 C_P\le16$}
+\end{semilogxaxis}
+\end{tikzpicture}
+\end{document}
