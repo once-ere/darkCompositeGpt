@@ -43,3 +43,9 @@ To match the stationary source and curvature of the two contact regulators, run
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_regulator_match
 
 The two regulated vacuum energies are compared in common spatial-cutoff units.
+
+For the proper-time neutral curvature source and weak-curvature saddle response, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_curvature_source
+
+Append -- --curve to print the stationary source versus scalar curvature.
