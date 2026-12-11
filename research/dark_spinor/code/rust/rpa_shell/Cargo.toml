@@ -5,3 +5,6 @@ edition = "2021"
 description = "Normal-state static Abelian screening and projected dark pairing shell"
 
 [dependencies]
+
+# Keep this calculation independent of parent Cargo workspaces.
+[workspace]

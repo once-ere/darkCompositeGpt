@@ -5,3 +5,6 @@ edition = "2021"
 description = "Static screened two-channel Born kernel and projected shell gap"
 
 [dependencies]
+
+# Keep this calculation independent of parent Cargo workspaces.
+[workspace]

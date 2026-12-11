@@ -5,3 +5,6 @@ edition = "2021"
 description = "Analytic trial energies for the static zeugon exchange kernel"
 
 [dependencies]
+
+# Keep this calculation independent of parent Cargo workspaces.
+[workspace]

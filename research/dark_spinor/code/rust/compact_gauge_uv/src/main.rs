@@ -9,6 +9,9 @@ struct Flow {
 }
 
 impl Flow {
+    // Complete the square in the one-loop beta function for the quartic-to-
+    // gauge coupling ratio. Center is its minimum location and width is the
+    // tangent scale.
     fn new(dirac_adjoints: u32) -> Self {
         let b = (21.0 - 8.0 * f64::from(dirac_adjoints)) / 3.0;
         let linear = 2.0 * b - 24.0;
@@ -22,10 +25,14 @@ impl Flow {
         }
     }
 
+    // Convert the initial ratio one half to the tangent angle of the
+    // analytic solution.
     fn initial_angle(&self) -> f64 {
         ((0.5 - self.center) / self.width).atan()
     }
 
+    // Invert the integrated one-loop gauge running to recover the log
+    // momentum scale from the reduced flow time.
     fn log_scale(&self, angle: f64) -> f64 {
         let scaled_time = (angle - self.initial_angle()) / (22.0 * self.width);
         8.0 * PI * PI / (self.b * self.g_squared) * (2.0 * self.b * scaled_time).exp_m1()
@@ -37,6 +44,8 @@ impl Flow {
         self.center + self.width * (self.initial_angle() + 22.0 * self.width * scaled_time).tan()
     }
 
+    // Evaluate the scale at ratio one and the first tangent pole. The pole
+    // is the formal endpoint of this one-loop solution.
     fn report(&self, species: u32) {
         let at_unit_ratio = self.log_scale(((1.0 - self.center) / self.width).atan());
         let pole = self.log_scale(PI / 2.0);

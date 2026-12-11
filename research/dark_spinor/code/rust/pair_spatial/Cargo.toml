@@ -5,3 +5,6 @@ edition = "2021"
 description = "Spatial derivative coefficients in the projected dark pairing shell"
 
 [dependencies]
+
+# Keep this calculation independent of parent Cargo workspaces.
+[workspace]

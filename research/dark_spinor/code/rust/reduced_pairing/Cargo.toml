@@ -5,3 +5,6 @@ edition = "2021"
 description = "Check the static equivalence of restricted pairing functionals"
 
 [dependencies]
+
+# Keep this calculation independent of parent Cargo workspaces.
+[workspace]

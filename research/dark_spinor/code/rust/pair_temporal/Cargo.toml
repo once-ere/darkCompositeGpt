@@ -5,3 +5,6 @@ edition = "2021"
 description = "Homogeneous low-frequency pairing response of the reduced BCS shell"
 
 [dependencies]
+
+# Keep this calculation independent of parent Cargo workspaces.
+[workspace]

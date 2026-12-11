@@ -15,6 +15,8 @@ struct Shell {
     gap_over_cutoff: f64,
 }
 
+// Compute the primitive of the blocked quasiparticle contribution. The two
+// excitation endpoints occur at absolute mismatch equal to the gap.
 fn blocking_primitive(mismatch: f64, d: f64) -> f64 {
     let b = mismatch.abs();
     if b <= d {
@@ -42,6 +44,8 @@ impl Shell {
         }
     }
 
+    // Use the normal state as energy zero. At nonzero momentum, the blocking
+    // term is the exact average over its linearly shifted mismatch.
     fn energy(&self, trial: Trial, b: f64) -> f64 {
         if trial.d == 0.0 {
             return 0.0;
@@ -59,6 +63,9 @@ impl Shell {
         condensation + b * b + u * u / 3.0 - blocked
     }
 
+    // First compare a rectangular grid at fixed mismatch. Refine the best
+    // candidate locally, reducing the step lengths when no neighbor improves
+    // the energy.
     fn minimize(&self, b: f64, bounds: [(f64, f64); 2], resolution: u32) -> (Trial, f64) {
         let [(d0, d1), (u0, u1)] = bounds;
         let mut ds = (d1 - d0) / f64::from(resolution);
@@ -111,6 +118,9 @@ const FULL_BOUNDS: [(f64, f64); 2] = [(0.0, 1.05), (0.0, 2.0)];
 fn main() {
     let shell = Shell::benchmark();
     let (mut lo, mut hi) = (0.700, 0.725);
+    // Bisect the equality between the bounded plane-wave minimum and the
+    // zero-momentum paired trial. A separate fixed mismatch tests
+    // convergence of the grid minimum.
     let difference = |b| shell.minimize(b, FF_BOUNDS, 48).1 - shell.energy(UNIFORM, b);
     assert!(difference(lo) > 0.0 && difference(hi) < 0.0);
     for _ in 0..32 {

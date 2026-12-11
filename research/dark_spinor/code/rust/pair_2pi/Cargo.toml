@@ -5,3 +5,6 @@ edition = "2021"
 description = "Two-particle-irreducible stationary functional for a reduced pairing shell"
 
 [dependencies]
+
+# Keep this calculation independent of parent Cargo workspaces.
+[workspace]

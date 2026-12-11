@@ -5,3 +5,6 @@ edition = "2021"
 description = "Exact adjoint and kinetic-sign witnesses for the noncompact gauge sector"
 
 [dependencies]
+
+# Keep this calculation independent of parent Cargo workspaces.
+[workspace]

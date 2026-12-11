@@ -6,11 +6,17 @@ fn main() {
     if curve {
         println!("adjoints,log_scale,gauge_alpha,yukawa_alpha,quartic_alpha");
     }
+    // The ratios z and r are Yukawa coupling squared and quartic coupling
+    // divided by gauge coupling squared. Solve their one-loop beta functions
+    // on a fixed ray, for n Dirac adjoints.
     for n in [1.0_f64, 2.0] {
         let b = (21.0 - 8.0 * n) / 3.0;
         let z = (12.0 - b) / (4.0 + 4.0 * n);
         let q = 2.0 * b - 24.0 + 16.0 * n * z;
         let c = 12.0 - 16.0 * n * z * z;
+        // Use the positive root of the scalar quadratic. The slopes are
+        // derivatives of the reduced beta functions at that root and the
+        // Yukawa fixed ratio.
         let discriminant = q * q - 88.0 * c;
         assert!(b > 0.0 && z > 0.0 && c < 0.0);
         let r = (-q + discriminant.sqrt()) / 44.0;
@@ -19,6 +25,8 @@ fn main() {
         assert!(r > 0.0 && derivative_r > 0.0 && derivative_z > 0.0);
         assert!((22.0 * r * r + q * r + c).abs() < 1e-13);
         let g0 = 0.4 * PI;
+        // Integrate the gauge coupling analytically against the log scale t
+        // and multiply by z and r to follow the ray.
         if curve {
             for point in 0..=120 {
                 let t = f64::from(point);

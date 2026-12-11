@@ -5,3 +5,6 @@ edition = "2021"
 description = "Homogeneous zero-temperature pair response below threshold"
 
 [dependencies]
+
+# Keep this calculation independent of parent Cargo workspaces.
+[workspace]

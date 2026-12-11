@@ -1,6 +1,8 @@
 //! Neutral free Fermi surfaces and linearized pair gaps for a split Dirac adjoint.
 const MASS: f64 = 5.0;
 
+// Keep a sign-changing bracket around the chemical-potential or density
+// constraint.
 fn root(mut lo: f64, mut hi: f64, f: impl Fn(f64) -> f64) -> f64 {
     assert!(f(lo) < 0.0 && f(hi) > 0.0);
     for _ in 0..50 {
@@ -14,10 +16,14 @@ fn root(mut lo: f64, mut hi: f64, f: impl Fn(f64) -> f64) -> f64 {
     (lo + hi) / 2.0
 }
 
+// A charge component has Fermi radius sqrt(E^2-m^2) when occupied. The
+// energy E includes the charge chemical potential.
 fn radius(energy: f64, mass: f64) -> f64 {
     (energy * energy - mass * mass).max(0.0).sqrt()
 }
 
+// Equal radii of the opposite-charge components impose neutrality. Their two
+// relativistic energies determine the mean and charge chemical potentials.
 fn neutral(kc: f64, displacement: f64) -> (f64, f64, f64) {
     let plus = kc.hypot(MASS + displacement);
     let minus = kc.hypot(MASS - displacement);
@@ -49,6 +55,8 @@ fn main() {
             2.0 * p.powi(3) + neutral(p, d).2.powi(3) - 3.0
         });
         let (mu, mu_q, k0) = neutral(kc, d);
+        // Compare a different calculation at zero charge chemical potential,
+        // with the same total population.
         let mu_unconstrained = root(MASS - d, 8.0, |chem| {
             [-1.0, 0.0, 1.0]
                 .iter()
@@ -59,6 +67,9 @@ fn main() {
         assert!(mu_unconstrained < MASS);
         assert!((radius(mu + mu_q, MASS + d) - radius(mu - mu_q, MASS - d)).abs() < 1e-13);
         assert!((2.0 * kc.powi(3) + k0.powi(3) - 3.0).abs() < 1e-12);
+        // The velocities on the equal-radius surfaces differ because the
+        // masses differ. Minimize the linearized gapped dispersion to find
+        // the excitation edge.
         let vp = kc / kc.hypot(MASS + d);
         let vm = kc / kc.hypot(MASS - d);
         let eta = (vp - vm) / (vp + vm);

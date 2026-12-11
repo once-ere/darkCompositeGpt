@@ -4,6 +4,8 @@ use std::f64::consts::PI;
 const COLORS: f64 = 3.0;
 const BARE_MASS: f64 = 0.1;
 
+// After mapping the proper-time interval to the unit interval, apply
+// composite Simpson quadrature with an even panel count.
 fn integrate(f: impl Fn(f64) -> f64) -> f64 {
     let n = 16_384;
     let mut sum = f(0.0) + f(1.0);
@@ -14,6 +16,8 @@ fn integrate(f: impl Fn(f64) -> f64) -> f64 {
     sum / (3.0 * f64::from(n))
 }
 
+// Evaluate the cutoff exponential integral of order two. Its value at zero
+// order parameter fixes the critical inverse coupling.
 fn j_two(mass_squared: f64) -> f64 {
     integrate(|x| {
         if x == 0.0 {
@@ -24,6 +28,8 @@ fn j_two(mass_squared: f64) -> f64 {
     })
 }
 
+// The first derivative of the order-two integral with respect to mass
+// squared gives minus the order-one integral.
 fn j_one(mass_squared: f64) -> f64 {
     integrate(|x| {
         if x == 0.0 {
@@ -34,6 +40,8 @@ fn j_one(mass_squared: f64) -> f64 {
     })
 }
 
+// Use the normal-phase loop integral as the additive reference. Combine the
+// exponential difference before quadrature.
 fn potential(s: f64, g: f64) -> f64 {
     let loop_difference = integrate(|x| {
         if x == 0.0 {
@@ -50,6 +58,8 @@ fn main() {
     let a = COLORS / (4.0 * PI * PI);
     let critical = 1.0 / (a * j_two(m2));
     let g = 1.25 * critical;
+    // Bisect in squared pseudoscalar amplitude. Check the analytic Hessian
+    // against nearby potential values at the resulting saddle.
     let (mut lo, mut hi) = (0.0_f64, 1.0_f64);
     assert!(a * j_two(m2 + hi) < 1.0 / g);
     for _ in 0..50 {

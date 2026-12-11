@@ -4,6 +4,9 @@ use std::f64::consts::PI;
 const ALPHA: f64 = 0.1;
 const CUTOFF: f64 = 1.0;
 
+// Evaluate the zero-external-momentum massive and massless row integrals
+// analytically. Together they bound the positive operator in the maximum
+// norm.
 fn weights(mass: f64) -> [f64; 2] {
     let end = CUTOFF / CUTOFF.hypot(mass);
     let massless = (CUTOFF / mass).asinh();
@@ -31,6 +34,9 @@ fn simpson(integrand: impl Fn(f64) -> f64) -> f64 {
     total / (3.0 * f64::from(panels))
 }
 
+// At finite external momentum integrate the two spherical averages. Split
+// around equality of source and external momenta, where the massless kernel
+// has an integrable logarithm.
 fn row(p: f64, mass: f64) -> f64 {
     let split = |width: f64, side: f64| {
         if width == 0.0 {
@@ -55,6 +61,9 @@ fn row(p: f64, mass: f64) -> f64 {
 }
 
 fn main() {
+    // Check the size of the sufficient bound at three bare masses. A
+    // maximum-norm bound below one precludes a nonzero solution within this
+    // projection.
     for mass in [0.1_f64, 1.0, 5.0] {
         let [massive, massless] = weights(mass);
         let center = massive + massless;

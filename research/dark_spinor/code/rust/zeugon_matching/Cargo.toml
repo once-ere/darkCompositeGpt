@@ -5,3 +5,6 @@ edition = "2021"
 description = "Massive-exchange matching in an assumed spin-singlet BCS shell"
 
 [dependencies]
+
+# Keep this calculation independent of parent Cargo workspaces.
+[workspace]

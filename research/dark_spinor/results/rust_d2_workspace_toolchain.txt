@@ -1,0 +1,10 @@
+11 December 2026, local checkout
+First failing command from research/dark_spinor:
+cargo build --manifest-path code/rust/pair_2pi/Cargo.toml --release --locked --offline
+Cargo diagnostic excerpt from the initial process:
+error: failed searching for potential workspace
+invalid potential workspace manifest: /Users/nsh/Developer/github/Cargo.toml
+error: too few unicode value digits, expected unicode hexadecimal value
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+After repair, the same command succeeded. See rust_d2_standalone_builds.csv.

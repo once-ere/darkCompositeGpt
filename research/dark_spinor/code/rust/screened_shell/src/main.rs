@@ -6,10 +6,16 @@ const K_F: f64 = 1.0;
 const M_F: f64 = 5.0;
 const M_Z: f64 = 1.0;
 
+// At equal Fermi radii, average the screened propagator over the scattering
+// angle. The analytic answer contains the logarithm of the ratio of the two
+// endpoint denominators.
 fn spherical_average(mass: f64) -> f64 {
     PI * ALPHA / K_F.powi(2) * (4.0 * K_F.powi(2) / mass.powi(2)).ln_1p()
 }
 
+// Solve the characteristic equation of the symmetric two-channel kernel.
+// Compute the negative root from the determinant and the charged-channel
+// probability from the normalized attractive eigenvector.
 fn spectrum(diagonal: f64, off_diagonal: f64) -> (f64, f64, f64) {
     let positive = (diagonal + diagonal.hypot(2.0 * off_diagonal)) / 2.0;
     let negative = -off_diagonal.powi(2) / positive;
@@ -34,6 +40,8 @@ fn main() {
     let weaker = spectrum(spherical_average(2.0), off_diagonal);
     assert!(stronger.0 > upper && upper > weaker.0);
     assert!(stronger.2 > weight && weight > weaker.2);
+    // Multiply the attractive eigenvalue by the single-spin density of
+    // states, then use the instantaneous shell gap formula.
     let lambda = M_F * K_F / (2.0 * PI.powi(2)) * upper;
     let gap = (1.0 / lambda).sinh().recip();
     assert!((gap * (1.0 / gap).asinh() - gap / lambda).abs() < 1e-14);
