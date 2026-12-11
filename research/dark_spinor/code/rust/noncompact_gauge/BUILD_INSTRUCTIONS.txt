@@ -20,3 +20,9 @@ For the fixed-curvature nonlinear auxiliary branches, run
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/noncompact_gauge/Cargo.toml --bin auxiliary_branches
 
 Append -- --curve for the action-density scan along aligned and split paths.
+
+For the torsion-free Cartan vacuum selection and the auxiliary Gaussian test, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/noncompact_gauge/Cargo.toml --bin cartan_vacuum_test
+
+Append -- --curve for the relative auxiliary log-determinant scan.
