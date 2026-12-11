@@ -33,8 +33,10 @@ fn paramagnetic(
     for (k, dk) in radial_midpoints(panels, cutoff) {
         let xi_center = k * k / 2.0 + momentum * momentum / 8.0 - MU;
         let weight = dk * k.powi(4) / (4.0 * PI * PI * angles as f64);
-        for i in 0..angles {
-            let u = -1.0 + (2 * i + 1) as f64 / angles as f64;
+        for i in 1..angles {
+            // Composite Simpson with vanishing endpoint weights from j_x^2.
+            let u = -1.0 + 2.0 * i as f64 / angles as f64;
+            let angular_weight = if i % 2 == 0 { 2.0 / 3.0 } else { 4.0 / 3.0 };
             let (xi_m, xi_p) = (
                 xi_center - k * momentum * u / 2.0,
                 xi_center + k * momentum * u / 2.0,
@@ -44,7 +46,8 @@ fn paramagnetic(
             // The current vertex is the Nambu identity. Its interband
             // overlap equals half the squared difference of unit BdG vectors.
             let coherence = 0.5 * ((gap / em - gap / ep).powi(2) + (xi_m / em - xi_p / ep).powi(2));
-            sum += weight * (1.0 - u * u) * coherence * total / (total * total + omega * omega);
+            sum += weight * angular_weight * (1.0 - u * u) * coherence * total
+                / (total * total + omega * omega);
         }
     }
     sum

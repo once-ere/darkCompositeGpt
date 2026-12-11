@@ -1,0 +1,2 @@
+"DS-G99n ranks="{12, 12, 15, 18, 18}" 2form_ranks="{24, 24, 30, 36, 36}" vanishing_f_columns="True
+"DS-G99o zero_branch_gradient="True" hessian_determinant="-12884901888*af^16" kinetic_pullback_residual="0
