@@ -1,6 +1,7 @@
 //! DS-B99e. Integrate a finite polarization difference using the
 //! straight Wilson segment vertices and contact term of DS-B99c.
 
+use sl2_temporal_gap_response::quadrature::{gauss, half_line};
 use std::f64::consts::PI;
 
 type Point = [f64; 4];
@@ -50,35 +51,6 @@ fn propagator(p: Point, d: f64) -> Coeff {
     [-p[0] / den, -gap / den, -xi / den]
 }
 
-/// Gauss–Legendre abscissae and weights for an interval. Newton iteration
-/// is on Legendre polynomials, not on any model-dependent integrand.
-fn gauss(n: usize, lo: f64, hi: f64) -> Vec<(f64, f64)> {
-    (0..n)
-        .map(|j| {
-            let mut x = (PI * (j as f64 + 0.75) / (n as f64 + 0.5)).cos();
-            let derivative = loop {
-                let (mut prev, mut p) = (0.0, 1.0);
-                for k in 1..=n {
-                    (prev, p) = (
-                        p,
-                        ((2 * k - 1) as f64 * x * p - (k - 1) as f64 * prev) / k as f64,
-                    );
-                }
-                let d = n as f64 * (prev - x * p) / (1.0 - x * x);
-                let step = p / d;
-                if step.abs() < 2e-15 {
-                    break d;
-                }
-                x -= step;
-            };
-            (
-                0.5 * (hi + lo + (hi - lo) * x),
-                (hi - lo) / ((1.0 - x * x) * derivative * derivative),
-            )
-        })
-        .collect()
-}
-
 /// Build the full and bare-substitution differences, in the order
 /// 00, 01, 11, 22. The subtraction is made before the integration.
 fn integrand(p: Point, q: Point, unit: &[(f64, f64)]) -> ([f64; 4], [f64; 4]) {
@@ -125,22 +97,6 @@ fn integrand(p: Point, q: Point, unit: &[(f64, f64)]) -> ([f64; 4], [f64; 4]) {
         dropped[i] = trace4(gp, bare[a], gm, bare[b]) - trace2(g0, kinetic_contact) - base;
     }
     (full, dropped)
-}
-
-/// Finite interval meshes plus a rationally mapped infinite tail.
-/// The full loop is independent of the arbitrary interval boundaries.
-fn half_line(n: usize, cuts: &[f64]) -> Vec<(f64, f64)> {
-    let mut points = Vec::new();
-    for w in cuts.windows(2) {
-        points.extend(gauss(n, w[0], w[1]));
-    }
-    let end = *cuts.last().unwrap();
-    points.extend(
-        gauss(n, 0.0, 1.0)
-            .into_iter()
-            .map(|(t, w)| (end + t / (1.0 - t), w / (1.0 - t).powi(2))),
-    );
-    points
 }
 
 fn integral(eta: f64, q: f64, n: usize) -> ([f64; 4], [f64; 4]) {

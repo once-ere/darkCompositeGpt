@@ -235,3 +235,27 @@ cp "$s/sl2_completed_loop_figure.tex" "$s/results/sl2_completed_loop_figure.csv"
 (cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_completed_loop_figure.tex)
 open "$build/sl2_completed_loop_figure.pdf"
 ```
+
+## Replay DS-B99f the absolute parabolic-band reference
+
+From the repository root run:
+
+```sh
+s=research/dark_spinor/SL2
+export CARGO_TARGET_DIR=$(mktemp -d)
+cargo run --manifest-path "$s/code/rust/sl2_temporal_gap_response/Cargo.toml" --release --locked --offline --bin sl2_parabolic_response
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script "$s/code/wolfram/sl2_parabolic_response.wl"
+```
+
+Compare with sl2_parabolic_response_rust.txt and
+sl2_parabolic_response_wolfram.txt in SL2/results. The charge of the
+particle–hole block is normalized to one. The figure CSV selects the
+finest Rust mesh at transferred frequency 0.08. To rebuild the figure:
+
+```sh
+s=research/dark_spinor/SL2
+build=$(mktemp -d)
+cp "$s/sl2_parabolic_response_figure.tex" "$s/results/sl2_parabolic_response_figure.csv" "$build/"
+(cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_parabolic_response_figure.tex)
+open "$build/sl2_parabolic_response_figure.pdf"
+```
