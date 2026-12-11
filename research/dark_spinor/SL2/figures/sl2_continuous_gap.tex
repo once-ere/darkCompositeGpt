@@ -1,0 +1,28 @@
+% DS-B95. Integral contributions and its mesh-by-mesh crossing.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=2cm},
+ width=7.25cm,height=5.45cm,grid=major]
+\nextgroupplot[title={Transfer-integrated gap condition},xlabel={$\ell=\log(\Omega/\Delta)$},
+ ylabel={Contribution to gap equation},legend pos=north west,ymin=0,ymax=2.4]
+\addplot[blue!75!black,thick,mark=*]
+ table[x=log_gap,y=longitudinal,col sep=comma]{sl2_continuous_transfer.csv};
+\addlegendentry{Density}
+\addplot[teal!75!black,thick,mark=square*]
+ table[x=log_gap,y=transverse,col sep=comma]{sl2_continuous_transfer.csv};
+\addlegendentry{Transverse}
+\addplot[orange!85!black,thick,mark=triangle*]
+ table[x=log_gap,y=total,col sep=comma]{sl2_continuous_transfer.csv};
+\addlegendentry{Total}
+\addplot[black,dashed,forget plot] coordinates {(8,1)(56,1)};
+\nextgroupplot[title={Root under mesh refinement},xlabel={Successively finer mesh},
+ ylabel={$\log(\Omega/\Delta)$ at the root},xtick={1,2,3,4,5,6},xmin=0.8,xmax=6.2]
+\addplot[blue!75!black,thick,mark=*]
+ table[x=mesh,y=log_gap,col sep=comma]{sl2_continuous_mesh.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

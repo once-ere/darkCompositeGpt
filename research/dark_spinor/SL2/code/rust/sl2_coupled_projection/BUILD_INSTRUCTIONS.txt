@@ -6,3 +6,9 @@ The program solves the constant-gap, fixed-transfer projection with
 density and transverse screening calculated at the candidate gap.
 It checks a global bracket and a strict derivative bound on that bracket.
 Compare stdout with SL2/results/sl2_coupled_projection_rust.txt.
+
+For the continuous-transfer scalar projection (DS-B95), use
+    cargo run --release --locked --offline -- --continuous-transfer
+Compare with SL2/results/sl2_continuous_gap_rust.txt. The gap remains
+constant on the shell. The transfers in the density and transverse
+polarizations and the conditional vertex factor are integrated variables.

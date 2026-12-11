@@ -88,6 +88,10 @@ fn residual(gap: f64) -> f64 {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--continuous-transfer") {
+        continuous_transfer();
+        return;
+    }
     // Uniform polarization bounds confine every nonzero root. On the
     // enclosing interval compare log derivatives to certify uniqueness.
     let min_strength = strength(1.0 / (Q * Q + CHI_N), 1.0 / (1.0 / FREE_TRANSVERSE + K_DIA));
@@ -134,5 +138,166 @@ fn main() {
             r.vertex,
             r.current
         );
+    }
+}
+
+// DS-B95. Remove the representative transfer from the scalar gap
+// projection. The gap itself is still a constant on the radial shell.
+#[derive(Clone, Copy)]
+struct Mesh {
+    radial: u32,
+    frequency: u32,
+    transfer: u32,
+    patch: u32,
+}
+
+fn screened_transfer(gap: f64, q2: f64, nu2: f64, panels: u32) -> (f64, f64, f64) {
+    let ratio = 1.0 / (4.0 * gap * gap);
+    let w2 = V * V * q2 * ratio;
+    let alpha2 = nu2 * ratio;
+    let direction_scale = (1.0 + alpha2).sqrt() / w2.sqrt();
+    let step = direction_scale.recip().asinh() / f64::from(panels);
+    let (mut chi, mut kt, mut left) = (0.0, 0.0, 0.0);
+    // The angular current response can be concentrated at x much
+    // smaller than a uniform mesh step. Map x=x_scale*sinh(t) to
+    // resolve the gap or frequency scale, and use exact cell lengths.
+    for i in 0..panels {
+        let base = f64::from(i) * step;
+        let x2 = (direction_scale * (base + 0.5 * step).sinh()).powi(2);
+        let right = direction_scale * (base + step).sinh();
+        let weight = right - left;
+        let d2 = w2 * x2;
+        let patch = paired_patch_factor(alpha2 + d2);
+        chi += weight * d2 * patch;
+        kt += weight * 1.5 * (1.0 - x2) * alpha2 * patch;
+        left = right;
+    }
+    let screened_density = 1.0 / (q2 + CHI_N * chi);
+    let current = K_DIA * kt;
+    let f = 0.7 / (1.0 + nu2 / (0.15_f64 * 0.15));
+    let free_covariance = 1.0 / (q2 + nu2) + f;
+    let screened_current = free_covariance / (1.0 + free_covariance * current);
+    let vertex = 1.0 / (1.0 + f * current);
+    (screened_density, screened_current, vertex)
+}
+
+fn projected_exchange(gap: f64, xi: f64, nu2: f64, mesh: Mesh) -> (f64, f64) {
+    let momentum = (KF * KF + 2.0 * MASS * xi).sqrt();
+    let q_max = KF + momentum;
+    // Use the exact energy difference to avoid cancellation at the Fermi surface.
+    let q_min = 2.0 * MASS * xi.abs() / q_max;
+    let log_min = 2.0 * q_min.ln();
+    let log_max = 2.0 * q_max.ln();
+    let step = (log_max - log_min) / f64::from(mesh.transfer);
+    let (mut longitudinal, mut transverse) = (0.0, 0.0);
+    // ds=s d(log s) absorbs the explicit unscreened s^-1 singularity.
+    for i in 0..mesh.transfer {
+        let s = (log_min + (f64::from(i) + 0.5) * step).exp();
+        let (density, current, _) = screened_transfer(gap, s, nu2, mesh.patch);
+        longitudinal += s * density;
+        transverse += s * current;
+    }
+    let factor = step * G2 * DOS / (4.0 * KF * momentum);
+    (
+        factor * longitudinal,
+        factor * COUPLING_ANGLE * V * V * transverse,
+    )
+}
+
+fn continuous_strength(log_gap: f64, mesh: Mesh) -> (f64, f64) {
+    let gap = SHELL * (-log_gap).exp();
+    // xi=gap*sinh(u) and nu=sqrt(xi^2+gap^2)*tan(theta) cancel
+    // the anomalous propagator weight in the projected gap integral.
+    let extent = (SHELL / gap).asinh();
+    let step = 1.0 / f64::from(mesh.radial);
+    let frequency_step = PI / (2.0 * f64::from(mesh.frequency));
+    let (mut longitudinal, mut transverse) = (0.0, 0.0);
+    for i in 0..mesh.radial {
+        // u=extent*t^2 resolves the remaining integrable logarithm at xi=0.
+        let t = (f64::from(i) + 0.5) * step;
+        let u = extent * t * t;
+        let radial_weight = 2.0 * extent * t * step;
+        let xi = gap * u.sinh();
+        let energy = gap * u.cosh();
+        for j in 0..mesh.frequency {
+            let theta = (f64::from(j) + 0.5) * frequency_step;
+            let nu2 = (energy * theta.tan()).powi(2);
+            let plus = projected_exchange(gap, xi, nu2, mesh);
+            let minus = projected_exchange(gap, -xi, nu2, mesh);
+            longitudinal += radial_weight * (plus.0 + minus.0);
+            transverse += radial_weight * (plus.1 + minus.1);
+        }
+    }
+    let scale = 1.0 / (2.0 * f64::from(mesh.frequency));
+    (scale * longitudinal, scale * transverse)
+}
+
+fn continuous_transfer() {
+    let grids = [
+        Mesh {
+            radial: 20,
+            frequency: 12,
+            transfer: 24,
+            patch: 12,
+        },
+        Mesh {
+            radial: 32,
+            frequency: 20,
+            transfer: 36,
+            patch: 18,
+        },
+        Mesh {
+            radial: 44,
+            frequency: 28,
+            transfer: 56,
+            patch: 28,
+        },
+        Mesh {
+            radial: 64,
+            frequency: 48,
+            transfer: 80,
+            patch: 40,
+        },
+        Mesh {
+            radial: 96,
+            frequency: 72,
+            transfer: 112,
+            patch: 56,
+        },
+        Mesh {
+            radial: 128,
+            frequency: 96,
+            transfer: 160,
+            patch: 72,
+        },
+    ];
+    println!("DS-B95 mesh,log_gap,gap,longitudinal,transverse,probe_vertex");
+    for (index, grid) in grids.into_iter().enumerate() {
+        let (mut low, mut high) = (8.0, 90.0);
+        let below = continuous_strength(low, grid);
+        let above = continuous_strength(high, grid);
+        assert!(below.0 + below.1 < 1.0 && above.0 + above.1 > 1.0);
+        for _ in 0..18 {
+            let log_gap = (low + high) / 2.0;
+            let r = continuous_strength(log_gap, grid);
+            if r.0 + r.1 < 1.0 {
+                low = log_gap;
+            } else {
+                high = log_gap;
+            }
+        }
+        let log_gap = (low + high) / 2.0;
+        let gap = SHELL * (-log_gap).exp();
+        let (longitudinal, transverse) = continuous_strength(log_gap, grid);
+        let vertex = screened_transfer(gap, Q * Q, NU * NU, 1024).2;
+        println!(
+            "{},{log_gap:.9},{gap:.12e},{longitudinal:.9},{transverse:.9},{vertex:.12}",
+            index + 1
+        );
+    }
+    println!("DS-B95 log_gap,longitudinal,transverse,total");
+    for l in [8.0, 16.0, 24.0, 32.0, 40.0, 48.0, 56.0] {
+        let (dl, dt) = continuous_strength(l, grids[1]);
+        println!("{l:.0},{dl:.9},{dt:.9},{:.9}", dl + dt);
     }
 }
