@@ -22,3 +22,11 @@ and tail integrals. Running without an argument reproduces the tree branch.
 To regenerate the mass grid used by the abundance figure, run
 
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/zeugon_boltzmann/Cargo.toml -- --mass-grid > research/dark_spinor/figures/zeugon_relic_curve.csv
+
+For the coupled chemical and kinetic populations run from the repository root
+
+cargo build --offline --locked --release --manifest-path research/dark_spinor/code/rust/zeugon_boltzmann/Cargo.toml --bins
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/zeugon_boltzmann/Cargo.toml --bin kinetic_populations
+
+Append -- --curve for the dark temperature, kinetic ratio, yield and drag history.
+The original chemical-only program remains the default Cargo target.

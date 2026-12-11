@@ -1,0 +1,2 @@
+"DS-G78 IDA omega_h2="0.11999997830873875" dark_kinetic_crossing_gev="0.02354955350790943" total_yield="2.541918022455202*^-14
+"DS-G79 late_temperature_ratio="0.16605028636381403" delta_neff="0.0033475524296464445

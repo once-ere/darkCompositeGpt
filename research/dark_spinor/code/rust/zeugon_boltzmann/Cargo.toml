@@ -1,5 +1,6 @@
 [package]
 name = "zeugon_boltzmann"
+default-run = "zeugon_boltzmann"
 version = "0.1.0"
 edition = "2021"
 publish = false
