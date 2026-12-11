@@ -14,3 +14,9 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 
 Append -- --curve for its CSV curve. Cargo run without --bin still runs
 the uniform-imbalance benchmark.
+
+For the nonlinear single-plane-wave trial, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin nonlinear_plane_wave
+
+Append -- --curve to print the scanned energy and pair-momentum data.
