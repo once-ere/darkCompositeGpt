@@ -4,6 +4,9 @@ use std::f64::consts::PI;
 fn scaled_integral(epsilon: f64, panels: usize) -> f64 {
     // d=2 epsilon tan(t) maps the two soft poles' full real axis to
     // a finite interval. Integrate the rescaled positive integrand.
+    // The substitution cancels the secant squared Jacobian against the
+    // rational denominator. Evenness lets the midpoint rule integrate only
+    // nonnegative angles.
     let step = PI / (2.0 * panels as f64);
     let sum: f64 = (0..panels)
         .map(|i| {
@@ -15,6 +18,10 @@ fn scaled_integral(epsilon: f64, panels: usize) -> f64 {
 }
 
 fn main() {
+    // The exact limit of epsilon times the reduced integral follows by
+    // dominated convergence after the angular substitution. Compare two
+    // resolutions before checking the error against the square-root
+    // damping scale.
     let asymptote = PI.sqrt() / 4.0;
     println!("epsilon,scaled_integral,limit,absolute_error");
     for epsilon in [1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8] {

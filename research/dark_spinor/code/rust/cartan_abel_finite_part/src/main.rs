@@ -1,5 +1,8 @@
 const EULER_GAMMA: f64 = 0.5772156649015329;
 
+// Composite Simpson quadrature uses an even number of panels. The
+// alternating weights integrate each adjacent pair of intervals using a
+// quadratic interpolant.
 fn integrate(f: impl Fn(f64) -> f64, low: f64, high: f64, panels: usize) -> f64 {
     let step = (high - low) / panels as f64;
     let mut sum = f(low) + f(high);
@@ -10,6 +13,10 @@ fn integrate(f: impl Fn(f64) -> f64, low: f64, high: f64, panels: usize) -> f64 
     sum * step / 3.0
 }
 
+// Use the even Gaussian profile exp(-beta s^2) on the signed soft
+// coordinate s. Subtract its value at s=0 inside the matching radius, then
+// restore the analytic integral with the logarithmic counterterm already
+// combined.
 fn regulated_finite_part(
     alpha: f64,
     beta: f64,
@@ -24,6 +31,9 @@ fn regulated_finite_part(
         match_radius,
         panels,
     );
+    // Outside the matching radius the Gaussian factor is integrable at
+    // zero damping. Cut the numerical integral off at 12 and report a
+    // separate bound on the omitted tail.
     let outer = integrate(
         |s| (-beta * s * s).exp() / denominator(s),
         match_radius,
@@ -35,6 +45,9 @@ fn regulated_finite_part(
     2.0 * (inner + outer + matching / alpha)
 }
 
+// At the intersection of two vanishing directions, integrate the matrix
+// angles first and use the radial Gaussian weight. The regulator is
+// normalized with the fixed mixed coefficient removed.
 fn double_soft() {
     let beta: f64 = 1.3;
     let pi_squared = std::f64::consts::PI.powi(2);
@@ -48,6 +61,9 @@ fn double_soft() {
             let finite = (a + a.hypot(epsilon)).ln();
             r * (-beta * r * r).exp() * finite
         };
+        // Split the radial integral at one and compare successive grid
+        // spacings. The origin contribution is handled by the regulator
+        // inside the logarithm.
         let value = 4.0
             * pi_squared
             * (integrate(integrand, 0.0, 1.0, 65536) + integrate(integrand, 1.0, 12.0, 65536));
@@ -72,6 +88,9 @@ fn main() {
         return;
     }
     let (alpha, beta) = (0.7_f64, 1.3_f64);
+    // The small-argument expansion of the modified Bessel function K_0
+    // fixes the simple-direction constant. Vary the artificial matching
+    // radius to check its cancellation.
     let exact = (2.0 * alpha.ln() - beta.ln() - EULER_GAMMA) / alpha;
     let tail_bound = (-144.0 * beta).exp() / (144.0 * beta * alpha);
     println!("epsilon,match_radius,finite_part,exact_limit,abs_error,radial_tail_bound");

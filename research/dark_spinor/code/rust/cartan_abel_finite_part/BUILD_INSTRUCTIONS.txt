@@ -9,3 +9,7 @@ To check the finite part across the double-soft normal form:
     cargo run --release --locked --offline -- --double-soft
 The damping in this CSV is the normalized singular-value regulator, with
 the fixed action factor scaled out.
+
+Provenance: DS-G99w and DS-G99x. From research/dark_spinor, compare the output
+with results/cartan_abel_finite_part_rust.csv.
+Compare the --double-soft output with results/cartan_abel_double_soft_rust.csv.

@@ -4,3 +4,6 @@ From this package directory:
     cargo run --release --offline --locked
 The binary verifies the exact-form rank-two test, transverse-coordinate
 Jacobian, and the logarithmic normal form of the Abel-regulated amplitude.
+
+Provenance: DS-G99v. From research/dark_spinor, compare the output
+with results/cartan_rank_cycle_rust.txt.

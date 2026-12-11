@@ -1,10 +1,20 @@
+(* DS-G99w and DS-G99x. From research/dark_spinor run the next two lines in Terminal.
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/cartan_abel_finite_part.wl
+   Compare standard output with results/cartan_abel_finite_part_wolfram.txt. *)
 (* Check a Gaussian test function against the exact positive-ray Bessel formula. *)
 ClearAll["Global`*"];
+(* Alpha is the positive mixed coefficient and beta sets the width of the
+   test Gaussian. The full even-line integral evaluates to an exponential
+   times the order-zero modified Bessel function. *)
 alpha=7/10; beta=13/10;
 bess[d_] := Exp[2beta d^2/alpha^2] BesselK[0,2beta d^2/alpha^2]/alpha;
 finite[d_]:=bess[d]-2 Log[1/d]/alpha;
 exact=(2Log[alpha]-Log[beta]-EulerGamma)/alpha;
 d=1/1000;
+(* Use high-precision direct quadrature over both rays as a check
+   independent of the Bessel evaluation. The finite value subtracts the
+   coefficient of the damping logarithm. *)
 direct=NIntegrate[Exp[-beta s^2]/Sqrt[4 d^2+alpha^2 s^2],{s,-Infinity,0,Infinity},
  WorkingPrecision->30,AccuracyGoal->19,PrecisionGoal->19];
 integralError=Abs[direct-bess[d]];
