@@ -1,0 +1,14 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.8cm},width=7.5cm,height=6cm,grid=major]
+\nextgroupplot[xlabel={Fermion Matsubara frequency $\omega_n$},ylabel={Anomalous self-energy $\Sigma_{12}$},y tick label style={/pgf/number format/fixed,/pgf/number format/precision=4,/pgf/number format/fixed zerofill}]
+\addplot[blue!65!black,very thick,mark=*] table[x=omega,y=gap,col sep=comma]{compact_exchange_dyson_curve.csv};
+\nextgroupplot[xlabel={Boson Matsubara frequency $\nu_n$},ylabel={Uniform-mode $D/D_0$}]
+\addplot[orange!85!black,very thick,mark=square*] table[x expr=\thisrow{omega}-0.045*pi,y=d_ratio,col sep=comma]{compact_exchange_dyson_curve.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
