@@ -45,3 +45,11 @@ python3 -B "$rs/code/python/mixed_pair_standing_scan.py" "$out/release/nonlinear
 
 The first run prints the selected trial amplitudes, momenta, and energies.
 The second checks three choices at higher quadrature orders.
+
+For the static charge susceptibility of a balanced, fully gapped,
+opposite-charge pair block, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin paired_charge_response
+
+Append -- --curve for its momentum-response CSV. The zero-momentum
+response and its leading quadratic coefficient are checked independently.

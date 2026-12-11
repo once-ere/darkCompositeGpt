@@ -1,0 +1,5 @@
+DS-B40 wide_shell_quadratic_coefficient=0.055555555556 response_at_zero=0
+DS-B41 x=0.1 wide_shell_response=0.000554889908
+DS-B41 x=1 wide_shell_response=0.049760394883
+DS-B41 x=5 wide_shell_response=0.424740342667
+DS-B41 x=20 wide_shell_response=0.793170256426
