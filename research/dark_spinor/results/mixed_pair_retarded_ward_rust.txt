@@ -1,0 +1,2 @@
+DS-B50 Q_over_gap=0.75 width_over_gap=0.03 maximum_ward_residual=5.130047e-14 bare_current_residual=5.936805e-7
+DS-B51 static_density=0.029306303252 low_re=0.041723485423 low_im=0.000877273914 high_re=-0.055590015587 high_im=0.080448831748 doubled_grid_delta=2.13243e-9

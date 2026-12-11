@@ -1,4 +1,7 @@
 //! Momentum-dependent balanced gap with a static paired-screening closure.
+#[path = "off_shell_gap/retarded.rs"]
+mod retarded;
+
 use std::f64::consts::PI;
 
 const N0: f64 = 5.0 / (2.0 * PI * PI);
@@ -357,6 +360,12 @@ fn static_response(mode: &str) {
 }
 
 fn main() {
+    if let Some(mode @ ("--retarded-charge" | "--retarded-charge-curve")) =
+        std::env::args().nth(1).as_deref()
+    {
+        retarded::run(mode == "--retarded-charge-curve");
+        return;
+    }
     if let Some(mode @ ("--static-response" | "--static-matrix" | "--static-curve")) =
         std::env::args().nth(1).as_deref()
     {

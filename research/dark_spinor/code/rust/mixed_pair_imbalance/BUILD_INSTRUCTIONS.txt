@@ -74,3 +74,9 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 Replace --static-response with --static-curve for the figure data or
 --static-matrix for the derivative matrices and source used by the
 independent Wolfram linear solve.
+
+For the conserving retarded dark-charge response of the paired block, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin off_shell_gap -- --retarded-charge
+
+Replace --retarded-charge with --retarded-charge-curve to print the frequency scan.
