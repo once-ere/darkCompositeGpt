@@ -1,3 +1,7 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/residual_lorentz_kinetic.wl
+   Compare stdout with results/residual_lorentz_kinetic_wolfram.txt. *)
 (* Residual Lorentz representation and invariant kinetic forms. *)
 check[id_,ok_,desc_] := If[TrueQ[ok],Print[id<>" "<>desc<>": PASS"],
   Print[id<>" "<>desc<>": FAIL"];Exit[1]];
@@ -5,10 +9,14 @@ same[a_,b_] := AllTrue[Flatten[Together[a-b]], #===0&];
 one=IdentityMatrix[2]; zz=0 one;
 p=Prepend[PauliMatrix /@ Range[3],one];
 sgn={1,-1,-1,-1};
+(* The signature sets the quadratic invariant and the raising and lowering
+   signs for the component checks. *)
 eta=DiagonalMatrix[sgn];
 block[a_,b_,c_,d_] := ArrayFlatten[{{a,b},{c,d}}];
 s={{a,b},{c,(1+b c)/a}};
 sh={{aa,cc},{bb,(1+bb cc)/aa}};
+(* Use the two Weyl blocks of the Lorentz spin transformation. Apply it to
+   the separate vector and complementary representations. *)
 lift=block[s,zz,zz,Inverse[sh]];
 li=block[Inverse[s],zz,zz,sh];
 xx=Sum[v[j] p[[j]],{j,4}]; yy=s.xx.sh;

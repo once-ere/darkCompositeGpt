@@ -1,5 +1,12 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/cartan_spin2_spectral.wl
+   Compare stdout with results/cartan_spin2_spectral_wolfram.txt. *)
 (* Flat Euclidean metric perturbation. Check the full transverse TT subspace. *)
 ClearAll["Global`*"];
+(* Fix the momentum along the fourth Euclidean axis. The upper three-by-
+   three symmetric trace-free block spans the transverse and traceless
+   metric perturbations. *)
 h = {{u,v,w,0},{v,s,t,0},{w,t,-u-s,0},{0,0,0,0}};
 p = {0,0,0,p4};
 ricci = Table[(p . p h[[i,j]] - p[[i]] p . h[[All,j]] -
@@ -7,6 +14,9 @@ ricci = Table[(p . p h[[i,j]] - p[[i]] p . h[[All,j]] -
 scalar = Simplify[Tr[ricci]];
 Print["DS-G99l linear_R=", scalar, " linear_Ricci_TT_factor=", Simplify[ricci[[1,2]]/h[[1,2]]]];
 assume = msq > 0 && Element[{z,a},Reals] && a != 0;
+(* The inverse quadratic kernel has poles at zero and at the second root
+   of its denominator. Compare the residues and the partial fraction
+   expression exactly. *)
 poles = {0,-msq/a};
 inv = 1/(z (msq+a z));
 residues = FullSimplify[(Residue[inv,{z,#}] & /@ poles), assume];

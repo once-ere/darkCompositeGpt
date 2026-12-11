@@ -1,9 +1,18 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/mixed_pair_charge_response.wl
+   Compare stdout with results/mixed_pair_charge_response_wolfram.txt. *)
 (* Independent projector and finite-central-cutoff response checks. *)
 sigma1={{0,1},{1,0}}; sigma3={{1,0},{0,-1}}; id=IdentityMatrix[2];
+(* Use the spectral projectors of the two-band Hamiltonian at dispersion x
+   and unit gap. At equal dispersion, orthogonality cancels the interband
+   identity vertex. *)
 matrix[x_] := (x sigma3+sigma1)/Sqrt[x^2+1];
 p[sign_,x_] := (id+sign matrix[x])/2;
 If[FullSimplify[Tr[p[1,t].p[-1,t]],Element[t,Reals]]=!=0,Exit[1]];
 c=Sinh[3 Pi/Log[5]];
+(* Extract the direction-averaged quadratic transfer term at fixed central
+   cutoff before comparing with the direct angular and radial quadrature. *)
 coefficient=1/12 Integrate[(1+r^2)^(-5/2),{r,0,c}];
 Print["DS-B40 quadratic_coefficient=",N[coefficient,22]," response_at_zero=0"];
 ep=Sqrt[1+(r+x y/2)^2]; em=Sqrt[1+(r-x y/2)^2];

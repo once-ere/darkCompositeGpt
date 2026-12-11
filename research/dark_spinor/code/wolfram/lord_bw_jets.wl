@@ -1,3 +1,7 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/lord_bw_jets.wl
+   Compare stdout with results/lord_bw_jets_wolfram.txt. *)
 (* Real first-jet comparison for symmetric positive-chirality BW spinors.
    MatrixRank is exact on the Gaussian-integer coefficient matrices. *)
 check[id_, yes_, note_] := If[TrueQ[yes], Print[id <> " " <> note <> ": PASS"],
@@ -9,6 +13,8 @@ pauli={{{0,1},{1,0}},{{0,-I},{I,0}},{{1,0},{0,-1}}};
 gam=Prepend[(ArrayFlatten[{{z0,#},{-#,z0}}]& /@ pauli),ArrayFlatten[{{z0,g0},{g0,z0}}]];
 low=Table[sig[[a]] gam[[a]],{a,4}];
 charge=I gam[[3]].gam[[1]];
+(* Lower Lorentz indices before taking the Clifford commutator. The last
+   two rows and columns select the positive-chirality block used here. *)
 pair=Table[(charge.(low[[a]].low[[b]]-low[[b]].low[[a]])/2)[[3;;4,3;;4]],{a,4},{b,4}];
 tensor[2,k_,s_] := Table[Re[s Total[Flatten[Table[
    KroneckerDelta[i+j-2,k] pair[[a,b,i,j]],{i,2},{j,2}]]]],{a,4},{b,4}];
@@ -28,6 +34,9 @@ curlColumn[n_,der_,array_] := Flatten[Table[
   KroneckerDelta[b,der] comp[array,Join[{c,a},tail]] +
   KroneckerDelta[c,der] comp[array,Join[{a,b},tail]],
   {a,4},{b,4},{c,4},{tail,Tuples[Range[4],n-2]}]];
+(* Treat the real and imaginary first derivatives as independent columns.
+   Compare row-space dimensions of the separate constraints and their
+   stacked maps. *)
 mapRanks[n_] := Module[{basis,bw,div,curl,both},
   basis=Flatten[Table[tensor[n,k,s],{k,0,n},{s,{1,I}}],1];
   If[MatrixRank[Flatten /@ basis]=!=2(n+1),Exit[1]];

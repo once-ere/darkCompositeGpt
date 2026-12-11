@@ -1,6 +1,13 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/mixed_pair_nonlinear.wl
+   Compare stdout with results/mixed_pair_nonlinear_wolfram.txt. *)
 (* Independent stationarity solves for the constant-shell plane-wave trial. *)
 inverse=3 Pi/Log[5];
 d0=Csch[inverse];
+(* The primitive vanishes before the blocking threshold where absolute
+   mismatch equals the gap. Use its values at both shifted endpoints for
+   the angular average. *)
 primitive[x_?NumericQ,d_?NumericQ] := Module[{a=Abs[x],r},
  If[a<=d,Return[0]]; r=Sqrt[a^2-d^2];
  Sign[x](r^3/3+d^2(r-a ArcSinh[r/d]))];
@@ -9,6 +16,8 @@ width[x_?NumericQ,d_?NumericQ] := Module[{a=Abs[x],r},
 arcPrimitive[x_?NumericQ,d_?NumericQ] := Module[{a=Abs[x]},
  If[a<=d,Return[0]]; Sign[x](a ArcCosh[a/d]-Sqrt[a^2-d^2])];
 blocked[d_?NumericQ,u_?NumericQ,b_?NumericQ] := (primitive[b+u,d]-primitive[b-u,d])/(2u);
+(* Normalize the free energy to the normal branch and compute stationary
+   conditions in both the gap amplitude and momentum displacement. *)
 energy[d_?NumericQ,u_?NumericQ,b_?NumericQ] := d^2 (inverse-ArcSinh[1/(d d0)]-1/(1+Sqrt[1+(d d0)^2]))+b^2+u^2/3-blocked[d,u,b];
 gapEquation[d_?NumericQ,u_?NumericQ,b_?NumericQ] := inverse-ArcSinh[1/(d d0)]+(arcPrimitive[b+u,d]-arcPrimitive[b-u,d])/(2u);
 shiftEquation[d_?NumericQ,u_?NumericQ,b_?NumericQ] := 2u/3-((width[b+u,d]+width[b-u,d])/2-blocked[d,u,b])/u;

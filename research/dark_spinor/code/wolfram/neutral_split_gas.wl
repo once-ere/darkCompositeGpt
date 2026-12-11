@@ -1,8 +1,15 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/neutral_split_gas.wl
+   Compare stdout with results/neutral_split_gas_wolfram.txt. *)
 (* Independent constrained density root and stationary quasiparticle edge. *)
 Do[
+(* Give the three weights masses m minus split, m, and m plus split. *)
  split=Sqrt[z]; m=5;
  chem[k_] := (Sqrt[k^2+(m+split)^2]+Sqrt[k^2+(m-split)^2])/2;
  rad[k_] := Sqrt[chem[k]^2-m^2];
+(* Solve the fixed-population equation at equal charged radii. Use their
+   unequal group velocities to evaluate the minimum gapped excitation. *)
  kc=k/.FindRoot[2k^3+rad[k]^3==3,{k,99/100},WorkingPrecision->35];
  mu=chem[kc]; q=m split/mu;
  vp=kc/(mu+q); vm=kc/(mu-q);

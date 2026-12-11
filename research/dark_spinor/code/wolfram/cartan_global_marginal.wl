@@ -1,6 +1,13 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/cartan_global_marginal.wl
+   Compare stdout with results/cartan_global_marginal_wolfram.txt. *)
 ClearAll["Global`*"];
 eye=IdentityMatrix[3];
 adj[m_] := Table[(-1)^(i+j) Det[Delete[Transpose[Delete[m,j]],i]],{i,3},{j,3}];
+(* Normalize the mixed auxiliary matrix to C=I+adj(M). Use the
+   determinant, trace, and trace of the adjugate to test the
+   characteristic identities. *)
 m=Array[x,{3,3}]; tt=Tr[m]; dd=Det[m]; cc=eye+adj[m]; ss=Tr[adj[m]];
 identity=Expand[Det[cc]-(1+ss+dd(tt+dd))];
 char=Expand[Det[z eye-m]-(z^3-tt z^2+ss z-dd)];
@@ -14,6 +21,8 @@ cases={
  DiagonalMatrix[{3,1,-1}],DiagonalMatrix[{0,1,-1}],
  {{1,1,0},{0,1,0},{0,0,-1}},{{-1,1,0},{0,-1,0},{0,0,1}},
  DiagonalMatrix[{1,1,-1}],DiagonalMatrix[{-1,-1,1}]};
+(* Conjugate the representative matrices by an invertible shear to verify
+   rank constraints away from diagonal coordinates. *)
 shear={{1,3,1},{0,1,4},{0,0,1}};
 classes=Table[
   Module[{v=shear.x.Inverse[shear]},
@@ -29,6 +38,9 @@ If[chartDets=!= {-1,-1},Exit[3]];
 Print["DS-G99y determinant=",identity," char=",char," factor=",factor,
  " chart_dets=",chartDets," rank_and_wedge2=",classes];
 (* DS-G99z: direct soft integral and non-isometric boost. *)
+(* Take the finite part of the same positive-damping integral after
+   rescaling the damping profile. The boost check tests the Lorentz metric
+   and Euclidean matrix norm separately. *)
 rr=FullSimplify[Limit[2 ArcSinh[1/(scale eps)]-2 Log[2/eps],eps->0,
   Direction->"FromAbove",Assumptions->scale>0],scale>0];
 boost={{5,3},{3,5}}/4;

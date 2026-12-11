@@ -1,0 +1,7 @@
+Replay date: 2026-12-11 America/Los_Angeles
+"15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)"
+Kernel: /Applications/Wolfram.app/Contents/MacOS/WolframKernel
+Flags: -noprompt -script
+Rust input generator: off_shell_gap --static-matrix with --release --offline --locked
+Generated matrix SHA-256: bb6eecf42d4b335f433515b4f0a2a923f1b6ce8584e0b0102be7cc8cb7c69da2
+Compared 55 archived and replayed outputs byte for byte.

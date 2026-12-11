@@ -1,8 +1,16 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/zeugon_charge.wl
+   Compare stdout with results/zeugon_charge_wolfram.txt. *)
 (* Check the residual U(1) transformations and weight bookkeeping. *)
 t=Table[-I Signature[{a,b,c}],{a,3},{b,3},{c,3}];
+(* Choose the scalar vacuum in the third internal direction. The tangent
+   Gram matrix identifies the residual massless field. *)
 v={0,0,1}; im=(#.v& /@ t);
 If[Conjugate[im].Transpose[im]=!=DiagonalMatrix[{1,1,0}],Exit[1]];
 If[t[[3]].{1,I,0}=!={1,I,0} || t[[3]].{1,-I,0}=!={-1,I,0},Exit[1]];
+(* Diagonalize the rotation on the first two internal components. The
+   corresponding phase defines the residual charge weight. *)
 rot={{Cos[th],Sin[th]},{-Sin[th],Cos[th]}};
 If[!And@@Table[FullSimplify[{1,-I q}.rot==Exp[I q th]{1,-I q},Element[th,Reals]],{q,{-1,1}}],Exit[1]];
 delta=FullSimplify[D[Exp[I q theta[x]] field[x],x]-

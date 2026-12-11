@@ -1,10 +1,20 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/pair_spectrum.wl
+   Compare stdout with results/pair_spectrum_wolfram.txt. *)
 (* Exact kernel reduction with a symmetric, zero-temperature shell.
    u=real frequency divided by 2d. s=omega_c/Sqrt[omega_c^2+d^2]. *)
 check[id_, yes_, note_] := If[TrueQ[yes], Print[id <> " " <> note <> ": PASS"],
   Print[id <> " " <> note <> ": FAIL"]; Exit[1]];
+(* Use the same gap equation subtraction in the amplitude and phase
+   spectral kernels. The scaled frequency u is the frequency divided by
+   twice the gap. *)
 ampIntegrand = 1/e - 4 e (xi/e)^2/(4 e^2 - (2 d u)^2);
 phaseIntegrand = 1/e - 4 e/(4 e^2 - (2 d u)^2);
 root = Sqrt[1-u^2];
+(* After substituting v=xi/E, the radial primitive is an arctangent below
+   the pair threshold. Separate the amplitude and phase prefactors before
+   taking the threshold limit. *)
 primitive = ArcTan[u v/root]/(u root);
 amp = 2 root ArcTan[s u/root]/u;
 phase = -2 u ArcTan[s u/root]/root;

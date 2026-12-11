@@ -1,8 +1,17 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/compact_yukawa_ray.wl
+   Compare stdout with results/compact_yukawa_ray_wolfram.txt. *)
 (* Exact Weyl contractions and fixed-ratio Jacobian. *)
+(* Build the adjoint matrices from the alternating symbol. The Weyl spin
+   tensor contributes the separate antisymmetric two-by-two factor. *)
 g=Table[Table[-I Signature[{a,b,c}],{b,3},{c,3}],{a,3}];
 ys=KroneckerProduct[{{0,1},{-1,0}},#]& /@ g;
 dag[x_]:=ConjugateTranspose[x];
 If[Table[Tr[dag[ys[[a]]].ys[[b]]],{a,3},{b,3}]=!=4 IdentityMatrix[3],Exit[1]];
+(* The Yukawa sandwich contracts a sum over all scalar components. Check
+   its output as a matrix identity before using the reduced beta
+   equations. *)
 If[Table[Sum[ys[[b]].dag[ys[[a]]].ys[[b]],{b,3}],{a,3}]=!=ys,Exit[1]];
 If[Table[Tr[MatrixPower[dag[a].a,2]],{a,ys}]=!={4,4,4},Exit[1]];
 Do[

@@ -1,9 +1,18 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/reduced_pairing.wl
+   Compare stdout with results/reduced_pairing_wolfram.txt. *)
 (* Static source Legendre transformation for the one-channel fixed shell.
    This calculation does not represent the full bilocal CJT functional. *)
+(* Let x be the source in cutoff units. Differentiate the determinant
+   contribution to obtain the stationary anomalous density f. *)
 w[x_] := -(Sqrt[1+x^2]-1+x^2 ArcSinh[1/x]);
 f[x_] := x ArcSinh[1/x];
 omegaHS[x_] := w[x]+x^2/lambda;
 omegaDensity[x_] := w[x]+2x f[x]-lambda f[x]^2;
+(* Compare the source-field and Legendre-transformed density functionals.
+   At the saddle they agree because the source equals coupling times
+   density. *)
 identity = FullSimplify[{D[w[x],x]+2f[x],
    omegaHS[x]-omegaDensity[x]-(x-lambda f[x])^2/lambda}, x>0&&lambda>0];
 If[identity =!= {0,0}, Print["DS-B06 FAIL"]; Exit[1]];

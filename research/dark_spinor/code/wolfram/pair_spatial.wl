@@ -1,7 +1,13 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/pair_spatial.wl
+   Compare stdout with results/pair_spatial_wolfram.txt. *)
 (* Linearized symmetric shell: delta = v_F q cos(theta)/2.
    Check diagonal weights, small transfer and integral primitives. *)
 check[id_, yes_, note_] := If[TrueQ[yes], Print[id <> " " <> note <> ": PASS"],
   Print[id <> " " <> note <> ": FAIL"]; Exit[1]];
+(* Shift the two dispersions by opposite amounts before constructing the
+   negative- and positive-band projectors. *)
 eMinus = Sqrt[(xi-delta)^2+d^2];
 ePlus = Sqrt[(xi+delta)^2+d^2];
 e = Sqrt[xi^2+d^2];
@@ -9,6 +15,8 @@ pMinus = (IdentityMatrix[2] - {{xi-delta,-d},{-d,-xi+delta}}/eMinus)/2;
 pPlus = (IdentityMatrix[2] + {{xi+delta,-d},{-d,-xi-delta}}/ePlus)/2;
 tauR = {{0,1},{1,0}};
 tauI = {{0,-I},{I,0}};
+(* Contract the amplitude and phase insertions separately, then expand in
+   the momentum shift before the angular and radial averages. *)
 rad = FullSimplify[2 Tr[pMinus.tauR.pPlus.tauR]/(eMinus+ePlus),
   Assumptions->d>0 && Element[{xi,delta},Reals]];
 phase = FullSimplify[2 Tr[pMinus.tauI.pPlus.tauI]/(eMinus+ePlus),

@@ -1,8 +1,17 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/neutral_projected_gap.wl
+   Compare stdout with results/neutral_projected_gap_wolfram.txt. *)
 (* Numerical radial quadrature and exact adjoint singlet weights. *)
 gen=Table[Table[-I Signature[{a,i,j}],{i,3},{j,3}],{a,3}];
+(* Use the normalized adjoint singlet to fix the three positive exchange
+   weights from the generator traces. *)
 weights=Tr[#.#]/9& /@ gen;
 If[weights=!={2/9,2/9,2/9},Exit[1]];
 s=6/(5 Pi); (* 3 g_d^2/Pi^2 for alpha_d=1/10 *)
+(* Average each massive exchange over the polar angle. The largest row is
+   evaluated separately at zero external momentum to avoid its removable
+   quotient. *)
 projection[m_,p_,k_] := Log[((p+k)^2+m^2)/((p-k)^2+m^2)]/(4 p k);
 Do[
   base[k_] := k^2/Sqrt[k^2+d^2];

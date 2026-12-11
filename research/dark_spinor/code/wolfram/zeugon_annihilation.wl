@@ -1,15 +1,24 @@
+(* Run from research/dark_spinor in Terminal:
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script code/wolfram/zeugon_annihilation.wl
+   Compare stdout with results/zeugon_annihilation_wolfram.txt. *)
 (* Threshold tensor, Ward contractions and spin decomposition for Z+ Z- -> A3 A3. *)
 check[id_,ok_,desc_] := If[TrueQ[ok],Print[id<>" "<>desc<>": PASS"],
   Print[id<>" "<>desc<>": FAIL"];Exit[1]];
 eta={1,-1,-1,-1};
 metric[a_,b_] := eta[[a]] KroneckerDelta[a,b];
 p={1,0,0,0}; k1={1,0,0,1}; k2={1,0,0,-1};
+(* Use all-incoming momenta in the cubic gauge vertex. The two exchange
+   orderings and the contact graph must enter the same amplitude before
+   the Ward test. *)
 vert[a_,b_,c_,x_,y_,z_] := metric[a,b] eta[[c]] (x[[c]]-y[[c]])+
   metric[b,c] eta[[a]] (y[[a]]-z[[a]])+metric[c,a] eta[[b]] (z[[b]]-x[[b]]);
 contact[a_,b_,i_,j_] := 2 metric[a,b] metric[i,j]-metric[a,i] metric[b,j]-metric[a,j] metric[b,i];
 exchange[a_,b_,i_,j_,x_,y_] := Module[{q=p-x},
   Sum[vert[a,m,i,p,-q,-x] (metric[m,n]-q[[m]] q[[n]]) vert[n,b,j,q,p,-y],
     {m,4},{n,4}]/(eta.(q^2)-1)];
+(* At the annihilation threshold sum final transverse polarizations and
+   decompose the initial vector pair into its spin sectors. *)
 amp[a_,b_,i_,j_] := exchange[a,b,i,j,k1,k2]+exchange[a,b,j,i,k2,k1]-contact[a,b,i,j];
 ward=Flatten[Table[{Sum[k1[[i]] amp[a,b,i,j],{i,4}],Sum[k2[[i]] amp[a,b,j,i],{i,4}]},
   {a,2,4},{b,2,4},{j,2,3}]];
