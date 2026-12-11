@@ -1,0 +1,3 @@
+DS-B44 independent_row=15 relative_difference=-1.0237346e-05
+DS-B44 independent_row=47 relative_difference=-6.1888164e-06
+DS-B44 independent_row=80 relative_difference=-1.0453972e-05

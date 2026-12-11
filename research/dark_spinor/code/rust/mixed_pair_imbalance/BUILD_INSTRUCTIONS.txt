@@ -60,3 +60,9 @@ cargo run --offline --locked --release --manifest-path research/dark_spinor/code
 
 This tests the on-shell logarithm and the off-shell radial limit in
 the small-transfer dielectric approximation.
+
+For the balanced off-shell gap with static paired screening, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin off_shell_gap
+
+Append -- --curve for the radial profiles under all three screening models.
