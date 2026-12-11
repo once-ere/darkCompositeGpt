@@ -1,5 +1,8 @@
 use std::f64::consts::PI;
 
+// DS-B75 and DS-B76. Natural units with a nonrelativistic band. MU is the
+// fixed chemical potential and TRANSFER is the momentum used for the
+// separate response diagnostic.
 const MASS: f64 = 3.0;
 const MU: f64 = 0.7356548841607255;
 const TEMPERATURE: f64 = 0.006;
@@ -12,6 +15,8 @@ const TRANSVERSE_STRENGTH: f64 = 0.042;
 fn xi(k: f64) -> f64 {
     k * k / (2.0 * MASS) - MU
 }
+// The separable gap is a frequency profile times this radial form factor.
+// It equals one at the Fermi momentum and decays as k^-4.
 fn form(k: f64) -> f64 {
     1.0 / (1.0 + (0.5 * (k * k - 2.0 * MASS * MU)).powi(2))
 }
@@ -21,6 +26,8 @@ fn fermion(n: usize) -> f64 {
 fn boson(m: usize) -> f64 {
     (2 * m) as f64 * PI * TEMPERATURE
 }
+// Evaluate the Fermi distribution with exp(-|e|/T), avoiding overflow for
+// positive energy far above the Fermi surface.
 fn occupation(e: f64) -> f64 {
     let r = (-e.abs() / TEMPERATURE).exp();
     if e >= 0.0 {
@@ -44,10 +51,16 @@ impl Radial {
             measure,
         }
     }
+    // Sum the constant-gap reference propagator analytically over both
+    // frequency signs. The radial weight already includes the spherical
+    // phase-space factor.
     fn sum(self, d: f64) -> f64 {
         let e = self.xi.hypot(self.w * d);
         self.measure * self.w * self.w * d * (e / (2.0 * TEMPERATURE)).tanh() / (2.0 * e)
     }
+    // Combine the zero-temperature coherence contribution with the thermal
+    // occupations. Rationalization avoids subtracting two nearby values on
+    // the empty side of the band.
     fn ref_density(self, d: f64) -> f64 {
         let gap = self.w * d;
         let e = self.xi.hypot(gap);
@@ -75,6 +88,9 @@ struct Grid {
 }
 
 #[derive(Clone, Copy)]
+// Real coefficients of the particle-hole propagator's frequency,
+// dispersion, and anomalous terms after division by their common
+// denominator.
 struct G {
     t: f64,
     z: f64,
@@ -89,6 +105,9 @@ impl G {
             x: delta * den,
         }
     }
+    // The product of the two imaginary frequency terms changes sign when
+    // the original fermion frequencies have opposite signs. The other
+    // coefficients are even.
     fn trace(self, other: Self, same_sign: bool) -> f64 {
         let t = if same_sign {
             -self.t * other.t
@@ -99,6 +118,9 @@ impl G {
     }
 }
 
+// The positive fermion index labels the anomalous amplitude and the
+// coefficient Z multiplying its frequency. Outside the solved window use
+// the constant gap and Z=1.
 struct Profile {
     constant: f64,
     gap: Vec<f64>,
@@ -130,6 +152,8 @@ impl Grid {
     ) -> Self {
         let kf = (2.0 * MASS * MU).sqrt();
         let hi = radius.map_or(1.0, |r| (r - kf) / (1.0 + r - kf));
+        // Split radial quadrature at k_F. The map k=k_F+t/(1-t) covers the
+        // upper half-line when its upper coordinate is one.
         let points: Vec<_> = (0..panels)
             .map(|i| {
                 let x = (i as f64 + 0.5) / panels as f64;
@@ -144,6 +168,10 @@ impl Grid {
             .iter()
             .map(|&(k, dk)| Radial::new(k, dk * k * k / (2.0 * PI * PI)))
             .collect();
+        // At transfer magnitude q, pair momenta are k plus or minus q/2.
+        // The positive-cosine quadrature uses reflection symmetry and the
+        // weight includes the azimuthal average of the squared transverse
+        // current.
         let create_transfer = |q: f64, angular_weight: f64| {
             let pair = points
                 .iter()
@@ -196,6 +224,10 @@ impl Grid {
         }
     }
 
+    // Diagonalize the reference particle-hole propagators at the two
+    // shifted momenta. Sum the four transitions between signed energies,
+    // using the derivative of the occupation for coincident energies at
+    // zero transfer frequency.
     fn reference_ring(plus: Radial, minus: Radial, d: f64, omega: f64) -> f64 {
         let (dp, dm) = (plus.w * d, minus.w * d);
         let (ep, em) = (plus.xi.hypot(dp), minus.xi.hypot(dm));
@@ -217,6 +249,9 @@ impl Grid {
         sum
     }
 
+    // Keep the analytically summed instantaneous reference term on the
+    // infinite frequency lattice. Inside the cutoff add only the
+    // difference of the updated and reference propagators.
     fn radial_sums(&self, p: &Profile) -> (f64, Vec<f64>, Vec<f64>, f64) {
         let mut anomaly = vec![0.0; 3 * self.n];
         let mut normal = vec![0.0; 3 * self.n];
@@ -290,6 +325,10 @@ impl Grid {
         }
         let mut k = Vec::new();
         let (mut photon, mut vertex, mut exchange) = (Vec::new(), Vec::new(), Vec::new());
+        // Interpolate sampled boson indices linearly and add the
+        // diamagnetic density/mass. Invert the Maxwell and auxiliary-
+        // current block to obtain the propagator, induced vertex, and
+        // common-current exchange.
         let mut bracket = 0;
         for m in 0..=4 * self.n {
             while m > self.samples[bracket + 1] {
@@ -323,6 +362,9 @@ impl Grid {
         }
     }
 
+    // Keep the diagnostic photon and vertex at the specified transfer. The
+    // exchange of the gap equation is instead averaged over Fermi-surface
+    // transfers.
     fn response(&self, p: &Profile, density: f64) -> Response {
         let mut response = self.response_at(&self.transfer[0], p, density);
         response.exchange.fill(0.0);
@@ -357,6 +399,9 @@ impl Grid {
                 .cloned()
                 .unwrap_or_else(|| self.response(&p, density));
             let constant = source + g0 * sum;
+            // Fold positive and negative internal fermion frequencies.
+            // Even anomalous terms add the two exchanges; odd frequency
+            // terms subtract them in the normal update.
             let next: Vec<_> = (0..self.n)
                 .map(|i| {
                     let transverse: f64 = f
@@ -383,6 +428,9 @@ impl Grid {
                     1.0 + TRANSVERSE_STRENGTH * TEMPERATURE * retarded / fermion(i)
                 })
                 .collect();
+            // Compare the undamped map with the iterate before mixing. A
+            // small change of a mixed iterate alone would understate the
+            // equation residual.
             let residual = next
                 .iter()
                 .chain(&next_normal)
@@ -409,6 +457,9 @@ impl Grid {
     }
 }
 
+// Solve again at opposite pair-source increments. The centered difference
+// tests the derivative of each response, including the chain rule through
+// the self-consistent polarization.
 fn probe_response(g0: f64) {
     let grid = Grid::new(32, 48, 12, 6, None, 4);
     let point = grid.solve_with_tolerance(g0, None, 0.0, 2e-13);

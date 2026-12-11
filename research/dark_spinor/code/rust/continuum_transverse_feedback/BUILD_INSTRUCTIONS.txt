@@ -17,3 +17,9 @@ static pair-source increments and checks the screening and vertex derivatives.
     cargo run --release --locked --offline -- --bosons
 The boson command prints the completed projected exchange and the control
 transverse photon and vertex over the entire retained boson-frequency table.
+
+Checks DS-B75 and DS-B76. The corresponding archived CSV names use the
+prefix continuum_transverse_feedback. The suffixes before _rust.csv are
+none for the default run, _fine, _extra for --extra-cutoffs, _profile for
+--frequencies, _probe, and _boson for --bosons. The Wolfram forward check
+reads the archived _profile_rust.csv file.

@@ -17,3 +17,9 @@ the same finite-range saddle:
 To compute the finite-transfer transverse Maxwell response, including the
 two straight pair Wilson-path insertions and the pair seagull term:
     cargo run --release --locked --offline -- --screen-transverse
+
+Checks DS-B71 through DS-B74. Compare the default, --vertex,
+--screen-uniform, and --screen-transverse standard outputs with the files
+continuum_yukawa_gap_rust.csv, continuum_yukawa_vertex_rust.csv,
+continuum_yukawa_uniform_rust.csv, and continuum_yukawa_transverse_rust.csv
+in research/dark_spinor/results, in that order.

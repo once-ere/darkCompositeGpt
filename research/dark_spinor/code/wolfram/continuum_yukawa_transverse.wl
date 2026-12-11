@@ -1,3 +1,7 @@
+(* DS-B74. From the repository root, run the two lines below.
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script research/dark_spinor/code/wolfram/continuum_yukawa_transverse.wl
+   Compare stdout with continuum_yukawa_transverse_wolfram.txt in research/dark_spinor/results. *)
 (* Independent quadrature and symbolic kernel for straight Wilson paths. *)
 ClearAll["Global`*"];
 mu=0.7356548841607255; mf=3.; kf=Sqrt[2 mf mu]; couplings={{4.2,1.},{0.15,0.5}};
@@ -5,6 +9,9 @@ gauss[n_Integer] := Module[{off,xx,ev},
  off=N[Table[i/Sqrt[4 i^2-1],{i,n-1}]];
  {xx,ev}=Eigensystem[DiagonalMatrix[off,1]+DiagonalMatrix[off,-1]];
  {(xx+1)/2,ev[[All,1]]^2}];
+(* Split at the Fermi momentum and map the remaining radial half-line.
+   These independent Gauss–Legendre grids control the quadrature without a
+   finite outer radius. *)
 radial[n_Integer] := Module[{x,w,p},
  {x,w}=gauss[n]; p=Join[kf x,kf+x/(1-x)];
  {p, Join[kf w,w/(1-x)^2] p^2/(2 Pi^2)}];
@@ -12,6 +19,8 @@ radial[n_Integer] := Module[{x,w,p},
 form=Sum[couplings[[j,1]] Log[((k+p)^2+couplings[[j,2]]^2)/
     ((k-p)^2+couplings[[j,2]]^2)]/(4 k p),{j,2}];
 potential[k0_?NumericQ,p0_?NumericQ]:=Evaluate[form/.{k->k0,p->p0}];
+(* Solve the gap once in the absence of the probe and construct the
+   anomalous source for differentiating the prescribed profile. *)
 matrix=Developer`ToPackedArray[Outer[potential,pp,pp]];
 gap=Developer`ToPackedArray[0.35/(1+(pp/6)^2)];
 Do[next=matrix.(ww gap/(2 Sqrt[xi^2+gap^2])); residual=Max[Abs[gap-next]];
@@ -30,6 +39,9 @@ t1=Table[Integrate[(3z-1) z^r,{z,0,1/2}]+Integrate[(1-z) z^r,{z,1/2,1}],{r,order
 Print["DS-B74 spectral_matrix_residual=",projection," triangle_kernel_residuals=",t0-t1];
 If[projection=!=0 || t0=!=t1,Exit[2]];
 
+(* Differentiate the Yukawa potential analytically before applying the gap
+   quadrature, then interpolate the resulting amplitude and derivatives for
+   the path integrals. *)
 derivatives={form,D[form,k],D[form,{k,2}]};
 at[k0_?NumericQ] := (derivatives /. {k->k0,p->pp}).source;
 tab=Join[N[Range[1,3000]/100],N[Table[30 Exp[j/24],{j,1,250}]]];
@@ -41,6 +53,9 @@ gpp[r_?NumericQ] := If[r<.01, ifs[[3]][.01], ifs[[3]][r]];
 {ks,dk}=radial[130]; {us,du}=gauss[76]; {ts,dt}=gauss[16];
 half=ts/2; th2=(1+ts)/2;
 q=.8; om=.6;
+(* Accumulate density, the interband current with each insertion
+   prescription, and the quadratic pairing insertion. Combine those terms
+   only after integrating both angles and radii. *)
 actual={0.,0.,0.,0.};
 Do[
  mom=ks[[i]]; xx=mom^2/(2mf)-mu; gg=gval[mom]; en=Sqrt[gg^2+xx^2];

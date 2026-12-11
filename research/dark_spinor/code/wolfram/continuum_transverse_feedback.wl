@@ -1,5 +1,11 @@
+(* DS-B75 and DS-B76. From the repository root, run the two lines below.
+   kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+   "$kernel" -noprompt -script research/dark_spinor/code/wolfram/continuum_transverse_feedback.wl
+   Compare stdout with continuum_transverse_feedback_wolfram.txt in research/dark_spinor/results. *)
 (* Independent forward residual at the archived infinite-radial projected saddle. *)
 ClearAll["Global`*"];
+(* Read the finite fermion-frequency profile from the archived Rust run.
+   Only validated numeric fields are converted to expressions. *)
 profilePath=Environment["DARK_FEEDBACK_PROFILE"];
 If[!StringQ[profilePath],
  profilePath=FileNameJoin[{Directory[],"research","dark_spinor","results",
@@ -25,6 +31,8 @@ filling=MapThread[
  If[#1>0,#2^2/(#3 (#3+#1)),1-#1/#3]+2#1/#3 f[#3]&,
  {eps,form ref,ener}];
 s0=Total[measure form^2 ref Tanh[ener/(2temp)]/(2ener)];
+(* Begin with the reference occupations and update the density by
+   subtracting the reference propagator inside the retained window. *)
 density=measure.filling;
 anomaly=Table[0.,{3num}]; normal=anomaly;
 Do[
@@ -41,6 +49,8 @@ Do[
 {calK,calW}=Transpose[grid[192]];
 gd=.025; calE=Sqrt[xi[calK]^2+(w[calK] gd)^2];
 g0=1/Total[calK^2 calW/(2Pi^2) w[calK]^2 Tanh[calE/(2temp)]/(2calE)];
+(* Keep every small transfer index, followed by a regular subset of larger
+   indices, then include the last one for interpolation. *)
 mesh=Join[Range[0,16],Range[17,4num-1,4],{4num}];
 
 (* Real trace of two Nambu propagators, using signed frequency labels
@@ -81,6 +91,8 @@ ring=Compile[{{m,_Integer},{geom,_Real,2},{pp,_Real,1},{zz0,_Real,1},{d0,_Real},
   {i,Length[geom]}];
  all],RuntimeOptions->"Speed"];
 
+(* Each row contains energies and form factors at the two shifted momenta.
+   The transverse current weight includes the azimuthal average. *)
 angular= (Range[12]-1/2)/12;
 response[q_?NumericQ] := Module[{geom,rc,pk,inv,c,v,d,wq},
  geom=Flatten[Table[
@@ -98,6 +110,9 @@ control=response[.8];
 projection=(Range[6]-1/2)/6;
 weights=8 projection^3 (1-projection^4);weights=weights/Total[weights];
 ex=weights.(Last[response[2kf #^2]]& /@ projection);
+(* Combine positive and reflected frequencies before evaluating the
+   anomalous and normal right-hand sides. The residual compares the
+   recomputed map with the archived state. *)
 deltaNext=Table[g0 s0-strength temp Sum[
     (ex[[Abs[i-j]+1]]+ex[[i+j+2]])anomaly[[j+1]],{j,0,3num-1}],{i,0,num-1}];
 zNext=Table[1+strength temp/fn[i] Sum[

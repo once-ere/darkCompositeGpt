@@ -2,6 +2,9 @@
 use super::{grid, Problem, EXCHANGES, MASS, MU};
 use std::f64::consts::PI;
 
+// Return the interaction and its first two external-radius derivatives.
+// Near k=0, the radial expansion keeps the finite second derivative
+// without taking differences of large terms.
 fn yukawa_derivatives(k: f64, p: f64) -> [f64; 3] {
     let mut sum = [0.0; 3];
     for (coupling, mass) in EXCHANGES {
@@ -34,6 +37,8 @@ struct Curve<'a> {
     samples: Vec<[f64; 3]>,
 }
 impl<'a> Curve<'a> {
+    // Apply each derivative of the interaction to the fixed anomalous
+    // density to obtain successive derivatives of the solved gap.
     fn integral(&self, k: f64) -> [f64; 3] {
         let mut out = [0.0; 3];
         for (&p, &weight) in self.problem.momenta.iter().zip(&self.input) {
@@ -58,6 +63,8 @@ impl<'a> Curve<'a> {
         curve
     }
 
+    // Interpolate the radial table inside its range and evaluate the
+    // original quadrature beyond it.
     fn at(&self, k: f64) -> [f64; 3] {
         let index = k / self.step;
         let i = index as usize;
@@ -121,6 +128,9 @@ fn response(curve: &Curve<'_>, panels: usize, angles: usize, q: f64, omega: f64)
             let xi_minus = r_minus * r_minus / (2.0 * MASS) - MU;
             let d_plus = curve.at(r_plus)[0];
             let d_minus = curve.at(r_minus)[0];
+            // The difference of the two rotation angles diagonalizing the
+            // paired Hamiltonian gives the interband matrix element. Add
+            // the straight-path insertion before squaring.
             let half_angle = (d_plus.atan2(xi_plus) - d_minus.atan2(xi_minus)) / 2.0;
             let transition = -half_angle.sin() / MASS;
             let with_wilson = transition + vertex * half_angle.cos();
@@ -129,6 +139,9 @@ fn response(curve: &Curve<'_>, panels: usize, angles: usize, q: f64, omega: f64)
             let kinematic = measure * transverse_sq * total / (total * total + omega * omega);
             bare += kinematic * transition.powi(2);
             paramagnetic += kinematic * with_wilson.powi(2);
+            // The quadratic pair insertion is contracted with the
+            // anomalous expectation delta/E. Its contribution accompanies
+            // the number-field diamagnetic and interband terms.
             seagull -= measure * (delta / energy) * delta_second;
         }
     }

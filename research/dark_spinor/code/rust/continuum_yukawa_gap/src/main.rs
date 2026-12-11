@@ -6,6 +6,9 @@ const MASS: f64 = 3.0;
 const MU: f64 = 0.7356548841607255;
 const EXCHANGES: [(f64, f64); 2] = [(4.2, 1.0), (0.15, 0.5)];
 
+// Angular average of two attractive Yukawa exchanges. log1p evaluates the
+// logarithmic quotient without cancellation; the small k*p limit avoids
+// division by zero.
 fn potential(k: f64, p: f64) -> f64 {
     EXCHANGES
         .iter()
@@ -20,6 +23,9 @@ fn potential(k: f64, p: f64) -> f64 {
         .sum()
 }
 
+// Take midpoints below k_F and map the coordinate above k_F by
+// k=k_F+x/(1-x). The quadrature weights here are dp; the radial phase-
+// space factor is included later.
 fn grid(panels: usize, cutoff: Option<f64>) -> Vec<(f64, f64)> {
     let fermi = (2.0 * MASS * MU).sqrt();
     let upper = cutoff.map_or(1.0, |p| (p - fermi) / (1.0 + p - fermi));
@@ -72,6 +78,8 @@ impl Problem {
         }
     }
 
+    // Evaluate the frequency sum tanh(E/(2T))/(2E). The zero-energy value
+    // at positive temperature is the derivative limit.
     fn pair_weight(energy: f64, temperature: f64) -> f64 {
         if temperature == 0.0 {
             0.5 / energy
@@ -89,6 +97,9 @@ impl Problem {
             .collect()
     }
 
+    // Iterate on the all-positive linearized gap operator at zero paired
+    // amplitude. The transition occurs when the leading eigenvalue reaches
+    // one.
     fn leading_eigenvalue(&self, temperature: f64) -> f64 {
         let weighted: Vec<_> = self
             .xi
@@ -119,6 +130,9 @@ impl Problem {
             .collect()
     }
 
+    // Update the nonlinear gap by applying the same kernel to the
+    // anomalous density formed with the current positive excitation
+    // energies.
     fn solve(&self, temperature: f64) -> (Vec<f64>, f64) {
         let mut delta: Vec<_> = self
             .momenta
@@ -149,6 +163,8 @@ impl Problem {
     }
 }
 
+// Differentiate the angularly averaged Yukawa kernel with respect to the
+// external radius, using its regular small-radius expansion.
 fn potential_slope(k: f64, p: f64) -> f64 {
     assert!(k > 0.0 && p > 0.0);
     EXCHANGES
@@ -163,6 +179,9 @@ fn potential_slope(k: f64, p: f64) -> f64 {
         .sum()
 }
 
+// Integrate radial derivatives along the two opposite straight paths from
+// the pair center. The bent-path comparison uses the sampled endpoint
+// derivative.
 fn pairing_link(problem: &Problem, input: &[f64], kx: f64, kz: f64, q: f64) -> [f64; 4] {
     let gradient = |shift: f64| {
         let z = kz + shift;
@@ -230,6 +249,8 @@ fn sample_vertex() {
     }
 }
 
+// Calculate the density and the static zero-transfer transverse response
+// at the same zero-temperature saddle.
 fn uniform_screening() {
     const PROBE_CHARGE_SQUARED: f64 = 0.15;
     println!("cutoff,panels,n,stiffness,screening_mass_squared,interband_overlap,q0_wilson_odd");
