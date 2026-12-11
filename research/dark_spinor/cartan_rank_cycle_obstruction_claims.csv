@@ -1,6 +1,6 @@
 id,status,claim_text,check_ids,evidence
 C-001,computed,"At fixed invertible coframe and fixed isotropic curvature offset, let $F$ be the real $4\times4$ matrix of the extra Lorentz-vector form in that coframe. Its action is $\alpha U_A(F)$ with $\alpha>0$, $A>0$ and $U_A(F)=2A[(\operatorname{tr}F)^2-\operatorname{tr}(F^2)]+24\det F$. Test the full real $F$ cycle with the positive common damping $e^{-\epsilon\|F\|^2}$, $\epsilon>0$, where $\|\cdot\|$ is the entrywise Euclidean norm in the chosen chart. Use the Lorentzian weight $e^{i\alpha U_A}$ (DS-G99v).",DS-G99v,"34afbef, cartan_rank_cycle Rust witness, chart Jacobian and damping sequence; independent installed Wolfram generic adjugate expansion, rank, transverse determinant, Gaussian and exact log limit. Local compact-test comparison is derived in the note."
-C-002,computed,"Write $F=\begin{pmatrix}B&u\\v^\mathsf T&t\end{pmatrix}$, with $B$ real $3\times3$, $u,v$ real three-vectors, and $t$ real. Put
+C-002,computed,"Write $F=\begin{pmatrix}B&u\\v^\mathsf T&t\end{pmatrix}$, with $B$ real $3\times3$, $u,v$ real three-vectors, and $t$ real. Let $I_3$ denote the identity matrix and $\operatorname{adj}B$ the transposed cofactor matrix. Put
 $$
 \begin{aligned}
 U_3(B)&=2A[(\operatorname{tr}B)^2-\operatorname{tr}(B^2)],\\
@@ -8,7 +8,7 @@ d(B)&=4A\operatorname{tr}B+24\det B,\\
 C(B)&=4A I_3+24\operatorname{adj}B .
 \end{aligned}
 $$
-The adjugate $\operatorname{adj}B$ is the transpose of the cofactor matrix. The action polynomial becomes $U_3(B)+t d(B)-v^\mathsf T C(B)u$. Integrating $t,u,v$ exactly at positive damping gives a remaining $B$ density
+For a real $3\times3$ matrix $M$, its singular values are the nonnegative square roots of the eigenvalues of $M^{\mathsf T}M$. Its rank is the number of positive singular values. Rank two means one zero singular value, and rank one means two. A singular value that tends to zero as the matrix approaches a rank-deficient point is called soft. A value that stays bounded away from zero in the region considered is called hard. The action polynomial becomes $U_3(B)+t d(B)-v^\mathsf T C(B)u$. Integrating $t,u,v$ exactly at positive damping gives a remaining $B$ density
 $$
 e^{i\alpha U_3(B)-\epsilon\|B\|^2}
 \sqrt{\frac{\pi}{\epsilon}}e^{-\alpha^2d(B)^2/(4\epsilon)}
@@ -16,7 +16,7 @@ e^{i\alpha U_3(B)-\epsilon\|B\|^2}
 $$
 The absolute factor is positive. Its last denominator follows by pairing the singular directions of the real matrix $C(B)$ (DS-G99v).",DS-G99v,"34afbef, cartan_rank_cycle Rust witness, chart Jacobian and damping sequence; independent installed Wolfram generic adjugate expansion, rank, transverse determinant, Gaussian and exact log limit. Local compact-test comparison is derived in the note."
 C-003,computed,"For $B=\sqrt{A/6}X$, write $g(X)=\operatorname{tr}X+\det X$ and $h(X)=\det(I_3+\operatorname{adj}X)$. Then $d=4A\sqrt{A/6}\,g$ and $\det C=(4A)^3 h$. At the diagonal witness $X=\operatorname{diag}(1,6/5,-1)$, $g=h=0$ and $I_3+\operatorname{adj}X$ has rank two. Keeping the middle entry $y=6/5$ fixed and varying the first and third diagonal entries $x,z$, the Jacobian of $(g,h)$ with respect to $(x,z)$ is $2(1-y^2)=-22/25$. Thus $g,h$ are independent local transverse coordinates in the full nine-dimensional $B$ space near the witness (DS-G99v).",DS-G99v,"34afbef, cartan_rank_cycle Rust witness, chart Jacobian and damping sequence; independent installed Wolfram generic adjugate expansion, rank, transverse determinant, Gaussian and exact log limit. Local compact-test comparison is derived in the note."
-C-004,computed,"The two nonzero singular values of $C$ stay bounded above and away from zero in a sufficiently small neighborhood. Its third singular value is comparable to $|h|$ there because their product is $|\det C|$. In the local coordinates $(g,h)$ the positive amplitude therefore contains a Gaussian of width $\sqrt\epsilon$ in $g$ with finite limiting mass, and a soft factor comparable to $(\epsilon^2+h^2)^{-1/2}$. Integrating the latter over a fixed interval produces a logarithm. More explicitly, for a local soft variable $s$ and fixed $R>0$,
+C-004,computed,"The two nonzero singular values of $C$ stay bounded above and away from zero in a sufficiently small neighborhood. Its third singular value is comparable to $|h|$ there because the product of all three singular values is $|\det C|$. In the local coordinates $(g,h)$ the positive amplitude therefore contains a Gaussian of width $\sqrt\epsilon$ in $g$ with finite limiting mass, and a soft factor comparable to $(\epsilon^2+h^2)^{-1/2}$. Integrating the latter over a fixed interval produces a logarithm. More explicitly, for a local soft variable $s$ and fixed $R>0$,
 $$
 \int_{-R}^{R}\frac{ds}{\sqrt{4\epsilon^2+\alpha^2 s^2}}
 =\frac{2}{\alpha}\operatorname{arsinh}\frac{\alpha R}{2\epsilon}
