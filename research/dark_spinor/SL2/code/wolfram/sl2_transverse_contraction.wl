@@ -1,4 +1,7 @@
 (* DS-B81: exact parameter inequalities and 45-digit finite-map defect. *)
+(* Set exact rational model parameters for the two-momentum-patch
+   approximation. The state coordinates are the anomalous amplitude phi and
+   the dimensionless normal coefficient z. *)
 t=3/500; lambda=3/2000; q=4/5; xi=9/50; f0=7/10; nu0=3/20;
 charge=3/20; speed=4; target=1/40; b=2 Pi t; wm=11/5;
 eMin=89/500; eMax=183/1000; lower=23/1000; upper=3/125; also=63/500;
@@ -9,6 +12,8 @@ If[!TrueQ[And[
  N[1/(1/(4Pi charge/q^2+f0)+193/1000),40]<wm,
  (3(2eMax)+2(2001/1000)(67/500))/100+10^-7<17/1000,
  (2(2001/1000)eMax+4(2eMax))/100+10^-7<23/1000]],Exit[1]];
+(* Bound the positive decreasing transfer sum by its first term plus its
+   integral. The subsequent row sums use the norm Max[Abs[phi],Abs[z]/5]. *)
 sumMax=1/also+Pi/(2b Sqrt[also]);
 g0=2 target/Tanh[target/(2t)];
 sq=Sech[lower/(2t(101/100))]^2;
@@ -19,6 +24,9 @@ z2=lambda(wm 22+44wm^2(23/1000)sumMax)/Pi;
 rows={p1+5p2,z1/5+z2};
 If[!TrueQ[Max[N[rows,40]]<65/100],Exit[2]];
 
+(* Evaluate the finite-frequency map at a rational candidate with 45-digit
+   working precision. The positive-index arrays combine the two signs of
+   fermion frequency. *)
 n=8192;
 s={1160036589333/50000000000000,50079795770427/50000000000000};
 {phi,z}=N[s,45];
@@ -36,6 +44,9 @@ den=(om z)^2+phi^2;
 image={g0 Tanh[phi/(2t z)]/(2z)-lambda t ((Most[w]+Rest[w]).(phi/den)),
  1+lambda ((Most[w]-Rest[w]).(om z/den))/Pi};
 defect=Max[Abs[(image-{phi,z})/{1,5}]];
+(* Bound the omitted exchange tails by inverse powers of the frequency index.
+   The fixed-point distance estimate divides the total defect bound by one
+   minus the contraction bound. *)
 c=(4 Pi charge speed^2+f0 nu0^2)/b^2;
 tailPhi=2 lambda t c phi/(3 b^2 z^2 (n-1)^3);
 tailZ=lambda c/(Pi b z n^3);

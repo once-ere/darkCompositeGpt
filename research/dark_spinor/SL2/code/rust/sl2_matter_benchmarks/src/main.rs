@@ -6,6 +6,8 @@ fn midpoint<F: Fn(f64) -> f64>(f: F, lo: f64, hi: f64, n: usize) -> f64 {
     (0..n).map(|i| f(lo + (i as f64 + 0.5) * step)).sum::<f64>() * step
 }
 
+// Bisection requires opposite signs at the endpoints. Comparing each
+// midpoint with the lower endpoint keeps a bracket around the root.
 fn root<F: Fn(f64) -> f64>(f: F, mut lo: f64, mut hi: f64) -> f64 {
     assert!(f(lo) < 0.0 && f(hi) > 0.0);
     for _ in 0..55 {
@@ -43,6 +45,8 @@ fn contact_gap(stiffness: f64, panels: usize) -> f64 {
     )
 }
 
+// Evaluate the closed radial integral of p^2/(2 pi^2 sqrt(p^2 + mass^2))
+// from zero to the momentum cutoff.
 fn susceptibility(mass: f64, cutoff: f64) -> f64 {
     (cutoff * cutoff.hypot(mass) - mass.powi(2) * (cutoff / mass).asinh()) / (4.0 * PI * PI)
 }
@@ -61,6 +65,9 @@ fn potential(gap: f64, mass: f64, cutoff: f64, coupling: f64, copies: f64) -> f6
 }
 
 fn main() {
+    // Vary the dimensionless inverse scattering parameter. Increasing the
+    // quadrature resolution checks the contact-gap result on the same
+    // renormalized equation.
     for inverse_scattering in [-0.5, 0.0] {
         let gap = contact_gap(inverse_scattering, 8_192);
         let control = contact_gap(inverse_scattering, 4_096);
@@ -71,6 +78,8 @@ fn main() {
     let mass = 1.0_f64;
     let cutoff = 4.0;
     let copies = 3.0;
+    // The neutral saddle develops when the zero-gap susceptibility equals
+    // the inverse coupling, with two spin states per internal copy.
     let critical = 1.0 / (2.0 * copies * susceptibility(mass, cutoff));
     let coupling = 1.2 * critical;
     let gap = root(
@@ -87,6 +96,9 @@ fn main() {
     );
 
     let mut prior: Option<f64> = None;
+    // At each cutoff retune the quadratic coupling to hold the gap fixed.
+    // The divided energy difference between adjacent cutoff doublings
+    // estimates its logarithmic slope.
     let exact_slope = -copies * gap.powi(4) / (8.0 * PI * PI);
     for radius in [16.0_f64, 32.0, 64.0, 128.0] {
         let running = 1.0 / (2.0 * copies * susceptibility(dressed, radius));

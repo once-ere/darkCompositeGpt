@@ -1,7 +1,12 @@
 // DS-G97e. General (24-parameter) contorsion at one orthonormal frame.
+// Contorsion is the difference of the independent and torsion-free spin
+// connections. Store all lower frame components K[a,b,c], antisymmetric in
+// the last two indices.
 type Contorsion = [[[f64; 4]; 4]; 4];
 const ETA: [f64; 4] = [1.0, -1.0, -1.0, -1.0];
 
+// The alternating symbol has value +1 on (0,1,2,3), changes sign under each
+// interchange and vanishes whenever two indices coincide.
 fn epsilon(indices: [usize; 4]) -> f64 {
     let mut sign = 1.0;
     for i in 0..4 {
@@ -56,6 +61,8 @@ fn independent_slots() -> Vec<[usize; 3]> {
     slots
 }
 
+// For a quadratic action, A(u+v)-A(u)-A(v) is exactly the Hessian bilinear
+// form on the two coordinate directions. Evaluate it at zero axial current.
 fn contorsion_hessian(slots: &[[usize; 3]]) -> Hessian {
     let mut hessian = [[0.0_f64; 24]; 24];
     let zero = [[[0.0; 4]; 4]; 4];
@@ -73,6 +80,9 @@ fn contorsion_hessian(slots: &[[usize; 3]]) -> Hessian {
     hessian
 }
 
+// Eliminate with partial pivoting, keeping the sign of row interchanges. A
+// nonzero determinant tests uniqueness of the stationary connection at fixed
+// current.
 fn hessian_determinant(mut hessian: Hessian) -> f64 {
     let mut det = 1.0;
     for column in 0..24 {
@@ -104,6 +114,9 @@ fn multiply(a: &Hessian, b: &Hessian) -> Hessian {
     std::array::from_fn(|i| std::array::from_fn(|j| (0..24).map(|k| a[i][k] * b[k][j]).sum()))
 }
 
+// Use the Lagrange polynomials in H for its four distinct eigenvalues at
+// kappa_grav=1. Multiplication by H and the traces below verify the proposed
+// eigenspaces and their dimensions.
 fn projectors(hessian: &Hessian) -> [(f64, Hessian); 4] {
     let roots = [-2.0, -1.0, 1.0, 2.0];
     roots.map(|root| {
@@ -122,6 +135,8 @@ fn projectors(hessian: &Hessian) -> [(f64, Hessian); 4] {
     })
 }
 
+// Subtract the current-free action at each coordinate vector to extract the
+// coefficient of the linear axial-current source.
 fn source_vector(slots: &[[usize; 3]], current: [f64; 4]) -> [f64; 24] {
     std::array::from_fn(|i| {
         let mut basis = [[[0.0; 4]; 4]; 4];
@@ -130,6 +145,9 @@ fn source_vector(slots: &[[usize; 3]], current: [f64; 4]) -> [f64; 24] {
     })
 }
 
+// For cell volume factor s and damping epsilon, the inverse Gaussian
+// precision on eigenvalue h is 1/(2 epsilon - i s h). Accumulate the real
+// part of the log ratio and the phase separately.
 fn logarithm_of_ratio(
     spectrum: &[(f64, Hessian); 4],
     source: [f64; 24],
@@ -226,6 +244,9 @@ fn main() {
                 })
             })
         });
+        // A centered unit step gives the exact derivative of a quadratic
+        // polynomial. Perturb each independent antisymmetric slot to test
+        // the proposed stationary point.
         let mut residual: f64 = 0.0;
         for a in 0..4 {
             for b in 0..4 {

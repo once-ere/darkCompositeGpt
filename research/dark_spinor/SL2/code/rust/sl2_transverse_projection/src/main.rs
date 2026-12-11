@@ -13,12 +13,18 @@ const DIAMAGNETIC: f64 = 0.25;
 const CURRENT_WEIGHT: f64 = 0.01;
 const TARGET: f64 = 0.025;
 
+// The two unknowns are the projected anomalous self-energy (gap field) and
+// Z, the coefficient multiplying the fermion frequency. Their ratio gives
+// the reported projected gap.
 #[derive(Clone, Copy)]
 struct Saddle {
     gap: f64,
     z: f64,
 }
 
+// The exchange is the quadratic form of the two-field propagator against the
+// common current. The photon is its gauge-field diagonal entry. The vertex
+// is the induced current factor.
 struct Screen {
     exchange: f64,
     photon: f64,
@@ -40,6 +46,9 @@ fn screen(index: usize, s: Saddle) -> Screen {
     };
     let ring = DIAMAGNETIC + CURRENT_WEIGHT * (opposite + same) / (s.z * s.z);
     assert!(ring > 0.0);
+    // Invert the coupled transverse quadratic form using its scalar Schur
+    // complement. The symbols m and f denote the bare inverse gauge
+    // propagator and the auxiliary current kernel.
     let m = (Q * Q + (nu / SPEED).powi(2)) / (4.0 * PI * CHARGE_SQUARED);
     let f = F_ZERO / (1.0 + (nu / F_ROLLOFF).powi(2));
     let vertex = 1.0 / (1.0 + f * ring);
@@ -50,6 +59,9 @@ fn screen(index: usize, s: Saddle) -> Screen {
     }
 }
 
+// Evaluate one iteration at the first external fermion frequency. The
+// comparison mode fixes the screening at the reference state while updating
+// the same two fermion unknowns.
 fn forward(n: usize, s: Saddle, frozen: bool) -> Saddle {
     let g0 = 2.0 * TARGET / (TARGET / (2.0 * T)).tanh();
     let reference = if frozen {
@@ -64,6 +76,9 @@ fn forward(n: usize, s: Saddle, frozen: bool) -> Saddle {
     let mut anomalous = 0.0;
     let mut normal = 0.0;
     let mut w = screen(0, reference).exchange;
+    // Combine positive and negative fermion frequencies before summing: the
+    // anomalous numerator is even and adds adjacent exchanges, while the
+    // normal numerator is odd and subtracts them.
     for pos in 0..n {
         let next = screen(pos + 1, reference).exchange;
         assert!(w >= next);
@@ -79,6 +94,9 @@ fn forward(n: usize, s: Saddle, frozen: bool) -> Saddle {
     }
 }
 
+// Begin at the instantaneous saddle and iterate until both coordinates
+// change by less than the specified tolerance. The infinite-sum error is
+// bounded separately.
 fn solve(n: usize, frozen: bool) -> Saddle {
     let mut s = Saddle {
         gap: TARGET,
@@ -96,6 +114,9 @@ fn solve(n: usize, frozen: bool) -> Saddle {
 
 // A posteriori check in ||(d_phi,d_z)|| = max(|d_phi|,|d_z|/5).
 // The constants bound derivatives on [0.023,0.024] x [1,1.01].
+// Bound each Jacobian entry on the stated two-dimensional rectangle. Weight
+// Z by 1/5 in the maximum norm, so the two row sums bound the contraction
+// constant.
 fn infinite_fixed_point_bound(w_tail: f64) {
     let omega_step = 2.0 * PI * T;
     let w_max: f64 = 2.2;
@@ -121,6 +142,9 @@ fn infinite_fixed_point_bound(w_tail: f64) {
     assert!(map_phi_phi < 0.28 && map_phi_z < 0.036);
     assert!(map_z_phi < 1.55 && map_z_z < 0.325 && contraction < 0.65);
 
+    // Evaluate the finite-map defect at the candidate and add majorants for
+    // the omitted Matsubara terms. Dividing by 1 minus the contraction bound
+    // converts a defect into a distance.
     let center = Saddle {
         gap: 0.02320073178666,
         z: 1.00159591540854,

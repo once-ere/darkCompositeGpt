@@ -1,4 +1,7 @@
 (* DS-B80: check the thermal trace and solve a separate vectorized map. *)
+(* Combine the two opposite-energy particle-hole terms. Equal-energy
+   transitions contribute the derivative of the Fermi occupation at zero
+   transfer. *)
 nf[e_] := 1/(Exp[e/temp]+1);
 shift[e1_,e2_] := (nf[e1]-nf[e2])/(e1-e2+I nu);
 terms=FullSimplify[(1-chi)(shift[ee,-ee]+shift[-ee,ee])/2,
@@ -7,6 +10,9 @@ opposite=-(1-chi) 2 ee Tanh[ee/(2temp)]/(nu^2+4ee^2);
 equal=FullSimplify[(1+chi)(D[nf[e],e]/.e->ee),{ee>0,temp>0}];
 If[FullSimplify[terms-opposite,{ee>0,temp>0,nu>0,Element[chi,Reals]}]=!=0 ||
  FullSimplify[equal+(1+chi) Sech[ee/(2temp)]^2/(4temp),{ee>0,temp>0}]=!=0,Exit[1]];
+(* Invert the two-field transverse kernel. Check the photon entry and the
+   common-current exchange separately because they are different projections
+   of the same inverse. *)
 block={{mm+kk,kk},{kk,kk+1/ff}};
 mat=Together[Inverse[block]];
 identity=FullSimplify[{mat[[1,1]]-1/(mm+kk/(1+ff kk)),
@@ -15,6 +21,8 @@ identity=FullSimplify[{mat[[1,1]]-1/(mm+kk/(1+ff kk)),
 If[identity=!= {0,0,0},Exit[2]];
 tt=.006; target=.025; lam=.0015; q=.8; xi=.18;
 coupling=2target/Tanh[target/(2tt)];
+(* Build vector entries at integer bosonic Matsubara transfer indices,
+   including the zero-index occupation derivative in the polarization. *)
 pol[n_,phi_,z_] := Module[{v,w,ring,energy,cos,kk,pm,ff},
  v=2 Pi tt Range[0,n]//N;
  energy=Sqrt[phi^2+xi^2]/z;
@@ -26,6 +34,8 @@ pol[n_,phi_,z_] := Module[{v,w,ring,energy,cos,kk,pm,ff},
  ff=.7/(1+(v/.15)^2);
  {1/(1/(1/pm+ff)+kk),1/(pm+kk/(1+ff kk)),1/(1+ff kk)}
 ];
+(* Pair opposite fermion frequencies analytically. Sums and differences of
+   adjacent bosonic exchanges give the anomalous and normal updates. *)
 update[n_,freeze_,{phi_,z_}] := Module[{p,w,den,ret,frequency},
  frequency=Pi tt (2Range[0,n-1]+1)//N;
  p=If[freeze,pol[n,target,1.],pol[n,phi,z]];
@@ -34,6 +44,8 @@ update[n_,freeze_,{phi_,z_}] := Module[{p,w,den,ret,frequency},
  ret={(Most[w]+Rest[w]).(phi/den),(Most[w]-Rest[w]).(frequency z/den)};
  {coupling Tanh[phi/(2tt z)]/(2z)-lam tt ret[[1]],1+lam ret[[2]]/Pi}
 ];
+(* Compare a self-consistent update with one that holds polarization fixed at
+   the instantaneous reference state. *)
 n=32768;
 sol=FixedPoint[update[n,False,#]&,{target,1.},80,
  SameTest->(Max[Abs[#1-#2]]<2 10^-14&)];

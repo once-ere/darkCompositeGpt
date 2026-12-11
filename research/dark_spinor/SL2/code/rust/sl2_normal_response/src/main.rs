@@ -1,6 +1,9 @@
 // DS-B83 and DS-B84. Tree-level pair interaction and normal-state response.
 use std::f64::consts::PI;
 
+// Use a balanced zero-temperature nonrelativistic gas in fixed flat
+// spacetime. The Fermi momentum is KF, and the spin multiplicity is already
+// included in the angular prefactor.
 const MASS: f64 = 3.0;
 const KF: f64 = 2.0;
 const GAUGE_COUPLING: f64 = 0.4;
@@ -18,10 +21,16 @@ fn density_prefactor() -> f64 {
     GAUGE_COUPLING.powi(2) * CHARGED_STATES / PI.powi(2)
 }
 
+// The quadratic interaction with the vector potential contributes g_d^2 n/m
+// to the spatial current response; n counts all occupied charged states
+// including spin.
 fn diamagnetic() -> f64 {
     density_prefactor() * KF.powi(3) / (3.0 * MASS)
 }
 
+// At positive Euclidean frequency nu, integrate the difference of the two
+// Fermi spheres after shifting one sphere. The energy transfer is q^2/(2m) +
+// p q x/m, where x is the polar cosine relative to q.
 fn dynamic_response(q: f64, nu: f64) -> (f64, f64, f64) {
     let recoil = q * q / (2.0 * MASS);
     let integrate = |mode: usize| {
@@ -32,6 +41,11 @@ fn dynamic_response(q: f64, nu: f64) -> (f64, f64, f64) {
                         * midpoint(
                             |x| {
                                 let delta = recoil + p * q * x / MASS;
+                                // The three weights are for density, one
+                                // transverse current after azimuthal
+                                // averaging, and the longitudinal current.
+                                // The latter two subtract the paramagnetic
+                                // integral from the diamagnetic term.
                                 let factor = match mode {
                                     0 => 1.0,
                                     1 => p * p * (1.0 - x * x) / (2.0 * MASS * MASS),
@@ -60,8 +74,8 @@ fn static_response(q: f64) -> (f64, f64) {
     let split = q / 2.0;
     assert!(split < KF);
     // The Cauchy principal value in the angular integral is already
-    // evaluated in closed form. Remove the integrable radial logarithm
-    // at p=q/2 using quadratic maps on the two radial intervals.
+    // evaluated in closed form. Quadratic maps on both radial intervals
+    // multiply the logarithm at p=q/2 by a Jacobian that vanishes there.
     let integrate = |transverse: bool| {
         let f = |p: f64| {
             let logarithm = ((p + split) / (p - split).abs()).ln();
@@ -90,6 +104,9 @@ fn static_response(q: f64) -> (f64, f64) {
     (integrate(false), diamagnetic() - integrate(true))
 }
 
+// Evaluate the symmetric block with entries -b, sqrt(2) a, and 0 in the
+// sector of zero total charge. Here a is massive-vector exchange and b is
+// massless-vector exchange. The antisymmetric state has eigenvalue -b.
 fn pair_matrix(q: f64) {
     let mass_z: f64 = 0.8;
     let massive = GAUGE_COUPLING.powi(2) / (q * q + mass_z.powi(2));
@@ -110,6 +127,8 @@ fn main() {
     for q in [0.8, 0.4, 0.2, 0.1, 0.05] {
         let (chi, kt) = static_response(q);
         let x = q / (2.0 * KF);
+        // Check the static density integral against the closed three-
+        // dimensional Lindhard expression at x=q/(2 k_F).
         let exact = density_prefactor()
             * MASS
             * KF
@@ -121,6 +140,9 @@ fn main() {
     for nu in [0.1_f64, 0.3, 0.6] {
         let q = 0.8;
         let (chi, kt, kl) = dynamic_response(q, nu);
+        // Test the longitudinal current Ward identity independently of the
+        // transverse calculation, then invert the two Euclidean Coulomb-
+        // gauge kernels.
         let residual = kl - nu.powi(2) * chi / q.powi(2);
         assert!(residual.abs() < 5e-8);
         let dl = 1.0 / (q * q + chi);

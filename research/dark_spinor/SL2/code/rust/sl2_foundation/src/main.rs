@@ -38,6 +38,9 @@ fn dagger(a: Matrix) -> Matrix {
     std::array::from_fn(|i| std::array::from_fn(|j| a[j][i].conjugate()))
 }
 
+// Represent the real four-vector x by x^0 I plus the spatial coefficients
+// times the Pauli matrices. The determinant is the Lorentz norm in signature
+// (+---).
 fn hermitian(x: [f64; 4]) -> Matrix {
     [
         [Complex::new(x[0] + x[3], 0.0), Complex::new(x[1], -x[2])],
@@ -45,6 +48,8 @@ fn hermitian(x: [f64; 4]) -> Matrix {
     ]
 }
 
+// Invert the Pauli-basis expansion. The real and imaginary parts of the off-
+// diagonal entry encode the first and second spatial components.
 fn lorentz_vector(v: Matrix) -> [f64; 4] {
     [
         (v[0][0].real + v[1][1].real) / 2.0,
@@ -58,6 +63,9 @@ fn minkowski(x: [f64; 4], y: [f64; 4]) -> f64 {
     x[0] * y[0] - x[1] * y[1] - x[2] * y[2] - x[3] * y[3]
 }
 
+// Compose a determinant-one boost and spatial rotation. Applying the
+// resulting Hermitian congruence to each basis vector gives the columns of
+// the vector representation.
 fn check_spin_lift() {
     let cosh = Complex::new(5.0 / 4.0, 0.0);
     let sinh = Complex::new(3.0 / 4.0, 0.0);
@@ -109,6 +117,8 @@ fn compact_and_pairing() {
     assert!((mass[0][0] - 0.64).abs() < 1e-12 && mass[0][0] == mass[1][1] && mass[2][2] == 0.0);
     // For J=0, the Clebsch-Gordan triangle forces orbital L=spin S.
     // In particular S=0 gives L=0 and parity equal to the intrinsic product.
+    // For each allowed orbital and spin assignment, retain the parity sign
+    // from the orbital wave and the intrinsic species parities.
     let states: Vec<_> = (0..=1)
         .flat_map(|s| (0..=2).map(move |l| (l, s)))
         .filter(|&(l, s)| l == s)
@@ -122,6 +132,8 @@ fn compact_and_pairing() {
     );
 }
 
+// Integrate sinh(r)^2 exp[-epsilon cosh(r)] dr for boost rapidity r >= 0
+// with the compact angular factors normalized to one.
 fn haar_heat(epsilon: f64) -> f64 {
     // y = epsilon cosh(r), then y=epsilon+t^2 at the square-root endpoint.
     let step = 8.0 / 32_768.0;
@@ -137,6 +149,8 @@ fn haar_heat(epsilon: f64) -> f64 {
 fn main() {
     check_spin_lift();
     compact_and_pairing();
+    // Rescale by epsilon^2 to test the leading removal of positive damping.
+    // The undamped total Haar volume is infinite.
     for epsilon in [0.1, 0.03, 0.01, 0.003, 0.001] {
         let scaled = haar_heat(epsilon);
         assert!(scaled < 1.0 && scaled > 1.0 - 3.0 * epsilon);

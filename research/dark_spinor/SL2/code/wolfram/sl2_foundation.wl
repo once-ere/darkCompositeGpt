@@ -1,4 +1,7 @@
 (* DS-G97b: SL(2,C) acting on real Lorentz vectors and on Dirac fields. *)
+(* Use I and the Pauli matrices as the Hermitian vector basis. The two off-
+   diagonal Weyl blocks have opposite spatial signs, giving the Dirac
+   Clifford algebra in signature (+---). *)
 i2=IdentityMatrix[2]; z2=ConstantArray[0,{2,2}];
 p={i2,PauliMatrix[1],PauliMatrix[2],PauliMatrix[3]};
 eta=DiagonalMatrix[{1,-1,-1,-1}];
@@ -8,6 +11,9 @@ gamma=Table[block[z2,p[[i]],adj2[p[[i]]],z2],{i,4}];
 clifford=Table[gamma[[i]].gamma[[j]]+gamma[[j]].gamma[[i]]
    -2 eta[[i,j]] IdentityMatrix[4],{i,4},{j,4}];
 If[Total[Abs[Flatten[clifford]]]=!=0,Exit[1]];
+(* Extract columns of the vector transformation with the Pauli trace inner
+   product. The Dirac transformation uses A on one Weyl block and the inverse
+   conjugate transpose on the other. *)
 x={t,x1,x2,x3}; herm=Sum[x[[i]]p[[i]],{i,4}];
 raise[a_,h_] := a.h.ConjugateTranspose[a];
 a={{1+I,2},{I,(1+2I)/(1+I)}};
@@ -26,9 +32,14 @@ Print["DS-G97b finite_spin_checks=",Total[Abs[Flatten[checks]]],
 
 (* DS-G97c: compact adjoint Higgs and the free parity checks. *)
 vec={x1,x2,x3}; hig={0,0,v};
+(* The gauge mass matrix is the Hessian of the scalar kinetic energy
+   evaluated in a vacuum aligned with the third internal axis. *)
 energy=g0^2 Cross[vec,hig].Cross[vec,hig]/2;
 mass=Table[D[energy,vec[[i]],vec[[j]]],{i,3},{j,3}];
 tz=Table[-I Signature[{3,i,j}],{i,3},{j,3}];
+(* Test exchange antisymmetry and the action of parity gamma^0 on the charge-
+   conjugation bilinear, its gamma^5 counterpart, and the particle-
+   antiparticle pseudoscalar. *)
 cg=I gamma[[3]].gamma[[1]];
 g5=I (Dot@@gamma);
 pcheck=FullSimplify[{Transpose[cg]+cg,Transpose[gamma[[1]]].cg.gamma[[1]]+cg,
@@ -40,6 +51,8 @@ Print["DS-G97c masses=",mass/.{g0->2/5,v->2},
  " adjoint_weights=",Sort[Eigenvalues[tz]]," parity_checks=",Total[Abs[Flatten[pcheck]]]];
 
 (* DS-G97d: independent Haar radial normalization. *)
+(* Set xx=cosh(r) in the rapidity integral. This gives the weight
+   Sqrt[xx^2-1] on xx>=1, so the damped Haar integral is K_1(ep)/ep. *)
 radial=Integrate[Exp[-ep xx] Sqrt[xx^2-1],{xx,1,Infinity},Assumptions->ep>0];
 If[FullSimplify[radial-BesselK[1,ep]/ep,ep>0]=!=0,Exit[4]];
 ball=Integrate[Sinh[r]^2,{r,0,cap},Assumptions->cap>0];
