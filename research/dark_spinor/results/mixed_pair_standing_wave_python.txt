@@ -1,0 +1,2 @@
+DS-B34 direct_determinant=-0.014704260741 spectral_disagreement=2.33e-13
+DS-B35 physical_grid_disagreement=0.000011825533 best_plane_wave=-0.000503074146

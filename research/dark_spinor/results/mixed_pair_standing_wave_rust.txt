@@ -1,0 +1,9 @@
+DS-B34 determinant_test=-0.014704260741
+DS-B34 spectral_test=-0.000062582303
+DS-B35 correction_cutoff=174.650777166 b=0.730000 u=0.907000 d=0.220000 orders=28/16/12 reference=-0.000538536033 interference=-0.002130248400 total=-0.002668784433
+DS-B34 determinant_test=-0.014704260741
+DS-B34 spectral_test=-0.000062582303
+DS-B35 correction_cutoff=174.650777166 b=0.730000 u=0.907000 d=0.220000 orders=42/22/14 reference=-0.000538536033 interference=-0.002142073933 total=-0.002680609966
+DS-B34 determinant_test=-0.014704260741
+DS-B34 spectral_test=-0.000062582303
+DS-B35 correction_cutoff=20.000000000 b=0.730000 u=0.907000 d=0.220000 orders=38/24/16 reference=-0.000538536033 interference=-0.002153881059 total=-0.002692417091

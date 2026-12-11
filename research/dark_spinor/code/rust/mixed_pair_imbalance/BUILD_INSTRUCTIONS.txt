@@ -20,3 +20,16 @@ For the nonlinear single-plane-wave trial, run
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin nonlinear_plane_wave
 
 Append -- --curve to print the scanned energy and pair-momentum data.
+
+For the nonlinear two-harmonic standing wave, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin nonlinear_standing_wave
+
+The default tests one fixed trial in the physical shell. Optional
+positional arguments after -- are the interference cutoff, b, u, gap
+per harmonic in units of Delta_0, then the three Gauss–Legendre orders
+for angle, Bloch energy, and each frequency segment. Smaller interference
+cutoffs are diagnostics. The two single-wave reference terms always use
+the physical cutoff. The finer physical-shell command is
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin nonlinear_standing_wave -- 174.65077716590787 .73 .907 .22 42 22 14
