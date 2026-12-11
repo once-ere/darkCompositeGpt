@@ -1,0 +1,36 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"The refined unit box retains the six incident plaquette phases for each selected even-anchor time link. Every other link is fixed to the identity. The conformal profile family is smooth and uniformly invertible. The joint limit ties the positive damping to the fine spacing. These restrictions define the conditional problem and the action used in the calculation (DS-G97f, DS-G97p, DS-G97q).",DS-G97f; DS-G97p; DS-G97q,"ab13ed63cf2be51d76e3b1aed1accb7921f00eb4. SL2/sl2_lattice.md, action and coframe convention. fb312832f4442fceb6ade94f1b6df2554090af86. SL2/sl2_4d_star.md, oriented 4D link action. Commit introducing this ledger. SL2/sl2_coframe_continuum.md, code/rust/sl2_single_plaquette/src/main.rs (--coframe-continuum), code/wolfram/sl2_coframe_continuum.wl, retained outputs and figure."
+C-002,computed,"On 11 December 2026 Rust integrated the small angular deficit against the positive radial Haar law and accumulated the logarithmic weights over the selected anchors. It also integrated the normalized weight over the prescribed amplitude. Wolfram used direct high-precision Bessel differences for the single-link weight, checked the analytic radial moment and spatial gradient integral, and independently integrated the amplitude. The finite four-dimensional anchor count reduces to a single-coordinate sum with multiplicity $(N-1)^3$ for the sinusoidal test profile (DS-G97q).",DS-G97q,"Commit introducing this ledger. SL2/sl2_coframe_continuum.md, code/rust/sl2_single_plaquette/src/main.rs (--coframe-continuum), code/wolfram/sl2_coframe_continuum.wl, retained outputs and figure."
+C-003,assumed,Start from the SL2 directory. Use stable Cargo with the committed lockfile and the installed Wolfram kernel.,,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,"~~~sh
+cd /Users/nsh/Developer/github/darkCompositeGpt/research/dark_spinor/SL2 || exit
+work=$(mktemp -d) || exit
+(
+  set -e
+  manifest=code/rust/sl2_single_plaquette/Cargo.toml
+  cargo build --manifest-path ""$manifest"" --release --locked --offline
+  cargo run --manifest-path ""$manifest"" --release --locked --offline \
+    -- --coframe-continuum > ""$work/rust.txt""
+  cmp results/sl2_coframe_continuum_rust.txt ""$work/rust.txt""
+  kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+  ""$kernel"" -noprompt -script code/wolfram/sl2_coframe_continuum.wl \
+    > ""$work/wolfram.txt""
+  cmp results/sl2_coframe_continuum_wolfram.txt ""$work/wolfram.txt""
+)
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-005,computed,Use the same terminal after the numerical run. The plotted ordinate divides each discrete action by its continuum value at the specified damping ratio (DS-G97q).,DS-G97q,"Commit introducing this ledger. SL2/sl2_coframe_continuum.md, code/rust/sl2_single_plaquette/src/main.rs (--coframe-continuum), code/wolfram/sl2_coframe_continuum.wl, retained outputs and figure."
+C-006,assumed,"~~~sh
+(
+  set -e
+  test -s ""$work/rust.txt""
+  figures=""$PWD/figures""
+  cp ""$figures/sl2_coframe_continuum.tex"" ""$work/""
+  cd ""$work""
+  awk 'BEGIN{print ""cells_per_coarse_axis,damping_over_h,action,limit,coframe_average,average_limit""}
+    /^[0-9]/' rust.txt > sl2_coframe_continuum.csv
+  cmp ""$figures/sl2_coframe_continuum.csv"" sl2_coframe_continuum.csv
+  pdflatex -interaction=nonstopmode -halt-on-error sl2_coframe_continuum.tex
+  pdftoppm -png -r 150 -singlefile sl2_coframe_continuum.pdf \
+    sl2_coframe_continuum
+)
+~~~",,"Assumptions, definitions, or procedure stated in this block."

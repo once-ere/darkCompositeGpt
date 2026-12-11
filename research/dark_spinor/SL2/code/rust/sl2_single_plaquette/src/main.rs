@@ -91,6 +91,10 @@ fn normalized_law() {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--coframe-continuum") {
+        coframe_continuum();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--four-dimensional-star") {
         four_dimensional_star();
         return;
@@ -299,6 +303,93 @@ fn four_dimensional_star() {
             let limit = star_joint_limit(ratio, dimensions);
             assert!((scaled - limit).abs() < 1.0e-6);
             println!("{ratio:.1},{dimensions},{scaled:.12},{limit:.12}");
+        }
+    }
+}
+
+// DS-G97q. Normalized radial Haar rule in t=sqrt(epsilon*(cosh(r)-1)).
+// Store epsilon*sinh(r) so the smooth-profile angle is small at refinement.
+fn coframe_radial_rule(epsilon: f64) -> Vec<(f64, f64)> {
+    let panels = 768;
+    let step = 8.0 / f64::from(panels);
+    let mut nodes: Vec<_> = (0..panels)
+        .map(|i| {
+            let t = (f64::from(i) + 0.5) * step;
+            let rapidity_scale = t * (2.0 * epsilon + t * t).sqrt();
+            (
+                rapidity_scale,
+                2.0 * t * rapidity_scale * (-(epsilon + t * t)).exp() * step,
+            )
+        })
+        .collect();
+    let norm = nodes.iter().map(|&(_, weight)| weight).sum::<f64>();
+    for (_, weight) in &mut nodes {
+        *weight /= norm;
+    }
+    nodes
+}
+
+fn angular_deficit(z: f64) -> f64 {
+    if z.abs() < 1.0e-2 {
+        let x = z * z;
+        // One minus sinc squared. Keep the first three even powers
+        // without subtracting quantities close to one.
+        x * (1.0 / 3.0 + x * (-2.0 / 45.0 + x / 315.0))
+    } else {
+        1.0 - (z.sin() / z).powi(2)
+    }
+}
+
+fn coframe_action(amplitude: f64, cells: u32, damping_ratio: f64, nodes: &[(f64, f64)]) -> f64 {
+    use std::f64::consts::TAU;
+
+    let h = 0.5 / f64::from(cells);
+    let multiplicity = f64::from(cells - 1).powi(3);
+    let epsilon = damping_ratio * h;
+    // The sampled profile varies only in x_1. The other three even
+    // anchor coordinates produce the exact multiplicity above.
+    multiplicity
+        * (1..cells)
+            .map(|i| {
+                let x = 2.0 * h * f64::from(i);
+                let difference = amplitude * ((TAU * x).sin() - (TAU * (x - h)).sin());
+                let phase_ratio = h * h * difference / (2.0 * epsilon);
+                let deficit = nodes
+                    .iter()
+                    .map(|&(scale, weight)| weight * angular_deficit(phase_ratio * scale))
+                    .sum::<f64>();
+                -(-deficit).ln_1p()
+            })
+            .sum::<f64>()
+}
+
+fn coframe_continuum() {
+    use std::f64::consts::PI;
+
+    let amplitude = 0.2_f64;
+    println!(
+        "DS-G97q cells_per_coarse_axis,damping_over_h,action,limit,coframe_average,average_limit"
+    );
+    for cells in [4, 8, 16, 32, 48, 64] {
+        for damping_ratio in [0.5_f64, 1.0, 2.0] {
+            let nodes = coframe_radial_rule(damping_ratio / (2.0 * f64::from(cells)));
+            let limit = (PI * amplitude / (4.0 * damping_ratio)).powi(2);
+            let moment = nodes
+                .iter()
+                .map(|(scale, weight)| weight * scale * scale)
+                .sum::<f64>();
+            let action = coframe_action(amplitude, cells, damping_ratio, &nodes);
+            let average = midpoint(
+                |v| (-coframe_action(amplitude * v, cells, damping_ratio, &nodes)).exp(),
+                1.0,
+                96,
+            );
+            let average_limit = integral(|v| (-limit * v * v).exp(), 1.0);
+            assert!(moment < 8.0 && action > 0.0 && average <= 1.0);
+            if cells == 64 {
+                assert!((action - limit).abs() < 0.007 * damping_ratio.recip().powi(2));
+            }
+            println!("{cells},{damping_ratio:.1},{action:.12},{limit:.12},{average:.12},{average_limit:.12}");
         }
     }
 }

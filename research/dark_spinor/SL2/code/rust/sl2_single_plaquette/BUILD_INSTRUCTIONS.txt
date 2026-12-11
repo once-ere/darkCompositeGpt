@@ -30,3 +30,10 @@ Replay the incident-plaquette calculation for a four-dimensional fine block
 Compare stdout with SL2/results/sl2_4d_star_rust.txt. This mode counts
 the oriented incidences at an interior time link and evaluates the
 conditional coframe average for three choices of the fluctuation dimension.
+
+Replay the conditional smooth-coframe continuum limit on a refined 4D
+block (DS-G97q):
+    cargo run --release --locked --offline -- --coframe-continuum
+Compare stdout with SL2/results/sl2_coframe_continuum_rust.txt. The run
+integrates all selected even-anchor time links and averages a prescribed
+smooth conformal amplitude. It retains identity values on the other links.
