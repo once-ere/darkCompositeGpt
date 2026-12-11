@@ -1,0 +1,8 @@
+Required tools: stable Rust and Cargo. The package has no third-party dependencies.
+Run from the package directory:
+    cargo run --release --offline --locked
+This runs the fermionic half-windows 4, 8, 16, 24, and 32.
+To choose one or more half-windows from 2 to 128, list them after --:
+    AMPLITUDE_STEP=0.00005 cargo run --release --offline --locked -- 24
+AMPLITUDE_STEP is the positive symmetric probe step, which defaults to 0.0001.
+Both commands write the self-consistent solution table to stdout.

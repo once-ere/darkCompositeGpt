@@ -1,0 +1,6 @@
+Required tools: stable Rust and Cargo. The package has no third-party dependencies.
+From this package directory:
+    cargo run --release --offline --locked
+The program writes finite-cutoff, mapped infinite-domain, resolution, gap,
+vertex, screening, and uniform Ward-identity checks in CSV format on stdout.
+The separate local Wolfram check tests the uniform density identity.
