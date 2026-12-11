@@ -1,0 +1,6 @@
+Run from this package directory with stable Rust and Cargo.
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+The executable checks the 24 independent antisymmetric spin-connection
+components in the Einstein–Cartan contorsion equation. There are no
+dependencies. Compare output with SL2/results/sl2_einstein_cartan_rust.txt.
