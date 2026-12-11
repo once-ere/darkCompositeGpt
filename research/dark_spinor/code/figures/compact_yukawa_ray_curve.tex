@@ -1,0 +1,30 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\definecolor{gauge}{HTML}{21588C}
+\definecolor{yukawa}{HTML}{94512F}
+\definecolor{quartic}{HTML}{32684D}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+group style={group size=2 by 1,horizontal sep=1.2cm,y descriptions at=edge left},
+width=7cm,height=6cm,xmin=0,xmax=120,ymin=0,ymax=.11,
+xlabel={Scale $\log(\mu/\mu_0)$},ylabel={Couplings divided by $4\pi$},
+tick align=outside,unbounded coords=discard,
+legend style={draw=none,font=\small,at={(.97,.95)},anchor=north east}
+]
+\nextgroupplot[title={One Dirac adjoint}]
+\addplot[gauge,very thick] table[x expr={\thisrow{adjoints}==1 ? \thisrow{log_scale}:nan},y=gauge_alpha,col sep=comma]{compact_yukawa_ray_curve.csv};
+\addlegendentry{$g_d^2$}
+\addplot[yukawa,thick,dashed] table[x expr={\thisrow{adjoints}==1 ? \thisrow{log_scale}:nan},y=yukawa_alpha,col sep=comma]{compact_yukawa_ray_curve.csv};
+\addlegendentry{$y^2$}
+\addplot[quartic,thick,densely dotted] table[x expr={\thisrow{adjoints}==1 ? \thisrow{log_scale}:nan},y=quartic_alpha,col sep=comma]{compact_yukawa_ray_curve.csv};
+\addlegendentry{$\lambda_\varphi$}
+\nextgroupplot[title={Two Dirac adjoints}]
+\addplot[gauge,very thick] table[x expr={\thisrow{adjoints}==2 ? \thisrow{log_scale}:nan},y=gauge_alpha,col sep=comma]{compact_yukawa_ray_curve.csv};
+\addplot[yukawa,thick,dashed] table[x expr={\thisrow{adjoints}==2 ? \thisrow{log_scale}:nan},y=yukawa_alpha,col sep=comma]{compact_yukawa_ray_curve.csv};
+\addplot[quartic,thick,densely dotted] table[x expr={\thisrow{adjoints}==2 ? \thisrow{log_scale}:nan},y=quartic_alpha,col sep=comma]{compact_yukawa_ray_curve.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
