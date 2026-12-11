@@ -91,6 +91,10 @@ fn normalized_law() {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--four-directions") {
+        four_directions();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--coframe-continuum") {
         coframe_continuum();
         return;
@@ -390,6 +394,137 @@ fn coframe_continuum() {
                 assert!((action - limit).abs() < 0.007 * damping_ratio.recip().powi(2));
             }
             println!("{cells},{damping_ratio:.1},{action:.12},{limit:.12},{average:.12},{average_limit:.12}");
+        }
+    }
+}
+
+// DS-G97r. Signed permutation rotations have the Haar second moments.
+// The six signed coordinate axes likewise give the spherical second
+// moments required for the explicit boost and rotation covariance.
+fn check_face_covariance(cosh_r: f64) -> (f64, f64) {
+    let sinh_r = (cosh_r * cosh_r - 1.0).sqrt();
+    let permutations = [
+        [0, 1, 2],
+        [0, 2, 1],
+        [1, 0, 2],
+        [1, 2, 0],
+        [2, 0, 1],
+        [2, 1, 0],
+    ];
+    let mut first = [0.0; 6];
+    let mut second = [[0.0; 6]; 6];
+    for (order, permutation) in permutations.into_iter().enumerate() {
+        let parity = [1.0, -1.0, -1.0, 1.0, 1.0, -1.0][order];
+        for signs in 0..8 {
+            let orientation: [f64; 3] =
+                std::array::from_fn(|i| if signs & (1 << i) == 0 { 1.0 } else { -1.0 });
+            if orientation.iter().product::<f64>() != parity {
+                continue;
+            }
+            let mut rotation = [[0.0; 3]; 3];
+            for j in 0..3 {
+                rotation[permutation[j]][j] = orientation[j];
+            }
+            for axis in 0..3 {
+                for sign in [-1.0, 1.0] {
+                    let n: [f64; 3] = std::array::from_fn(|i| if i == axis { sign } else { 0.0 });
+                    let rn: [f64; 3] =
+                        std::array::from_fn(|j| (0..3).map(|i| n[i] * rotation[i][j]).sum::<f64>());
+                    let spatial =
+                        |i: usize, j: usize| rotation[i][j] + (cosh_r - 1.0) * n[i] * rn[j];
+                    let components = [
+                        sinh_r * (n[0] + rn[0]),
+                        sinh_r * (n[1] + rn[1]),
+                        sinh_r * (n[2] + rn[2]),
+                        spatial(0, 1) - spatial(1, 0),
+                        spatial(0, 2) - spatial(2, 0),
+                        spatial(1, 2) - spatial(2, 1),
+                    ];
+                    for i in 0..6 {
+                        first[i] += components[i] / 144.0;
+                        for j in 0..6 {
+                            second[i][j] += components[i] * components[j] / 144.0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let boost = 2.0 * sinh_r * sinh_r / 3.0;
+    let rotation = 2.0 / 3.0 + 2.0 * sinh_r * sinh_r / 9.0;
+    for i in 0..6 {
+        assert!(first[i].abs() < 1e-12);
+        for j in 0..6 {
+            let expected = if i != j {
+                0.0
+            } else if i < 3 {
+                boost
+            } else {
+                rotation
+            };
+            assert!((second[i][j] - expected).abs() < 1e-12);
+        }
+    }
+    (second[0][0], second[3][3])
+}
+
+// h=1/(4N); each link-direction class uses anchors 4*j+mu on all
+// axes so the supports of their plaquettes do not overlap.
+fn four_direction_quadratic(cells: u32, time_ratio: f64, profile_direction: usize) -> f64 {
+    use std::f64::consts::TAU;
+
+    let h = 0.25 / f64::from(cells);
+    let multiplicity = f64::from(cells - 2).powi(3);
+    let mut result = 0.0;
+    for link_direction in 0..4 {
+        if link_direction == profile_direction {
+            continue;
+        }
+        let ratio = if link_direction == 0 { time_ratio } else { 1.0 };
+        let epsilon = ratio * h;
+        let moment = coframe_radial_rule(epsilon)
+            .iter()
+            .map(|&(scale, weight)| weight * scale * scale)
+            .sum::<f64>()
+            / (epsilon * epsilon);
+        let variance = if link_direction == 0 || profile_direction == 0 {
+            2.0 * moment / 3.0
+        } else {
+            2.0 / 3.0 + 2.0 * moment / 9.0
+        };
+        for i in 1..(cells - 1) {
+            let x = h * (4.0 * f64::from(i) + link_direction as f64);
+            let difference = 0.2 * ((TAU * x).sin() - (TAU * (x - h)).sin());
+            let coefficient = h * h * difference / 2.0;
+            result += 0.5 * variance * coefficient * coefficient * multiplicity;
+        }
+    }
+    result
+}
+
+fn four_directions() {
+    use std::f64::consts::PI;
+    println!("DS-G97r cosh_r,boost_variance,rotation_variance");
+    for c in [1.0, 1.25, 2.0] {
+        let (boost, rotation) = check_face_covariance(c);
+        println!("{c:.2},{boost:.12},{rotation:.12}");
+    }
+    let integrated_gradient = 2.0 * PI * PI * 0.2_f64.powi(2);
+    println!("DS-G97r cells,mode,time_quadratic,space_quadratic,time_limit,space_limit");
+    for cells in [4, 8, 16, 32, 64] {
+        for (mode, time_ratio) in [(0, 1.0_f64), (1, (3.0_f64 / 7.0).sqrt())] {
+            let time = four_direction_quadratic(cells, time_ratio, 0);
+            let space = four_direction_quadratic(cells, time_ratio, 1);
+            let time_limit = 3.0 * integrated_gradient / 512.0;
+            let space_limit =
+                (0.5 / (time_ratio * time_ratio) + 1.0 / 3.0) * integrated_gradient / 256.0;
+            if cells == 64 {
+                assert!(
+                    (time / time_limit - 1.0).abs() < 0.15
+                        && (space / space_limit - 1.0).abs() < 0.15
+                );
+            }
+            println!("{cells},{mode},{time:.12},{space:.12},{time_limit:.12},{space_limit:.12}");
         }
     }
 }

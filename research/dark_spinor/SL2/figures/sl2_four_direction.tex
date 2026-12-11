@@ -1,0 +1,22 @@
+% DS-G97r. Compare the temporal and spatial quadratic coframe terms at
+% equal waveform amplitude. Their ratio approaches the analytic values.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6.0cm,xmode=log,log basis x=2,grid=major,
+ title={Directional dependence of the induced coframe action},
+ xlabel={Inverse spacing $1/h$},ylabel={Temporal / spatial coefficient},
+ ymin=0.8,ymax=2,legend style={at={(0.97,0.55)},anchor=east},filter discard warning=false,unbounded coords=discard]
+\addplot[blue!75!black,only marks,mark=*,restrict expr to domain={\thisrow{mode}}{0:0}]
+ table[x expr=4*\thisrow{cells},y expr=\thisrow{time_quadratic}/\thisrow{space_quadratic},col sep=comma]{sl2_four_direction.csv};
+\addlegendentry{Common damping ratio}
+\addplot[teal!75!black,only marks,mark=square*,restrict expr to domain={\thisrow{mode}}{1:1}]
+ table[x expr=4*\thisrow{cells},y expr=\thisrow{time_quadratic}/\thisrow{space_quadratic},col sep=comma]{sl2_four_direction.csv};
+\addlegendentry{Adjusted temporal damping}
+\addplot[blue!75!black,dashed] coordinates {(16,1.8)(256,1.8)};
+\addplot[teal!75!black,dashed] coordinates {(16,1)(256,1)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

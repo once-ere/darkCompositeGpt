@@ -37,3 +37,9 @@ block (DS-G97q):
 Compare stdout with SL2/results/sl2_coframe_continuum_rust.txt. The run
 integrates all selected even-anchor time links and averages a prescribed
 smooth conformal amplitude. It retains identity values on the other links.
+
+Check the all-direction four-dimensional refinement (DS-G97r):
+    cargo run --release --locked --offline -- --four-directions
+Compare stdout with SL2/results/sl2_four_direction_rust.txt. The
+calculation checks the six face-generator covariances and sums the
+finite-spacing quadratic contribution for two damping prescriptions.
