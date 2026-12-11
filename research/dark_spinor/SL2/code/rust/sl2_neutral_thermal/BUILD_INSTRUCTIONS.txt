@@ -1,0 +1,8 @@
+Run from this package directory on the project computer with stable Cargo.
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+There are no dependencies. The output checks a finite-cutoff neutral
+thermal saddle and the zero-momentum interband response pole. The
+radiation-background crossing illustrates equilibrium cooling through
+the critical temperature. The package does not evolve a condensate
+formation rate or calculate a relic abundance.
