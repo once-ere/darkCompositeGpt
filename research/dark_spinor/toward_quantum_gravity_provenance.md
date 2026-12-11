@@ -36,6 +36,9 @@ The ultraviolet, finite-density, curved-space and cosmological results use disti
 <!-- CLAIMS: C-024 -->
 The auxiliary Cartan action and nonlinear branches are studied at 9a776cb, 644079a, 205f89e and a3f4ee4. The residual dark-charge tensor and common-number phase calculations are distinct and were checked at a7962ba and 5bad329. The neutral thermal onset and homogeneous growth use prescribed backgrounds, friction and seeds, with independent Wolfram IDA integrations at dbb1a7c and a3f4ee4 (DS-G89, DS-G90, DS-G91, DS-G92, DS-G93, DS-G94, DS-G95, DS-G96, DS-B50, DS-B51, DS-B52, DS-B53).
 
+<!-- CLAIMS: C-025 -->
+The torsion-free Cartan selection and the auxiliary Gaussian are tested at 5475b7d, and the real Euclidean quartic obstruction is documented at ec549ef. The causal projected gap, screening and vertex solution and its retarded continuation are at 75b82b9 and 16f8550. The conditional absolute massive-population bound is independently reproduced at 28ece35 using the proper-time pole and two-dark-photon matching at ec549ef. The gravitating vacuum density and the particle yield are distinct quantities (DS-G97, DS-G98, DS-G99a, DS-G99b, DS-G99c, DS-B54, DS-B55, DS-B56, DS-B57).
+
 <!-- CLAIMS: C-004 -->
 The draft uses APS PRD REVTeX 4.2. The claim ledger checks both embedded Markdown environments, the body and appendices, by extracting them into a single audit input. The LaTeX formatting treats the abstract, figure captions and references as front and back matter. The Markdown edition displays citation hyperlinks in place of the TeX citation tokens.
 
@@ -73,5 +76,5 @@ The reviewed manuscript PDF's SHA-256 is recorded below.
 
 <!-- CLAIMS: C-007 -->
 ~~~text
-32d03ac68c0e4dfda68a88a5543131d6c1a8b0b68218596fae0299f5e55d0936
+4eadb3be1e495ae061bd992221a01482c945ddc81ba0f16e27b1b0893ca67a16
 ~~~
