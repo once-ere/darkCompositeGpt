@@ -1,4 +1,5 @@
 // DS-B83 and DS-B84. Tree-level pair interaction and normal-state response.
+use sl2_normal_response::lindhard_factor;
 use std::f64::consts::PI;
 
 // Use a balanced zero-temperature nonrelativistic gas in fixed flat
@@ -129,10 +130,7 @@ fn main() {
         let x = q / (2.0 * KF);
         // Check the static density integral against the closed three-
         // dimensional Lindhard expression at x=q/(2 k_F).
-        let exact = density_prefactor()
-            * MASS
-            * KF
-            * (0.5 + (1.0 - x * x) * ((1.0 + x) / (1.0 - x)).ln() / (4.0 * x));
+        let exact = density_prefactor() * MASS * KF * lindhard_factor(x);
         assert!((chi - exact).abs() < 2e-8);
         assert!(kt > 0.0 && kt / (q * q) < 0.01);
         println!("DS-B84 q={q:.2} nu=0 density_polarization={chi:.12} transverse={kt:.12}");

@@ -1,0 +1,11 @@
+From the sl2_screened_gap package directory, use stable Rust and Cargo.
+Keep the neighboring sl2_normal_response package in place because its
+library supplies the normal-state static density response.
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+The package solves the static two-component linear pairing equation with
+a prescribed normal-state density response. Its tables print the pairing
+onset and the leading eigenvalue at selected temperatures. A momentum cap
+of zero in the output stands for the mapped interval extending to infinity.
+Replay the independent Wolfram calculation and the plot using
+SL2/sl2_screened_gap_provenance.md.

@@ -1,0 +1,25 @@
+% DS-B85. The CSV inputs are selected from the archived Rust stdout.
+% Left: onset is the crossing of the leading eigenvalue through one.
+% Right: compare the finite radial cap with the mapped infinite interval.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.7cm},
+ width=7.6cm,height=5.5cm,grid=major]
+\nextgroupplot[title={Linear pairing onset},xlabel={$z=\log(\mu/T)$},
+ ylabel={Leading eigenvalue},xmin=17,xmax=83,ymin=0.3,ymax=1.8]
+\addplot[thick,blue!75!black,mark=*]
+ table[x=z,y=eigenvalue,col sep=comma]{sl2_gap_eigen.csv};
+\addplot[thick,dashed,black] coordinates {(17,1)(83,1)};
+\nextgroupplot[title={Sensitivity to the radial momentum cap},
+ xlabel={Reciprocal cap (zero is unbounded)},ylabel={Onset $z$},
+ xmin=-0.008,xmax=0.14,ymin=47.944,ymax=47.955,
+ scaled y ticks=false,yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3}]
+\addplot[only marks,teal!70!black,mark=square*]
+ table[x=inverse_cap,y=onset,col sep=comma]{sl2_gap_cap.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
