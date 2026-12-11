@@ -164,3 +164,47 @@ open "$build/sl2_spacetime_vertices_figure.pdf"
 ```
 
 The CSV starts on line three of the Rust output.
+
+## Replay DS-B99d the energy–frequency gap projection
+
+From the project root run:
+
+```sh
+s=research/dark_spinor/SL2
+export CARGO_TARGET_DIR=$(mktemp -d)
+cargo run --manifest-path "$s/code/rust/sl2_temporal_gap_response/Cargo.toml" --release --locked --offline --bin sl2_energy_frequency_gap
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script "$s/code/wolfram/sl2_energy_frequency_gap.wl"
+```
+
+The Rust program prints the central amplitude on three quadrature grids,
+a node residual, held-out residuals, and the complete final profile.
+Wolfram reads the committed Rust result and computes the asymptotic condition
+at two outgoing energies. Compare with sl2_energy_frequency_gap_rust.txt
+and sl2_energy_frequency_gap_wolfram.txt in SL2/results.
+
+Rebuild the figure with TeX Live and PGFPlots:
+
+```sh
+s=research/dark_spinor/SL2
+build=$(mktemp -d)
+cp "$s/sl2_energy_frequency_gap_figure.tex" "$s/results/sl2_energy_frequency_gap_figure.csv" "$build/"
+(cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_energy_frequency_gap_figure.tex)
+open "$build/sl2_energy_frequency_gap_figure.pdf"
+```
+
+The CSV takes the profiles at zero frequency, frequency 0.035 and infinite
+frequency from the final Rust table. The first column is the transformed
+energy coordinate asinh(energy / central gap). This command regenerates it:
+
+```sh
+awk -F, '
+  /^gap0 / {split($0, fields," "); a=fields[2]+0}
+  /^profile_energy,/ {active=1; print "coordinate,zero,mid,limit"; next}
+  active && $2=="inf" {
+    x=$1/a; z=(x<0?-x:x); u=(x<0?-1:1)*log(z+sqrt(1+z*z))
+    printf "%.10f,%s,%s,%s\n",u,zero,mid,$3
+  }
+  active && $2!="inf" && $2+0==0 {zero=$3}
+  active && $2!="inf" && $2+0==0.035 {mid=$3}
+' research/dark_spinor/SL2/results/sl2_energy_frequency_gap_rust.txt
+```

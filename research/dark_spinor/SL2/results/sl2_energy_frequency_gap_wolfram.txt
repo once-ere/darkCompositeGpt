@@ -1,0 +1,2 @@
+"Outgoing energy, stored ratio, Gauss Coulomb ratio: "{0., 3.376585863537, 3.3759351070433867}
+"Outgoing energy, stored ratio, Gauss Coulomb ratio: "{0.012, 0.928229935478, 0.9296618913019169}
