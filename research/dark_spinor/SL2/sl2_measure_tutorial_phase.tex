@@ -1,0 +1,17 @@
+% DS-G97x. Complex-plane addition of the two half-phase vectors.
+\documentclass[border=5pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=8cm,y=5cm,>=Stealth,font=\small]
+\draw[gray,->] (-.08,0)--(.88,0) node[below left] {Real part};
+\draw[gray,->] (0,-.5)--(0,.55) node[above] {Imaginary part};
+\draw[blue,very thick,->] (0,0)--(.25,.433013) node[above right] {$\tfrac12 e^{i\pi/3}$};
+\draw[red,very thick,->] (0,0)--(.25,-.433013) node[below right] {$\tfrac12 e^{-i\pi/3}$};
+\draw[red,densely dashed,->] (.25,.433013)--(.5,0);
+\draw[blue,densely dashed,->] (.25,-.433013)--(.5,0);
+\draw[black,line width=1.45pt,->] (0,0)--(.5,0);
+\node[above right] at (.49,.015) {Sum $=\tfrac12$};
+\end{tikzpicture}
+\end{document}

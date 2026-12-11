@@ -2,5 +2,6 @@
 name = "sl2_coframe_marginal"
 version = "0.1.0"
 edition = "2021"
+default-run = "sl2_coframe_marginal"
 
 [workspace]
