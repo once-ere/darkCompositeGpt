@@ -1,0 +1,5 @@
+Requires stable Rust with Cargo. This package has no third-party dependencies.
+From this package directory:
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+The binary prints exact integer ranks of the interacting spatial kinetic map.
