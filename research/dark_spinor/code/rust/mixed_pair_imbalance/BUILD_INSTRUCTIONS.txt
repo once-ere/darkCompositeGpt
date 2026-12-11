@@ -33,3 +33,15 @@ cutoffs are diagnostics. The two single-wave reference terms always use
 the physical cutoff. The finer physical-shell command is
 
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/mixed_pair_imbalance/Cargo.toml --bin nonlinear_standing_wave -- 174.65077716590787 .73 .907 .22 42 22 14
+
+To scan five fixed mismatches in the standing-wave model, use the same
+binary through the Python runner. From the repository root run
+
+rs=research/dark_spinor
+out=$(mktemp -d)
+CARGO_TARGET_DIR="$out" cargo build --offline --locked --release --manifest-path "$rs/code/rust/mixed_pair_imbalance/Cargo.toml" --bin nonlinear_standing_wave
+python3 -B "$rs/code/python/mixed_pair_standing_scan.py" "$out/release/nonlinear_standing_wave" "$rs/figures/mixed_pair_nonlinear_curve.csv" > "$out/scan.csv"
+python3 -B "$rs/code/python/mixed_pair_standing_scan.py" "$out/release/nonlinear_standing_wave" "$rs/figures/mixed_pair_nonlinear_curve.csv" --fine-csv "$out/scan.csv"
+
+The first run prints the selected trial amplitudes, momenta, and energies.
+The second checks three choices at higher quadrature orders.
