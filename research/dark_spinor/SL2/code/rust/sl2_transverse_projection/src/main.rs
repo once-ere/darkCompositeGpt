@@ -94,10 +94,60 @@ fn solve(n: usize, frozen: bool) -> Saddle {
     panic!("iteration did not converge");
 }
 
+// A posteriori check in ||(d_phi,d_z)|| = max(|d_phi|,|d_z|/5).
+// The constants bound derivatives on [0.023,0.024] x [1,1.01].
+fn infinite_fixed_point_bound(w_tail: f64) {
+    let omega_step = 2.0 * PI * T;
+    let w_max: f64 = 2.2;
+    let g0 = 2.0 * TARGET / (TARGET / (2.0 * T)).tanh();
+    let min_gap: f64 = 0.023;
+    let max_scaled_thermal = 0.024 / (2.0 * T);
+    let sech_sq = 1.0 / (min_gap / (2.0 * T * 1.01)).cosh().powi(2);
+    let thermal_derivative: f64 = 0.126;
+    let inverse_sum =
+        1.0 / thermal_derivative + PI / (2.0 * omega_step * thermal_derivative.sqrt());
+    assert!(inverse_sum < 126.0);
+    let dw_phi = w_max.powi(2) * 0.017 / thermal_derivative;
+    let dw_z = w_max.powi(2) * 0.023 / thermal_derivative;
+    let instantaneous_phi = g0 * sech_sq / (4.0 * T);
+    let instantaneous_z = g0 * (1.0 + max_scaled_thermal * sech_sq) / 2.0;
+    let map_phi_phi = instantaneous_phi + LAMBDA * (w_max / min_gap + dw_phi) / 2.0;
+    let map_phi_z = instantaneous_z + LAMBDA * (w_max + dw_z / 2.0);
+    let variation_phi = 2.0 * w_max.powi(2) * 0.017 * inverse_sum;
+    let variation_z = 2.0 * w_max.powi(2) * 0.023 * inverse_sum;
+    let map_z_phi = LAMBDA * (w_max * 1250.0 + 22.0 * variation_phi) / PI;
+    let map_z_z = LAMBDA * (w_max * 22.0 + 22.0 * variation_z) / PI;
+    let contraction = (map_phi_phi + 5.0 * map_phi_z).max(map_z_phi / 5.0 + map_z_z);
+    assert!(map_phi_phi < 0.28 && map_phi_z < 0.036);
+    assert!(map_z_phi < 1.55 && map_z_z < 0.325 && contraction < 0.65);
+
+    let center = Saddle {
+        gap: 0.02320073178666,
+        z: 1.00159591540854,
+    };
+    let n = 8_192;
+    let cap = n as f64;
+    let image = forward(n, center, false);
+    let finite_defect = (image.gap - center.gap)
+        .abs()
+        .max((image.z - center.z).abs() / 5.0);
+    let tail_phi = 2.0 * LAMBDA * T * w_tail * center.gap
+        / (3.0 * omega_step.powi(2) * center.z.powi(2) * (cap - 1.0).powi(3));
+    let tail_z = LAMBDA * w_tail / (PI * omega_step * center.z * cap.powi(3));
+    let upper_bound = (finite_defect + tail_phi.max(tail_z / 5.0) + 1e-12) / 0.35;
+    assert!(upper_bound < 1e-9);
+    println!(
+        "DS-B81 jacobian_row_bounds={:.8},{:.8} infinite_state_error_bound={upper_bound:.3e}",
+        map_phi_phi + 5.0 * map_phi_z,
+        map_z_phi / 5.0 + map_z_z
+    );
+}
+
 fn main() {
     let b = 2.0 * PI * T;
     let w_bound =
         (4.0 * PI * CHARGE_SQUARED * SPEED * SPEED + F_ZERO * F_ROLLOFF * F_ROLLOFF) / (b * b);
+    infinite_fixed_point_bound(w_bound);
     for n in [128, 512, 2_048, 32_768] {
         let s = solve(n, false);
         let freeze = solve(n, true);
