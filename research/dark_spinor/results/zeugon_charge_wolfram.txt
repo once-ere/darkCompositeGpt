@@ -1,0 +1,4 @@
+"DS-G72 adjoint mass directions, charge phases and local derivative sign: PASS"
+"DS-G73 fundamental half-weights and SU(2) central element: PASS"
+"DS-G74 alpha_d=0.1 implies g_d="1.12099824327958573986225648677376017838`16."; Coulomb charge products: PASS"
+"DS-G75 additive charge, neutral mass bilinear, decay channels and threshold: PASS"
