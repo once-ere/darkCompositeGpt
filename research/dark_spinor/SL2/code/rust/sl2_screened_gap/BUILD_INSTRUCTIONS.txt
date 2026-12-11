@@ -15,3 +15,9 @@ Check the all-frequency linear pairing bound (DS-B89):
 Compare stdout with SL2/results/sl2_retarded_bound_rust.txt. This mode
 bounds a normal-state density-exchange closure. It does not include an
 ordered-state transverse vertex or iterate a screened nonlinear gap.
+
+Bracket an onset in the same retarded linear closure (DS-B90):
+    cargo run --release --locked --offline -- --retarded-onset
+Compare stdout with SL2/results/sl2_retarded_onset_rust.txt. The low-temperature
+trial estimate supplies a lower bound for the largest eigenvalue. The crossing
+of either bound through one is not the critical temperature.

@@ -152,6 +152,10 @@ impl Gap {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--retarded-onset") {
+        retarded_onset();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--retarded-bound") {
         retarded_bound();
         return;
@@ -225,4 +229,63 @@ fn retarded_bound() {
         println!("{temperature:.9e},{bound:.12},{integrated:.12}");
     }
     println!("DS-B89 closed_bound_equals_one={temperature_at_one:.12e}");
+}
+
+// DS-B90. Uniform lower bound for the angular mean on a nonzero-width
+// energy shell. Replace transfer endpoints separately and use the largest
+// possible denominator 4*k*p in the angular prefactor.
+fn shell_exchange(p_min: f64, p_max: f64, mass_sq: f64) -> f64 {
+    let lower = (p_max - p_min).powi(2) + mass_sq;
+    let upper = (2.0 * p_min).powi(2) + mass_sq;
+    G2 * (upper / lower).ln() / (4.0 * p_max * p_max)
+}
+
+// Trial amplitude is constant on |xi| <= shell, |omega| <= omega_cap,
+// with its two components chosen along the positive charge eigenvector.
+fn retarded_trial(temperature: f64, shell: f64, omega_cap: f64) -> f64 {
+    let thermal_floor = 8.0;
+    assert!(temperature * thermal_floor < shell && PI * temperature < omega_cap);
+    let p_min = (2.0 * M * (MU - shell)).sqrt();
+    let p_max = (2.0 * M * (MU + shell)).sqrt();
+    let density = shell_exchange(p_min, p_max, CHI0);
+    let massive = shell_exchange(p_min, p_max, MASS_SQUARED + 4.0 * omega_cap * omega_cap);
+    let eigenvalue = (density + (density * density + 8.0 * massive * massive).sqrt()) / 2.0;
+    // For the tail in Matsubara frequency, convexity bounds midpoint
+    // samples of 1/omega^2 above Omega by the enclosing integral.
+    let shell_weight =
+        (0.5_f64 * thermal_floor).tanh() * (shell / (thermal_floor * temperature)).ln();
+    let omitted = 2.0 * shell / (PI * (omega_cap - PI * temperature));
+    eigenvalue * (M * p_min / (2.0 * PI * PI)) * (shell_weight - omitted).max(0.0)
+}
+
+fn retarded_onset() {
+    // These fixed shell and probe-frequency intervals specify a trial
+    // function only; they do not truncate the operator.
+    let shell = 0.025_f64;
+    let omega_cap = 0.12_f64;
+    println!("DS-B90 z,temperature,lower_bound,upper_bound");
+    for z in [10.0_f64, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0] {
+        let temperature = MU * (-z).exp();
+        println!(
+            "{z:.0},{temperature:.12e},{:.12},{:.12}",
+            retarded_trial(temperature, shell, omega_cap),
+            operator_bound(temperature).0
+        );
+    }
+    let (mut left, mut right) = (10.0_f64, 100.0_f64);
+    assert!(retarded_trial(MU * (-10.0_f64).exp(), shell, omega_cap) < 1.0);
+    assert!(retarded_trial(MU * (-100.0_f64).exp(), shell, omega_cap) > 1.0);
+    for _ in 0..60 {
+        let z = (left + right) / 2.0;
+        if retarded_trial(MU * (-z).exp(), shell, omega_cap) < 1.0 {
+            left = z;
+        } else {
+            right = z;
+        }
+    }
+    let z = (left + right) / 2.0;
+    println!(
+        "DS-B90 lower_bound_equals_one z={z:.12} T={:.12e}",
+        MU * (-z).exp()
+    );
 }
