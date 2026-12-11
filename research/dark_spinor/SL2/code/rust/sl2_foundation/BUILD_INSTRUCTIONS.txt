@@ -1,0 +1,7 @@
+Run from this package directory with stable Rust and Cargo:
+    cargo build --release --locked --offline
+    cargo run --release --locked --offline
+The package has no dependencies. It checks finite spin congruence,
+compact-sector weights and masses, pairing channel selection, and the
+noncompact Lorentz Haar normalization. Compare standard output with
+SL2/results/sl2_foundation_rust.txt.
