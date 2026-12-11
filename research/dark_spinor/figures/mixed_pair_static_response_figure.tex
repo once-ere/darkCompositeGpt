@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{one}{HTML}{21588C}
+\definecolor{two}{HTML}{94512F}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=12.7cm,height=7.0cm,
+ xlabel={Radial quasiparticle energy $\xi/m_Z$},
+ ylabel={Local logarithmic response $h(\xi)/d(\xi)$},
+ ymin=4.40,ymax=4.49,ytick={4.40,4.42,4.44,4.46,4.48},
+ tick align=outside,legend pos=north west]
+\addplot[one,very thick] table[x=xi,y=feedback,col sep=comma]{mixed_pair_static_response_curve.csv};
+\addlegendentry{Paired screening with feedback}
+\addplot[two,thick,dashed] table[x=xi,y=frozen,col sep=comma]{mixed_pair_static_response_curve.csv};
+\addlegendentry{Frozen paired screening}
+\end{axis}
+\end{tikzpicture}
+\end{document}
