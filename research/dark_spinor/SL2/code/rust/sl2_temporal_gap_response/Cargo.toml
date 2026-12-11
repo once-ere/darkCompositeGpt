@@ -2,6 +2,7 @@
 name = "sl2_temporal_gap_response"
 version = "0.1.0"
 edition = "2021"
+default-run = "sl2_temporal_gap_response"
 
 [workspace]
 

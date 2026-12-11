@@ -26,3 +26,31 @@ cp "$s/sl2_temporal_gap_response_figure.tex" "$s/results/sl2_temporal_gap_respon
 (cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_temporal_gap_response_figure.tex)
 open "$build/sl2_temporal_gap_response_figure.pdf"
 ```
+
+## Replay DS-B98 self-consistent frequency projection
+
+From the repository root, run:
+
+```sh
+s=research/dark_spinor/SL2
+cargo run --manifest-path "$s/code/rust/sl2_temporal_gap_response/Cargo.toml" --release --locked --offline --bin sl2_frequency_feedback
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script "$s/code/wolfram/sl2_frequency_feedback.wl"
+```
+
+The Rust output first shows four mesh sizes, the two gap coefficients, the
+covariances and the residual. The second table gives the gap as a function
+of outgoing frequency. Wolfram uses independent adaptive integration and
+its two-variable root solver. Compare the output with the two
+`sl2_frequency_feedback_*.txt` files in `SL2/results`.
+
+To build the figure, run from the repository root:
+
+```sh
+s=research/dark_spinor/SL2
+build=$(mktemp -d)
+cp "$s/sl2_frequency_feedback_figure.tex" "$s/results/sl2_frequency_feedback_figure.csv" "$build/"
+(cd "$build" && pdflatex -halt-on-error -interaction=nonstopmode sl2_frequency_feedback_figure.tex)
+open "$build/sl2_frequency_feedback_figure.pdf"
+```
+
+The figure CSV is the outgoing-frequency table from the Rust output.

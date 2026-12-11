@@ -7,8 +7,9 @@ bareInverse[nu_,xi_,g_] := I nu identity-xi tau3-g tau1;
 vertex0=identity+I (gplus-gminus)/eta tau1;
 difference=I eta vertex0-2 delta tau3-
   (bareInverse[nu+eta/2,xi+delta,gplus]-bareInverse[nu-eta/2,xi-delta,gminus]);
+If[!TrueQ[frequencyFeedbackReplay],
 If[Expand[difference] =!= ConstantArray[0,{2,2}],Exit[1]];
-Print["Ward contraction verified symbolically"];
+Print["Ward contraction verified symbolically"]];
 a=3/100;
 rolloff=3/50;
 velocity=2/3;
@@ -27,7 +28,8 @@ patch[eta_,d_,shape_] := 2 NIntegrate[kernel[n,eta,d,shape],{n,0,Infinity},
   WorkingPrecision->27,AccuracyGoal->15,PrecisionGoal->15];
 reference[eta_,d_] := NIntegrate[(1-y^2)/(4 a^2 (1+(d^2+eta^2/4)(1-y^2)/a^2)),
   {y,0,1},WorkingPrecision->27,AccuracyGoal->15,PrecisionGoal->15];
-Do[If[Abs[patch[e,d,0]-reference[e,d]]>10^-12,Exit[2]],{e,{0,2/25}},{d,{0,1/5}}];
+If[!TrueQ[frequencyFeedbackReplay],
+Do[If[Abs[patch[e,d,0]-reference[e,d]]>10^-12,Exit[2]],{e,{0,2/25}},{d,{0,1/5}}]];
 response[e_,q_,shape_] := Module[{chi,k,free,f,hh,hh0,sx},
   (* Shifted patch energy is proportional to the positive polar cosine. *)
   sx[x_?NumericQ,n_?NumericQ] := kernel[n,e,velocity q x/2,shape];
@@ -37,6 +39,7 @@ response[e_,q_,shape_] := Module[{chi,k,free,f,hh,hh0,sx},
         WorkingPrecision->24,AccuracyGoal->10,PrecisionGoal->10]];
   f=(7/10)/(1+(e/(3/20))^2); free=1/(q^2+e^2)+f;
   {chi,k,1/(q^2+chi),free/(1+free k),1/(1+f k)}];
+If[!TrueQ[frequencyFeedbackReplay],
 If[response[0,2/5,1][[2]] =!= 0,Exit[3]];
 Print["Columns: eta, chi, K, D00, W_T, Z_T"];
-Do[Print[N[Join[{e},response[e,2/5,1]],13]],{e,{0,3/100,9/100,3/10}}];
+Do[Print[N[Join[{e},response[e,2/5,1]],13]],{e,{0,3/100,9/100,3/10}}]];
