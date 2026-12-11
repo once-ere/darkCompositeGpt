@@ -13,3 +13,8 @@ The zero-spatial-momentum collective-response check is a separate binary.
 cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_pole
 
 Append -- --curve to that command to generate an inverse-response CSV.
+
+To compare the homogeneous and temporal HS, Hartree 2PI, and
+density-functional kernels, run
+
+cargo run --offline --locked --release --manifest-path research/dark_spinor/code/rust/neutral_vacuum/Cargo.toml --bin neutral_methods
