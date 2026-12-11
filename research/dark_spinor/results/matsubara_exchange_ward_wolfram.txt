@@ -1,0 +1,2 @@
+"DS-B64 ring_local_residual="0" shifted_sum_residual="0
+"DS-B64 exchange_linearity_residual="{{0, 0}, {0, 0}}" Dyson_insertion_residual="{{0, 0}, {0, 0}}
