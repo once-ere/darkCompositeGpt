@@ -152,6 +152,10 @@ fn haar_scaled_through(epsilon: f64, endpoint: f64) -> f64 {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--three-links") {
+        three_links();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--subdivision") {
         subdivision();
         return;
@@ -267,4 +271,99 @@ fn subdivision() {
             );
         }
     }
+}
+
+// DS-G97o. Average exp[-(a+z*x)] over a unit-mass uniform polar cosine.
+// The first argument is a-|z|, which avoids an overflowing exponential.
+fn angular_decay(minimum: f64, amplitude: f64) -> f64 {
+    let average = if amplitude == 0.0 {
+        1.0
+    } else {
+        -(-2.0 * amplitude).exp_m1() / (2.0 * amplitude)
+    };
+    (-minimum).exp() * average
+}
+
+// Read the rescaled Haar probabilities on y=epsilon*cosh(rapidity).
+// The square-root coordinate regularizes the lower integration endpoint.
+fn radial_rule(epsilon: f64) -> Vec<(f64, f64, f64)> {
+    let panels = 96;
+    let step = 8.0 / f64::from(panels);
+    let norm = haar_heat(epsilon);
+    (0..panels)
+        .map(|i| {
+            let t = (f64::from(i) + 0.5) * step;
+            let y = epsilon + t * t;
+            let spatial = t * (2.0 * epsilon + t * t).sqrt();
+            (y, spatial, 2.0 * t * spatial * (-y).exp() * step / norm)
+        })
+        .collect()
+}
+
+fn three_link_density(second: f64, third: f64, ratio: f64, r: f64) -> f64 {
+    let rule_two = radial_rule(second);
+    let rule_three = radial_rule(third);
+    let cutoff = second * third;
+    let decaying = (-r).exp();
+    let growing = r.sinh();
+    let directions = 256;
+    let mut result = 0.0;
+    for &(y2, v2, w2) in &rule_two {
+        for &(y3, v3, w3) in &rule_three {
+            let angular = (0..directions)
+                .map(|i| {
+                    // Relative boost direction of U2 and U3.
+                    let x = 2.0 * (f64::from(i) + 0.5) / f64::from(directions) - 1.0;
+                    let time = (v2 * v3).mul_add(x, y2 * y3);
+                    let spatial = ((time - cutoff).max(0.0) * (time + cutoff)).sqrt();
+                    // time-spatial is calculated from the invariant norm.
+                    let minimum =
+                        ratio * (decaying * time + growing * cutoff * cutoff / (time + spatial));
+                    angular_decay(minimum, ratio * growing * spatial)
+                })
+                .sum::<f64>()
+                / f64::from(directions);
+            result += w2 * w3 * angular;
+        }
+    }
+    result
+}
+
+// In the limit, one gamma(2,1) radial variable times a uniform [0,2]
+// direction factor is exponential of mean two. Integrate it exactly,
+// then average the remaining rational factor over the coarse direction.
+fn three_link_limit(ratio: f64, r: f64) -> f64 {
+    let low = (-r).exp();
+    let width = 2.0 * r.sinh();
+    let panels = 16_384;
+    let step = 36.0 / f64::from(panels);
+    (0..panels)
+        .map(|i| {
+            let y = (f64::from(i) + 0.5) * step;
+            let a = 2.0 * ratio * y;
+            let angular = if a * width == 0.0 {
+                1.0 / (1.0 + a * low)
+            } else {
+                (a * width / (1.0 + a * low)).ln_1p() / (a * width)
+            };
+            y * (-y).exp() * angular
+        })
+        .sum::<f64>()
+        * step
+}
+
+fn three_links() {
+    let ratio = 0.5;
+    println!("DS-G97o rapidity,critical_limit,finite_0_1,finite_0_001");
+    for r in [0.0, 1.0, 2.0, 3.0, 4.0] {
+        let analytic = three_link_limit(ratio, r);
+        let coarse = three_link_density(0.1, 0.1, ratio, r);
+        let fine = three_link_density(0.001, 0.001, ratio, r);
+        assert!((analytic - fine).abs() < 0.003);
+        println!("{r:.0},{analytic:.12},{coarse:.12},{fine:.12}");
+    }
+    println!(
+        "DS-G97o smaller_ratio={:.12}",
+        three_link_density(0.001, 0.001, 0.001, 2.0)
+    );
 }

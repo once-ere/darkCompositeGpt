@@ -1,0 +1,23 @@
+% DS-G97o. Samples for a chain of three fine links with the first damping
+% equal to one half of the product of the other two dampings.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=10.7cm,height=6.2cm,grid=major,
+ title={Product-scale damping across three links},
+ xlabel={Coarse rapidity $r$},ylabel={Induced density relative to Haar measure},
+ xmin=0,xmax=4.2,ymin=0,ymax=0.46,legend pos=north east]
+\addplot[blue!75!black,thick,mark=*]
+ table[x=rapidity,y=critical_limit,col sep=comma]{sl2_three_link_damping.csv};
+\addlegendentry{Analytic limit}
+\addplot[teal!75!black,thick,mark=square*]
+ table[x=rapidity,y=finite_0_1,col sep=comma]{sl2_three_link_damping.csv};
+\addlegendentry{Other dampings $10^{-1}$}
+\addplot[black,only marks,mark=o]
+ table[x=rapidity,y=finite_0_001,col sep=comma]{sl2_three_link_damping.csv};
+\addlegendentry{Other dampings $10^{-3}$}
+\end{axis}
+\end{tikzpicture}
+\end{document}

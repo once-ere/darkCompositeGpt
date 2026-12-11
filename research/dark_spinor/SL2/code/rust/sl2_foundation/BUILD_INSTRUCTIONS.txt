@@ -18,3 +18,9 @@ Check Lorentz link subdivision with common and unequal damping (DS-G97n):
 Compare stdout with SL2/results/sl2_link_subdivision_rust.txt. This mode
 compares direct angular and radial quadrature with the invariant Bessel
 formula for the Haar density induced on the product of the two links.
+
+Check the three-link damping limit at a product-scale regulator (DS-G97o):
+    cargo run --release --locked --offline -- --three-links
+Compare stdout with SL2/results/sl2_three_link_damping_rust.txt. This
+mode integrates the two normalized fine-link rapidities and their
+relative direction, then compares with the limiting one-dimensional rule.
