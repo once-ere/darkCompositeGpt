@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{history}{HTML}{21588C}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+group style={group size=1 by 2,vertical sep=1.13cm,x descriptions at=edge bottom},
+width=13.1cm,height=5.2cm,xmode=log,ymode=log,xmin=14,xmax=5e17,
+xtick={1e2,1e5,1e8,1e11,1e14,1e17},
+xlabel={Inverse dark radiation temperature $x=M/T_d$},tick align=outside
+]
+\nextgroupplot[ylabel={Kinetic ratio $T_Z/T_d$},ymin=1e-13,ymax=2]
+\addplot[history,very thick] table[x=x,y=kinetic_ratio,col sep=comma]{kinetic_populations_curve.csv};
+\addplot[gray,dashed] coordinates {(730574,1e-13) (730574,1)};
+\node[font=\small,anchor=south west] at (axis cs:730574,1.4e-7) {$\gamma/H=1$};
+\nextgroupplot[ylabel={Total yield $Y$},ymin=1e-14,ymax=2e-7]
+\addplot[history,very thick] table[x=x,y=yield,col sep=comma]{kinetic_populations_curve.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
