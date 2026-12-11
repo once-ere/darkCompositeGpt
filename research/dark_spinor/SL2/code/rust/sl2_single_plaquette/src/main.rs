@@ -91,6 +91,10 @@ fn normalized_law() {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--four-dimensional-star") {
+        four_dimensional_star();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--coframe-scale") {
         coframe_scale();
         return;
@@ -193,6 +197,108 @@ fn coframe_scale() {
             let scaled = scale * averaged_faces(epsilon, gamma, alpha);
             assert!(scaled.is_finite() && scaled > 0.0);
             println!("{epsilon:.0e},{alpha:.0},{scaled:.12},{limit:.12}");
+        }
+    }
+}
+
+// DS-G97p. Subdivide the four-dimensional block by three in every
+// direction. The selected time link joins two strictly interior sites.
+fn verify_incident_faces() {
+    type Site = [usize; 4];
+    let edge_start: Site = [1; 4];
+    let edge_end: Site = [2, 1, 1, 1];
+    let advance = |mut x: Site, direction: usize| {
+        x[direction] += 1;
+        x
+    };
+    let mut positive = [0; 4];
+    let mut negative = [0; 4];
+    for vertex in 0..256 {
+        let root: Site = std::array::from_fn(|i| (vertex >> (2 * i)) & 3);
+        for mu in 0..4 {
+            for nu in mu + 1..4 {
+                if root[mu] == 3 || root[nu] == 3 {
+                    continue;
+                }
+                let path = [
+                    root,
+                    advance(root, mu),
+                    advance(advance(root, mu), nu),
+                    advance(root, nu),
+                    root,
+                ];
+                for row in path.windows(2) {
+                    if row == [edge_start, edge_end] {
+                        assert_eq!(mu, 0);
+                        assert_eq!(root, edge_start);
+                        positive[nu] += 1;
+                    }
+                    if row == [edge_end, edge_start] {
+                        assert_eq!(mu, 0);
+                        assert_eq!(advance(root, nu), edge_start);
+                        negative[nu] += 1;
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(positive, [0, 1, 1, 1]);
+    assert_eq!(positive, negative);
+    println!("DS-G97p oriented incidences: three forward, three reversed");
+}
+
+// Integrate the radius of the coefficient vector in a k-dimensional ball.
+// t=log(1+gamma/epsilon) resolves the crossover at gamma comparable to epsilon.
+fn star_average(epsilon: f64, cap: f64, dimensions: i32) -> f64 {
+    let outer_stop = (cap / epsilon).ln_1p();
+    f64::from(dimensions)
+        * midpoint(
+            |t| {
+                let gamma = epsilon * t.exp_m1();
+                let jacobian = epsilon + gamma;
+                (gamma / cap).powi(dimensions - 1) * jacobian / cap
+                    * plaquette_with_mesh(epsilon, gamma, 512)
+            },
+            outer_stop,
+            16_384,
+        )
+}
+
+fn star_joint_limit(ratio: f64, dimensions: i32) -> f64 {
+    f64::from(dimensions)
+        * integral(
+            |u| {
+                let z = 4.0 * (ratio * u).powi(2);
+                u.powi(dimensions - 1) * z.ln_1p() / z
+            },
+            1.0,
+        )
+}
+
+fn four_dimensional_star() {
+    verify_incident_faces();
+    let radius = 0.35_f64;
+    println!("DS-G97p epsilon,dimension,rescaled_integral,limiting_coefficient");
+    for epsilon in [1e-2_f64, 1e-4, 1e-6, 1e-8, 1e-10, 1e-12] {
+        let log = (1.0 / epsilon).ln();
+        for (dimensions, scale, limit) in [
+            (1, epsilon, std::f64::consts::PI / (2.0 * radius)),
+            (2, log.powi(-2), 1.0 / (2.0 * radius.powi(2))),
+            (3, log.recip(), 3.0 / (2.0 * radius.powi(2))),
+        ] {
+            let value = scale * star_average(epsilon, radius, dimensions);
+            assert!(value.is_finite() && value > 0.0);
+            println!("{epsilon:.0e},{dimensions},{value:.12},{limit:.12}");
+        }
+    }
+    println!("DS-G97p radius_over_epsilon,dimension,joint_integral,joint_limit");
+    let epsilon = 1.0e-5_f64;
+    for ratio in [0.5_f64, 1.0, 2.0] {
+        for dimensions in 1..=3 {
+            let scaled = epsilon.powi(2) * star_average(epsilon, ratio * epsilon, dimensions);
+            let limit = star_joint_limit(ratio, dimensions);
+            assert!((scaled - limit).abs() < 1.0e-6);
+            println!("{ratio:.1},{dimensions},{scaled:.12},{limit:.12}");
         }
     }
 }

@@ -1,0 +1,36 @@
+% DS-G97p. Fixed-radius data use the appropriate leading scale for each
+% fluctuation dimension. Joint paths are shown for three radius ratios.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=2.15cm},
+ width=7.5cm,height=5.5cm,grid=major,filter discard warning=false,
+ unbounded coords=discard]
+\nextgroupplot[title={Fixed coefficient radius},xlabel={Damping $\epsilon$},
+ ylabel={Rescaled integral / analytic limit},xmode=log,x dir=reverse,
+ xtick={1e-2,1e-4,1e-6,1e-8,1e-10,1e-12},ymin=0.68,ymax=1.06,
+ legend pos=south east]
+\addplot[blue!75!black,only marks,mark=*,restrict expr to domain={\thisrow{dimension}}{1:1}]
+ table[x=epsilon,y expr=\thisrow{rescaled_integral}/\thisrow{limiting_coefficient},col sep=comma]{sl2_star_fixed.csv};
+\addlegendentry{$k=1$}
+\addplot[teal!75!black,only marks,mark=square*,restrict expr to domain={\thisrow{dimension}}{2:2}]
+ table[x=epsilon,y expr=\thisrow{rescaled_integral}/\thisrow{limiting_coefficient},col sep=comma]{sl2_star_fixed.csv};
+\addlegendentry{$k=2$}
+\addplot[orange!85!black,only marks,mark=triangle*,restrict expr to domain={\thisrow{dimension}}{3:3}]
+ table[x=epsilon,y expr=\thisrow{rescaled_integral}/\thisrow{limiting_coefficient},col sep=comma]{sl2_star_fixed.csv};
+\addlegendentry{$k=3$}
+\addplot[black,dashed,forget plot] coordinates {(0.000000000001,1)(0.01,1)};
+\nextgroupplot[title={Joint spacing and damping},xlabel={Ratio $R/\epsilon$},
+ ylabel={Limit of $\epsilon^2 Z_{\epsilon,k}$},xmin=0.3,xmax=2.2,ymin=0.2,ymax=0.95]
+\addplot[blue!75!black,only marks,mark=*,restrict expr to domain={\thisrow{dimension}}{1:1}]
+ table[x=radius_over_epsilon,y=joint_limit,col sep=comma]{sl2_star_joint.csv};
+\addplot[teal!75!black,only marks,mark=square*,restrict expr to domain={\thisrow{dimension}}{2:2}]
+ table[x=radius_over_epsilon,y=joint_limit,col sep=comma]{sl2_star_joint.csv};
+\addplot[orange!85!black,only marks,mark=triangle*,restrict expr to domain={\thisrow{dimension}}{3:3}]
+ table[x=radius_over_epsilon,y=joint_limit,col sep=comma]{sl2_star_joint.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

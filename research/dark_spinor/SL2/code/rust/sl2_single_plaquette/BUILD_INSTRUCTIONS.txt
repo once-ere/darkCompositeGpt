@@ -23,3 +23,10 @@ Replay the two-face calculation with an integrated common coframe scale
     cargo run --release --locked --offline -- --coframe-scale
 Compare stdout with SL2/results/sl2_coframe_scale_rust.txt.
 The Wolfram and figure replays are in SL2/sl2_coframe_scale_provenance.md.
+
+Replay the incident-plaquette calculation for a four-dimensional fine block
+(DS-G97p):
+    cargo run --release --locked --offline -- --four-dimensional-star
+Compare stdout with SL2/results/sl2_4d_star_rust.txt. This mode counts
+the oriented incidences at an interior time link and evaluates the
+conditional coframe average for three choices of the fluctuation dimension.
