@@ -1,0 +1,15 @@
+% DS-B99v. Overlapping vertex subtractions in the hard-exchange sector.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=11cm,height=4.8cm,xlabel={Hard scale \(r\)},ylabel={Vertex trace times \(r^2\)},
+grid=major,legend style={draw=none,at={(.96,.15)},anchor=south east}]
+\addplot[orange!80!black,thick,mark=triangle*] table[x=r,y=one_subtraction,col sep=comma]{sl2_spectral_screening_forest_figure.csv};
+\addlegendentry{One proper vertex subtraction}
+\addplot[blue!75!black,thick,mark=*] table[x=r,y=two_subtractions,col sep=comma]{sl2_spectral_screening_forest_figure.csv};
+\addlegendentry{Both proper vertex subtractions}
+\end{semilogxaxis}
+\end{tikzpicture}
+\end{document}
