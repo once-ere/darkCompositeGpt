@@ -7,6 +7,7 @@ pub mod matched_response;
 pub mod parabolic_response;
 pub mod profile_grid;
 pub mod quadrature;
+pub mod spectral_exchange;
 pub mod transfer;
 pub mod torsion_gap;
 
