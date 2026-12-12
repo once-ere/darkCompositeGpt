@@ -1,0 +1,7 @@
+h=0.25: trace=1.987425560481, (2-trace)/h^4=3.219056516743
+h=0.125: trace=1.999236431874, (2-trace)/h^4=3.127575042565
+h=0.0625: trace=1.999952620397, (2-trace)/h^4=3.105069674770
+h=0.03125: trace=1.999997044119, (2-trace)/h^4=3.099465916166
+Spacelike exceptional spatial eigenvalue at T=I: 0.066666666667
+Curvature energies at lapse 1 and 2: 6.195200000000, 12.390400000000
+Log mixed density ratio: -1.858560000000
