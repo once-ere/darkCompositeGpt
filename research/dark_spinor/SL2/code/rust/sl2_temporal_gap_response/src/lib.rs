@@ -6,6 +6,7 @@ pub mod all_transfer;
 pub mod dirac_algebra;
 pub mod filtered_composite;
 pub mod flat_pair;
+pub mod heat_counterterms;
 pub mod matched_response;
 pub mod mixed_triangle;
 pub mod parabolic_response;
