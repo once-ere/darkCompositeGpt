@@ -1,0 +1,4 @@
+"Four-dimensional spatial Gaussian integral = "InputForm[(16*Pi^2)/a^2]
+"Short distance coefficient = "0.58596820486701038059678758920478324737`14.
+"Log variance coefficient = "13.55525961193338357562959571944065414442`14.
+"Gaussian test variances at epsilon=(.25,1/64): "InputForm[{0.13574249500152039, 2.256408640442018}]
