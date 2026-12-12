@@ -1,0 +1,15 @@
+% DS-G98h. Normalized lapse and spatial-radius transform.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.9cm,xlabel={Cosmological phase coefficient \(c\)},
+ylabel={Normalized transform},grid=major,legend style={draw=none}]
+\addplot[blue!70!black,thick] table[x=cosmological_phase,y=real,col sep=comma]{sl2_coframe_radial_limit_figure.csv};
+\addlegendentry{Real part}
+\addplot[red!70!black,dashed,thick] table[x=cosmological_phase,y=imaginary,col sep=comma]{sl2_coframe_radial_limit_figure.csv};
+\addlegendentry{Imaginary part}
+\end{axis}
+\end{tikzpicture}
+\end{document}

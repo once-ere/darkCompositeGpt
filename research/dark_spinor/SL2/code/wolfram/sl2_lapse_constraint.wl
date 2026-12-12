@@ -1,6 +1,6 @@
 (* DS-G98g. Independently assemble a joint derivative from shift
    matrices, then test the complex lapse denominator directly. *)
-mat[n_,vary_] := Module[{v=n^4,idx,d,state=26,mats,b,c,g,h},
+mat[n_,vary_] := Module[{v=n^4,idx,d,state=If[Environment["SL2_RADIAL_WITNESS"]==="1",27,26],mats,b,c,g,h},
  idx[x_] := 1+x.{1,n,n^2,n^3};
  d[mu_] := d[mu]=SparseArray[Table[{x+1,idx[Mod[
    Reverse[IntegerDigits[x,n,4]]+UnitVector[4,mu],n]]}->1,{x,0,v-1}],{v,v}]
