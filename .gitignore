@@ -1,0 +1,17 @@
+# Local OS, editor, Python, Rust and TeX build output.
+.DS_Store
+__pycache__/
+*.py[cod]
+.ruff_cache/
+target/
+build/
+_markdown_*/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.luabridge.lua
+*.markdown.in
