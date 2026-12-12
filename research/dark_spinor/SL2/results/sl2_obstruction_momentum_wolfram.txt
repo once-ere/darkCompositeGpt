@@ -1,0 +1,3 @@
+"L=8: densities at Q=(0,1,4): "InputForm[{4.34792218374394, 4.131692153669698, 2.8119289909259133}]
+"Gaussian test normalization = "1", variance = "InputForm[4.010422133006389]
+"Exact fourth-moment ratio = "15

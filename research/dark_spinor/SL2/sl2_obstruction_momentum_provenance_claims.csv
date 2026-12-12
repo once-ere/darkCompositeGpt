@@ -1,0 +1,12 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"Codex recalculated this result on 11 December 2026 in the darkCompositeGpt workspace directly from the positive amplitude spectral measure and the Gaussian contraction. This entry uses the sharp cutoff on both Fourier momenta and establishes a statement about local composite fields at fixed component count. The covariance input is the project's positive amplitude measure (DS-B99q, DS-B98p).",DS-B98p; DS-B99q,"Direct Fourier derivation, tightness proof, and checked replays in sl2_obstruction_momentum_provenance.md. sl2_torsion_spectral_response.md"
+C-002,assumed,From the repository root build and run the Cargo program.,,"Assumptions, definitions, or procedure stated in this block."
+C-003,assumed,"~~~bash
+cargo build --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_obstruction_momentum
+cargo run --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_obstruction_momentum
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,From the same directory run the local Wolfram Kernel.,,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"~~~bash
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script research/dark_spinor/SL2/code/wolfram/sl2_obstruction_momentum.wl
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-006,computed,"Both replays check the finite-cutoff transfer densities, the integrated Gaussian test variance and the single-coordinate fourth-moment ratio. Rust uses a hyperbolic radial coordinate. Wolfram uses linear radial panels and obtains Legendre quadrature weights by a symmetric recurrence matrix. Compare the [Rust replay](results/sl2_obstruction_momentum_rust.txt) and [Wolfram replay](results/sl2_obstruction_momentum_wolfram.txt) (DS-B98p).",DS-B98p,"Direct Fourier derivation, tightness proof, and checked replays in sl2_obstruction_momentum_provenance.md."
