@@ -1,0 +1,4 @@
+"Kinetic cubic Hessian derivative = "0.0294`13.
+"Amplitude slope cancellation at both stencil eigenvalues: passed"
+"Amplitude curvature at zero transfer = "0.08227140574422175
+"Finite phase force = "0.006860414515260854
