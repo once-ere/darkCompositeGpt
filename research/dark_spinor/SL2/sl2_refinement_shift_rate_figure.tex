@@ -1,0 +1,18 @@
+% DS-G98r. Joint refinement and Gaussian-shift cutoff rates.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=11cm,height=4.8cm,xlabel={Lattice width in sites \(n\)},
+ylabel={Logarithm of conditional ratio},grid=major,
+legend style={draw=none,at={(.96,.50)},anchor=east}]
+\addplot[blue!75!black,mark=*] table[x=n,y=lambda_quarter,col sep=comma]{sl2_refinement_shift_rate_figure.csv};
+\addlegendentry{\(\lambda=1/4\)}
+\addplot[orange!80!black,mark=square*] table[x=n,y=lambda_one,col sep=comma]{sl2_refinement_shift_rate_figure.csv};
+\addlegendentry{\(\lambda=1\)}
+\addplot[black,dashed,forget plot] table[x=n,y=limit_quarter,col sep=comma]{sl2_refinement_shift_rate_figure.csv};
+\addplot[black,dashed,forget plot] table[x=n,y=limit_one,col sep=comma]{sl2_refinement_shift_rate_figure.csv};
+\end{semilogxaxis}
+\end{tikzpicture}
+\end{document}
