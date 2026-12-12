@@ -280,7 +280,7 @@ bin="$CARGO_TARGET_DIR/release/sl2_screened_projection"
 "$bin" 16 16 > "$build/sl2_screened_projection_16.rust.csv"
 "$bin" 20 16 > "$build/sl2_screened_projection_20.rust.csv"
 "$bin" 24 24 > "$build/sl2_screened_projection_24.rust.csv"
-/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script code/wolfram/sl2_screened_projection.wl "$build/sl2_screened_projection_20.rust.csv" > "$build/sl2_screened_projection_wolfram.txt"
+SL2_PROJECTION_SOURCE="$build/sl2_screened_projection_20.rust.csv" /Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script code/wolfram/sl2_screened_projection.wl > "$build/sl2_screened_projection_wolfram.txt"
 ~~~
 
 Each CSV starts with fixed-point iterations and ends with six pointwise

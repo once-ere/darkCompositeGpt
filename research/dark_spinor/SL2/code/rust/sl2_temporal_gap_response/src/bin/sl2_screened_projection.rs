@@ -4,7 +4,7 @@
 use sl2_temporal_gap_response::{
     matched_response::{integral, ward, BASE_GAP},
     parabolic_response::{response, KF, MASS},
-    quadrature::gauss,
+    quadrature::{gauss, half_line},
 };
 use std::f64::consts::PI;
 
@@ -50,20 +50,19 @@ fn transfer(eta: f64, q: f64, d: f64, inner: usize) -> Transfer {
 }
 
 /// The rank-one gap projection in a finite parabolic energy shell.
-/// Frequency is integrated over both half-lines via nu=Delta_0 tan(theta).
+/// The panels resolve the gap scale and Gaussian decay separately.
+/// A rational map covers the infinite tail and evenness doubles it.
 fn pair_integral(d: f64) -> f64 {
     let mut total = 0.0;
     let energy = gauss(40, -XI_MAX, XI_MAX);
-    let frequency = gauss(48, 0.0, PI / 2.0);
+    let frequency = half_line(32, &[0.0, 0.03, 0.1, 0.35, 1.1, 3.0]);
     for (xi, wx) in energy {
         let p2 = KF * KF + 2.0 * MASS * xi;
         let dos = MASS * p2.sqrt() / (2.0 * PI.powi(2));
-        for &(theta, wt) in &frequency {
-            let nu = BASE_GAP * theta.tan();
+        for &(nu, wn) in &frequency {
             let b = (-p2 - nu * nu).exp();
             let gap = BASE_GAP + d * b;
-            total += wx * wt * dos * BASE_GAP / (PI * theta.cos().powi(2)) * b * gap
-                / (nu * nu + xi * xi + gap * gap);
+            total += wx * wn * dos / PI * b * gap / (nu * nu + xi * xi + gap * gap);
         }
     }
     total

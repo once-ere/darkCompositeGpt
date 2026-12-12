@@ -26,8 +26,9 @@ shellPair = Compile[{{amp, _Real}, {n, _Integer}},
       (2. Pi^3 (nu nu + xi xi + gap gap)),
     {j, 0, n}], {i, 0, n}];
   dx dt sum/9.]];
-archive = If[Length[$ScriptCommandLine] >= 2, Last[$ScriptCommandLine],
-   "results/sl2_screened_projection_20.rust.csv"];
+(* WolframKernel -script does not forward terminal arguments here. *)
+archive = Environment["SL2_PROJECTION_SOURCE"];
+If[!StringQ[archive], archive = "results/sl2_screened_projection_20.rust.csv"];
 stream = OpenRead[archive];
 lines = ReadList[stream, Record];
 Close[stream];
@@ -38,10 +39,9 @@ updates = readRow /@ lines[[2 ;; divider - 1]];
 {amp, exchange, expectedPair, expectedResidual} = updates[[-1, {4, 5, 6, 7}]];
 pair = shellPair[amp, 640];
 residual = 6 exchange pair - amp;
-Print["Shell convergence inputs: ", {amp, pair, expectedPair, residual, expectedResidual}];
 If[!TrueQ[Abs[shellPair[amp, 320] - pair] < 10^-12 &&
-   Abs[pair - expectedPair] < 5 10^-9 &&
-   Abs[residual - expectedResidual] < 2 10^-7], Exit[2]];
+   Abs[pair - expectedPair] < 2 10^-13 &&
+   Abs[residual - expectedResidual] < 2 10^-12], Exit[2]];
 Print["Amplitude, shell integral, and residual: ", N[{amp, pair, residual}, 15]];
 
 (* The probe rows provide the Rust loop only. Reconstruct screening and
