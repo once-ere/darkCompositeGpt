@@ -1,0 +1,12 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"Codex derived and checked this construction in darkCompositeGpt on 12 December 2026. The time operator for a positive rough lapse $s$ is defined by multiplication by $s^{-1/2}$ on each side of the constant-coefficient derivative $-i\gamma^0\partial_t$. With the spatial operator included, the middle operator acts on the first Sobolev space. Its elliptic graph estimate, followed by the lapse conjugation, yields the Schatten norm bounds for the six-resolvent Pauli–Villars trace (DS-G99l).",DS-G99l,Domain and cutoff construction with independent cusp-lapse replays in paired provenance.
+C-002,assumed,From the repository root compile and run the Cargo program.,,"Assumptions, definitions, or procedure stated in this block."
+C-003,assumed,"~~~bash
+cargo build --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_rough_time_fermion
+cargo run --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_rough_time_fermion
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,Run the independent local Wolfram check.,,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"~~~bash
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script research/dark_spinor/SL2/code/wolfram/sl2_rough_time_fermion.wl
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-006,computed,"The check uses a spatially constant lapse $s(t)=1+|\sin(2\pi t)|$, no connection and the zero spatial mode. Rust integrates the proper time period and sums the four-mass determinant after combining mass terms. Wolfram integrates the period symbolically and uses the hyperbolic sine determinant obtained by integrating the diagonal periodic oscillator resolvent in squared mass. Compare [Rust](results/sl2_rough_time_fermion_rust.txt) and [Wolfram](results/sl2_rough_time_fermion_wolfram.txt). The operator construction and joint cutoff estimates in the manuscript are analytic (DS-G99l).",DS-G99l,Domain and cutoff construction with independent cusp-lapse replays in paired provenance.
