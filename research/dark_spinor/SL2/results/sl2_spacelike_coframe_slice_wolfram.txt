@@ -1,0 +1,4 @@
+"Spacelike reference probability = "0.18169011381620932840078544614067795898`15.
+"Euclidean Gaussian-block weighted inverse mean = "3.75994241194650075362364792721656787951`15.
+"Conditional angular mean multiplier = "1.21009854842333749769452982694408243456`15.
+"Conditional Lorentz slice Dirichlet coefficient = "4.54990085485180302778984877482454634185`15.
