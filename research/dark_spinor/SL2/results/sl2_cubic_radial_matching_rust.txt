@@ -1,0 +1,5 @@
+Matched Hessian contribution at the selected radius = -0.000000000000
+Directional derivative: computed=-0.201600000197 formula=-0.201600000000
+Phase-only directional derivative = -1.3440e-11
+Amplitude and phase total spectral weight = 173.057679522086
+After cubic matching, L² log L coefficient = -0.027759485422

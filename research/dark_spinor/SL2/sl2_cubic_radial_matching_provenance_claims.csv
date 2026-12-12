@@ -1,0 +1,12 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"Codex derived and calculated this entry in the darkCompositeGpt workspace on 11 December 2026. The added operator is invariant under rotation of the two real pair fields. It changes the derivative of the amplitude Hessian along the homogeneous field at fixed bare matching kernels. The calculated power law holds for the flat Gaussian force with the leading covariances prescribed and with the determinant cutoff removed in fixed positive proportion to the outer cutoff, or faster (DS-B98i, DS-B98j).",DS-B98i; DS-B98j,sl2_pair_gap_force.md This note's exact polynomial calculation and radial estimate. Replay instructions and numerical outputs are specified in sl2_cubic_radial_matching_provenance.md.
+C-002,assumed,From the repository root compile and run the Cargo check.,,"Assumptions, definitions, or procedure stated in this block."
+C-003,assumed,"~~~bash
+cargo build --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_cubic_radial_matching
+cargo run --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_cubic_radial_matching
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,Independently run the local Wolfram Kernel from the repository root.,,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"~~~bash
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script research/dark_spinor/SL2/code/wolfram/sl2_cubic_radial_matching.wl
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-006,computed,Rust extracts the Hessian from polynomial coefficients and applies a centered difference in the reference amplitude. Wolfram differentiates the same invariant exactly and checks an orthogonal rotation. The programs independently evaluate the total spectral masses with different integration algorithms. Compare the [Rust replay](results/sl2_cubic_radial_matching_rust.txt) and [Wolfram replay](results/sl2_cubic_radial_matching_wolfram.txt) (DS-B98j).,DS-B98j,This note's exact polynomial calculation and radial estimate. Replay instructions and numerical outputs are specified in sl2_cubic_radial_matching_provenance.md.

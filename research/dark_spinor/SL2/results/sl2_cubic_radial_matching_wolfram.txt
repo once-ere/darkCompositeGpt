@@ -1,0 +1,5 @@
+"Hessian contribution at the reference = "0
+"Amplitude directional derivative = "-0.2016`12.
+"Phase-only derivative = "0", rotation check = "True
+"Amplitude and phase total spectral weight = "173.05767952208607655341684313901024233254`14.
+"After cubic matching, L^2 log L coefficient = "-0.02775948542204038004387423933249368795`14.
