@@ -1,0 +1,17 @@
+% DS-B98a. Orthogonal projections of the first off-shell three-channel vertex.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=11cm,height=4.8cm,xlabel={Symmetric external \(p^2\)},ylabel={Vertex projection},grid=major,
+legend style={draw=none,at={(.04,.13)},anchor=south west}]
+\addplot[blue!75!black,thick] table[x=p_squared,y=dirac_transverse,col sep=comma]{sl2_spectral_three_channel_vertex_figure.csv};
+\addlegendentry{Transverse Dirac}
+\addplot[orange!85!black,thick] table[x=p_squared,y=bivector_transverse,col sep=comma]{sl2_spectral_three_channel_vertex_figure.csv};
+\addlegendentry{Transverse bivector}
+\addplot[black,thick,dashed] table[x=p_squared,y=ward_trace,col sep=comma]{sl2_spectral_three_channel_vertex_figure.csv};
+\addlegendentry{Ward trace}
+\end{semilogxaxis}
+\end{tikzpicture}
+\end{document}
