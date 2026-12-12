@@ -15,7 +15,7 @@
 \addplot[blue,thick,domain=0:360,samples=101] ({1.4*cos(x)},{1.4*(sin(x)-cos(x))});
 \addplot[blue,thick,domain=0:360,samples=101] ({2.1*cos(x)},{2.1*(sin(x)-cos(x))});
 \addplot[red,dashed,thick] coordinates {(1,-3.3) (1,3.3)};
-\node[font=\footnotesize,anchor=north west] at (axis cs:1.03,3.0) {Integrate over $y$};
+\node[font=\footnotesize,anchor=south east,fill=white,inner sep=1.5pt] at (axis cs:.92,2.4) {Integrate over $y$};
 \nextgroupplot[ylabel={Probability density},title={Geometry marginal},legend pos=north east,ymin=0]
 \addplot[black,dashed,thick] table[x=x,y=reference,col sep=comma]{sl2_measure_tutorial_gaussian.csv};
 \addlegendentry{Reference law}
