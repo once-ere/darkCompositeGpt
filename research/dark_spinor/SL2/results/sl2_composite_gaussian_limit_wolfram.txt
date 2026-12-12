@@ -1,0 +1,7 @@
+"Amplitude total spectral weight = "69.39929248384651897822298293745515974307`14.
+"Wick-square variance log coefficient per unit L2 test norm = "13.55525961193338357562959571944065414442`14.
+"L="8": zero-transfer variance density="4.347922183743937
+"L="64": zero-transfer variance density="19.3451915400247
+"L="512": zero-transfer variance density="40.14485435273005
+"L="4096": zero-transfer variance density="63.340679459422994
+"Fourth moment bound factor = "15
