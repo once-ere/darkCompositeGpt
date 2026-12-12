@@ -1,0 +1,4 @@
+"Constant-input coefficient and all-transfer linearization: exact."
+"t=.25 q="0.": V="0.39642463236739334
+"t=.25 q="1.": V="0.3624787724650423
+"t=.25 q="4.": V="0.12897321177229737

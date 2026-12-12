@@ -4,6 +4,7 @@ use std::f64::consts::PI;
 
 pub mod all_transfer;
 pub mod dirac_algebra;
+pub mod filtered_composite;
 pub mod matched_response;
 pub mod mixed_triangle;
 pub mod parabolic_response;
