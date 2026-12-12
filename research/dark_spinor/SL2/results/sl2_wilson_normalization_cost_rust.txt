@@ -1,0 +1,4 @@
+eps=0.1: inverse moment=0.246306804976; plaquette bound=1.324976402e-1; eta/(eps log(1/eps))=1.069696863
+eps=0.01: inverse moment=0.047224775746; plaquette bound=1.790532127e-4; eta/(eps log(1/eps))=1.025472976
+eps=0.001: inverse moment=0.007023715223; plaquette bound=8.761330830e-8; eta/(eps log(1/eps))=1.016786921
+eps=0.0001: inverse moment=0.000932627237; plaquette bound=2.723547035e-11; eta/(eps log(1/eps))=1.012587157
