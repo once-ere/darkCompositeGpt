@@ -1,0 +1,12 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"Codex derived and calculated this entry in darkCompositeGpt on 11 December 2026. The constant shift in the scalar mass is inserted into the gauge-covariantly regulated vector Hessian. The vector covariance used in the outer loop is prescribed at the reference mass and is held fixed. The calculation examines both a fixed Pauli–Villars mass scale and removal proportional to the outer momentum scale (DS-B98e, DS-B98h).",DS-B98e; DS-B98h,sl2_mixed_pair_vector_triangle.md This note's cutoff limits and replay. Commands and outputs are specified in sl2_vector_gap_force_provenance.md.
+C-002,assumed,From the repository root build and run the existing Cargo executable.,,"Assumptions, definitions, or procedure stated in this block."
+C-003,assumed,"~~~bash
+cargo build --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_vector_gap_force
+cargo run --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_vector_gap_force
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,From the same directory run Wolfram Kernel locally.,,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"~~~bash
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script research/dark_spinor/SL2/code/wolfram/sl2_vector_gap_force.wl
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-006,computed,Rust uses the rational Pauli–Villars sum to resolve the two endpoint regions at hard momentum and integrates the scaled radial parameter analytically for the joint scaling limit. Wolfram evaluates the fixed-mass endpoint integral symbolically and the joint scaling coefficients by direct two-dimensional quadrature. Compare the [Rust replay](results/sl2_vector_gap_force_rust.txt) and the [Wolfram replay](results/sl2_vector_gap_force_wolfram.txt). The large-cutoff statements follow from the estimates in the calculation. The results constrain one part of the gap equation and leave the full coupled correction open (DS-B98h).,DS-B98h,This note's cutoff limits and replay. Commands and outputs are specified in sl2_vector_gap_force_provenance.md.

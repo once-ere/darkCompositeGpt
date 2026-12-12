@@ -1,0 +1,9 @@
+Total vector spectral weight = 172.891093180493
+Fixed Λ=2: J=4.763873957621 hard k²T=-0.482681348109 gap log coefficient=-1.585384705044
+k=100: k²T=-0.486141824420
+k=1000: k²T=-0.482745953323
+k=10000: k²T=-0.482682292811
+Λ/L=0.5: gap L² coefficient = -0.057111446586
+Λ/L=1: gap L² coefficient = -0.074180640127
+Λ/L=2: gap L² coefficient = -0.080695292492
+Unregulated triangle first: gap L² coefficient = -0.083198291934
