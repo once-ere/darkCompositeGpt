@@ -1,0 +1,5 @@
+Triangle slope T14 closed=-0.011720504082 symmetric difference=-0.011720504037
+order=32 slope=-0.024833082866
+order=64 slope=-0.024832524275
+order=96 slope=-0.024832487743
+order=144 slope=-0.024832479715
