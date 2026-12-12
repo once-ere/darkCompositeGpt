@@ -23,23 +23,26 @@ Define $F_\tau(t)=\int_{\mathbb R^3}\delta_\tau(g)\zeta(g)f(t,g)\,d^3g$ and $F_0
 
 <!-- CLAIMS: C-006 -->
 The uniform bound on $\partial_t(\zeta f)$ gives $|F_\tau(C^{-1})-F_\tau(0)|\le M/C$ with $M$ independent of the two cutoffs. The Gaussian concentrates at $g=0$ and $R(\epsilon C)\to1$ at each finite $C$. Dominated convergence gives the same limit along every joint path $\epsilon,\tau\to0$ (DS-G98n).
-\[
-\int_{C_0}^{\infty}\big[F_0(C^{-1})-F_0(0)\big]\frac{dC}{C}.
-\]
 
 <!-- CLAIMS: C-007 -->
+$$
+\int_{C_0}^{\infty}\big[F_0(C^{-1})-F_0(0)\big]\frac{dC}{C}.
+$$
+
+
+<!-- CLAIMS: C-008 -->
 This equality concerns the three regulators with their entire reference integrals subtracted. Subtracting only $\log(1/\epsilon)$ times the boundary coefficient retains a regulator-dependent constant. In fact putting $u=\epsilon C$ and separating at $u=1$ gives $H_R(\epsilon)=\log(1/\epsilon)-\log C_0+k_R+o(1)$, where $k_R=\int_0^1(R(u)-1)\,du/u+\int_1^\infty R(u)\,du/u$. For the hard cutoff $k_R=0$. If $R(u)=e^{-u^q}$, substituting $u^q$ gives $k_R=k_{\exp}/q$ (DS-G98n).
 
 ## A replay and a path-dependent alternative
 
-<!-- CLAIMS: C-008 -->
+<!-- CLAIMS: C-009 -->
 At the frozen angular example in DS-G98m omit the remaining phases and the factor $\zeta$, and use the entire positive-orientation region of the shape sphere. Write $L=\pi^3/(2\sqrt2)$. In this example $F_0(t)/L=\sqrt{1-t^2}/(1+2t+2t^2)$. The rapidity range starts at $C_0=1$. The square root at $t=1$ is integrable, and the difference divided by $t$ is bounded at zero. The benchmark finite part is $L\int_0^1[\sqrt{1-t^2}/(1+2t+2t^2)-1]\,dt/t\simeq-14.99580665$. The two programs integrate the subtracted expression and compare the three regulators (DS-G98m, DS-G98n).
 
-<!-- CLAIMS: C-009 -->
+<!-- CLAIMS: C-010 -->
 Here the full-sphere density at fixed shift value is proportional to $(1-g^{\mathsf T}(M M^{\mathsf T})^{-1}g)_+^2$, where $M$ is the linear shape-to-shift matrix and $x_+=\max(x,0)$. The map $B\mapsto -B$ exchanges the two orientations and sends $g$ to $-g$. Thus integrating either orientation against the even Gaussian gives half of the full-sphere pairing. At infinite rapidity the first Gram eigenvalue is $2$ and the other two diverge. Consequently $F_\tau(0)/L=\mathbb E[(1-Y^2/2)_+^2]$ for a centered normal variable $Y$ of variance $\tau$. Its second and fourth moments give $F_\tau(0)/L=1-\tau+3\tau^2/4+O(e^{-k/\tau})$ for some $k>0$. The remainder is bounded by a Gaussian tail past $|Y|=\sqrt2$. For finite $t$ set $d(t)=t^2/(1+2t+2t^2)$. The expectation defining $F_\tau(t)/F_0(t)$ has the additional term $-d(t)(Y_2^2+Y_3^2)$ inside the positive part, with $Y_2,Y_3$ independent copies of $Y$. The function $u\mapsto(1-u)_+^2$ is Lipschitz on $u\ge0$, with constant two. Since $F_0(t)-L=O(t)$ and $d(t)=O(t^2)$ at zero, the subtracted benchmark integrand has an integrable uniform bound even without the chart restriction. In this benchmark, replacing $F_\tau(0)$ by $L$ in the subtraction shifts the joint limit by $-L\lambda$ on paths with $\tau\log(1/\epsilon)\to\lambda\ge0$ finite. Thus the coefficient at nonzero $\tau$ matters even though it has a unique limit (DS-G98l, DS-G98n).
 
-<!-- CLAIMS: C-010 -->
+<!-- CLAIMS: C-011 -->
 ![Three choices of link cutoff approach the same paired finite part after subtracting their reference integrals (DS-G98n).](sl2_boost_tail_finite_part_figure.pdf)
 
-<!-- CLAIMS: C-011 -->
+<!-- CLAIMS: C-012 -->
 The finite part defines a distribution on the stated test space. Its subtraction vanishes on tests supported at finite rapidity away from $t=0$. It need not give a nonnegative real part for a nonnegative test. Take a shape and angle test with a positive real boundary density, using sufficiently small positive lapse and radius intervals as in DS-G98m. Multiply by a smooth function of $t/\eta$ equal to one for $0\le t\le\eta$ and zero for $t\ge2\eta$. In the finite-part integral the real boundary density is subtracted over $2\eta\le t\le 1/C_0$, giving a negative term growing as $\log(1/\eta)$. The integral over $0<t<2\eta$ stays bounded by smoothness and the fixed ratio of the two transition points. The argument uses the single-root phase and a generic angular chart. Neighboring roots, angular degeneracies, and the all-link interacting limit require further estimates (DS-G98n).
