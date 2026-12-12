@@ -1,0 +1,17 @@
+% DS-B99y. Canonical inverses at transfer squared one.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.6cm,xlabel={\(\log_{10}\Lambda\)},ylabel={Canonical inverse at \(s=1\)},grid=major,
+legend style={draw=none,at={(.96,.97)},anchor=north east}]
+\addplot[blue!75!black,thick,mark=*] table[x=log10_Lambda,y=sigma_canonical_inverse,col sep=comma]{sl2_positive_bare_decoupling_figure.csv};
+\addlegendentry{Amplitude}
+\addplot[orange!85!black,thick,mark=triangle*] table[x=log10_Lambda,y=phase_canonical_inverse,col sep=comma]{sl2_positive_bare_decoupling_figure.csv};
+\addlegendentry{Phase}
+\addplot[green!45!black,thick,mark=square*] table[x=log10_Lambda,y=vector_canonical_inverse,col sep=comma]{sl2_positive_bare_decoupling_figure.csv};
+\addlegendentry{Transverse vector}
+\end{axis}
+\end{tikzpicture}
+\end{document}
