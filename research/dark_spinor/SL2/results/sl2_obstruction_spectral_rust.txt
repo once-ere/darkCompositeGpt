@@ -1,0 +1,6 @@
+Asymptotic density per squared mass = 6.777629805967
+z=16, pair-density = 0.475043193405, refinement difference = 3.296e-12
+z=100, pair-density = 1.997783182439, refinement difference = 4.840e-11
+z=10000, pair-density = 4.557125696172, refinement difference = 6.969e-10
+z=100000000, pair-density = 5.810891389965, refinement difference = 3.306e-9
+Two-mass subtraction: parameter=-0.192991503711, dispersion=-0.192991503711
