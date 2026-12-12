@@ -45,14 +45,17 @@ If[!TrueQ[Abs[shellPair[amp, 320] - pair] < 10^-12 &&
 Print["Amplitude, shell integral, and residual: ", N[{amp, pair, residual}, 15]];
 
 (* The probe rows provide the Rust loop only. Reconstruct screening and
-   vertex via the unreduced matrix inverse and compare componentwise. *)
+   vertex via the unreduced matrix inverse and compare componentwise.
+   Setting the environment flag selects the second archived probe map. *)
+alpha = If[Environment["SL2_TRANSVERSE_CHOICE"] === "1", 1/10, 0];
 probes = readRow /@ Drop[lines, divider];
 errors = Table[
   With[{eta = row[[1]], q = row[[2]], chi = row[[3]], kt = row[[4]]},
-   With[{cov = Inverse[matrix /. {a -> q^2 + eta^2 + 9/100,
-      f -> (7/10)/(1 + (eta/(3/20))^2), k -> (4/25) kt}]},
-    Max[Abs[{1/(q^2 + 9/100 + (4/25) chi),
-       {1, 1}.cov.{1, 1}, 1 + cov[[2, 1]]/cov[[1, 1]]} - row[[5 ;; 7]]]]]],
+   With[{h = 1 + alpha q^2/((9/20)^2 + q^2)},
+    With[{cov = Inverse[matrix /. {a -> q^2 + eta^2 + 9/100,
+       f -> (7/10)/(1 + (eta/(3/20))^2), k -> (4/25) h^2 kt}]},
+     Max[Abs[{1/(q^2 + 9/100 + (4/25) chi),
+        h^2 {1, 1}.cov.{1, 1}, h (1 + cov[[2, 1]]/cov[[1, 1]])} - row[[5 ;; 7]]]]]]],
   {row, probes}];
 If[Length[errors] != 6 || Max[errors] > 10^-9, Exit[3]];
 Print["Largest screening or vertex difference over six probes: ", Max[errors]];

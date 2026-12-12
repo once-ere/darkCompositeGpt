@@ -1,0 +1,14 @@
+% DS-B99i. Compare computed gap amplitudes at the same mesh.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=4.8cm,xlabel={Transverse probe strength \(\alpha\)},
+ylabel={Gap amplitude \(d\)},grid=major,xtick={0,.1},
+xmin=-.04,xmax=.14,scaled y ticks=false,
+yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=5}]
+\addplot[only marks,mark=*,mark size=4pt,blue!75!black] table[x=strength,y=amplitude,col sep=comma]{sl2_transverse_choice_figure.csv};
+\end{axis}
+\end{tikzpicture}
+\end{document}
