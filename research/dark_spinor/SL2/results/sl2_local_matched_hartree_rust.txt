@@ -1,0 +1,11 @@
+Contraction upper bound at gamma=.01: 0.371190418055
+quadrature order change: 1.038e-9
+tau=0.250000: w=(0.042666466274,0.119903632400), iterations=12
+quadrature order change: 7.829e-10
+tau=0.010000: w=(0.083051200757,0.143398297452), iterations=13
+quadrature order change: 5.789e-10
+tau=0.000100: w=(0.109899269409,0.163379196625), iterations=14
+quadrature order change: 3.756e-10
+tau=0.000001: w=(0.117929652429,0.169942326835), iterations=15
+quadrature order change: 3.136e-15
+tau=0.000000: w=(0.128717678476,0.178805603424), iterations=15
