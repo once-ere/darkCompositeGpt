@@ -1,0 +1,4 @@
+"q="1." order="20" ball(k<2)="InputForm[-0.002612951322922268]
+"q="2." order="20" ball(k<2)="InputForm[-0.0032662414317587347]
+"q="1." order="32" ball(k<2)="InputForm[-0.002612950595989568]
+"q="2." order="32" ball(k<2)="InputForm[-0.003266240780054025]
