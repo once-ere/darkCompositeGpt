@@ -1,0 +1,7 @@
+"Exact trace at all entries: "True
+"Exact finite-matrix pseudoscalar reversal: "True
+"Oblique T11 = "-0.01028603792730557
+"Oblique T14 = "-0.005517358941601616
+"Largest absolute Ward residual = "1.5178830414797062*^-18
+"Soft scalar T11 = "-0.014102096944901828
+"Mass derivative = "-0.01410209694490183227309142998350902803`14.

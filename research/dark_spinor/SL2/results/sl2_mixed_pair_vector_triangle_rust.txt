@@ -1,0 +1,5 @@
+Oblique T11 = -0.010286037927
+Oblique T14 = -0.005517358942
+Largest absolute Ward residual = 1.2143e-17
+Soft scalar T11 = -0.014102096945
+Mass derivative = -0.014102096945
