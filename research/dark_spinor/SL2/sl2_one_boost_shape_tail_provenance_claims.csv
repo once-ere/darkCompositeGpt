@@ -1,0 +1,16 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"DS-G98m was derived and executed on 11 December 2026. It combines the coframe-shift shape integral with the boost-plus-rotation decomposition of one timelike plaquette. The proof uses the cancellation of the growing radial phase on the shift constraint and the limiting shape Jacobian. Rust checks a nonzero bounded contraction and evaluates the frozen-angle rapidity integral. Wolfram multiplies the Lorentz matrices and integrates the same tail in the scaled radial cosine. The divergence for fluctuating angles uses a smooth test on a neighborhood of the stated angular example (DS-G98h, DS-G98l, DS-G98m).",DS-G98h; DS-G98l; DS-G98m,"DS-G98h radial variables and coframe phase. DS-G98l shape pushforward and shift Jacobian. DS-G98m boost cancellation and Haar asymptotic proof, with results/sl2_one_boost_shape_tail_{rust,wolfram}.txt."
+C-002,assumed,"cd /Users/nsh/Developer/github/darkCompositeGpt/research/dark_spinor/SL2
+    export CARGO_TARGET_DIR=$(mktemp -d /tmp/sl2-one-boost-replay.XXXXXX)
+    m=code/rust/sl2_shift_constraint/Cargo.toml
+    cargo run --offline --locked --release --manifest-path ""$m"" \
+      --bin sl2_one_boost_shape_tail > /tmp/sl2-one-boost-rust.txt
+    kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+    ""$kernel"" -noprompt -script code/wolfram/sl2_one_boost_shape_tail.wl \
+      > /tmp/sl2-one-boost-wolfram.txt",,"Assumptions, definitions, or procedure stated in this block."
+C-003,computed,Use TeX Live with PGFPlots and Markdown to build the figure and the two notes in a scratch directory containing the three TeX files of stem sl2_one_boost_shape_tail (DS-G98m).,DS-G98m,"DS-G98m boost cancellation and Haar asymptotic proof, with results/sl2_one_boost_shape_tail_{rust,wolfram}.txt."
+C-004,assumed,"sed -n '/^minus_log_damping,/,$p' /tmp/sl2-one-boost-rust.txt \
+      > sl2_one_boost_shape_tail_figure.csv
+    pdflatex -halt-on-error sl2_one_boost_shape_tail_figure.tex
+    pdflatex -halt-on-error -shell-escape sl2_one_boost_shape_tail.tex
+    pdflatex -halt-on-error -shell-escape sl2_one_boost_shape_tail_provenance.tex",,"Assumptions, definitions, or procedure stated in this block."

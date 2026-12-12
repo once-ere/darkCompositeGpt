@@ -1,0 +1,7 @@
+"Rotation row, boost vector, bounded coframe contraction: "{{0, 0, 1 + cc}, {ss, ss, 0}, (2*ss)/(25*(1 + cc))}
+"Logarithmic coefficient: "10.9623742499931580573787372586906126993`16.
+"Negative log damping and scaled pairing: "{4, 6.06156693131704940010887451148530065762`15.}
+"Negative log damping and scaled pairing: "{8, 8.30452162512402486276015836118546905727`15.}
+"Negative log damping and scaled pairing: "{16, 9.6296604550924065652824379776095300449`15.}
+"Negative log damping and scaled pairing: "{24, 10.07389671765511294543552149448193122825`15.}
+"Negative log damping and scaled pairing: "{31, 10.27452067592362244473520271242294743285`15.}

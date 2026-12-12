@@ -1,0 +1,16 @@
+% DS-G98m. Logarithmic growth of the post-shift Haar radial integral.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.7cm,xlabel={\(\log(1/\epsilon)\)},
+ylabel={Pairing divided by \(\log(1/\epsilon)\)},grid=major,
+legend style={draw=none,at={(.98,.06)},anchor=south east}]
+\addplot[blue!72!black,thick] table[x=minus_log_damping,y=scaled_pairing,col sep=comma]{sl2_one_boost_shape_tail_figure.csv};
+\addlegendentry{Damped pairing}
+\addplot[black,dashed] table[x=minus_log_damping,y=limit,col sep=comma]{sl2_one_boost_shape_tail_figure.csv};
+\addlegendentry{Logarithmic coefficient}
+\end{axis}
+\end{tikzpicture}
+\end{document}
