@@ -1,0 +1,17 @@
+% DS-B99n. Regulator sweep at fixed gap.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=11cm,height=5cm,xlabel={Regulator mass \(\Lambda\)},
+ylabel={Per-component response},grid=major,legend style={draw=none}]
+\addplot[blue!70!black,thick] table[x=cutoff,y=amplitude_inverse,col sep=comma]{sl2_torsion_saddle_response_figure.csv};
+\addlegendentry{Amplitude inverse at zero}
+\addplot[red!70!black,dashed,thick] table[x=cutoff,y=phase_inverse_over_s,col sep=comma]{sl2_torsion_saddle_response_figure.csv};
+\addlegendentry{Phase inverse slope}
+\addplot[green!40!black,dotted,thick] table[x=cutoff,y=vector_loop_inverse_over_s,col sep=comma]{sl2_torsion_saddle_response_figure.csv};
+\addlegendentry{Vector-loop inverse slope}
+\end{semilogxaxis}
+\end{tikzpicture}
+\end{document}

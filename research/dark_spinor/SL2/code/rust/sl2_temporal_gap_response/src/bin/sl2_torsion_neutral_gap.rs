@@ -1,6 +1,7 @@
 //! DS-B99m. Exact Clifford exchange of the Einstein–Cartan axial
 //! contact and the flat, singlet pseudoscalar saddle.
 
+use sl2_temporal_gap_response::torsion_gap::gap;
 use std::f64::consts::PI;
 
 type Z = [i32; 2];
@@ -76,38 +77,6 @@ fn verify_exchange() {
         }
     }
     println!("Axial exchange tensor: all 256 components agree.");
-}
-
-fn xlog(x: f64) -> f64 {
-    if x == 0. {
-        0.
-    } else {
-        x * x.ln()
-    }
-}
-
-/// Dimensionless Pauli–Villars moment after all angular integrals.
-fn loop_shape(y: f64) -> f64 {
-    xlog(y) - 2.0 * xlog(y + 1.0) + xlog(y + 2.0)
-}
-
-/// Solve for |Delta|/Lambda at a given ratio to critical coupling.
-fn gap(ratio: f64) -> f64 {
-    if ratio <= 1.0 {
-        return 0.0;
-    }
-    let target = 2.0 * 2.0_f64.ln() / ratio;
-    let (mut a, mut b) = (0.0, 4.0 * ratio);
-    assert!(loop_shape(b) < target);
-    for _ in 0..70 {
-        let mid = (a + b) / 2.0;
-        if loop_shape(mid) > target {
-            a = mid;
-        } else {
-            b = mid;
-        }
-    }
-    ((a + b) / 2.0).sqrt()
 }
 
 fn main() {
