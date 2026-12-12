@@ -1,0 +1,7 @@
+Limiting mean and second moment of squared scaled plaquette trace: 16, 4096
+z=1: survival=0.607632830415
+z=16: survival=0.182946025701
+z=100: survival=0.032523955952
+eps=0.1: independent Haar scaled squared-trace mean=16.802861775736
+eps=0.01: independent Haar scaled squared-trace mean=16.015117281512
+eps=0.001: independent Haar scaled squared-trace mean=16.000224760071
