@@ -1,0 +1,12 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"Codex derived and calculated this entry on 11 December 2026 in the local darkCompositeGpt workspace. It differentiates the normalized scalar pair expectation in the smoothed quartic coupling. The numerical fixtures for the smoothed variances are from the documented lattice-refinement replay at $m=0.5$, $N=3$, $\tau=0.25$ and box side $2\pi$ (DS-B98t, DS-B98u).",DS-B98t; DS-B98u,"sl2_spatial_heat_pair_refinement.md Direct normalized response derivative, moment bound and replay in sl2_spatial_pair_response_provenance.md."
+C-002,assumed,From the repository root build and run the Cargo executable.,,"Assumptions, definitions, or procedure stated in this block."
+C-003,assumed,"~~~bash
+cargo build --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_spatial_pair_response
+cargo run --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_spatial_pair_response
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,From the same directory run the independent program in the local Wolfram Kernel.,,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"~~~bash
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script research/dark_spinor/SL2/code/wolfram/sl2_spatial_pair_response.wl
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-006,computed,Rust checks the quartic contraction by binomial expansion and elementary normal moments. Wolfram calculates the moments symbolically for two independent normal coordinates with unequal coefficients. Both evaluate the spectral covariance and the response coefficients at multiple temporal and spatial transfers. Compare the [Rust replay](results/sl2_spatial_pair_response_rust.txt) and [Wolfram replay](results/sl2_spatial_pair_response_wolfram.txt) (DS-B98u).,DS-B98u,"Direct normalized response derivative, moment bound and replay in sl2_spatial_pair_response_provenance.md."
