@@ -1,0 +1,18 @@
+% DS-B99r. Separate the contributions of the spectral atom and cut.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{loglogaxis}[width=10.8cm,height=5.0cm,xlabel={Spacelike transfer squared \(s\)},
+ylabel={\(NF_2(-s)\)},grid=major,
+legend style={draw=none,at={(.04,.08)},anchor=south west}]
+\addplot[blue!75!black,thick] table[x=s,y=total,col sep=comma]{sl2_spectral_pauli_vertex_figure.csv};
+\addlegendentry{Total}
+\addplot[teal!75!black,dashed] table[x=s,y=massless,col sep=comma]{sl2_spectral_pauli_vertex_figure.csv};
+\addlegendentry{Massless term}
+\addplot[orange!80!black,thick] table[x=s,y=continuum,col sep=comma]{sl2_spectral_pauli_vertex_figure.csv};
+\addlegendentry{Continuum}
+\end{loglogaxis}
+\end{tikzpicture}
+\end{document}
