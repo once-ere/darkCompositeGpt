@@ -1,75 +1,6 @@
 // DS-B99v. Pointwise first-exchange screening checks in a real
 // Clifford basis g_mu=i gamma_mu with g_mu^2=-1.
-use std::ops::{Add, Mul, Neg, Sub};
-type Momentum = [f64; 4];
-
-#[derive(Clone, Copy, Default)]
-struct Clifford([f64; 16]);
-
-impl Clifford {
-    fn basis(mask: usize, value: f64) -> Self {
-        let mut c = Self::default();
-        c.0[mask] = value;
-        c
-    }
-    fn vector(v: Momentum) -> Self {
-        std::array::from_fn::<_, 4, _>(|j| Self::basis(1 << j, v[j]))
-            .into_iter()
-            .fold(Self::default(), Add::add)
-    }
-    fn trace(self) -> f64 {
-        4.0 * self.0[0]
-    }
-}
-impl Add for Clifford {
-    type Output = Self;
-    fn add(self, rhs: Self) -> Self {
-        Self(std::array::from_fn(|i| self.0[i] + rhs.0[i]))
-    }
-}
-impl Sub for Clifford {
-    type Output = Self;
-    fn sub(self, rhs: Self) -> Self {
-        self + (-rhs)
-    }
-}
-impl Neg for Clifford {
-    type Output = Self;
-    fn neg(self) -> Self {
-        self * -1.0
-    }
-}
-impl Mul<f64> for Clifford {
-    type Output = Self;
-    fn mul(self, rhs: f64) -> Self {
-        Self(self.0.map(|v| v * rhs))
-    }
-}
-impl Mul for Clifford {
-    type Output = Self;
-    fn mul(self, rhs: Self) -> Self {
-        let mut out = Self::default();
-        for (a, &x) in self.0.iter().enumerate() {
-            if x == 0.0 {
-                continue;
-            }
-            for (b, &y) in rhs.0.iter().enumerate() {
-                if y == 0.0 {
-                    continue;
-                }
-                // Count permutations to restore increasing generator order
-                // and add a minus sign for each generator squared.
-                let swaps = (0..4)
-                    .filter(|&j| a & (1 << j) != 0)
-                    .map(|j| (b & ((1_usize << j) - 1)).count_ones())
-                    .sum::<u32>();
-                let parity = (swaps + (a & b).count_ones()) % 2;
-                out.0[a ^ b] += if parity == 0 { x * y } else { -x * y };
-            }
-        }
-        out
-    }
-}
+use sl2_temporal_gap_response::dirac_algebra::{Clifford, Momentum};
 
 const M: f64 = 0.5;
 type Jet = [Clifford; 3];
@@ -90,7 +21,7 @@ fn product(a: Jet, b: Jet) -> Jet {
     std::array::from_fn(|j| {
         (0..=j)
             .map(|i| a[i] * b[j - i])
-            .fold(Clifford::default(), Add::add)
+            .fold(Clifford::default(), |x, y| x + y)
     })
 }
 fn current_pair(p: Momentum, q: Momentum, vertex: Clifford, reverse: bool) -> Jet {
@@ -145,7 +76,7 @@ fn main() {
     let a = line(combine(l, q, 0.5));
     let b = line(combine(l, q, -0.5));
     let delta = project(kh, a * Clifford::vector(q) * b) - project(kh, b - a);
-    let defect = delta.0.iter().map(|x| x.abs()).fold(0.0, f64::max);
+    let defect = delta.max_norm();
     assert!(defect < 1e-13);
     println!("ward_clifford_residual={defect:.3e}");
     // Verify the combined line and vertex contraction at one loop
@@ -167,11 +98,7 @@ fn main() {
     let probe = Clifford::vector(q);
     let vertex = project(kh, a * probe * b - z * probe * z);
     let contracted = up * probe * sm + sp * probe * um + sp * vertex * sm;
-    let sum_error = (contracted - um + up)
-        .0
-        .into_iter()
-        .map(f64::abs)
-        .fold(0.0, f64::max);
+    let sum_error = (contracted - um + up).max_norm();
     assert!(sum_error < 1e-13);
     println!("prepared_ward_residual={sum_error:.3e}");
 

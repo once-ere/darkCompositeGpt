@@ -1,0 +1,17 @@
+% DS-B98b. Hard-ray scaling of the combined exchanges.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=11cm,height=4.8cm,xlabel={Hard scale \(r\)},ylabel={Scaled integrand on the test ray},
+grid=major,legend style={draw=none,at={(.96,.1)},anchor=south east}]
+\addplot[orange!85!black,thick,mark=triangle*] table[x=r,y=scaled_vertex_single,col sep=comma]{sl2_three_channel_screening_figure.csv};
+\addlegendentry{Vertex, one subtraction}
+\addplot[blue!75!black,thick,mark=*] table[x=r,y=scaled_vertex_double,col sep=comma]{sl2_three_channel_screening_figure.csv};
+\addlegendentry{Vertex, both subtractions}
+\addplot[black,thick,dashed] table[x=r,y=scaled_full_prepared,col sep=comma]{sl2_three_channel_screening_figure.csv};
+\addlegendentry{Both subtractions with line terms}
+\end{semilogxaxis}
+\end{tikzpicture}
+\end{document}

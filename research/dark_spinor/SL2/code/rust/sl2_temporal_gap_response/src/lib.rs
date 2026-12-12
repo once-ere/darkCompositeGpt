@@ -3,10 +3,12 @@
 use std::f64::consts::PI;
 
 pub mod all_transfer;
+pub mod dirac_algebra;
 pub mod matched_response;
 pub mod parabolic_response;
 pub mod profile_grid;
 pub mod quadrature;
+pub mod screening_exchange;
 pub mod spectral_exchange;
 pub mod transfer;
 pub mod torsion_gap;
