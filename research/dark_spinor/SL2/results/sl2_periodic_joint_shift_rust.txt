@@ -1,0 +1,8 @@
+omitted_layer=0 max_link_error=5.551e-16 closure_error=5.551e-16
+omitted_layer=1 max_link_error=3.331e-16 closure_error=3.331e-16
+omitted_layer=2 max_link_error=7.772e-16 closure_error=5.551e-16
+omitted_layer=3 max_link_error=6.661e-16 closure_error=4.441e-16
+T=2 Holder_exponent=2.000000000 p_upper=1.500000000
+T=3 Holder_exponent=1.500000000 p_upper=2.000000000
+T=4 Holder_exponent=1.333333333 p_upper=2.250000000
+T=5 Holder_exponent=1.250000000 p_upper=2.400000000

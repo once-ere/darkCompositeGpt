@@ -1,0 +1,8 @@
+"omitted_layer="0" exact_error="0
+"omitted_layer="1" exact_error="0
+"omitted_layer="2" exact_error="0
+"omitted_layer="3" exact_error="0
+"T="2" Holder_exponent="2" p_upper="3/2
+"T="3" Holder_exponent="3/2" p_upper="2
+"T="4" Holder_exponent="4/3" p_upper="9/4
+"T="5" Holder_exponent="5/4" p_upper="12/5
