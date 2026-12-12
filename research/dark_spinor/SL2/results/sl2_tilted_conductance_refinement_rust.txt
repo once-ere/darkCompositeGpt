@@ -1,0 +1,4 @@
+E[volume*conductance] = 21.949577116626, covariance = -4.611574290709
+Positive-reference variances (curvature,volume,conductance) = (92863.839096931493,31.967279296418,1.051163036330)
+constant probes f=0, g=0, b=1: characteristic factor 0.591211464178
+constant probes f=0.003, g=0.2, b=1: characteristic factor 0.002920766813
