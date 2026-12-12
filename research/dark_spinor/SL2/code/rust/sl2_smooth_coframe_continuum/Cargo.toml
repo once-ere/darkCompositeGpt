@@ -2,5 +2,6 @@
 name = "sl2_smooth_coframe_continuum"
 version = "0.1.0"
 edition = "2021"
+default-run = "sl2_smooth_coframe_continuum"
 
 [workspace]
