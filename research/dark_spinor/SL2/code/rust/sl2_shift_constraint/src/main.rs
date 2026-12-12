@@ -3,15 +3,7 @@
 
 const PAIRS: [(usize, usize); 6] = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)];
 
-fn levi(i: usize, j: usize, k: usize) -> f64 {
-    if i == j || i == k || j == k {
-        0.0
-    } else if (j + 3 - i) % 3 == 1 {
-        1.0
-    } else {
-        -1.0
-    }
-}
+use sl2_shift_constraint::{forward, levi};
 
 /// Complementary 2-by-2 minor, retaining the sign of the deleted
 /// row and column pairs. It remains a polynomial even at det E=0.
@@ -68,16 +60,6 @@ fn check_minor() {
     let shift_contribution: f64 = (0..3).map(|j| coefficients[j] * e[0][j + 1]).sum();
     assert!((full(&e) - full(&zero) - shift_contribution).abs() < 2e-15);
     println!("coframe shift coefficient: {coefficients:.12?}");
-}
-
-/// The site index is a base-N number with the time digit first.
-fn forward(site: usize, dir: usize, n: usize) -> usize {
-    let place = n.pow(dir as u32);
-    if site / place % n + 1 == n {
-        site - (n - 1) * place
-    } else {
-        site + place
-    }
 }
 
 /// Build the full real-space derivative from all rotation components.
