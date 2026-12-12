@@ -1,0 +1,8 @@
+"Volume cumulants: "{3, 15, 198}
+"n="4" volume variance and third cumulant: "{45/2, 495/16}
+"n="8" volume variance and third cumulant: "{45/2, 495/64}
+"n="16" volume variance and third cumulant: "{45/2, 495/256}
+"n="32" volume variance and third cumulant: "{45/2, 495/1024}
+"n="64" volume variance and third cumulant: "{45/2, 495/4096}
+"Log characteristic polynomial: "(3*(464 - 333*t)*t)/64" at one: "393/64
+"One-point mean coefficients of I: "{1152, -15/2}
