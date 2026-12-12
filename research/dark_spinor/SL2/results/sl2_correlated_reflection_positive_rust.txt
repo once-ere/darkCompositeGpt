@@ -1,0 +1,2 @@
+omega=1: reflected determinant=0.020870986379529, scaled increment variance=0.998918189870
+omega=4: reflected determinant=0.000481464996847, scaled increment variance=0.997928034461
