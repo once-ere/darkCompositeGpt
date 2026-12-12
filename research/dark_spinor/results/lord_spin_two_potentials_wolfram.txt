@@ -1,2 +1,0 @@
-"L-D57 metric compatibility and the covector commutator give the finite formulas (5-11)–(5-14): PASS"
-"L-D58 torsion-free weak spin-two potential agrees with -4a - 2dC and differs from printed (5-16): PASS"

@@ -1,3 +1,0 @@
-DS-B22 rotating canonical source and enthalpy identity: PASS
-DS-B23 repulsive quartic branch has positive pressure and bounded sound speed: PASS
-At y=1: w=0.2, c_s^2=0.25

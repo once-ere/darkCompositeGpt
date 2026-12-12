@@ -1,3 +1,0 @@
-L-D17 ordinary trace extracts and reconstructs all local bivector shifts: PASS
-L-D18 derivative trace and corrected auxiliary shifts cancel exactly: PASS
-L-D19 covariant volume uses minus the connection insertion, whose trace form is verified: PASS

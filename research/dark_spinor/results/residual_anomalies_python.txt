@@ -1,2 +1,0 @@
-DS-G45 exact cross-product traces: adjoint index 2; cubic tensor zero; doubled index 4.
-DS-G46 charges (-1, 0, 1, 1, 0, -1); cubic coefficient 0; mixed coefficient 0.

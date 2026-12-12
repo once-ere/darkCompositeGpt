@@ -1,7 +1,0 @@
-Amplitude total spectral weight = 69.399292483847
-Wick-square variance log coefficient per unit L2 test norm = 13.555259611933
-L=8: zero-transfer variance density=4.347922183744, divided by log(L/m)=1.568181443165
-L=64: zero-transfer variance density=19.345191540025, divided by log(L/m)=3.987030271406
-L=512: zero-transfer variance density=40.144854352730, divided by log(L/m)=5.791678229189
-L=4096: zero-transfer variance density=63.340679459429, divided by log(L/m)=7.029329549435
-Fourth moment bound factor = 15.0

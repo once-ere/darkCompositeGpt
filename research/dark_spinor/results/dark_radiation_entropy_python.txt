@@ -1,4 +1,0 @@
-DS-G54 g_visible_late=43/11; g_dark_late=2
-DS-G55 freeze-out ratio 0.5: T_A/T_gamma=0.166037416244 Delta_N_eff=0.003346514710
-DS-G55 high-temperature ratio 1, one adjoint: T_A/T_gamma=0.709421208001 Delta_N_eff=1.115284180220
-DS-G55 high-temperature ratio 1, two adjoints: T_A/T_gamma=0.818966961463 Delta_N_eff=1.980771596600

@@ -1,8 +1,0 @@
-11 December 2026 America/Los_Angeles
-rustc 1.100.1 (20ddd0171 2026-11-25)
-cargo 1.100.1 (3acc79c0c 2026-11-05)
-"15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)"
-Cargo build --all-targets --release --locked --offline completed.
-Both replayed standard outputs matched the retained results.
-f2764071e71cd1db7f6a94e15ebcd9f418f9ddaf0601dd5af7943c54149aab87  research/dark_spinor/SL2/results/sl2_cubic_curvature_rust.txt
-4ab5b52b856584d2abd01622523a24839a35c2713e4bc3825830d3a8a42979c2  research/dark_spinor/SL2/results/sl2_cubic_curvature_wolfram.txt

@@ -1,9 +1,0 @@
-From the repository root:
-
-  cd research/dark_spinor/code/rust/pair_2pi
-  cargo build --locked --offline
-  cargo run --locked --offline
-
-The Rust 2021 binary verifies the real paired stationary 2PI and
-Hubbard–Stratonovich potentials for a chosen shell, without external
-dependencies. Retained run: research/dark_spinor/results/pair_2pi_rust.txt.

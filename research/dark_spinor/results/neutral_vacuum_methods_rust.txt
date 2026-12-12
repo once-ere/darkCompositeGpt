@@ -1,2 +1,0 @@
-DS-G62 expectation=0.053084943138 common_energy=-0.001221233001 off_shell_difference=0.000058884277
-DS-G63 susceptibility=0.081229550873 hs_static=0.037316882356 ks_static=3.875277526252 hs_time=0.028408997856 ks_time=4.305541801359

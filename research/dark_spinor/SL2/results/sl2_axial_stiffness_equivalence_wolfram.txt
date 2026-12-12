@@ -1,6 +1,0 @@
-"Affine action residual: "0" determinant and Jacobian: "{1/4294967296, 16}
-"Full Gaussian log at rho=1/4: "-15/272 + (9*I)/68
-"n="4" stiffness log loss: "0.00017870853698605281739815398254622897`16.
-"n="16" stiffness log loss: "6.2096651030371784275992897247`16.*^-10
-"n="64" stiffness log loss: "2.3467697822232264446203408632358205489377558`16.*^-15
-"n="256" stiffness log loss: "8.9449557831567843664286806643355756607`16.*^-21

@@ -1,2 +1,0 @@
-DS-G68 critical_g=13.856881948475 saddle=0.265716426057 curvature=0.021675874788
-DS-G69 relative_energy=-0.000227047622 relative_pressure=0.000227047622

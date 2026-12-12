@@ -1,3 +1,0 @@
-DS-G99l linear_R_on_TT_basis=[0, 0, 0, 0, 0]
-DS-G99m coeff=-2 pole_z=3.5 residue_at_zero=0.142857142857143 other_residue=-0.142857142857143
-DS-G99m coeff=2 pole_z=-3.5 residue_at_zero=0.142857142857143 other_residue=-0.142857142857143

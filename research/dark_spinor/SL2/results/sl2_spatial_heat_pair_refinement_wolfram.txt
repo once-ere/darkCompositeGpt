@@ -1,4 +1,0 @@
-"n="9": smoothed variances="InputForm[{0.13857548270949135, 0.4278434067981007}]
-"n="17": smoothed variances="InputForm[{0.14292906370323602, 0.4106925967580307}]
-"n="Infinity": smoothed variances="InputForm[{0.15949127698917784, 0.42308492237813516}]
-"Reflected form n=9 and omega²=2: "0.0053178484948691795

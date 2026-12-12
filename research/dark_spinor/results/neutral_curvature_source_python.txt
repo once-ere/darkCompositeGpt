@@ -1,2 +1,0 @@
-DS-G80 normalized_sphere_heat_slope=-0.999816642055
-DS-G81 curvature_coefficient=0.000601385894 analytic_response_d_sigma2_d_r=-0.083333333333

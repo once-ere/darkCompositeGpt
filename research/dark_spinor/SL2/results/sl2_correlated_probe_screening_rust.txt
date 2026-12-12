@@ -1,5 +1,0 @@
-cut=4: longitudinal=-1.321685894996e-5, transverse=0.006175947694
-cut=8: longitudinal=-9.599925090151e-7, transverse=0.006185717000
-cut=12: longitudinal=-2.016934190384e-7, transverse=0.006186423785
-cut=20: longitudinal=-2.761397135780e-8, transverse=0.006186592478
-Screened scalar at the benchmark: 0.024703767903

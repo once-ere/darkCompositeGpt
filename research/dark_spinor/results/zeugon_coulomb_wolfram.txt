@@ -1,4 +1,0 @@
-"DS-G38 thermal enhancement at x_f="2.19207700322039093436377756687781455861`15.
-"DS-G39 annihilation tail multiplier="3.8106508677378363906397388257627075397`15.
-"DS-G39 prescribed mass m_Z/TeV="17.22909137619339134757188522186803063732`15.
-"DS-G40 dimensionless inverse-speed average is 2/Sqrt[Pi]"

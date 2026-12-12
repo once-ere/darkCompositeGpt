@@ -1,4 +1,0 @@
-DS-G83 adjoints=1 b=4.333333333333 z=0.958333333333 r=0.349963923105
-DS-G84 adjoints=1 uv_slope_yukawa=15.333333333333 uv_slope_quartic=15.398412616601 mass_split_over_mz=0.978945010373
-DS-G83 adjoints=2 b=1.666666666667 z=0.861111111111 r=0.590175042244
-DS-G84 adjoints=2 uv_slope_yukawa=20.666666666667 uv_slope_quartic=32.856590747604 mass_split_over_mz=0.927960727138

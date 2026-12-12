@@ -1,3 +1,0 @@
-DS-B13 screened static exchange has one attractive and one repulsive eigenchannel: PASS
-DS-B14 conditional largest-channel gap and screening sensitivity: PASS
-G+=1.287277328680; G-=-0.397197105906; weight_P=0.764201166993; lambda+=0.326071156545; gap/wc=0.093340887044

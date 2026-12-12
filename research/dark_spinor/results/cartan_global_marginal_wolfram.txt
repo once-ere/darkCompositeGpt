@@ -1,2 +1,0 @@
-"DS-G99y determinant="0" char="0" factor="0" chart_dets="{-1, -1}" rank_and_wedge2="{{2, 582656}, {2, 9104}, {2, 4640}, {2, 4640}, {1, 0}, {1, 0}}
-"DS-G99z finite_profile_shift="-2*Log[scale]" boost_norm_squared="289/64" boost_metric_residual="{{0, 0}, {0, 0}}

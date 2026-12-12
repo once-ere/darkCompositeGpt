@@ -1,7 +1,0 @@
-Lambda=4: matched derivatives (amplitude, phase) = 0.540792844529, 0.121494175675
-Lambda=32: matched derivatives (amplitude, phase) = 0.537624059427, 0.119448077943
-Spectral masses: amplitude=69.399292483847 phase=103.658387038239
-Analytic L^4 coefficient of the total gap force = 0.002092915555
-L=32: amplitude=0.002527668588 phase=-0.000003438463 vector=-0.000060453858 total=0.002463776266
-L=256: amplitude=0.002302012804 phase=-0.000000533578 vector=-0.000001039322 total=0.002300439903
-L=2048: amplitude=0.002228328439 phase=-0.000000016355 vector=-0.000000016726 total=0.002228295358

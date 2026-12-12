@@ -1,3 +1,0 @@
-"L-D41 upper and lower frame derivatives give the ordinary derivative of their contraction: PASS"
-"L-D42 metric skew-symmetry holds; a stronger printed derivative-product assertion fails: PASS"
-"L-D43 covector projection (4-35) preserves the upper-lower pairing: PASS"

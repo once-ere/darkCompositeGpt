@@ -1,1 +1,0 @@
-DS-G32 at alpha_d=0.1, m_Z^2 sigma v = 0.132645023152: PASS

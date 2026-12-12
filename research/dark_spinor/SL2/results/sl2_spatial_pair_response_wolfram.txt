@@ -1,5 +1,0 @@
-"Exact Gaussian contraction: "InputForm[12*a^4 + 12*a^2*b^2 + 4*a^2*vOther]
-"k0="0", spatial²="1": d inverse="InputForm[{2.187292101745791, 3.466313122816369}]", d covariance="InputForm[{-17.732618263451336, -1117.8936424322324}]
-"k0="2", spatial²="1": d inverse="InputForm[{2.187292101745791, 3.466313122816369}]", d covariance="InputForm[{-4.401855538909708, -57.17115024682145}]
-"k0="1", spatial²="4": d inverse="InputForm[{0.48805083695393403, 0.7734390022186204}]", d covariance="InputForm[{-0.9821867313471762, -12.756607910443213}]
-"k0="3", spatial²="9": d inverse="InputForm[{0.040061652279756325, 0.0634877394327851}]", d covariance="InputForm[{-0.0143229341181703, -0.10272593996488609}]

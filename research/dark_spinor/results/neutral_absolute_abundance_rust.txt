@@ -1,4 +1,0 @@
-DS-G99a sigma=0.265716426056 pole_gev=531.432852111 threshold_gev=567.821165776 pole_kinetic_Z=0.116370117415 delta_v_gev4=-2.270476218e8
-DS-G99a reference_vacuum_density_gev4=2.519272896499e-47 ratio_to_contact_difference=1.109579072828e-55
-DS-G99b scalar_coupling_gev_inv=5.564867503906e-4 pseudoscalar_coupling_gev_inv=3.875284588613e-4 width_gev=3.432709290100e-1 width_over_h=2.443344076291e13
-DS-G99c reference_equilibrium_yield=1.682883599077e-7 hypothetical_stable_omega_h2=2.454003466592e4 late_log10_omega_h2_upper=-6.950557156e14

@@ -1,6 +1,0 @@
-First two-column area mean = 2.000000000000
-Flux coefficient of log(1/epsilon) = 1.595769121606
-epsilon=1e-1: truncated alpha=3.770878599285, ratio=1.637671767597
-epsilon=1e-2: truncated alpha=7.441328242723, ratio=1.615863896923
-epsilon=1e-3: truncated alpha=11.115682939205, ratio=1.609159921028
-epsilon=1e-5: truncated alpha=18.464470922842, ratio=1.603803566611

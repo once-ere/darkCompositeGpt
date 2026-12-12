@@ -1,4 +1,0 @@
-"DS-B17 spatial expansion and odd mixed Nambu weight: PASS"
-"DS-B18 scaled radial and phase spatial gradient coefficients: PASS"
-"DS-B19 projected phase speed and weak-shell ratio: PASS"
-"Scaled radial, phase, c_phase: "{0.05555555544360829875825150606018588889`13., 0.16666666659949684458086818554259186325`13., 0.11547100018907623939528628378017843811`13.}

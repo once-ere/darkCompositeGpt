@@ -1,2 +1,0 @@
-S2: bases yield [2.0, -1.0, 0.0] and [0.0, 2.0, -1.0]; ambient projection gives [0.0, -1.0, 0.0]
-S3: first chart [2.0, -1.0, 3.0], second chart [-1.0, 3.0, -2.0], common ambient vector [2.0, -1.0, 3.0, -2.0]

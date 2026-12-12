@@ -1,6 +1,0 @@
-DS-G66 bare_mass=0.1 massive=0.056995440712 massless=0.254497068283 row_norm=0.311492508995
-DS-G67 bare_mass=0.1 row_at_half=0.186209069756 contraction_margin=0.688507491005
-DS-G66 bare_mass=1.0 massive=0.029584451803 massless=0.074813313645 row_norm=0.104397765448
-DS-G67 bare_mass=1.0 row_at_half=0.091948760738 contraction_margin=0.895602234552
-DS-G66 bare_mass=5.0 massive=0.007207376829 massless=0.016865340376 row_norm=0.024072717205
-DS-G67 bare_mass=5.0 row_at_half=0.021889111266 contraction_margin=0.975927282795

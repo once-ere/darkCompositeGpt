@@ -1,3 +1,0 @@
-DS-B11 closed real-frequency radial and phase kernel signs: PASS
-DS-B12 static phase zero and square-root threshold coefficients: PASS
-Normalized single quasiparticle threshold d/wc=0.005725711710; 2d/wc=0.011451423420

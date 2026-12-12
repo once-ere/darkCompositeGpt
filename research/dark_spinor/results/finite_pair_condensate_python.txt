@@ -1,2 +1,0 @@
-DS-B24 exact pair density: M=4 N=2 gives eigenvalues 3/2 and 1/6 (multiplicity 3): PASS
-DS-B25 exact fully paired H/g spectrum: -3/2 (1), -1/2 (3), 0 (2); first gap g: PASS

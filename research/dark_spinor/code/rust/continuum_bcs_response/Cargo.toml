@@ -1,8 +1,0 @@
-[package]
-name = "continuum_bcs_response"
-default-run = "continuum_bcs_response"
-version = "0.1.0"
-edition = "2021"
-publish = false
-
-[workspace]

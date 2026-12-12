@@ -1,2 +1,0 @@
-DS-G78 mass_tev=17.204693154 dark_kinetic_crossing_gev=0.023549553507 omega_h2=0.11999997977 forced_kinetic_omega_h2=0.12293007832 total_yield=2.541918053458e-14
-DS-G79 late_temperature_ratio=0.166050286364 dark_to_visible_photon_number_ratio=0.004578454333 delta_neff=0.003347552430

@@ -1,2 +1,0 @@
-L-D37 unit-determinant shear and curl term in the frame bracket: PASS
-L-D38 affine connection and torsion law under a nonlinear coordinate shear: PASS

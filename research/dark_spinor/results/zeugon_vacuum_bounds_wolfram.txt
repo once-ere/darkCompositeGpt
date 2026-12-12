@@ -1,2 +1,0 @@
-"DS-B26 massive-only vacuum bound 0.707106781187 < 1: PASS"
-"DS-B27 full static Coulomb trial E/m_Z <= -0.012500000000 (S), -0.003125000000 (P): PASS"

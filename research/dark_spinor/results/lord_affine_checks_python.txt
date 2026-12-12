@@ -1,2 +1,0 @@
-L-D29 compatible affine split and Lord torsion under (4-43)-(4-44): PASS
-L-D30 rank-two differentiation recovers (4-45)-(4-46) with nonzero curvature and torsion: PASS

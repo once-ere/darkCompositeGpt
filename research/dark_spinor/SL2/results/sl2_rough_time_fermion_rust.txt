@@ -1,3 +1,0 @@
-Proper time period: 1.636619772368
-First nonzero temporal frequency: 3.839123425773
-Zero-spatial-mode subtracted log determinant: -3.556227547371

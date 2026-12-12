@@ -1,2 +1,0 @@
-"DS-G99g phase_space_measure_factor="206158430208" independent_determinant_cancel=True"
-"DS-G99h symbolic_residue="(d^2 + 4*e^2 - 2*d*f + f^2)/2" pure_transverse_trace_zero="0

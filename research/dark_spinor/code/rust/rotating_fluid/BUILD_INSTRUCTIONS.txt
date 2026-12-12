@@ -1,9 +1,0 @@
-From the repository root:
-
-  cd research/dark_spinor/code/rust/rotating_fluid
-  cargo build --locked --offline
-  cargo run --locked --offline
-
-The Rust 2021 binary checks the canonical stress components and barotropic
-derivative on a rotating branch. It uses only the standard library.
-Retained run: research/dark_spinor/results/rotating_fluid_rust.txt.

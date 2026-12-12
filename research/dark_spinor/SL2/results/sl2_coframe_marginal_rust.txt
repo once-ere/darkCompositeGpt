@@ -1,5 +1,0 @@
-phase factors: [1.000000000000, 0.500000000000]
-mixed connected test: 0.384900179460 i
-normalizer: 0.750000000000
-coframe marginal: [0.666666666667, 0.333333333333]
-mean spatial metric component: -2.000000000000

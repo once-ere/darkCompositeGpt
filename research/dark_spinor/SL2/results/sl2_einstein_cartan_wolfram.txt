@@ -1,1 +1,0 @@
-"DS-G97e Hessian_determinant="256/kap^24" stationary_max="0" contact="(3*kap*j5[1]^2)/16 - (3*kap*j5[2]^2)/16 - (3*kap*j5[3]^2)/16 - (3*kap*j5[4]^2)/16

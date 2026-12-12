@@ -1,2 +1,0 @@
-DS-G52 rational row rank 8; the identity spans the nullspace.
-DS-G53 allowed pair parity +1 for each ordinary intrinsic-parity choice.

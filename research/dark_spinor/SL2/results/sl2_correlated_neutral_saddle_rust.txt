@@ -1,3 +1,0 @@
-cut=6: onset bound Gc=0.097507769291, Delta=0.928073180694, potential change=-0.676665427713
-cut=10: onset bound Gc=0.097441204633, Delta=0.928431634735, potential change=-0.677259637061
-cut=16: onset bound Gc=0.097416114016, Delta=0.928566508664, potential change=-0.677483177528

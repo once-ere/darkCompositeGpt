@@ -1,8 +1,0 @@
-Run with stable Rust and Cargo from this directory.
-    cargo build --release --locked --offline
-    cargo run --release --locked --offline
-No dependencies are required. Standard output is a CSV. It tests the
-positive-damped soft integral when the mixed quadratic coupling cancels.
-
-Provenance: DS-G97a. From research/dark_spinor, compare the output
-with results/cartan_determinant_corner_rust.csv.

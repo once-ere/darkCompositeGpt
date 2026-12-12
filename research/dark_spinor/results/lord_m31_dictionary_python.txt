@@ -1,2 +1,0 @@
-L-S08 M31 block permutation, Lorentz covariance and singlet congruence: PASS
-L-S09 super-loop Weyl action agrees with right-handed block and compact adjoint center acts trivially: PASS

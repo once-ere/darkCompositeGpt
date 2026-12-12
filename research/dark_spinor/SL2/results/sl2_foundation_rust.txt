@@ -1,7 +1,0 @@
-DS-G97b Lorentz_residual=3.331e-16 time=2.12500000
-DS-G97c compact_mass2=0.64000000,0.64000000,0.00000000 J0_L_S_parity=[(0, 0, 1), (1, 1, -1)]
-DS-G97d epsilon=0.100 scaled_Haar_heat=0.985384478087
-DS-G97d epsilon=0.030 scaled_Haar_heat=0.998144633084
-DS-G97d epsilon=0.010 scaled_Haar_heat=0.999738941183
-DS-G97d epsilon=0.003 scaled_Haar_heat=0.999971087128
-DS-G97d epsilon=0.001 scaled_Haar_heat=0.999996238156

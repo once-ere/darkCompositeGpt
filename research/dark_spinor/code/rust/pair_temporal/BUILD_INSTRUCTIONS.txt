@@ -1,9 +1,0 @@
-From the repository root:
-
-  cd research/dark_spinor/code/rust/pair_temporal
-  cargo build --locked --release
-  cargo run --locked --release
-
-This Rust 2021 binary evaluates closed homogeneous-response coefficients
-and uses only the standard library. The result file is
-research/dark_spinor/results/pair_temporal_rust.txt.

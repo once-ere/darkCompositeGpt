@@ -1,2 +1,0 @@
-L-D49 spin-one BW jet kernel equals divergence and closure together: PASS
-L-D48 spin-two Weyl BW, divergence and cyclic jet kernels all agree: PASS

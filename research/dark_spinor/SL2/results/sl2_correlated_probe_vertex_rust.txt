@@ -1,3 +1,0 @@
-Transverse time coefficient: 0.594072650083
-Mean bare coefficient: 0.626262626263
-Dressed minus bare: -0.032189976180

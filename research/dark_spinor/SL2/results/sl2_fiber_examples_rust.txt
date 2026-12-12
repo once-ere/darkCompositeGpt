@@ -1,4 +1,0 @@
-Circle tangents at (1,0) and (0,1): [0, 1], [-1, 0]
-Dot of the first tangent with the second point: 1
-Coframe components: [2.0, 1.0], squared length in its metric: 5
-Row masses: [0.500000000000, 0.250000000000]. Normalized: [0.666666666667, 0.333333333333]

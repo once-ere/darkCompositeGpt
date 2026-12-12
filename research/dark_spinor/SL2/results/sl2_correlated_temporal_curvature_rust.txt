@@ -1,4 +1,0 @@
-omega=1: half variance=0.244918662404, cosine variance=0.487647738484, cosine phase norm=0.978294873024
-  Fourier half-sum error=5.06606e-7; bound=1.01321e-6
-omega=4: half variance=0.190398538989, cosine variance=0.355799780429, cosine phase norm=0.984116504438
-  Fourier half-sum error=5.06606e-7; bound=1.01321e-6

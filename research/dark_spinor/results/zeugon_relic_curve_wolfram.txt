@@ -1,1 +1,0 @@
-"DS-G51 checked 17 CVODE sample masses, both monotone curves and the target bracketing grids."

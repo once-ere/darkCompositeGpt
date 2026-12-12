@@ -1,3 +1,0 @@
-DS-G22 explicit nonassociativity, Moufang identity on unit basis, and complex unit-norm example: PASS
-DS-G23 eight real Weyl-coordinate directions, finite spinor boost, and doublet/triplet rotations: PASS
-DS-G24 explicit isovector Grassmann pair, vanishing internal singlet contraction, and spin-zero two-spin state: PASS

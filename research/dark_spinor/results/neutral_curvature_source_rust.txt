@@ -1,2 +1,0 @@
-DS-G80 normalized_sphere_heat_slope=-0.999816642056 local_coefficient_per_r=-0.083333333333
-DS-G81 source=0.265716426057 vacuum_difference=-0.000227047622 curvature_coefficient=0.000601385894 response_d_sigma2_d_r=-0.083333333487

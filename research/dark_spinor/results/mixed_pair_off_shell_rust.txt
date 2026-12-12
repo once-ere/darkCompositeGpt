@@ -1,2 +1,0 @@
-DS-B44 massive_gap=0.000114439489 normal_screened_gap=0.000477851188 paired_feedback_gap=0.000482919965 coarse_paired_gap=0.000482921564
-DS-B45 relative_residual=1.7643e-10 max_weighted_linear_response=0.776065325804 fixed_interaction_grand_potential=-0.000000029528

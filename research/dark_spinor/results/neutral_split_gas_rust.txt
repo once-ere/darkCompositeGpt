@@ -1,4 +1,0 @@
-DS-B46 adjoints=1 mu=5.101478785089 gauge_multiplier=0.959471803778 charged_kf=0.993649135067 neutral_kf=1.012465206666 unconstrained_mu=4.271880973606
-DS-B47 adjoints=1 velocity_asymmetry=-0.188077191771 excitation_gap_over_input_gap=0.982154249563
-DS-B46 adjoints=2 mu=5.101224698076 gauge_multiplier=0.909547002986 charged_kf=0.994312858103 neutral_kf=1.011184167331 unconstrained_mu=4.319905978465
-DS-B47 adjoints=2 velocity_asymmetry=-0.178299733264 excitation_gap_over_input_gap=0.983976221826

@@ -1,3 +1,0 @@
-"Exact geometry marginal density: "1/(E^(x^2/2)*Sqrt[2*Pi])
-"Variance X, covariance XY, variance Y: "{1, -1, 2}
-"Complex vectors and their sum: "{(-1)^(1/3)/2, -1/2*(-1)^(2/3)}" ; "1/2

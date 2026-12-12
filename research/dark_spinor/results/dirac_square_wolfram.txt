@@ -1,2 +1,0 @@
-"L-D22 all projected algebraic curvature generators give -R/4 in the Dirac square: PASS"
-"L-D23 noncommuting gauge witness gives the -i g gamma^{mu nu} F_mu nu /2 sign: PASS"

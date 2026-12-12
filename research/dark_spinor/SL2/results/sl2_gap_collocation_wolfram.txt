@@ -1,4 +1,0 @@
-"Gauss points per direction and asymptotic ratio: "{24, 3.2137874859298923}
-"Gauss points per direction and asymptotic ratio: "{48, 3.2138933877254754}
-"Independent 64-point asymptotic ratio: "3.2139094232178036
-"Rust profile asymptotic ratio: "3.212980232983

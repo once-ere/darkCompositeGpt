@@ -1,3 +1,0 @@
-"Sampled 191 rows: bcs_gap_curve.csv"
-"Sampled 162 rows: bcs_potential.csv"
-"Sampled 1 rows: bcs_benchmark_point.csv"

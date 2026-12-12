@@ -1,1 +1,0 @@
-DS-G85 mass_tev=17.204444930 omega_h2=0.11999997518 no_heating_omega_h2=0.11999658471 total_yield=2.541954630819e-14 coulomb_second_to_first=1.000000000091

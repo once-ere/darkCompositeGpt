@@ -1,1 +1,0 @@
-DS-G86 fermion_mass_gev=86022.2246500 whole_budget_asymmetry_cap=5.083910312955e-15

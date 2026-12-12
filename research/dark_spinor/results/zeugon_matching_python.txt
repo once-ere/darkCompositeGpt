@@ -1,2 +1,0 @@
-DS-B04 positive singlet projection=0.674159776282, lambda=0.170766666242: PASS
-DS-B05 gap/omega=0.005725711710, gap=0.000114514234, scaled energy=-0.000016391753: PASS

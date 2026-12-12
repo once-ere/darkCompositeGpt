@@ -1,2 +1,0 @@
-DS-B58 independent_dyson=2.812100552e-11 polarization=3.469446952e-15 screened=1.110223025e-16
-DS-B59 independent_pure_gauge_polarization=1.542711271e-17

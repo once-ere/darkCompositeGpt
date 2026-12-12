@@ -1,2 +1,0 @@
-"Smoothed site variances: "InputForm[{0.17401283377788318, 0.5209322427673639}]
-"Derivative of the mixed diagram on k<2 at q=(1,2): "InputForm[{0.005049115580961553, 0.00506860263997773}]

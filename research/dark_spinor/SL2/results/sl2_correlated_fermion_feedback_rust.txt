@@ -1,6 +1,0 @@
-cut=6: P(lapse=1)=0.789590885723, screening=0.661708403037, score variance=0.209188078464
-  scalar derivative=-0.325186762882, score term=-0.055126814017
-cut=10: P(lapse=1)=0.790266541903, screening=0.663316257700, score variance=0.208700225487
-  scalar derivative=-0.325028609539, score term=-0.054997532695
-cut=14: P(lapse=1)=0.790469779214, screening=0.663800008426, score variance=0.208552326707
-  scalar derivative=-0.324980855516, score term=-0.054958463373

@@ -1,4 +1,0 @@
-"DS-G47 full contorsion Hessian rank 24, R shift 6 S^2"
-"DS-G47 stationary S^a=-kappa A^a/4; effective L=(3kappa/16) A^2"
-"DS-G48 spin eigenvalues "{-3, 1, 1, 1}"; singlet coefficient -9kappa/8"
-"DS-G49 contact strength ratio at k_F=m_Z=10 TeV: "2.81364536683624039305008030322`15.*^-29

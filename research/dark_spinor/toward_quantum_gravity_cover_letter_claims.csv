@@ -1,7 +1,0 @@
-id,status,claim_text,check_ids,evidence
-C-001,assumed,"Dear Editors,",,"Assumptions, definitions, or procedure stated in this block."
-C-002,assumed,"Please consider “Toward Quantum Gravity” by Patrick Lee Nash, Ph.D., as a Regular Article in Physical Review D.",,"Assumptions, definitions, or procedure stated in this block."
-C-003,cited,"The manuscript examines a compact dark Dirac model on M31 and a constrained Lorentz gravity sector. It derives the massive vector charge and compact anomaly check, distinguishes total angular momentum zero from constituent spin zero in the local pair, and compares three variational descriptions in a common reduced pairing shell. It also gives a corrected derivation of Lord’s Lorentz connection and sourced curvature equations, together with reproducible calculations.",,"Gauge, pair and gravity sections of the staged manuscript. Compact foundation at 9d61bac; bilocal shell at 99b79bd; Lord supplement at 21d7a2c."
-C-004,cited,"The results distinguish the restricted calculations from open microscopic and cosmological questions. The supplemental materials provide the full gravity derivation, the worked M31 examples, and calculation provenance.",,"Draft manuscript states its scope. Lord supplement at 21d7a2c and worked M31 examples at adbaf2b, with provenance."
-C-005,assumed,"Sincerely,",,"Assumptions, definitions, or procedure stated in this block."
-C-006,assumed,"Patrick Lee Nash, Ph.D.",,"Assumptions, definitions, or procedure stated in this block."

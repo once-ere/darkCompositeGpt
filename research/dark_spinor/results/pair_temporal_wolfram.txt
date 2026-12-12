@@ -1,4 +1,0 @@
-"DS-B08 exact transition weights and odd cross-response: PASS"
-"DS-B10 exact temporal radial and phase integrals: PASS"
-"DS-B09 static phase cancellation and radial Hessian: PASS"
-{1.99996721703147250650493835813682631544`14., 0, 0.16665847105887443746449821844902285236`14., 0.49999180425786812662623458953420657886`14.}

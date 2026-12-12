@@ -1,7 +1,0 @@
-Run from this package directory with stable Rust and Cargo.
-    cargo build --release --locked --offline
-    cargo run --release --locked --offline
-
-The checks use exact integer matrix arithmetic and a test integral for
-positive-damping profiles. No dependencies are required. Standard output
-can be compared with results/cartan_global_marginal_rust.txt.

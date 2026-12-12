@@ -1,6 +1,0 @@
-DS-G97f invariant_cosh=1.038181326557 gauge_residual=6.661e-16
-DS-G97f spacing=0.2000 commutator_error=0.1009836731
-DS-G97f spacing=0.1000 commutator_error=0.0501244975
-DS-G97f spacing=0.0500 commutator_error=0.0250156094
-DS-G97f spacing=0.0250 commutator_error=0.0125019526
-DS-G97f spacing=0.0125 commutator_error=0.0062502441

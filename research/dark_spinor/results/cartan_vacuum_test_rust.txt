@@ -1,3 +1,0 @@
-DS-G97 split_t2=0.176470588235 split_chi=0.029411764706 algebraic_residual=2.442491e-15 curvature_commutator_abs=2.058823529412
-DS-G98 log_abs_det_reference=26.051910788826 half_log_abs_det_relative_at_chi_01=1.458572454352 signature_positive=8 signature_negative=12
-DS-G98 negative_determinant_ray_quartic=-24 positive_determinant_ray_quartic=24

@@ -1,2 +1,0 @@
-"L-D27 symmetric coframe variation cancels the spin-connection insertion: PASS"
-"L-D28 complex canonical scalar Hilbert tensor variation: PASS"

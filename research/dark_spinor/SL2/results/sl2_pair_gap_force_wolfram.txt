@@ -1,5 +1,0 @@
-"Exact cancellation of matching logarithms: True"
-"Lambda="4": matched derivatives (amplitude, phase) = "0.5407928445287276", "0.12149417567453902
-"Lambda="32": matched derivatives (amplitude, phase) = "0.537624059427317", "0.11944807794298157
-"Spectral masses: amplitude="69.39929248384651897822298293745515974307`14." phase="103.65838703823955757519386020155508258948`14.
-"Analytic L^4 coefficient of the total gap force = "0.00209291555533113563166990771134890084`13.

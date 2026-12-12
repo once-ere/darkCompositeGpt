@@ -1,2 +1,0 @@
-"DS-G17 both off-diagonal complements transform as real Lorentz vectors; the grading is scalar: PASS"
-"DS-G18 residual invariant symmetric forms are the singlet norm plus a two-copy Gram matrix times Minkowski metric: PASS"

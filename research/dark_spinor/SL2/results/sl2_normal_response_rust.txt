@@ -1,9 +1,0 @@
-DS-B83 q=0.80 symmetric_eigenvalues=-0.341506350946,0.091506350946 antisymmetric=-0.250000000000
-DS-B84 q=0.80 nu=0 density_polarization=0.383843471841 transverse=0.002287068045
-DS-B84 q=0.40 nu=0 density_polarization=0.387773829117 transverse=0.000575250507
-DS-B84 q=0.20 nu=0 density_polarization=0.388748955189 transverse=0.000144029178
-DS-B84 q=0.10 nu=0 density_polarization=0.388992278180 transverse=0.000036020822
-DS-B84 q=0.05 nu=0 density_polarization=0.389053080389 transverse=0.000009006062
-DS-B84 q=0.80 nu=0.1 density=0.283131670625 transverse=0.021639742895 D00=1.083269084813 DT=1.488893429222 ward_residual=2.443e-8
-DS-B84 q=0.80 nu=0.3 density=0.154451865095 transverse=0.040920629330 D00=1.258729501353 DT=1.297150396493 ward_residual=2.443e-8
-DS-B84 q=0.80 nu=0.6 density=0.070014309707 transverse=0.050826754880 D00=1.408422318153 DT=0.951631651322 ward_residual=2.443e-8

@@ -1,2 +1,0 @@
-"DS-G99l linear_R="0" linear_Ricci_TT_factor="p4^2/2
-"DS-G99m poles="{0, -(msq/a)}" residues="{msq^(-1), -msq^(-1)}" apart_residual="0" lower_bound_violation="True

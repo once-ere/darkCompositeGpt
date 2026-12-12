@@ -1,4 +1,0 @@
-"Exact first and second moments: "{16, 3072}
-"Exact compact-set bound coefficient: "(27*Pi^2)/128
-"Sample moments: "{15.979711482607652, 2991.920172502898}
-"Sample cumulative probabilities at 1, 4, 16, 64: "{0.34044, 0.570755, 0.79995, 0.9439}

@@ -1,4 +1,0 @@
-"L-D13 reference vectors and metric identities (4-33)-(4-36): PASS"
-"L-D14 frame derivative in (4-37) needs the differentiated row b: PASS"
-"L-D15 corrected upper free index rho in (4-38) gives compatible vector differentiation: PASS"
-"L-D16 nonvanishing frame commutator and vanishing coordinate one in (4-39): PASS"

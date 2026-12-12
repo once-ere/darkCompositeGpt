@@ -1,9 +1,0 @@
-From the repository root:
-
-  cd research/dark_spinor/code/rust/reduced_pairing
-  cargo build --locked --release
-  cargo run --locked --release
-
-This Rust 2021 package uses only the standard library. It evaluates the
-static constant-gap shell in three functional representations. The saved
-result is research/dark_spinor/results/reduced_pairing_rust.txt.

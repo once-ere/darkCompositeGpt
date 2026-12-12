@@ -1,2 +1,0 @@
-DS-B09 static radial curvature=1.999967217031, phase curvature=0.000e0: PASS
-DS-B10 scaled radial temporal=0.166658471059, phase temporal=0.499991804258: PASS

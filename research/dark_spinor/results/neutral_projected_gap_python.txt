@@ -1,6 +1,0 @@
-DS-G66 bare_mass=0.1 row_norm=0.311492508999
-DS-G67 bare_mass=0.1 row_at_half=0.186208191 positive_margin=0.688507491001
-DS-G66 bare_mass=1.0 row_norm=0.104397765448
-DS-G67 bare_mass=1.0 row_at_half=0.091948360 positive_margin=0.895602234552
-DS-G66 bare_mass=5.0 row_norm=0.024072717204
-DS-G67 bare_mass=5.0 row_at_half=0.021889022 positive_margin=0.975927282796

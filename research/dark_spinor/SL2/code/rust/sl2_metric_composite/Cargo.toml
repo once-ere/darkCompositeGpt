@@ -1,7 +1,0 @@
-[package]
-name = "sl2_metric_composite"
-version = "0.1.0"
-edition = "2021"
-default-run = "sl2_metric_composite"
-
-[workspace]

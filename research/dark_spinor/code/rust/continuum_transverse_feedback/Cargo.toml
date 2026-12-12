@@ -1,7 +1,0 @@
-[package]
-name = "continuum_transverse_feedback"
-version = "0.1.0"
-edition = "2021"
-publish = false
-
-[workspace]

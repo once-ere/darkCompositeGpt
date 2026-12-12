@@ -1,4 +1,0 @@
-DS-G97e Hessian_dimension=24 determinant=256.00000000
-DS-G97e J2=1.00000000 stationary_residual=0.000e0 contact=0.18750000
-DS-G97e J2=-4.00000000 stationary_residual=0.000e0 contact=-0.75000000
-DS-G97e J2=-12.25000000 stationary_residual=0.000e0 contact=-2.29687500

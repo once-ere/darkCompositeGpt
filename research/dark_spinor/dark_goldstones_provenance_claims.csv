@@ -1,7 +1,0 @@
-id,status,claim_text,check_ids,evidence
-C-001,computed,"The compact adjoint vacuum and vector mass are the model foundation DS-G07. The proposed mixed-parity spin-zero contraction is DS-G14, and the neutral particle–antiparticle contrast is DS-G25.",DS-G07; DS-G14; DS-G25,Exact compact mass and flavor rank checks and thermal integrals at d1b5b2f.
-C-002,assumed,"The global counting premise is that the ordered branch preserves the relative phase of the two commuting vector charges. [Watanabe and Murayama, Phys. Rev. Lett. 108, 251602](https://arxiv.org/abs/1203.0609).",,"Assumptions, definitions, or procedure stated in this block."
-C-003,computed,"The local Wolfram kernel recomputes the potential Hessian and covariant-derivative mass matrix, checks the rank and kernel of the flavor-charge row, and integrates the thermal energy and momentum flux for one linear mode (DS-G42, DS-G43, DS-G44). The checked source and output were published at d1b5b2f. The thermal calculation treats the sound speed as fixed. Its stress pertains to the excitations in that background.",DS-G42; DS-G43; DS-G44,Exact compact mass and flavor rank checks and thermal integrals at d1b5b2f.
-C-004,assumed,"From the repository root on the project Mac, run",,"Assumptions, definitions, or procedure stated in this block."
-C-005,assumed,"gtimeout -k 5 55 /Applications/Wolfram.app/Contents/MacOS/WolframKernel \
-      -noprompt -run ""Get[\""$PWD/research/dark_spinor/code/wolfram/dark_goldstones.wl\""];Exit[]""",,"Assumptions, definitions, or procedure stated in this block."

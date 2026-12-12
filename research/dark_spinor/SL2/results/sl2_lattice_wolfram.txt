@@ -1,1 +1,0 @@
-"DS-G97f damping_gauge_residual="0" plaquette_commutator="{{0, 0, 0}, {0, 0, 1}, {0, -1, 0}}" series_residual="{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}

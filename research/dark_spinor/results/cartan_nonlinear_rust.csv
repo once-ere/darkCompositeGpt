@@ -1,8 +1,0 @@
-case,kinetic_jacobian_rank
-zero,12
-aligned,12
-spatial_split,15
-general,18
-general_over_2,18
-general_over_16,18
-general_over_64,18

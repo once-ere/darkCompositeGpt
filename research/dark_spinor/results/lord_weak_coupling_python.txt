@@ -1,2 +1,0 @@
-L-D33 fixed frame profile yields full variation and full metric slope: PASS
-L-D34 constant gamma gives twice the auxiliary term and the full frame derivative: PASS

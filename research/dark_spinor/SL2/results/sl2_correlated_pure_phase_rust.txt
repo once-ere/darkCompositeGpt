@@ -1,3 +1,0 @@
-Nonzero-mode variance: 1.1251769227822247e-12; derivative variance: 1.1265300982622083e-11
-Analytic infinite-mode tail bounds: 1.64418622e-23, 4.98507802e-20
-Moment bounds: V=7.389056098947, plane F2=192.0000000007, I=473371.51775596, Rabs=12957.34917398

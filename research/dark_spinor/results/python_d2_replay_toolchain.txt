@@ -1,8 +1,0 @@
-Verification date: 2026-12-11 America/Los_Angeles
-Python 3.15.2
-rustc 1.100.1 (20ddd0171 2026-11-25)
-cargo 1.100.1 (3acc79c0c 2026-11-05)
-Python flags: -B
-Cargo options: --release --locked --offline
-Compared 39 baseline and working syntax trees with ast.parse and ast.dump.
-Claim gate exit status: 0. stdout recorded in python_d2_claims_gate_stdout.txt.

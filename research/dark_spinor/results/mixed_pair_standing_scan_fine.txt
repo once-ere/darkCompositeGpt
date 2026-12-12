@@ -1,3 +1,0 @@
-DS-B38 b=0.70000000 fine_energy=-0.027796198018 refined_minus_coarse=-0.000029590452 lowest_reference=-0.009995902095
-DS-B38 b=0.73000000 fine_energy=-0.010605490611 refined_minus_coarse=-0.000020391436 lowest_reference=-0.000503074146
-DS-B39 b=0.74950000 fine_energy=-0.000584750506 refined_minus_coarse=0.000107044853 lowest_reference=-0.000021226161

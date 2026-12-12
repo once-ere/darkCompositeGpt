@@ -1,4 +1,0 @@
-DS-G95 photon_tc_gev=368.885300348000 hubble_tc_gev=1.911767590119e-13
-DS-G96 friction_over_cutoff=0.1 rate_over_hc=5.230761339238e16 half_u=4.282910899788 half_n=1.038031829754e-7 thermal_fraction=1.038031775879e-7 half_sigma=8.290110340157e-5
-DS-G96 friction_over_cutoff=1 rate_over_hc=5.230761339238e15 half_u=4.418729499200 half_n=3.386640107682e-7 thermal_fraction=3.386639534216e-7 half_sigma=1.497405759773e-4
-DS-G96 friction_over_cutoff=10 rate_over_hc=5.230761339238e14 half_u=4.550299028624 half_n=1.102837611412e-6 thermal_fraction=1.102837003287e-6 half_sigma=2.702158128772e-4

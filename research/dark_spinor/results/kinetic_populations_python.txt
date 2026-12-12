@@ -1,2 +1,0 @@
-DS-G78 kinetic_crossing_gev=0.023549553508 density_from_yield=0.11999997977
-DS-G79 late_temperature_ratio=0.166050286364 dark_to_visible_photon_number_ratio=0.004578454333 delta_neff=0.003347552430

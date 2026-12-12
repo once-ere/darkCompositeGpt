@@ -1,6 +1,0 @@
-Leading coefficient of joint compact probability divided by delta^8 eps^2 = 3.940304729757e-8
-delta=epsilon=0.25: Pcoframe=1.322934514335e-12, Plink=1.947101764997e-2, joint coefficient=2.701014469533e-8
-delta=epsilon=0.125: Pcoframe=5.462614415262e-15, Plink=5.498330068445e-3, joint coefficient=3.225011173401e-8
-delta=epsilon=0.0625: Pcoframe=2.193905979831e-17, Plink=1.471790498792e-3, joint coefficient=3.550290034745e-8
-delta=epsilon=0.03125: Pcoframe=8.689771183263e-20, Plink=3.817751903830e-4, joint coefficient=3.735216904949e-8
-delta=epsilon=0.001: Pcoframe=9.683815177219e-32, Plink=4.061759710603e-7, joint coefficient=3.933333033175e-8

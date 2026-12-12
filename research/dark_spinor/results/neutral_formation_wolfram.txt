@@ -1,2 +1,0 @@
-"DS-G92 wolfram_theta_c="0.1844426507224947" quartic="0.12289348466816563" thermal_slope="0.1764535823281163
-"DS-G93 ida_rate_over_hc=300 seed=1e-6 source_n1="0.029757760409836676

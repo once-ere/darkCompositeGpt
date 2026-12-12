@@ -1,3 +1,0 @@
-"DS-G99p curvature_kinetic="(-6*a^2)/lapse^2 + (6*bm^2)/lapse^2 + (6*bp^2)/lapse^2
-"DS-G99p expanding_delta_weight="1" Gaussian_tail="E^(-cut^2)" phase_composition="0``22.60516776223382
-"DS-G99p unbounded_overlap="0.34067341681266321993066265174819523193`11.691469745921754 - 0.91925955247403120881701241875158233026`12.122569651121868*I

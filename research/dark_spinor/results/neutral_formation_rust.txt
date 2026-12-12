@@ -1,4 +1,0 @@
-DS-G92 theta_c=0.184442650174 sigma_vacuum=0.265716430726 thermal_slope=0.176453581910 quartic=0.122891512656
-DS-G93 rate_over_hc=30 seed=1e-6 source_n1=2.803630553117e-6 half_equilibrium_n=none_in_interval
-DS-G93 rate_over_hc=300 seed=1e-6 source_n1=2.975775826508e-2 half_equilibrium_n=1.0532302
-DS-G93 rate_over_hc=300 seed=1e-9 source_n1=3.000595432357e-5 half_equilibrium_n=none_in_interval

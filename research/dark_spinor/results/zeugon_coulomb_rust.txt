@@ -1,3 +1,0 @@
-DS-G38 thermal enhancement at x_f=2.192077003220
-DS-G39 annihilation tail multiplier=3.810650867738
-DS-G39 prescribed mass m_Z/TeV=17.229091376193

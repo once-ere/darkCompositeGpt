@@ -1,3 +1,0 @@
-"order="40" slope="InputForm[-0.02483247749515298]
-"order="64" slope="InputForm[-0.02483247749509472]
-"order="96" slope="InputForm[-0.02483247749515228]

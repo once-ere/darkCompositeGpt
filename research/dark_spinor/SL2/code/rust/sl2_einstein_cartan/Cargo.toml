@@ -1,7 +1,0 @@
-[package]
-name = "sl2_einstein_cartan"
-version = "0.1.0"
-edition = "2021"
-publish = false
-
-[workspace]

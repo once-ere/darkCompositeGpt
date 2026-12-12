@@ -1,2 +1,0 @@
-"DS-G15 real nonzero adjoint eigenvalues force null directions of invariant forms: PASS"
-"DS-G16 fundamental trace form and quadratic energies have both signs: PASS"

@@ -1,8 +1,0 @@
-id,status,claim_text,check_ids,evidence,
-C-001,computed,The dark vector radiation conversion is DS-G37. This check adds separate dark and visible comoving entropy conservation and prescribes the early temperature and the early and late entropy counts for each benchmark. The late visible count uses the ideal neutrino-temperature ratio after electron–positron annihilation.,DS-G37,Symbolic and rational-count checks in Wolfram and Python at 2017d3e,[' building on DS-G37.']
-C-002,computed,"The installed Wolfram kernel solves both entropy equalities and evaluates each temperature and radiation contribution. Python builds the degree counts using rational arithmetic and independently evaluates the three benchmarks (DS-G54, DS-G55). The two implementations agree in all six tabulated values. The checked code and outputs were published at 2017d3e. The outputs begin with dark_radiation_entropy under research/dark_spinor/results.",DS-G54; DS-G55,Symbolic and rational-count checks in Wolfram and Python at 2017d3e,[' building on DS-G37.']
-C-003,assumed,"From the repository root on the project Mac, run",,"Assumptions, definitions, or procedure stated in this block.",
-C-004,assumed,"python3 -B research/dark_spinor/code/python/dark_radiation_entropy.py
-    calc=research/dark_spinor/code/wolfram/dark_radiation_entropy.wl
-    gtimeout -k 5 55 /Applications/Wolfram.app/Contents/MacOS/WolframKernel \
-      -noprompt -run ""Get[\""$PWD/$calc\""];Exit[]""",,"Assumptions, definitions, or procedure stated in this block.",

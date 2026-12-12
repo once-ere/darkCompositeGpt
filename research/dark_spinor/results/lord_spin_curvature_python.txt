@@ -1,2 +1,0 @@
-L-D31 compatible spin curvature has quarter ordered sum; printed half doubles it: PASS
-L-D32 rank-one spinor commutator includes the same Lord torsion term: PASS

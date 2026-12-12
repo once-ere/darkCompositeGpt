@@ -1,8 +1,0 @@
-"Pauli numerator after on-shell projection: "2*(1 - x - y)*(x + y)
-"Pauli radial integral: "1/(32*delta*Pi^2)
-"Massless transfer and normalized form factor: "{0, 0.99999999999999999999999999999999999994`17.}
-"Massless transfer and normalized form factor: "{1, 0.86081788192800807777886646590188314454`17.}
-"Massless transfer and normalized form factor: "{4, 0.623225240140230513394020082347680027`17.}
-"Massless transfer and normalized form factor: "{16, 0.32280670572300302916707492835356383707`17.}
-"Massless transfer and normalized form factor: "{64, 0.12701060423035509402433392657801554897`17.}
-"At transfer 4 and photon mass 1/5: "0.42374737687410941040308501551342619182`20.

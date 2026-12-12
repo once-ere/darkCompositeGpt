@@ -1,2 +1,0 @@
-"DS-G97 split_candidate={3/17,1/34} aligned_nonzero_excluded=True commutator_abs="35/17
-"DS-G98 log_abs_det_reference="26.05191078882614083041560160941688215536`15." half_log_abs_det_relative="1.45857245435163700969374420123611706552`15." rays="{24, -24}

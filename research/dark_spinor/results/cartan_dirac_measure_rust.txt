@@ -1,2 +1,0 @@
-DS-G99g auxiliary_dimension=20 second_class_count=40 log_det_h=26.051910788826 half_log_det_bracket=26.051910788826
-DS-G99h null_source_residue=20.500000000000 trace_only_residue=0 physical_helicities=2

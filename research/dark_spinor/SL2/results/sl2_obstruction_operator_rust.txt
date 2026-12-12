@@ -1,6 +1,0 @@
-Partial spectral weight (1<=nu<=4) = 20.176596167367
-First Dirichlet Rayleigh lower bound = 0.840691506974
-Radius=4: cutoff Rayleigh=1.924492528113, Dirichlet lower partial sum=15.838306576028
-Radius=8: cutoff Rayleigh=1.925526905896, Dirichlet lower partial sum=37.618244347612
-Radius=16: cutoff Rayleigh=1.925600518995, Dirichlet lower partial sum=67.219873147942
-Radius=32: cutoff Rayleigh=1.925604142409, Dirichlet lower partial sum=101.297967394444

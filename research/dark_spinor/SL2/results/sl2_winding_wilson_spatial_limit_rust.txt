@@ -1,8 +1,0 @@
-Smoothed limit for ell*cut=8: 0.062449147152
-ell=0.05: ell*variance=0.100968939349
-ell=0.025: ell*variance=0.081609273968
-ell=0.0125: ell*variance=0.072011357916
-zero smoothing, cut=200: variance/cut=0.083370908486
-zero smoothing, cut=400: variance/cut=0.081526502646
-zero smoothing, cut=800: variance/cut=0.080547374871
-Unsmoothed limit: 0.079577471546

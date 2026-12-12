@@ -1,3 +1,0 @@
-DS-B61 matsubara=20 gap_low=0.163460264012 residual=2.998726e-11 pi_static=0.087977186329
-DS-B61 matsubara=24 gap_low=0.168820517696 residual=2.735065e-11 pi_static=0.081416796228
-DS-B61 matsubara=32 gap_low=0.175618619740 residual=2.604242e-11 pi_static=0.074007996154

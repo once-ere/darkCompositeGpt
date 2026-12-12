@@ -1,2 +1,0 @@
-DS-F01 all 191 dimensionless gap samples match the independent formula: PASS
-DS-F02 all 162 potential samples and the marked stationary point agree: PASS

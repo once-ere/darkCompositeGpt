@@ -1,6 +1,0 @@
-Requires stable Cargo and Rust. No third-party dependencies.
-From this package directory:
-    cargo build --release --locked --offline
-    cargo run --release --locked --offline
-The output gives the exact-clock phase checks and the regulated Gaussian-state
-overlap and norm for the homogeneous anisotropy sector.

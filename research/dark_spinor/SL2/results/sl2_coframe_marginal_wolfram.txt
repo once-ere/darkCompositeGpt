@@ -1,4 +1,0 @@
-"Normalizing mass: "3/4
-"Coframe marginal: "{2/3, 1/3}
-"Mean spatial metric component: "-2
-"Mixed connected test: "(2*I)/3/Sqrt[3]

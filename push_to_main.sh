@@ -70,12 +70,12 @@ git -C "$checkout" config user.email "$(git -C "$project" config --get user.emai
 
 for path in "$@"; do
     if ! git -C "$checkout" --literal-pathspecs ls-files --error-unmatch -- "$path" >/dev/null 2>&1; then
-        # New notes live under a named topic. Refuse to restore a flat archive
-        # file simply because a previously running publisher still sees it.
+        # Only a manuscript package can add new files through this script.
+        # Curate new reader evidence in an explicit Git change.
         case "$path" in
-            research/dark_spinor/notes/*/*|research/dark_spinor/SL2/notes/*/*|manuscript/*|research/dark_spinor/code/*|research/dark_spinor/SL2/code/*) ;;
+            manuscript/*) ;;
             *)
-                printf 'New file belongs in a named notes package, manuscript, or code directory: %s\n' "$path" >&2
+                printf 'Add new selected files under manuscript/ or curate them in an explicit Git change: %s\n' "$path" >&2
                 exit 2 ;;
         esac
     fi

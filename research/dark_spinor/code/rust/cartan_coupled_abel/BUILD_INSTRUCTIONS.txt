@@ -1,6 +1,0 @@
-Requires stable Rust and Cargo. The package has no third-party dependencies.
-From this package directory:
-    cargo build --release --locked --offline
-    cargo run --release --locked --offline
-The CSV gives the two-amplitude Cartan Abel factor in Bessel-normalized units,
-the tail bound, an integration-resolution comparison and volume ratios.

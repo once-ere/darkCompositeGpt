@@ -1,4 +1,0 @@
-DS-G76 adjoints=1 b=4.333333333333 min_reduced_beta=9.328282828283
-DS-G77 adjoints=1 log_scale_at_ratio_one=5.810678203808 formal_pole_log_scale=18.159170271676
-DS-G76 adjoints=2 b=1.666666666667 min_reduced_beta=7.146464646465
-DS-G77 adjoints=2 log_scale_at_ratio_one=7.665484292458 formal_pole_log_scale=18.736334786824

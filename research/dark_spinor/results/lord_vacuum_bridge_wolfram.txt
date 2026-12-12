@@ -1,3 +1,0 @@
-"L-D59 with real coordinates Lord's printed mass term gives p^2=-m_L^2; project equation gives p^2=m_d^2: PASS"
-"L-D60 torsion-free cyclic derivative of the exterior curvature vanishes as in (5-9)–(5-10): PASS"
-"L-D61 the Weyl tensor is Ricci free; the other algebraic curvature symmetries allow a nonzero Ricci part: PASS"

@@ -1,8 +1,0 @@
-[package]
-name = "mixed_pair_imbalance"
-version = "0.1.0"
-edition = "2021"
-publish = false
-default-run = "mixed_pair_imbalance"
-
-[workspace]

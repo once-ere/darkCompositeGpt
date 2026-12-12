@@ -1,2 +1,0 @@
-"DS-G99v expansion_residual="0" determinant_residual="0" witness_rank="2" witness_g="0" chart_jacobian="-22/25" diagonal_constraint_determinant="((-1 + x)*(1 + x)*(-1 + y)*(1 + y))/(1 + x*y)
-"DS-G99v gaussian_pair_residual="0" soft_integral="(2*ArcSinh[(alpha*rr)/(2*eps)])/alpha" scaled_limit="2/alpha

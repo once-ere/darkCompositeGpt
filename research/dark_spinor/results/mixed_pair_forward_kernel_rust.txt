@@ -1,2 +1,0 @@
-DS-B42 epsilon=107882.918913919 q_star_over_mz=0.000057257117 log_increment_per_decade=4.605170185889
-DS-B43 radial_dimensionless_limit=1.998891875627 residual_at_1e_5=0.000031415152 radial_row=0.000000926417220

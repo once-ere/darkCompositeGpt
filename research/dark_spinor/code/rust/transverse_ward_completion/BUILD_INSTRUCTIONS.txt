@@ -1,9 +1,0 @@
-Run from this directory with stable Rust and Cargo.
-    cargo build --release --locked --offline
-    cargo run --release --locked --offline
-No dependencies are required. The CSV compares an infinite Matsubara
-benchmark with a finite sum and its rigorous tail bound. It also compares
-screening for distinct vertices with the same longitudinal contraction.
-
-Provenance: DS-B77. From research/dark_spinor, compare the output
-with results/transverse_ward_completion_rust.csv.

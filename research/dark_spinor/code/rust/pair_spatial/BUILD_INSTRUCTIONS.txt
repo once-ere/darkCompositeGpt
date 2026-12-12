@@ -1,9 +1,0 @@
-From the repository root:
-
-  cd research/dark_spinor/code/rust/pair_spatial
-  cargo build --locked --offline
-  cargo run --locked --offline
-
-The Rust 2021 binary checks a linearized symmetric shell gradient expansion
-using the standard library and algebraic quadrature. The retained output is
-research/dark_spinor/results/pair_spatial_rust.txt.

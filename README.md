@@ -2,29 +2,35 @@
 
 ## Start here
 
-- [Toward Quantum Gravity](research/dark_spinor/toward_quantum_gravity.pdf) is the broad research manuscript. Its [LaTeX source](research/dark_spinor/toward_quantum_gravity.tex) and [provenance](research/dark_spinor/toward_quantum_gravity_provenance.md) are available for review.
-- [Matter configurations and acceptance criteria](research/dark_spinor/project_brief_revisions.md) records the one-field, opposite-parity two-field, and neutral particle–antiparticle branches.
-- [SL2 measure tutorial](research/dark_spinor/SL2/sl2_measure_tutorial.pdf) introduces the geometry. The [rough-time fermion calculation](research/dark_spinor/SL2/sl2_rough_time_fermion.md) states the current interacting result and its restrictions.
-- [Historical research records](archive/README.md) indexes the retired intermediate notes. The [complete file manifest](archive/files.csv) gives each original path and its fixed commit link.
+- [Toward Quantum Gravity](research/dark_spinor/toward_quantum_gravity.pdf) is the broad research manuscript.
+- [The three matter questions](research/dark_spinor/project_brief_revisions.md) records the one-field, opposite-parity two-field, and neutral particle–antiparticle revisions.
+- [SL2 measure tutorial](research/dark_spinor/SL2/sl2_measure_tutorial.pdf) teaches the geometry and the meaning of the coupled measure.
+- [Complete research archive](archive/README.md) provides the original calculations, code, data, figures, provenance, and instructions for reproducing them.
 
-## Dark matter candidates
+## What the candidate calculations establish
 
-- **Charged massive vector (zeugon).** The compact broken-symmetry model gives a conserved charge, and the benchmark mass ordering closes the tested fermion decay channels. The one-channel thermal calculation gives a conditional abundance fit. [Decay calculation](research/dark_spinor/zeugon_decay_width.md) · [Kinetic populations](research/dark_spinor/zeugon_kinetic_populations.md) · [Radiative capture](research/dark_spinor/zeugon_ground_capture.md)
-- **Opposite-intrinsic-parity pair.** The two-field model admits the required spin-singlet odd-parity channel. The gap results depend on a projected interaction and leave the production history open. [Mixed pairing](research/dark_spinor/revision2_mixed_pair_imbalance.md)
-- **Neutral particle–antiparticle branch.** The contact model provides a neutral saddle and conditional excitation abundances. The homogeneous vacuum term and a population of excitations have different cosmological roles. [Absolute abundance analysis](research/dark_spinor/revision3_absolute_abundance.md)
+| Candidate | Result |
+|---|---|
+| Charged massive vector, or zeugon | The benchmark closes the elementary fermion decay channels. At dark fine-structure constant 0.1 and the prescribed initial dark-to-visible temperature ratio 0.5, a benchmark with direct annihilation and ground-state capture fits the observed density at about 19.4 TeV. The fit leaves full reaction networks and cosmological perturbations open. [Decay threshold](research/dark_spinor/zeugon_decay_width.pdf) · [Annihilation](research/dark_spinor/zeugon_annihilation.pdf) · [Capture and thermal fit](research/dark_spinor/zeugon_ground_capture.pdf) |
+| Opposite-intrinsic-parity pair | Two species permit the required odd-parity spin-singlet channel in the projected interaction. No absolute population is established. The one-field version excludes that channel under the stated parity assumptions. [One-field exclusion](research/dark_spinor/revision1_one_field_result.pdf) · [Two-field saddle](research/dark_spinor/revision2_mixed_pair_imbalance.pdf) |
+| Neutral particle–antiparticle branch | The tested contact model gives a neutral saddle and a massive excitation. In the stated matching prescription that excitation decays rapidly into dark photons. The vacuum energy and excitation abundance are distinct observables. [Excitation and abundance](research/dark_spinor/revision3_absolute_abundance.pdf) |
 
-## What belongs on main
+The charged vector is the leading candidate investigated here. Its existence as a parameterized candidate, its thermal fit, and an observational identification are distinct claims.
 
-Keep the current manuscripts, the primary calculations that support their claims, required figures and data, and the provenance and run instructions needed to reproduce them. Build in a temporary directory or an ignored build directory. Keep scratch output and superseded drafts in the working checkout. Use Git history for old versions, and use a named directory such as research/dark_spinor/SL2/notes/wilson/ for a new published result.
+## What the geometry calculations establish
 
-## Publish selected files
+The original noncompact prescription has a documented [obstruction](research/dark_spinor/su22_option_one_assessment.pdf). The SL2 revision gives [a correlated temporal-curvature measure](research/dark_spinor/SL2/sl2_correlated_temporal_curvature.pdf) with finite Wilson traces and [a coupled fermion result](research/dark_spinor/SL2/sl2_rough_time_fermion.pdf) at finite Pauli–Villars scale. The [large-scale subtractions](research/dark_spinor/SL2/sl2_correlated_pv_asymptotics.pdf) and [winding trace obstruction](research/dark_spinor/SL2/sl2_winding_wilson_spatial_limit.pdf) state where those constructions stop. Corrections to Lord's ansatz are recorded for [Section 4](research/dark_spinor/lord_section4_erratum.pdf) and [Section 5](research/dark_spinor/lord_section5_source_erratum.pdf).
 
-From the checkout root, publish one completed update.
+## Keep main small
 
-    ./push_to_main.sh --once -- research/dark_spinor/toward_quantum_gravity.tex
+Main is the reader edition. Publish the current paper, its build inputs and provenance, and only the evidence needed to follow its claims. Store exploratory calculations and intermediate compilations in the research workspace. Link reproducibility materials to a fixed commit containing the full source and data. Use releases or archived commits for dated PDFs that readers still need.
 
-List every file that belongs to the update. Include the PDF, figures and provenance when they change. Omit --once to check that same list every 60 seconds. Stop the loop with Ctrl-C.
+From the checkout root, select exact files to publish. Include the changed source, PDF, and provenance together where applicable.
 
-    ./auto_push_every_60s.sh -- research/dark_spinor/toward_quantum_gravity.tex
+    ./push_to_main.sh --once -- research/dark_spinor/toward_quantum_gravity.pdf
 
-The script copies only the named files onto the current remote main branch. It refuses build output and flat archive restorations and prints the commit hash after a successful push. Open the [repository on GitHub](https://github.com/once-ere/darkCompositeGpt/tree/main) to view the published files. If Git reports a concurrent update, rerun the one-shot command. Python 3 and Git are required.
+For a 60-second loop over the same selected files, use the following command and stop with Ctrl-C.
+
+    ./auto_push_every_60s.sh -- research/dark_spinor/toward_quantum_gravity.pdf
+
+The script prints the commit hash after a successful push. Open [main on GitHub](https://github.com/once-ere/darkCompositeGpt/tree/main) to see the reader edition. Git and Python 3 are required.
