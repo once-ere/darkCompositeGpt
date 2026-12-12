@@ -2,51 +2,9 @@
 
 use std::f64::consts::PI;
 
-use sl2_temporal_gap_response::mixed_triangle::amplitude_vector_triangle;
+use sl2_temporal_gap_response::mixed_triangle::{amplitude_vector_triangle, transverse_entries};
 use sl2_temporal_gap_response::quadrature::gauss;
 use sl2_temporal_gap_response::spectral_exchange::REFERENCE;
-
-/// Only the entries T11, T14 and T22 are needed for the external transverse
-/// trace when Q points along e4 and K is in the e1-e4 plane. The other
-/// nonzero transverse entry is T33=T22. Subtract T(0,K)=0 inside the
-/// integral, so the hard-momentum expression does not subtract large sums.
-fn transverse_entries(q: f64, k: f64, theta: f64, nodes: &[(f64, f64)]) -> [f64; 3] {
-    let mass_squared = REFERENCE.mass_squared;
-    let kx = k * theta.sin();
-    let qk = q * k * theta.cos();
-    let k2 = k * k;
-    let q2 = q * q;
-    let l2 = kx * kx + (q + k * theta.cos()).powi(2);
-    // Split at 1/2, then cluster the x nodes near 0 and 1 on the scale
-    // m²/k², where the Feynman denominator changes most rapidly.
-    let scale = mass_squared / (k2 + mass_squared);
-    let extent = (0.5 / scale).sqrt().asinh();
-    let mut result = [0.0; 3];
-    for &(t, wt) in nodes {
-        let v = extent * t;
-        let edge = scale * v.sinh().powi(2);
-        let wx = wt * scale * extent * (2.0 * v).sinh();
-        for x in [edge, 1.0 - edge] {
-            let d0 = mass_squared + x * (1.0 - x) * k2;
-            let bare = x * (1.0 - 2.0 * x);
-            let u0_11 = bare * (k2 - 2.0 * kx * kx);
-            let u0_14 = -2.0 * bare * kx * k * theta.cos();
-            let u0_22 = bare * k2;
-            for &(u, wu) in nodes {
-                let y = (1.0 - x) * u;
-                let z = (1.0 - x) * (1.0 - u);
-                let d = mass_squared + x * y * l2 + x * z * k2 + y * z * q2;
-                let dh = y * ((1.0 - y) * q2 + 2.0 * x * qk);
-                let du = y * (1.0 - 2.0 * y) * q2 + (4.0 * x * y - 1.0) * qk;
-                let weight = wx * wu * (1.0 - x) / d;
-                result[0] += weight * (du - u0_11 * dh / d0);
-                result[1] += weight * ((1.0 - 4.0 * x * y) * kx * q - u0_14 * dh / d0);
-                result[2] += weight * (du - u0_22 * dh / d0);
-            }
-        }
-    }
-    result.map(|entry| -mass_squared.sqrt() * entry / (2.0 * PI.powi(2)))
-}
 
 /// Return the scalar correction to the inverse transverse covariance.
 /// Q has length q. The finite-ball option provides an independent replay
@@ -79,7 +37,7 @@ fn screening(q: f64, order: usize, whole_domain: bool) -> f64 {
         for &(theta, wa) in &angular {
             let l2 = (k * theta.sin()).powi(2) + (q + k * theta.cos()).powi(2);
             let amplitude: f64 = spectral.iter().map(|(nu, w)| w[0] / (l2 + nu)).sum();
-            let [t11, t14, t22] = transverse_entries(q, k, theta, &inner);
+            let [t11, t14, t22] = transverse_entries(q, k, theta, REFERENCE.mass_squared, &inner);
             let projected_norm = (t11 * t11 + t14 * t14 + 2.0 * t22 * t22) / 3.0;
             let volume = wk * wa * k.powi(3) * theta.sin().powi(2) / (4.0 * PI.powi(3));
             integral -= volume * amplitude * vector * projected_norm;
@@ -99,7 +57,7 @@ fn main() {
             REFERENCE.mass_squared.sqrt(),
             &nodes,
         );
-        let stable = transverse_entries(q, k, theta, &nodes);
+        let stable = transverse_entries(q, k, theta, REFERENCE.mass_squared, &nodes);
         let reference = [tensor[0][0], tensor[0][3], tensor[1][1]];
         println!("Triangle check at q={q}, k={k}: {stable:?} versus {reference:?}");
         assert!(stable
