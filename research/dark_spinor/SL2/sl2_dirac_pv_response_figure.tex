@@ -1,0 +1,16 @@
+% DS-B99k. Both matched inverses divided by the Euclidean transfer squared.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=11cm,height=5cm,xlabel={Euclidean transfer squared \(s=Q^2\)},
+ylabel={Inverse ratio},grid=major,legend style={draw=none}]
+\addplot[blue!72!black,thick] table[x=transfer_squared,y=pair_inverse_ratio,col sep=comma]{sl2_dirac_pv_response_figure.csv};
+\addlegendentry{Pair inverse divided by \(s\)}
+\addplot[red!70!black,dashed,thick] table[x=transfer_squared,y=vector_inverse_ratio,col sep=comma]{sl2_dirac_pv_response_figure.csv};
+\addlegendentry{Transverse inverse divided by \(s\)}
+\addplot[black,dotted,domain=.5:150]{0};
+\end{semilogxaxis}
+\end{tikzpicture}
+\end{document}
