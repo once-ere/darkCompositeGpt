@@ -6,7 +6,7 @@ use sl2_temporal_gap_response::heat_counterterms::{
     matched_inverse, scaled_site_variances, scaled_slopes,
 };
 use sl2_temporal_gap_response::mixed_triangle::transverse_entries;
-use sl2_temporal_gap_response::quadrature::{gauss, half_line};
+use sl2_temporal_gap_response::quadrature::gauss;
 use sl2_temporal_gap_response::spectral_exchange::REFERENCE;
 
 type Spectrum = [(f64, [f64; 3])];
@@ -42,7 +42,18 @@ fn integrate(
     let radial = if ball {
         gauss(n * 2, 0.0, 2.0)
     } else {
-        half_line(n, &[0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0])
+        let cuts = [0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0];
+        let mut nodes: Vec<_> = cuts.windows(2).flat_map(|p| gauss(n, p[0], p[1])).collect();
+        // Match the inverse-radius map to the last panel's physical scale.
+        // The screening tail converges more slowly than the two fermion
+        // traces, so shrinking this scale to one loses significant digits.
+        let end = cuts[cuts.len() - 1];
+        nodes.extend(
+            gauss(n, 0.0, 1.0)
+                .into_iter()
+                .map(|(u, w)| (end / (1.0 - u), end * w / (1.0 - u).powi(2))),
+        );
+        nodes
     };
     let m2 = REFERENCE.mass_squared;
     let p2 = p * p;
@@ -82,13 +93,15 @@ fn integrate(
 }
 
 fn main() {
-    let spec = REFERENCE.quadrature(160);
+    let spec = REFERENCE.quadrature(256);
     let b0 = scaled_slopes(std::array::from_fn(|j| {
         spec.iter().map(|(_, w)| w[j]).sum::<f64>() / (48.0 * PI.powi(2))
     }));
     let p = 0.5;
     let ball = integrate(0.0, p, b0, &spec, 40, true);
-    let infinite = integrate(0.0, p, b0, &spec, 56, false);
+    let coarse = integrate(0.0, p, b0, &spec, 56, false);
+    let infinite = integrate(0.0, p, b0, &spec, 88, false);
+    assert!((infinite[0][4] - coarse[0][4]).abs() < 3e-8);
     assert_eq!(infinite[1], [0.0; 5]);
     println!("Order of projections: scalar inverse, V1, V4, bivector, mixed screening.");
     println!("Zero heat, |K|<2, constant matched: {:.12?}", ball[0]);
