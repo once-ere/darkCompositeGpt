@@ -1,0 +1,6 @@
+Product-tail coefficient (x²/log x) = 4.204652145322
+Variance with normalization sqrt(M) log(M) = 1.051163036330
+x=10: survival=8.308159609727e-2, scaled=3.608187873276
+x=100: survival=1.801541270377e-3, scaled=3.911997163229
+x=1000: survival=2.769790155912e-5, scaled=4.009681935808
+x=10000: survival=3.737948583575e-7, scaled=4.058426108712
