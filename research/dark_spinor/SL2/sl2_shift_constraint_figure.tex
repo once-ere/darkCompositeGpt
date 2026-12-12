@@ -1,0 +1,16 @@
+% DS-G98f. Analytic fractions of independent shift constraints.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,xlabel={Sites per lattice direction \(N\)},
+ylabel={Fraction of independent constraints},grid=major,ymin=.75,ymax=1.02,
+legend style={draw=none,at={(.98,.05)},anchor=south east}]
+\addplot[blue!70!black,thick,mark=*] table[x=linear_size,y=constant_rank_fraction,col sep=comma]{sl2_shift_constraint_figure.csv};
+\addlegendentry{Constant coframe}
+\addplot[red!70!black,dashed,thick] table[x=linear_size,y=varying_rank_fraction,col sep=comma]{sl2_shift_constraint_figure.csv};
+\addlegendentry{Two distinct time slices}
+\end{axis}
+\end{tikzpicture}
+\end{document}
