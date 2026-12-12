@@ -1,0 +1,9 @@
+temporal cutoff=16, q0=0, |qsp|=1: amplitude=0.557569001260, phase=5.893184373523
+temporal cutoff=16, q0=1, |qsp|=1: amplitude=0.537044843747, phase=5.318049745427
+temporal cutoff=16, q0=4, |qsp|=1: amplitude=0.358502869331, phase=2.453269244128
+temporal cutoff=48, q0=0, |qsp|=1: amplitude=0.559252110047, phase=5.897904459346
+temporal cutoff=48, q0=1, |qsp|=1: amplitude=0.538879744168, phase=5.323213477555
+temporal cutoff=48, q0=4, |qsp|=1: amplitude=0.360950875556, phase=2.460249499264
+temporal cutoff=96, q0=0, |qsp|=1: amplitude=0.559327525136, phase=5.898099211763
+temporal cutoff=96, q0=1, |qsp|=1: amplitude=0.538957616586, phase=5.323414679500
+temporal cutoff=96, q0=4, |qsp|=1: amplitude=0.361036914604, phase=2.460472169316
