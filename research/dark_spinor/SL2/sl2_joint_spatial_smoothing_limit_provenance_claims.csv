@@ -1,0 +1,12 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"Codex derived and calculated this entry in darkCompositeGpt on 11 December 2026. It uses the positive matched amplitude covariance and the same-slice two-input product with its original linearization. The new limit treats the lattice and heat cutoffs simultaneously in the Gaussian sector. Neither cutoff is held fixed while taking the other limit (DS-B98y, DS-B97c).",DS-B97c; DS-B98y,Joint shell estimates and numerical lattice replay indexed in sl2_joint_spatial_smoothing_limit_provenance.md. sl2_spatial_composite_gibbs.md
+C-002,assumed,From the repository root compile and run the Cargo executable.,,"Assumptions, definitions, or procedure stated in this block."
+C-003,assumed,"~~~bash
+cargo build --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_joint_spatial_smoothing_limit
+cargo run --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_joint_spatial_smoothing_limit
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,From the same directory run the local Wolfram Kernel.,,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"~~~bash
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script research/dark_spinor/SL2/code/wolfram/sl2_joint_spatial_smoothing_limit.wl
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-006,computed,The replays sum all retained nonzero spatial modes for the zero-transfer test. Rust groups the signed permutations of spatial triples and includes temporal signs by multiplicity. Wolfram performs the direct sum over both signs of the discrete temporal modes. Compare the [Rust replay](results/sl2_joint_spatial_smoothing_limit_rust.txt) and [Wolfram replay](results/sl2_joint_spatial_smoothing_limit_wolfram.txt) (DS-B97c).,DS-B97c,Joint shell estimates and numerical lattice replay indexed in sl2_joint_spatial_smoothing_limit_provenance.md.
