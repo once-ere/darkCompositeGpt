@@ -1,0 +1,4 @@
+eps=1.000: scaled norm²=5.398967871188, large²=5.144242348287, small²/eps²=0.254725522900, det epsilon=1.000
+eps=0.100: scaled norm²=4.049261360995, large²=4.044798811767, small²/eps²=0.446254922806, det epsilon=0.100
+eps=0.010: scaled norm²=4.000944495515, large²=4.000895139965, small²/eps²=0.493555503232, det epsilon=0.010
+eps=0.001: scaled norm²=4.000014047430, large²=4.000013548094, small²/eps²=0.499336433403, det epsilon=0.001

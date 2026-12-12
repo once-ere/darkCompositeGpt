@@ -1,0 +1,12 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"Codex derived and calculated this entry in darkCompositeGpt on 11 December 2026. The calculation uses the integrated spacelike geometry phase and bounds the effect of removing finitely many local supports. The link analysis uses its Cartan radial distribution and compact rotations. It identifies the matrix limit after scalar rescaling and leaves other collective definitions of a connection open (DS-B97b, DS-B97g, DS-B97j).",DS-B97b; DS-B97g; DS-B97j,"sl2_spacelike_phase_refinement.md sl2_tilted_conductance_refinement.md Support-removal bound and rank-one rescaling proof, with radial and Lorentz checks indexed in sl2_local_link_phase_limit_provenance.md."
+C-002,assumed,From the repository root compile and run the Cargo program.,,"Assumptions, definitions, or procedure stated in this block."
+C-003,assumed,"~~~bash
+cargo build --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_local_link_phase_limit
+cargo run --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_local_link_phase_limit
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,From the same directory run the local Wolfram Kernel.,,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"~~~bash
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script research/dark_spinor/SL2/code/wolfram/sl2_local_link_phase_limit.wl
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-006,computed,Rust evaluates the two singular-value moments with a square-root endpoint map and checks the determinant product identity. Wolfram integrates the native radial moments and computes the Lorentz rank with explicit compact matrices and Pauli matrices. Compare the [Rust replay](results/sl2_local_link_phase_limit_rust.txt) and [Wolfram replay](results/sl2_local_link_phase_limit_wolfram.txt) (DS-B97j).,DS-B97j,"Support-removal bound and rank-one rescaling proof, with radial and Lorentz checks indexed in sl2_local_link_phase_limit_provenance.md."
