@@ -1,0 +1,2 @@
+"Explicit gamma-matrix Ward check at oblique transfer: exact."
+"cutoff K0=24: (mass,V1,V4,bivector)="InputForm[{-2.6592624904676874, -1.9389925163881463, -4.06011649866399, 1.367444327698702}]

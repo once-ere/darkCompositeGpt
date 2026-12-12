@@ -1,0 +1,12 @@
+id,status,claim_text,check_ids,evidence
+C-001,computed,"Codex derived and calculated this entry in darkCompositeGpt on 11 December 2026. The pair covariance derivative comes from the spatially smoothed quartic law. This entry inserts it into one pair exchange at fixed mass, and varies the internal Dirac line with the same unit vector-current convention. The calculation uses periodic boson modes and compares antiperiodic temporal external fermion modes (DS-B98t, DS-B98u, DS-B98v).",DS-B98t; DS-B98u; DS-B98v,"sl2_spatial_heat_pair_refinement.md sl2_spatial_pair_response.md Common pair exchange and Ward derivation, with replays in sl2_spatial_pair_fermion_feedback_provenance.md."
+C-002,assumed,From the repository root build and run the commented Cargo executable.,,"Assumptions, definitions, or procedure stated in this block."
+C-003,assumed,"~~~bash
+cargo build --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_spatial_pair_fermion_feedback
+cargo run --offline --locked --release --manifest-path research/dark_spinor/SL2/code/rust/sl2_temporal_gap_response/Cargo.toml --bin sl2_spatial_pair_fermion_feedback
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-004,assumed,Independently run the local Wolfram Kernel from the repository root.,,"Assumptions, definitions, or procedure stated in this block."
+C-005,assumed,"~~~bash
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noprompt -script research/dark_spinor/SL2/code/wolfram/sl2_spatial_pair_fermion_feedback.wl
+~~~",,"Assumptions, definitions, or procedure stated in this block."
+C-006,computed,Rust checks an oblique Ward contraction in real Clifford algebra and evaluates the projected sums. Wolfram verifies the contraction with explicit Dirac matrices and independently groups spatial lattice shells for the symmetric benchmark. Compare the [Rust replay](results/sl2_spatial_pair_fermion_feedback_rust.txt) and [Wolfram replay](results/sl2_spatial_pair_fermion_feedback_wolfram.txt) (DS-B98v).,DS-B98v,"Common pair exchange and Ward derivation, with replays in sl2_spatial_pair_fermion_feedback_provenance.md."

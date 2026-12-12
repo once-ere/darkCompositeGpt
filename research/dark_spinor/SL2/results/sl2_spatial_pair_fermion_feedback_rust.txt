@@ -1,0 +1,4 @@
+Oblique Ward identity checked for both Dirac insertion maps.
+K0 cutoff=24: mass=-2.659262490468, V1=-1.938992516388, V4=-4.060116498664, transverse bivector=1.367444327699, Ward difference=0.000e0
+K0 cutoff=64: mass=-2.659263269337, V1=-1.938995008333, V4=-4.060114020688, transverse bivector=1.367444328620, Ward difference=0.000e0
+K0 cutoff=128: mass=-2.659263275908, V1=-1.938995030096, V4=-4.060113998942, transverse bivector=1.367444328621, Ward difference=0.000e0
