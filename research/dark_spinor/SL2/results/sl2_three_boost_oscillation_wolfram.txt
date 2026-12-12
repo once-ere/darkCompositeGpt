@@ -1,0 +1,7 @@
+"Rotation rows: "{{1 + cc, 0, 0}, {0, 1 + cc, 0}, {0, 0, 1 + cc}}" scaled boost directions: "{{0, 1, 1}, {1, 0, 1}, {1, 1, 0}}
+"Witness phase: "(-2*d)/(3 + 2*d^2)" values at +/-1/2: "{-2/7, 2/7}
+"Equal-ratio logarithmic density limit: "Pi^6/32
+"R="2" scaled density="1.71314293119351620153963545624325046879`16.
+"R="16" scaled density="20.7599330308116701008723799269102650791`16.
+"R="256" scaled density="29.34812562710532342683924874207845150386`16.
+"R="65536" scaled density="30.04066187908032433546670838328408773096`16.
