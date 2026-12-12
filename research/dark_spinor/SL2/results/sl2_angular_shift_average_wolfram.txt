@@ -1,0 +1,8 @@
+"Exact primitive residuals: "{0, 0}
+"C=100 independent angular quadrature discrepancies: "{0``30.275881695749042, 0``31.30084339129082}
+"Independent radial mass: "0.62240132611270478791086224932188354185`16.
+"log_endpoint="2" locked_pairing="0.88101413542850793411559561710762327581`16.
+"log_endpoint="4" locked_pairing="1.88828118115571141650361387633145286065`16.
+"log_endpoint="8" locked_pairing="3.88859057675397336282219478280372428411`16.
+"log_endpoint="16" locked_pairing="7.88859079319131346202799907308037165104`16.
+"Locked scaled density limit: "1/2

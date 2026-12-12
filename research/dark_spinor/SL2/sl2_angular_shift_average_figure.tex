@@ -1,0 +1,15 @@
+% DS-G98s. Angular majorants after the Haar radial change of variables.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.7cm,xlabel={\(\log C\)},ylabel={Density per unit \(\log C\)},
+grid=major,legend style={draw=none,at={(.96,.45)},anchor=east}]
+\addplot[blue!75!black,thick] table[x=log_C,y=independent_density,col sep=comma]{sl2_angular_shift_average_figure.csv};
+\addlegendentry{Independent rotations}
+\addplot[orange!85!black,thick,dashed] table[x=log_C,y=locked_density,col sep=comma]{sl2_angular_shift_average_figure.csv};
+\addlegendentry{Locked rotation proxy}
+\end{axis}
+\end{tikzpicture}
+\end{document}
