@@ -2,6 +2,7 @@
 
 ## Start here
 
+- [Charged-vector relic manuscript](manuscript/charged_vector_relic.pdf) is the focused Physical Review D draft. [REVTeX source](manuscript/charged_vector_relic.tex) · [Numerical provenance and replay](manuscript/charged_vector_relic_provenance.md).
 - [Toward Quantum Gravity](research/dark_spinor/toward_quantum_gravity.pdf) is the broad research manuscript.
 - [The three matter questions](research/dark_spinor/project_brief_revisions.md) records the one-field, opposite-parity two-field, and neutral particle–antiparticle revisions.
 - [SL2 measure tutorial](research/dark_spinor/SL2/sl2_measure_tutorial.pdf) teaches the geometry and the meaning of the coupled measure.
