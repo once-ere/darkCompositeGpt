@@ -1,0 +1,15 @@
+% DS-G98i. Remove the explicit exponential factor from the Jacobian.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,xlabel={Common temporal link rapidity \(r\)},
+ylabel={\(\log\mathcal J(r)-3Vr\)},grid=major,legend style={draw=none}]
+\addplot[blue!70!black,thick] table[x=rapidity,y=log_rescaled_jacobian,col sep=comma]{sl2_flat_boost_jacobian_figure.csv};
+\addlegendentry{Computed Jacobian}
+\addplot[red!70!black,dashed,thick] table[x=rapidity,y=limiting_log,col sep=comma]{sl2_flat_boost_jacobian_figure.csv};
+\addlegendentry{Limiting matrix}
+\end{axis}
+\end{tikzpicture}
+\end{document}

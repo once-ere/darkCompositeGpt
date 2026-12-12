@@ -1,0 +1,1 @@
+"Exact limiting rank: "80"; log rescaled Jacobian: "174.87174159729192663989736576702734587933`16.
