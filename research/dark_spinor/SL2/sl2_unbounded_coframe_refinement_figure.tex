@@ -1,0 +1,12 @@
+% DS-G98t. Centered phase limit for Gaussian-damped unbounded coframes.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=4.8cm,xlabel={Scaled centered cosmological coefficient \(z\)},
+ylabel={Logarithm of phase limit},grid=major]
+\addplot[blue!75!black,thick] table[x=centered_cosmological_coupling,y=log_partition,col sep=comma]{sl2_unbounded_coframe_refinement_figure.csv};
+\end{axis}
+\end{tikzpicture}
+\end{document}

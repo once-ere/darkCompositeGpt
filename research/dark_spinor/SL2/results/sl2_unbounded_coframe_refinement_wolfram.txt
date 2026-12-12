@@ -1,0 +1,7 @@
+"Coframe expectations and raw curvature variance: "{{18, 54, 36}, 73728}
+"Volume mean and variance: "{3, 15}" unit-ball probability: "9.267079923708667113572276682050454027475906`16.*^-16
+"zeta2="0" log partition="-9.`16.
+"zeta2="16" log partition="-10.875`16.
+"zeta2="32" log partition="-16.5`16.
+"zeta2="64" log partition="-39.`16.
+"Zero cosmological partition: "0.00012340980408667954949763669073003383`16.

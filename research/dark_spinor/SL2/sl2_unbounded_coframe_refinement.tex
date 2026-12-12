@@ -1,0 +1,59 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathrsfs}
+\newcommand{\slashed}[1]{\not\!#1}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage[pipeTables,texMathDollars]{markdown}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{A joint damped phase limit with unbounded coframes and links}
+\author{Project research record}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{markdown}
+# A joint damped phase limit with unbounded coframes and links
+
+## The integration domains and scaling
+
+<!-- CLAIMS: C-001 -->
+Use a periodic four-dimensional unit torus with lattice spacing $h=1/n$ for integers $n\ge4$. At each site take all time-gauge coframes $E=\bigl(\begin{smallmatrix}s&\beta^{\mathsf T}\\0&B\end{smallmatrix}\bigr)$ with lapse $s>0$, shift $\beta\in\mathbb R^3$ and spatial matrix $B$ of positive determinant. The reference measure has density proportional to $s^3 e^{-\delta_h\|E\|^2/2}$ relative to Lebesgue measure in these thirteen entries, where $\|E\|$ is the Frobenius norm and $\delta_h>0$. Independently, every link $U\in\mathrm{SL}(2,\mathbb C)$ has probability proportional to $e^{-\epsilon_h\cosh r}$ times Haar measure, where $r$ is its boost rapidity. Both damping parameters tend to zero; both positive references are normalized before inserting the pure-gravity phase. The rescaled coframe $E_*=\sqrt{\delta_h} E$ has a distribution independent of $h,\delta_h$. Its lapse has the chi distribution of the Euclidean norm of four independent standard normals. Its shift and spatial block have standard normal entries, with $B_*$ conditioned on positive determinant (DS-G97s, DS-G98h, DS-G98t).
+
+<!-- CLAIMS: C-002 -->
+In each elementary face rooted at $x$, let $P$ be the ordered plaquette and $L(P)$ its Lorentz matrix. The curvature coefficient $c_{\mu\nu,ab}(E)$ is the signed complementary minor obtained by deleting frame rows $a,b$ and coordinate columns $\mu,\nu$ of $E$. For face $\mu<\nu$, let $a_{\mu\nu}$ collect the three coefficients with frame indices $0,i$ and $b_{\mu\nu}$ those with $1\le i<j\le3$. Contract these with the boost vector with components $L(P)^0_i+L(P)^i_0$ and the rotation vector with entries $L(P)^i_j-L(P)^j_i$, respectively. Let $Y_x(E,U)$ be the sum of these six face contractions. Write $V_x=\det E_{*,x}$. The curvature and cosmological terms have coefficients $h^2/(2\kappa_h)$ and $-h^4\Lambda_h/\kappa_h$ respectively. Choose $\kappa_h=\bar\kappa/(\delta_h\epsilon_h^4)$ with fixed $\bar\kappa>0$, and put $\zeta_h=\Lambda_h\epsilon_h^4/\delta_h$. By the degrees of the minors and determinant, the full phase is then the sum of $h^2\sum_x\epsilon_h^4Y_x(E_*,U)/(2\bar\kappa)$ and $-\zeta_h h^4\sum_x V_x/\bar\kappa$ (DS-G97s, DS-G98h, DS-G98t).
+
+## Variance and the four-dimensional limit
+
+<!-- CLAIMS: C-003 -->
+Here is the site variance computation in the stated Haar normalization. Let $m_r=\mathbb E\cosh r$ and $M_r=\mathbb E\sinh^2 r$ for one link. Averaging over the relative rotation in the product of two independent links multiplies the radial moment $(4\cosh^2r-1)/3$. Therefore the expected $\sinh^2 r$ of the four-link face is $M_4=\tfrac34[(1+4M_r/3)^4-1]$. The individual boost and rotation components have variances $2M_4/3$ and $2/3+2M_4/9$. To account for shared links, the mean of every omitted factor is $m_r$ times the time-coordinate projector. Conditioning on a middle factor leaves the time–time entry alone and contributes zero. An endpoint contributes $\pm m_r^3 L(U)^i_0$ to the boost component, with the negative sign for the last inverse link, and zero to rotation. Distinct face residuals are uncorrelated since they share at most one link. Common endpoint projections occur only at the same root, so different roots are uncorrelated conditional on the coframes (DS-G97s, DS-G98t).
+
+<!-- CLAIMS: C-004 -->
+Define $A=\sum_{\mu<\nu}|a_{\mu\nu}|^2$, $B_0=\sum_{\mu<\nu}|b_{\mu\nu}|^2$, and $D=\sum_\mu|\sum_{\nu>\mu}a_{\mu\nu}-\sum_{\rho<\mu}a_{\rho\mu}|^2$ at the rescaled coframe. The conditional curvature variance per site, multiplied by $\epsilon_h^8$, tends to $1792A+(2048/3)B_0+128D$. Indeed, subtracting the two endpoint projections from each face gives the coefficient $(2M_4-2m_r^6M_r)/3$ on $A$, and adding the variance of the combined projections gives $m_r^6 M_r/3$ on $D$. The coefficient on $B_0$ is the unaltered rotation variance. The radial density of $y=\epsilon_h\cosh r$ is proportional to $\sqrt{y^2-\epsilon_h^2}\,e^{-y}$ on $y\ge\epsilon_h$, so $\epsilon_h m_r\to2$ and $\epsilon_h^2 M_r\to6$ by dominated convergence (DS-G97s, DS-G98t).
+
+<!-- CLAIMS: C-005 -->
+For the Gaussian coframe law $\mathbb E(A,B_0,D)=(18,54,36)$. To see the first two values, the boost minors arise only from timelike faces and are two-by-two spatial minors, each of second moment two. The timelike rotation minors are differences of two shift-times-spatial entries, again of second moment two. Spatial rotation minors are a lapse times one spatial entry and have second moment four. There are nine of each type. In $D$, the boost minors sum once over all time-rooted faces and once in each corresponding spatial term. The cross products of distinct cofactor columns have mean zero by the centered normal entries, giving twice the expectation of $A$. Conditioning on orientation does not affect these even functions of $B_*$ since $B_*\mapsto-B_*$ exchanges the two orientations. The resulting mean of the raw scaled curvature variance is $73728$ (DS-G98t).
+
+<!-- CLAIMS: C-006 -->
+The volume $V_x=s_*\det B_*$ has mean $3$ and variance $15$. Gram–Schmidt orthogonalization of the three independent columns of an unconditioned standard normal matrix gives independent positive lengths with chi dimensions $3,2,1$, whose product has the absolute determinant law. The lapse has independent chi dimension four. For a chi length of dimension $j$, the first two moments are $\sqrt2\,\Gamma((j+1)/2)/\Gamma(j/2)$ and $j$. The orientation sign is independent of the absolute determinant by reflection, leading to these mean and variance values (DS-G98t).
+
+<!-- CLAIMS: C-007 -->
+The vectors $(\epsilon_h^4Y_x(E_*,U),V_x-3)$ depend only on the variables at the root and its incident faces. Their dependency graph, with an edge whenever two roots share a random input, has bounded degree independent of $h$. Each order of their moments is uniformly bounded since $E_*$ has Gaussian tails and each scaled link has exponential radial tails. Conditioning on all coframes gives zero mean curvature, hence zero covariance with any centered volume sum. A joint cumulant of a fixed order vanishes if its factors split into independent groups. There are $O(h^{-4})$ connected tuples of each fixed order. Thus all cumulants above order two of the $h^2$-scaled sums tend to zero, and their joint moments converge to those of independent centered Gaussians with variances $73728$ and $15$. Gaussian moment determinacy gives convergence in distribution for every real linear combination (DS-G97s, DS-G98t).
+
+## The phase limit and escape of unscaled variables
+
+<!-- CLAIMS: C-008 -->
+Center the phase by adding $3\zeta_h/\bar\kappa$ to it. If $h^2\zeta_h\to z$, the expectation of the exponential of the centered phase converges to
+$\exp[-(18432+15z^2)/(2\bar\kappa^2)]$. This follows from the Gaussian characteristic function and the two variances above. If $\zeta_h\to\zeta$ is finite, the uncentered limit is $e^{-3i\zeta/\bar\kappa}\exp[-18432/(2\bar\kappa^2)]$. With $\bar\kappa=32$ and zero cosmological coupling, the phase integral tends to $e^{-9}\simeq0.000123409804$. For marked nonzero centered $z$, the figure gives the change of the log phase integral (DS-G98t).
+
+<!-- CLAIMS: C-009 -->
+The unscaled coframe and link marginals escape compact sets. Let the coupled complex measure have normalized weight $e^{iS_h}/Z_h$ relative to the positive product law. Since the absolute limit of $Z_h$ stays positive in the stated scaling, the variation of any marginal on a set is at most its positive reference probability divided by $|Z_h|$. For a compact bound on the coframe norm, that reference probability tends to zero because $\sqrt{\delta_h}E$ has a fixed law with no atom at zero. At $\delta_h=0.1$ the probability of the unit norm ball is about $9.26708\cdot10^{-16}$: the squared norm of $E_*$ has chi-square dimension $4+3+9=16$. The reference probability of a bounded unscaled volume also tends to zero because $\det E=\delta_h^{-2}V_x$ with $V_x>0$. A compact bound on any unscaled link similarly has vanishing reference probability since $\epsilon_h\cosh r$ has a nonzero continuous limit. The complex marginal measures each have total mass one, so their variations cannot be tight on the unscaled variables (DS-G97s, DS-G98t).
+
+<!-- CLAIMS: C-010 -->
+![Logarithm of the centered phase limit at various scaled cosmological couplings (DS-G98t).](sl2_unbounded_coframe_refinement_figure.pdf)
+
+<!-- CLAIMS: C-011 -->
+All fine links and all coframe coordinates are integrated in this normalized phase limit. Its running gravitational coefficient and the escape of unscaled variables leave the interacting continuum law for geometry and matter unresolved (DS-G98t).
+\end{markdown}
+\end{document}
